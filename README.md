@@ -2,7 +2,7 @@
 
 **Build a brain circuit, press Run, and watch it think.**
 
-BioNet is a free desktop app for learning how neurons work. You drag nerve cells onto a canvas, wire them together, and see them fire in real time. No coding and no textbook needed.
+BioNet is a free desktop app for learning how neurons work. You drag nerve cells onto a canvas, wire them together, and see them fire in real time.
 
 ![A BioNet network of three inputs, three competing choice cells and a shared group of inhibitory cells, running live](docs/img/readme-network.png)
 
