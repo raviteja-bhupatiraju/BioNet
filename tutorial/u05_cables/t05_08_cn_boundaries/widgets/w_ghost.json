@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "kind": "stepper",
+ "id": "w_ghost",
+ "title": "A ghost point at the sealed end",
+ "caption": "A ghost point beyond the end copies its inner neighbour. Step through and watch the end row's entry double.",
+ "algorithm": "ghost_point",
+ "data": {
+  "nx": 21,
+  "eta": 0.48,
+  "n": 15
+ }
+}

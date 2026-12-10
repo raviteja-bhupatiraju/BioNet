@@ -1,0 +1,75 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.15"
+    ],
+    "items": [
+      "2.18"
+    ],
+    "pages": [
+      70,
+      73
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 25.0,
+      "metric": "rate_hz",
+      "pop": "rate_25hz",
+      "tol": 2.0,
+      "window_ms": [
+        0,
+        10000
+      ]
+    },
+    {
+      "approx": 1.0,
+      "metric": "isi_cv",
+      "pop": "rate_25hz",
+      "tol": 0.05
+    },
+    {
+      "approx": 29.5,
+      "metric": "rate_hz",
+      "pop": "trials",
+      "tol": 3.0,
+      "window_ms": [
+        0,
+        10000
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 10000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 26172,
+        "count_min": 23210,
+        "exact": 24691,
+        "pop": "rate_25hz"
+      },
+      {
+        "count_max": 1889,
+        "count_min": 1677,
+        "exact": 1783,
+        "pop": "trials"
+      }
+    ]
+  },
+  "one_line": "Six Poisson neurons with the same 30 Hz rate give six different irregular spike trains, and 100 neurons at 25 Hz check the statistics.",
+  "schema": 1,
+  "tags": [
+    "noise",
+    "coding"
+  ],
+  "title": "Poisson spike trains: same rate, different trials",
+  "try_this": [
+    "Change the rate of the second population from 0.025 to 0.05 per ms and check that the count doubles.",
+    "Switch the step size dt from 1 ms to 0.1 ms. The Bernoulli probability per step becomes more precise: does the rate move closer to 25 Hz?",
+    "Compare the six trials by eye. Can you tell by looking which neuron fired the most?"
+  ],
+  "what_to_watch": "Look at the raster of the six trials. All six neurons have the same rate, 30 spikes per second, but their spike trains are different and irregular. Sometimes two spikes come close together, sometimes there is a long gap. Over a long run each neuron fires about 30 times per second. Intervals between spikes are exponentially distributed, with a coefficient of variation near 1."
+}

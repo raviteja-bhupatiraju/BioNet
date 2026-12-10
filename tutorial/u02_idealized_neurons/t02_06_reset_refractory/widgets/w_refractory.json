@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_refractory",
+  "title": "Two ways to be refractory",
+  "caption": "Clamp the voltage during the rest, or let it climb and only block the threshold. Compare the rates.",
+  "vars": [
+    {
+      "name": "I",
+      "label": "Current",
+      "unit": "pA",
+      "min": 200,
+      "max": 5000,
+      "step": 10,
+      "value": 1000,
+      "glossary": "current"
+    },
+    {
+      "name": "t_ref",
+      "label": "Refractory period",
+      "unit": "ms",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "value": 2,
+      "glossary": "refractory period"
+    }
+  ],
+  "consts": [
+    {
+      "name": "tau",
+      "value": 20,
+      "unit": "ms"
+    },
+    {
+      "name": "R",
+      "value": 0.08,
+      "unit": "mV/pA"
+    },
+    {
+      "name": "v_rest",
+      "value": -65,
+      "unit": "mV"
+    },
+    {
+      "name": "v_reset",
+      "value": -70,
+      "unit": "mV"
+    },
+    {
+      "name": "v_th",
+      "value": -50,
+      "unit": "mV"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "v_inf",
+      "label": "Target voltage",
+      "unit": "mV",
+      "expr": "v_rest + R*I",
+      "digits": 1
+    },
+    {
+      "name": "rate_clamp",
+      "label": "Rate, voltage clamped",
+      "unit": "Hz",
+      "expr": "1000/(t_ref + tau*ln((v_inf - v_reset)/(v_inf - v_th)))",
+      "digits": 1
+    },
+    {
+      "name": "rate_block",
+      "label": "Rate, threshold blocked",
+      "unit": "Hz",
+      "expr": "1000/((v_inf + (v_reset - v_inf)*exp(-t_ref/tau)) >= v_th ? t_ref : t_ref + tau*ln((v_inf - (v_inf + (v_reset - v_inf)*exp(-t_ref/tau)))/(v_inf - v_th)))",
+      "digits": 1
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "I",
+      "from": 200,
+      "to": 5000,
+      "n": 97
+    },
+    "series": [
+      {
+        "label": "clamped",
+        "unit": "Hz",
+        "expr": "1000/(t_ref + tau*ln((v_inf - v_reset)/(v_inf - v_th)))"
+      },
+      {
+        "label": "threshold blocked",
+        "unit": "Hz",
+        "expr": "1000/((v_inf + (v_reset - v_inf)*exp(-t_ref/tau)) >= v_th ? t_ref : t_ref + tau*ln((v_inf - (v_inf + (v_reset - v_inf)*exp(-t_ref/tau)))/(v_inf - v_th)))",
+        "style": "dashed"
+      }
+    ],
+    "x_label": "current (pA)",
+    "y_label": "rate (Hz)"
+  }
+}

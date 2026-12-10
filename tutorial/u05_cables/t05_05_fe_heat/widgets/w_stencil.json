@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "kind": "stepper",
+ "id": "w_stencil",
+ "title": "Three points make a curvature",
+ "caption": "Each point moves toward the average of its two neighbours. Press Next to take one forward-Euler step.",
+ "algorithm": "stencil",
+ "data": {
+  "nx": 21,
+  "eta": 0.48,
+  "u0": [
+   0.0,
+   0.05,
+   0.1,
+   0.15000000000000002,
+   0.2,
+   0.25,
+   0.30000000000000004,
+   0.35000000000000003,
+   0.4,
+   0.45,
+   0.5,
+   0.45,
+   0.4,
+   0.35000000000000003,
+   0.30000000000000004,
+   0.25,
+   0.2,
+   0.15000000000000002,
+   0.1,
+   0.05,
+   0.0
+  ],
+  "n": 40
+ },
+ "predictions": [
+  {
+   "at_step": 1,
+   "prompt": "The tip of the triangle sits above both neighbours. Will it go up or down?",
+   "answer": {
+    "options": [
+     "Up",
+     "Down"
+    ],
+    "correct": 1
+   },
+   "explanation": "Above the neighbours' average means negative curvature, so it goes down."
+  }
+ ]
+}

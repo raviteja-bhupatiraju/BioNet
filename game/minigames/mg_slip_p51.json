@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p51",
+  "kind": "spot_the_slip",
+  "title": "A tiny capacitor",
+  "book": {
+    "pages": [
+      51
+    ]
+  },
+  "lesson": "bionet.tutorial.t02_03_rc_discharge",
+  "page": 51,
+  "claim": "The textbook gives the cat motor neuron R = 1.2 megaohm, C = 3 x 10^-19 F and a time constant of 3.6 ms.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "Which capacitance really gives 3.6 ms?",
+    "options": [
+      "3 x 10^-19 F",
+      "3 x 10^-9 F",
+      "3 x 10^-3 F"
+    ],
+    "correct": 1
+  },
+  "correction": "The time constant is RC. So C = 3.6 ms divided by 1.2 megaohm = 3 x 10^-9 F, which is 3 nF."
+}

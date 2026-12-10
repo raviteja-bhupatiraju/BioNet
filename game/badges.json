@@ -1,0 +1,740 @@
+{
+  "schema": 1,
+  "badges": [
+    {
+      "id": "first_level",
+      "title": "First Spike",
+      "desc": "Finish your first level.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "levels_done",
+        "at_least": 1
+      }
+    },
+    {
+      "id": "graduation",
+      "title": "Lab Graduate",
+      "desc": "Finish the Welcome Bench.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "world_done",
+        "world": "w0"
+      }
+    },
+    {
+      "id": "boss_1",
+      "title": "Boss Beater",
+      "desc": "Beat your first boss.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "bosses_done",
+        "at_least": 1
+      }
+    },
+    {
+      "id": "stars_25",
+      "title": "Twenty-Five Stars",
+      "desc": "Collect 25 stars.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "total_stars",
+        "at_least": 25
+      }
+    },
+    {
+      "id": "stars_100",
+      "title": "A Hundred Stars",
+      "desc": "Collect 100 stars.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "total_stars",
+        "at_least": 100
+      }
+    },
+    {
+      "id": "stars_200",
+      "title": "Star Collector",
+      "desc": "Collect 200 stars.",
+      "category": "campaign",
+      "xp": 100,
+      "trigger": {
+        "kind": "count",
+        "of": "total_stars",
+        "at_least": 200
+      }
+    },
+    {
+      "id": "shiny_5",
+      "title": "Shiny",
+      "desc": "Get 3 stars on 5 levels.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "three_star_levels",
+        "at_least": 5
+      }
+    },
+    {
+      "id": "shiny_25",
+      "title": "Gold Standard",
+      "desc": "Get 3 stars on 25 levels.",
+      "category": "campaign",
+      "xp": 100,
+      "trigger": {
+        "kind": "count",
+        "of": "three_star_levels",
+        "at_least": 25
+      }
+    },
+    {
+      "id": "self_starter",
+      "title": "Self-Starter",
+      "desc": "Finish 5 levels with no hints and no answers shown.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "clean_levels",
+        "at_least": 5
+      }
+    },
+    {
+      "id": "sharp_eye_10",
+      "title": "Sharp Eye",
+      "desc": "Get 10 predictions right the first time.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "first_preds_right",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "sharp_eye_50",
+      "title": "Oracle",
+      "desc": "Get 50 predictions right the first time.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "first_preds_right",
+        "at_least": 50
+      }
+    },
+    {
+      "id": "quiz_10",
+      "title": "Quiz Whiz",
+      "desc": "Answer 10 quick-check questions right the first time.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "first_quiz_right",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "quiz_50",
+      "title": "Know-It-All",
+      "desc": "Answer 50 quick-check questions right the first time.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "first_quiz_right",
+        "at_least": 50
+      }
+    },
+    {
+      "id": "book_25",
+      "title": "Quarter Course",
+      "desc": "Finish a quarter of the course.",
+      "category": "campaign",
+      "xp": 25,
+      "trigger": {
+        "kind": "coverage",
+        "fraction": 0.25
+      }
+    },
+    {
+      "id": "book_50",
+      "title": "Half Course",
+      "desc": "Finish half of the course.",
+      "category": "campaign",
+      "xp": 50,
+      "trigger": {
+        "kind": "coverage",
+        "fraction": 0.5
+      }
+    },
+    {
+      "id": "book_100",
+      "title": "Whole Course",
+      "desc": "Finish the whole course.",
+      "category": "campaign",
+      "xp": 100,
+      "trigger": {
+        "kind": "coverage",
+        "fraction": 1.0
+      }
+    },
+    {
+      "id": "skip_ahead",
+      "title": "Neurons First",
+      "desc": "Play a Phase-Plane Peaks level before any Cable Coast level.",
+      "category": "campaign",
+      "xp": 25,
+      "world": "w7",
+      "trigger": {
+        "kind": "event",
+        "name": "skip_ahead"
+      }
+    },
+    {
+      "id": "memory_10",
+      "title": "Good Memory",
+      "desc": "Get 10 daily-review answers right.",
+      "category": "practice",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "review_right",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "memory_50",
+      "title": "Elephant Memory",
+      "desc": "Get 50 daily-review answers right.",
+      "category": "practice",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "review_right",
+        "at_least": 50
+      }
+    },
+    {
+      "id": "myth_buster",
+      "title": "Myth Buster",
+      "desc": "Clear 10 misconception cards from your deck.",
+      "category": "practice",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "myth_cleared",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "streak_3",
+      "title": "On a Roll",
+      "desc": "Learn 3 days in a row.",
+      "category": "practice",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "best_streak",
+        "at_least": 3
+      }
+    },
+    {
+      "id": "streak_7",
+      "title": "Week of Spikes",
+      "desc": "Learn 7 days in a row.",
+      "category": "practice",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "best_streak",
+        "at_least": 7
+      }
+    },
+    {
+      "id": "streak_30",
+      "title": "Brain Month",
+      "desc": "Learn 30 days in a row.",
+      "category": "practice",
+      "xp": 100,
+      "trigger": {
+        "kind": "count",
+        "of": "best_streak",
+        "at_least": 30
+      }
+    },
+    {
+      "id": "daily_10",
+      "title": "Lab Regular",
+      "desc": "Solve 10 daily experiments.",
+      "category": "practice",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "daily_done",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "medal_10",
+      "title": "Medal Case",
+      "desc": "Win 10 medals.",
+      "category": "practice",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "medals",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "gold_5",
+      "title": "Golden Hands",
+      "desc": "Win 5 gold medals.",
+      "category": "practice",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "gold_medals",
+        "at_least": 5
+      }
+    },
+    {
+      "id": "words_25",
+      "title": "Word Collector",
+      "desc": "Open 25 glossary words.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "glossary",
+        "at_least": 25
+      }
+    },
+    {
+      "id": "words_150",
+      "title": "Walking Glossary",
+      "desc": "Open 150 glossary words.",
+      "category": "codex",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "glossary",
+        "at_least": 150
+      }
+    },
+    {
+      "id": "figure_1",
+      "title": "Figure Maker",
+      "desc": "Run a figure's experiment and match the published curve.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "figures_passed",
+        "at_least": 1
+      }
+    },
+    {
+      "id": "figure_20",
+      "title": "Figure Hunter",
+      "desc": "Match the published curve of 20 figures.",
+      "category": "codex",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "figures_passed",
+        "at_least": 20
+      }
+    },
+    {
+      "id": "figure_all",
+      "title": "Every Figure",
+      "desc": "Match the published curve of every figure you can simulate.",
+      "category": "codex",
+      "xp": 100,
+      "trigger": {
+        "kind": "count",
+        "of": "figures_passed",
+        "at_least": 63
+      }
+    },
+    {
+      "id": "equation_25",
+      "title": "Equation Explorer",
+      "desc": "Open Explain on 25 equations.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "equations",
+        "at_least": 25
+      }
+    },
+    {
+      "id": "equation_100",
+      "title": "Equation Whisperer",
+      "desc": "Open Explain on 100 equations.",
+      "category": "codex",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "equations",
+        "at_least": 100
+      }
+    },
+    {
+      "id": "tables_all",
+      "title": "Table Turner",
+      "desc": "Open all 10 data tables in the Reference.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "tables",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "bug_5",
+      "title": "Bug Hunter",
+      "desc": "Find 5 small mistakes in the printed textbook.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "errata",
+        "at_least": 5
+      }
+    },
+    {
+      "id": "bug_all",
+      "title": "Proofreader",
+      "desc": "Find all 16 small mistakes in the printed textbook.",
+      "category": "codex",
+      "xp": 100,
+      "trigger": {
+        "kind": "count",
+        "of": "errata",
+        "at_least": 16
+      }
+    },
+    {
+      "id": "reading_7",
+      "title": "Librarian",
+      "desc": "Collect the further-reading card of every unit.",
+      "category": "codex",
+      "xp": 25,
+      "trigger": {
+        "kind": "count",
+        "of": "reading",
+        "at_least": 7
+      }
+    },
+    {
+      "id": "listings_10",
+      "title": "Code Reader",
+      "desc": "Solve 10 listing puzzles.",
+      "category": "codex",
+      "xp": 50,
+      "trigger": {
+        "kind": "count",
+        "of": "sequence_solved",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "first_run",
+      "title": "Bench Warmer",
+      "desc": "Run a network you built yourself.",
+      "category": "discovery",
+      "xp": 25,
+      "page": 8,
+      "world": "w0",
+      "trigger": {
+        "kind": "detector",
+        "id": "first_run"
+      }
+    },
+    {
+      "id": "first_spike_sandbox",
+      "title": "Spark",
+      "desc": "See a spike in a network you built.",
+      "category": "discovery",
+      "xp": 25,
+      "page": 12,
+      "world": "w0",
+      "trigger": {
+        "kind": "detector",
+        "id": "first_spike_sandbox"
+      }
+    },
+    {
+      "id": "first_action_potential",
+      "title": "All or None",
+      "desc": "Make a Hodgkin-Huxley cell fire a full action potential.",
+      "category": "discovery",
+      "xp": 25,
+      "page": 127,
+      "world": "w4",
+      "level": "bionet.tutorial.t04_03_ap_story",
+      "trigger": {
+        "kind": "detector",
+        "id": "first_action_potential"
+      }
+    },
+    {
+      "id": "builder",
+      "title": "Architect",
+      "desc": "Build and run a network with 3 populations and 2 connections.",
+      "category": "discovery",
+      "xp": 25,
+      "page": 75,
+      "world": "w3",
+      "level": "bionet.tutorial.t03_01_networks_graphs",
+      "trigger": {
+        "kind": "detector",
+        "id": "builder"
+      }
+    },
+    {
+      "id": "figure_match",
+      "title": "Copycat",
+      "desc": "Match a published curve in figure mode.",
+      "category": "discovery",
+      "xp": 25,
+      "world": "w0",
+      "trigger": {
+        "kind": "event",
+        "name": "figure_match"
+      }
+    },
+    {
+      "id": "saver",
+      "title": "Keeper",
+      "desc": "Save a network you made.",
+      "category": "discovery",
+      "xp": 25,
+      "world": "w0",
+      "trigger": {
+        "kind": "event",
+        "name": "saver"
+      }
+    },
+    {
+      "id": "explorer",
+      "title": "Explorer",
+      "desc": "Open 10 different examples.",
+      "category": "discovery",
+      "xp": 25,
+      "world": "w0",
+      "trigger": {
+        "kind": "count",
+        "of": "examples_opened",
+        "at_least": 10
+      }
+    },
+    {
+      "id": "refractory_ceiling",
+      "title": "Speed Limit",
+      "desc": "Make a cell fire faster than 400 times per second.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "How fast can one cell possibly fire?",
+      "page": 18,
+      "world": "w1",
+      "level": "bionet.tutorial.t01_03_speed_limits",
+      "trigger": {
+        "kind": "detector",
+        "id": "refractory_ceiling"
+      }
+    },
+    {
+      "id": "synfire_chain",
+      "title": "Domino Effect",
+      "desc": "Build a chain of 4 groups that fire one after another.",
+      "category": "discovery",
+      "xp": 100,
+      "hidden": true,
+      "riddle": "Some chains pass a wave of spikes along.",
+      "page": 33,
+      "world": "w1",
+      "level": "bionet.tutorial.t01_06_population_code",
+      "trigger": {
+        "kind": "detector",
+        "id": "synfire_chain"
+      }
+    },
+    {
+      "id": "ei_balance",
+      "title": "Calm Crowd",
+      "desc": "Keep an excitatory crowd firing gently with inhibition.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "A crowd stays calm when someone says shh.",
+      "page": 33,
+      "world": "w1",
+      "level": "bionet.tutorial.t01_05_columns_maps",
+      "trigger": {
+        "kind": "detector",
+        "id": "ei_balance"
+      }
+    },
+    {
+      "id": "burster",
+      "title": "Chatterbox",
+      "desc": "Make an Izhikevich cell fire in bursts.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "Some cells talk in short bursts.",
+      "page": 66,
+      "world": "w2",
+      "level": "bionet.tutorial.t02_10_izhikevich_model",
+      "trigger": {
+        "kind": "detector",
+        "id": "burster"
+      }
+    },
+    {
+      "id": "limit_cycle",
+      "title": "Round and Round",
+      "desc": "Find a limit cycle in a 2-D system.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "Some loops come back to the same size.",
+      "page": 258,
+      "world": "w7",
+      "level": "bionet.tutorial.t07_03_van_der_pol",
+      "trigger": {
+        "kind": "detector",
+        "id": "limit_cycle"
+      }
+    },
+    {
+      "id": "hopf_found",
+      "title": "Hopf Hunter",
+      "desc": "Find where rest turns into rhythm (a Hopf bifurcation).",
+      "category": "discovery",
+      "xp": 100,
+      "hidden": true,
+      "riddle": "Turn one knob slowly: rest, then rhythm.",
+      "page": 276,
+      "world": "w7",
+      "level": "bionet.tutorial.t07_08_fhn_hopf",
+      "trigger": {
+        "kind": "detector",
+        "id": "hopf_found"
+      }
+    },
+    {
+      "id": "butterfly",
+      "title": "Butterfly",
+      "desc": "Watch two nearly equal starts of the Lorenz system split apart.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "Two almost equal starts. Two different futures.",
+      "page": 263,
+      "world": "w7",
+      "level": "bionet.tutorial.t07_05_other_systems",
+      "trigger": {
+        "kind": "detector",
+        "id": "butterfly"
+      }
+    },
+    {
+      "id": "kaboom",
+      "title": "Kaboom",
+      "desc": "Make a simulation blow up, and learn why.",
+      "category": "discovery",
+      "xp": 25,
+      "hidden": true,
+      "riddle": "What happens if the time step is too big?",
+      "page": 165,
+      "world": "w5",
+      "level": "bionet.tutorial.t05_06_stability",
+      "trigger": {
+        "kind": "detector",
+        "id": "kaboom"
+      }
+    },
+    {
+      "id": "stable_cn",
+      "title": "Steady Hands",
+      "desc": "Run a cable with Crank-Nicolson at a big time step, stable.",
+      "category": "discovery",
+      "xp": 100,
+      "hidden": true,
+      "riddle": "One method stays calm with big steps.",
+      "page": 170,
+      "world": "w5",
+      "level": "bionet.tutorial.t05_08_cn_boundaries",
+      "trigger": {
+        "kind": "detector",
+        "id": "stable_cn"
+      }
+    },
+    {
+      "id": "collision",
+      "title": "Head-On",
+      "desc": "Make two action potentials collide on a cable.",
+      "category": "discovery",
+      "xp": 100,
+      "hidden": true,
+      "riddle": "What if two spikes meet in the middle?",
+      "page": 185,
+      "world": "w5",
+      "level": "bionet.tutorial.t05_12_ap_propagation",
+      "trigger": {
+        "kind": "detector",
+        "id": "collision"
+      }
+    },
+    {
+      "id": "saltatory",
+      "title": "Leapfrog",
+      "desc": "Run a myelinated axon and see the spike hop.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "Some axons wear a coat.",
+      "page": 220,
+      "world": "w6",
+      "level": "bionet.tutorial.t06_06_myelinated_axon",
+      "trigger": {
+        "kind": "detector",
+        "id": "saltatory"
+      }
+    },
+    {
+      "id": "big_network",
+      "title": "Crowd Control",
+      "desc": "Simulate 10 000 neurons for one second.",
+      "category": "discovery",
+      "xp": 50,
+      "hidden": true,
+      "riddle": "How big a brain can you run?",
+      "page": 33,
+      "world": "w1",
+      "level": "bionet.tutorial.t01_05_columns_maps",
+      "trigger": {
+        "kind": "detector",
+        "id": "big_network"
+      }
+    }
+  ]
+}

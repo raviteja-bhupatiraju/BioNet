@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_02_membrane_capacitor",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_01_charge_ohm"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "plates": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "plates",
+      "figures": [
+        "2.3"
+      ]
+    },
+    "q_cv": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "q-cv",
+      "widgets": [
+        "w_capacitor"
+      ]
+    },
+    "predict_slope": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "slope"
+    },
+    "slope_check": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "slope"
+    },
+    "bigger_c": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "slope"
+    },
+    "rest": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "rest"
+    },
+    "why_slow": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "slope"
+    }
+  },
+  "pins": [
+    {
+      "step": "slope_check",
+      "condition": "v_max of cell_a in [0, 2.05) ms = -63.01 +/- 0.02",
+      "value": -63.009968
+    },
+    {
+      "step": "slope_check",
+      "condition": "v_max of cell_a in [0, 10.05) ms = -55.246 +/- 0.02",
+      "value": -55.245884
+    },
+    {
+      "step": "bigger_c",
+      "condition": "v_max of cell_b in [0, 2.05) ms = -64.005 +/- 0.02",
+      "value": -64.004982
+    }
+  ]
+}

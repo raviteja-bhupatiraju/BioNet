@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p101",
+  "kind": "spot_the_slip",
+  "title": "Do inhibitory synapses exist?",
+  "book": {
+    "pages": [
+      101
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_12_stdp_rule",
+  "page": 101,
+  "claim": "The textbook seems to say that there are no inhibitory synapses.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What is the true point?",
+    "options": [
+      "Inhibitory synapses do not exist",
+      "A synapse cannot switch from exciting to inhibiting",
+      "Learning only changes inhibitory synapses"
+    ],
+    "correct": 1
+  },
+  "correction": "Inhibitory synapses exist. The point is that learning cannot turn an excitatory synapse into an inhibitory one."
+}

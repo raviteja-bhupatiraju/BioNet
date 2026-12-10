@@ -1,0 +1,91 @@
+{
+ "schema": 1,
+ "kind": "diagram",
+ "id": "w_coupling_graph",
+ "title": "Who talks to whom",
+ "caption": "Five compartments. Voltages link to their neighbours; each gate links only to its own voltage.",
+ "svg": "assets/coupling_graph.svg",
+ "credit": "Original drawing for BioNet, after the idea of Maida Fig. 6.7 (p. 216).",
+ "hotspots": [
+  {
+   "svg_id": "backbone",
+   "label": "Voltage backbone: neighbours are coupled",
+   "glossary": "compartment"
+  },
+  {
+   "svg_id": "gates",
+   "label": "Gates m, h, n: local to one compartment",
+   "glossary": "gating variable"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "V1",
+    "label": "V1",
+    "x": 80,
+    "y": 60
+   },
+   {
+    "id": "V2",
+    "label": "V2",
+    "x": 200,
+    "y": 60
+   },
+   {
+    "id": "V3",
+    "label": "V3",
+    "x": 320,
+    "y": 60
+   },
+   {
+    "id": "V4",
+    "label": "V4",
+    "x": 440,
+    "y": 60
+   },
+   {
+    "id": "V5",
+    "label": "V5",
+    "x": 560,
+    "y": 60
+   }
+  ],
+  "edges": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V2",
+    "V1"
+   ],
+   [
+    "V3",
+    "V2"
+   ],
+   [
+    "V4",
+    "V3"
+   ],
+   [
+    "V5",
+    "V4"
+   ]
+  ],
+  "editable": false,
+  "show_matrix": true
+ }
+}

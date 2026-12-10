@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_02_linear_oscillator",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "A spring: the linear oscillator",
+  "summary": "Turn Newton's law for a spring into two first-order equations and run them. Each start point traces its own ellipse with period 4.44: a centre. Friction turns the ellipses into an inward spiral.",
+  "misconception": {
+    "statement": "All oscillations settle into one preferred size.",
+    "why_plausible": "Many everyday oscillators, like a clock pendulum with its escapement, do keep one size.",
+    "correct_view": "A linear undamped oscillator keeps whatever amplitude it started with; only nonlinear systems have a preferred size, a limit cycle. Honest caveat: real springs have friction, so they slowly stop instead.",
+    "how_attacked": "fig71 runs two start points that keep two different ellipses; predict_push makes the consequence explicit."
+  },
+  "learning_goals": [
+    "Convert a second-order equation into two first-order ones.",
+    "Reproduce Fig 7.1 and measure the period 2π/√2.",
+    "Recognise a centre: nested closed orbits, neutrally stable.",
+    "See friction turn a centre into an inward spiral."
+  ],
+  "components": [
+    "book.linear_osc",
+    "book.damped_spring"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 255-258.",
+    "Boyce WE, DiPrima RC (1997) Elementary Differential Equations and Boundary Value Problems, 6th ed. Wiley."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "osc_a",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "osc_b",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "spring",
+        "size": 1,
+        "component": "book.damped_spring",
+        "params": [
+          [
+            "m",
+            1.0
+          ],
+          [
+            "k",
+            0.0
+          ],
+          [
+            "a",
+            2.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 20.0,
+    "probes": [
+      {
+        "pop": "osc_a",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "osc_a",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "osc_b",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "osc_b",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "spring",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "spring",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "two_first_order",
+      "title": "One second-order equation, two first-order ones",
+      "body": {
+        "type": "narrative",
+        "text": "Newton's law for a spring involves acceleration, a second derivative. Give the speed its own name, x2, and the position x1.\n\nNow there are two first-order rules: the position changes by the speed, and the speed changes by the force. With stiffness 2, mass 1 and no friction, dx1/dt = x2 and dx2/dt = -2 x1."
+      }
+    },
+    {
+      "id": "predict_period",
+      "title": "The period",
+      "body": {
+        "type": "prediction",
+        "prompt": "The solution from (1, 0) is x1 = cos(√2 t). A cosine repeats when its argument grows by 2π. After what time does x1 repeat? (Compute 2π/√2.)",
+        "answer": {
+          "kind": "numeric",
+          "value": 4.44,
+          "tol": 0.05,
+          "unit": "time units"
+        },
+        "explanation": "2π/√2 ≈ 4.443 time units. Time is in the model's own units; BioNet shows one unit as 1 ms."
+      },
+      "extra_observe": [
+        {
+          "metric": "crossing_period",
+          "pop": "osc_a",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 20.0
+          },
+          "level": 0.0
+        }
+      ]
+    },
+    {
+      "id": "fig71",
+      "title": "Two ellipses",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.22474,
+              "tol": 0.001
+            }
+          }
+        ],
+        "on_fail": "The two oscillators should start at (1, 0) and (1, 1). Reload the lesson to restore them.",
+        "explanation": "The period is 4.443 and x1 follows cos(√2 t) to six decimals. The outer ellipse reaches x1 = 1.225 = √(1 + 1/2): the quantity x1² + x2²/2 never changes."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "osc_a",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 4.44288,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "osc_a",
+            "state": "x1",
+            "t_ms": 2.5
+          },
+          "test": {
+            "op": "approx",
+            "value": -0.923403,
+            "tol": 0.0001
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "osc_a",
+            "state": "x1",
+            "t_ms": 10.0
+          },
+          "test": {
+            "op": "approx",
+            "value": -0.0049687,
+            "tol": 0.0001
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "osc_a",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "osc_a",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.1a re-created",
+          "vector_field": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_1.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, inner ellipse",
+              "figure": "7.1"
+            },
+            {
+              "csv": "book/reference/out/fig7_1.csv",
+              "x_col": "x1_ic1",
+              "y_col": "x2_ic1",
+              "label": "published curve, outer ellipse",
+              "figure": "7.1"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "osc_b",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "osc_b",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Outer ellipse"
+        },
+        {
+          "kind": "trace",
+          "title": "Fig 7.1b re-created",
+          "traces": [
+            {
+              "pop": "osc_a",
+              "state": "x1"
+            },
+            {
+              "pop": "osc_a",
+              "state": "x2"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_1.csv",
+              "x_col": "t",
+              "y_col": "x1_ic0",
+              "label": "published curve, x1",
+              "figure": "7.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fig71_overlay",
+      "title": "Against the published curve",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0001
+            }
+          }
+        ],
+        "on_fail": "The oscillator should start at (1, 0). Reload the lesson to restore it.",
+        "explanation": "The simulated x1 lies on the reference curve of Fig 7.1 to within a millionth."
+      },
+      "extra_conditions": [
+        {
+          "kind": "reference",
+          "trace": {
+            "pop": "osc_a",
+            "state": "x1",
+            "neuron": 0
+          },
+          "csv": "book/reference/out/fig7_1.csv",
+          "t_col": "t",
+          "y_col": "x1_ic0",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 20.0
+          },
+          "stat": "max_abs",
+          "test": {
+            "op": "le",
+            "value": 1e-05
+          }
+        }
+      ]
+    },
+    {
+      "id": "centre",
+      "title": "A centre",
+      "body": {
+        "type": "narrative",
+        "text": "Every start point gives its own closed ellipse. The ellipses nest inside each other.\n\nThe origin, where both rates are zero, is a fixed point. This pattern of nested orbits around a fixed point is called a centre."
+      }
+    },
+    {
+      "id": "predict_push",
+      "title": "A small push",
+      "body": {
+        "type": "prediction",
+        "prompt": "We nudge the spring from (1, 0) to (1.1, 0). Does it return to the old ellipse?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, it returns",
+            "No, it stays on a new, slightly bigger ellipse"
+          ],
+          "correct": 1
+        },
+        "explanation": "Nothing pulls it back. Each start point keeps its own ellipse forever: a centre is only neutrally stable."
+      }
+    },
+    {
+      "id": "damping",
+      "title": "Add friction",
+      "controls": {
+        "visible": [
+          {
+            "pop": "spring",
+            "name": "k"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "spring",
+            "name": "k",
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Give the spring some friction: set spring.k to 0.3 and run. Watch the phase plane. What happens to the ellipse?",
+        "expect_params": [
+          {
+            "pop": "spring",
+            "name": "k",
+            "value": 0.3,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "spring",
+              "window": {
+                "t_start_ms": 15.0,
+                "t_end_ms": 20.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "lt",
+              "value": 0.12
+            }
+          }
+        ],
+        "explanation": "With friction the ellipse becomes an inward spiral. After 15 time units the swing is below a tenth of its start. Friction removes energy at every turn."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "spring",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 20.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": -0.12
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "spring",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "spring",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Damped spring",
+          "vector_field": true
+        }
+      ],
+      "solution": [
+        {
+          "pop": "spring",
+          "name": "k",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "neuron_link",
+      "title": "Back to neurons",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why is a linear oscillator a poor model of a spiking neuron?",
+        "model_answer": "Its amplitude depends on where it starts, and any push changes it for good. Real spikes have a fixed shape that restores itself after a disturbance."
+      }
+    }
+  ],
+  "recap": [
+    "A second-order equation becomes two first-order ones.",
+    "x1 = cos(√2 t): period 2π/√2 ≈ 4.44.",
+    "A centre: nested ellipses, each start point keeps its own.",
+    "Friction turns the centre into an inward spiral."
+  ],
+  "quiz": [
+    {
+      "question": "The undamped spring's fixed point is a...",
+      "options": [
+        "Stable spiral",
+        "Centre"
+      ],
+      "correct": 1,
+      "why": "Orbits close on themselves around it, neither spiralling in nor out."
+    },
+    {
+      "question": "Perturbing a centre...",
+      "options": [
+        "Returns it to the old orbit",
+        "Moves it to a new orbit"
+      ],
+      "correct": 1,
+      "why": "Nothing restores the old amplitude; the new start point has its own ellipse."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.2",
+      "7.3"
+    ],
+    "figures": [
+      "7.1"
+    ],
+    "pages": [
+      255,
+      256,
+      257,
+      258
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "unit": 7,
+  "title": "Dynamical Systems Models of Spiking",
+  "chapter_title": "Chapter 7: Dynamical System Models of Neural Spiking",
+  "pages": [
+    253,
+    280
+  ],
+  "summary": "See spiking as the motion of a point in a plane. You classify equilibria with eigenvalues, watch limit cycles appear, and explain how the Hodgkin-Huxley and Izhikevich neurons start to fire.",
+  "lessons": [
+    "t07_01_state_space",
+    "t07_02_linear_oscillator",
+    "t07_03_van_der_pol",
+    "t07_04_fhn_excitability",
+    "t07_05_other_systems",
+    "t07_06_linear_systems",
+    "t07_07_nullclines_vdp",
+    "t07_08_fhn_hopf",
+    "t07_09_izhikevich_hybrid"
+  ],
+  "recap": [
+    "A dynamical system is a point moving by rules in its state space.",
+    "Trace and determinant classify equilibria: saddle, node, spiral, centre.",
+    "Limit cycles exist only in nonlinear systems.",
+    "Hopf onset gives type II firing; saddle-node onset gives type I."
+  ],
+  "goals": [
+    "Read phase portraits, nullclines and direction fields.",
+    "Classify an equilibrium from its Jacobian.",
+    "Explain excitability and the Hopf bifurcation in FitzHugh-Nagumo.",
+    "Contrast how the Izhikevich and Hodgkin-Huxley neurons start to fire."
+  ]
+}

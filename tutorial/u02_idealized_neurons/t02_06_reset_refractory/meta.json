@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_06_reset_refractory",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_05_if_neuron"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "reset": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "reset"
+    },
+    "predict_first": {
+      "reader_anchor": "reset",
+      "note": "Added prediction before the first graded step."
+    },
+    "clamp": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "clamp"
+    },
+    "predict_tref0": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "rate"
+    },
+    "tref_sweep": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "rate"
+    },
+    "two_ways": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "two-ways"
+    },
+    "explore_refractory": {
+      "reader_anchor": "two-ways",
+      "widgets": [
+        "w_refractory"
+      ],
+      "requires": [
+        "widget:explorer"
+      ],
+      "note": "Plan S5 widget W-refractory; hidden until the tutorial UI has widgets."
+    },
+    "which_method": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "two-ways"
+    }
+  },
+  "pins": [
+    {
+      "step": "clamp",
+      "condition": "first_spike_time of cell_a in [0, 1000) ms = 4.2 +/- 0.15",
+      "value": 4.2
+    },
+    {
+      "step": "clamp",
+      "condition": "v_max of cell_a in [4.25, 6.15) ms = -70 +/- 0.01",
+      "value": -70.0
+    },
+    {
+      "step": "tref_sweep",
+      "condition": "mean_rate of cell_a in [200, 1000) ms = 96.25 +/- 2",
+      "value": 96.25
+    }
+  ]
+}

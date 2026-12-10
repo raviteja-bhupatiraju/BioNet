@@ -1,0 +1,113 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.33"
+    ],
+    "pages": [
+      114
+    ]
+  },
+  "book_checks": [
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "e_unreliable.v",
+        "t_ms": 10000.0
+      },
+      "approx": 1.0,
+      "b": {
+        "metric": "probe_at",
+        "probe": "e_reliable.v",
+        "t_ms": 10000.0
+      },
+      "metric": "ratio",
+      "note": "same E = N s K, same mean charge (eq. 3.39)",
+      "tol": 0.02
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "e_many.v",
+        "t_ms": 10000.0
+      },
+      "approx": 1.0,
+      "b": {
+        "metric": "probe_at",
+        "probe": "e_reliable.v",
+        "t_ms": 10000.0
+      },
+      "metric": "ratio",
+      "note": "same E with many small quanta",
+      "tol": 0.02
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "e_strong.v",
+        "t_ms": 10000.0
+      },
+      "approx": 2.5,
+      "b": {
+        "metric": "probe_at",
+        "probe": "e_reliable.v",
+        "t_ms": 10000.0
+      },
+      "metric": "ratio",
+      "note": "E = 25 pA against 10 pA",
+      "tol": 0.05
+    },
+    {
+      "approx": 10.0,
+      "metric": "rate_hz",
+      "note": "10^4 presynaptic spikes",
+      "pop": "pre",
+      "tol": 0.3
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "e_many"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "e_reliable"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "e_strong"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "e_unreliable"
+      },
+      {
+        "count_max": 10400,
+        "count_min": 9600,
+        "pop": "pre"
+      }
+    ]
+  },
+  "one_line": "Four synapses with different numbers of sites, release probabilities and quantal sizes: the mean response is always N s K.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "noise"
+  ],
+  "title": "Synaptic efficacy E = N s K",
+  "try_this": [
+    "Halve p_rel of the unreliable synapse and predict where its counter ends.",
+    "Give the reliable synapse 4 sites and release probability 0.5: does its counter move?",
+    "Zoom into the first 100 ms of two counters with the same E and compare how smooth they are."
+  ],
+  "what_to_watch": "All four counters receive the same 10^4 presynaptic spikes. Each counter's voltage adds up the charge its synapse delivers. The first three synapses have the same efficacy E = N s K = 10 pA. Their counters end at the same voltage, although one synapse fails often and another never. The fourth has E = 25 pA and climbs 2.5 times higher."
+}

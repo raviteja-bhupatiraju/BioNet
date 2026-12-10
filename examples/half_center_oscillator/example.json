@@ -1,0 +1,33 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 2000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 50,
+        "count_min": 25,
+        "pop": "left"
+      },
+      {
+        "count_max": 40,
+        "count_min": 15,
+        "pop": "right"
+      }
+    ]
+  },
+  "one_line": "Two tiring neurons that inhibit each other take turns firing, like the rhythm generators that drive walking.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "inhibition",
+    "adaptation"
+  ],
+  "title": "Half-center oscillator: left, right, left, right",
+  "try_this": [
+    "Delete the right inhibits left projection. Do the two neurons still take turns?",
+    "Set Tiring per spike to 0 in both neurons, so they never get tired. Who wins, and for how long?",
+    "Make the tiredness fade faster: Adaptation fade time 100 ms in both neurons. Does the rhythm get faster?"
+  ],
+  "what_to_watch": "When the left neuron fires, it holds the right one down. But each spike makes the left neuron more tired. After a burst of about five spikes it is too tired, the right neuron escapes and fires its own burst, and now the left one is held down. They take turns, left, right, left, right, about three times per second. Neither neuron is a clock: the rhythm comes from the pair."
+}

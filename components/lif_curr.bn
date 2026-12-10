@@ -1,0 +1,50 @@
+// Leaky integrate-and-fire neuron for current-based synapses. Same equations and defaults as
+// bionet.lif, but not a builtin id: the julia engine runs code generated from this IR, so generated
+// current synapses (bionet.exp_curr, bionet.alpha_curr, bionet.delta_curr, bionet.exp_curr_inh) can
+// target it (julia-engine D2). bionet-ref cannot run it.
+component lif_curr : neuron {
+  id "bionet.lif_curr"; version "0.1.0"; rung 4; differentiable none;
+
+  param tau_m   : ms = 20  [1 .. 200]      live "Membrane time constant tau_m = R*c_m.";
+  param c_m     : pF = 250 [1 .. 10000]    live "Membrane capacitance.";
+  param v_rest  : mV = -65 [-100 .. 0]     live "Resting potential (reversal potential of the leak).";
+  param v_reset : mV = -70 [-100 .. 0]     live "Membrane potential right after a spike; must stay below v_th.";
+  param v_th    : mV = -50 [-100 .. 20]    live "Spike threshold.";
+  param t_ref   : ms = 2   [0 .. 50]       live "Absolute refractory period: v is held at v_reset.";
+  param i_e     : pA = 0   [-5000 .. 5000] live "Constant injected (bias) current.";
+
+  state v : mV = v_rest "Membrane potential.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 0.5 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + (i_syn + i_e)/c_m;
+  }
+
+  on when v >= v_th { v = v_reset; emit spikes; refractory t_ref; }
+
+  doc {
+    one "The same leaky integrate-and-fire neuron as the standard one, built from its equations so that it can receive current-based synapses, which add a current instead of opening a conductance.";
+    paragraph "Think of the membrane as a leaky bucket: input current pours charge in, the leak lets it drain out towards the resting level, and when the water reaches the threshold mark the neuron fires a spike and the bucket is emptied to the reset level. This component has exactly the equations and default numbers of the standard leaky integrate-and-fire neuron. The difference is technical but visible in the palette: the standard neuron is built into BioNet and only accepts conductance synapses (the standard exponential conductance synapse and the STDP learning synapse), while this one is generated from its equations and accepts the current-based synapses: the exponential, inhibitory, alpha and instant-jump current synapses. With a current synapse a presynaptic spike adds a fixed amount of current, whatever the membrane voltage is, which makes the arithmetic of a network easy to follow: excitation and inhibition simply add.";
+    derivation "Charge balance: c_m dv/dt = -(v - v_rest)/R + I with R = tau_m/c_m and I = i_syn + i_e, so dv/dt = (v_rest - v)/tau_m + I/c_m (pA/pF = mV/ms). For constant I, v relaxes exponentially to v_inf = v_rest + I*R. Firing needs v_inf > v_th, i.e. I above the rheobase c_m (v_th - v_rest)/tau_m = 187.5 pA for the defaults. Steady interspike interval: T = t_ref + tau_m ln((v_inf - v_reset)/(v_inf - v_th)); at 300 pA, v_inf = -41 mV, T = 2 + 20 ln(29/9) = 25.4 ms, 39.4 Hz. Numerics: the solver applies the exact exponential update over each step with the input held constant (v_next = E v + F b with E = exp(-dt/tau_m), F = tau_m (1 - E), b = v_rest/tau_m + I/c_m); the threshold is tested at the end of each step and t_ref is rounded to whole steps. A current synapse that adds q pA for a short time changes v by about q*duration/c_m: 250 pA for 1 ms gives 1 mV.";
+    grounding "Established: passive membranes behave like RC circuits with time constants of about 10 to 30 ms, and spikes are close to all-or-none events. Abstraction: one electrical compartment, a fixed threshold, no spike shape, no adaptation, and a reset plus dead time instead of the real recovery of ion channels. Current-based input is a further simplification: real synapses open conductances, so their effect shrinks as the voltage approaches the synaptic reversal potential; current input ignores this, which is accurate only for small voltage excursions far from the reversal potential. Engineering choice: a separate generated component exists only because the built-in and generated synapse families cannot be mixed on the same target in BioNet v0.";
+    ref "Lapicque L (1907) Recherches quantitatives sur l'excitation electrique des nerfs traitee comme une polarisation. J Physiol Pathol Gen 9:620-635.";
+    ref "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 1.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    ref "Burkitt AN (2006) A review of the integrate-and-fire neuron model: I. Homogeneous synaptic input. Biol Cybern 95:1-19.";
+    ref "Kuhn A, Aertsen A, Rotter S (2004) Neuronal integration of synaptic input in the fluctuation-driven regime. J Neurosci 24:2345-2356.";
+    simplifies "bionet.adaptive_lif";
+    simplifies "bionet.qif";
+    elaborates "bionet.perfect_if";
+    misconception "Current synapses and conductance synapses are the same thing with different units. A current synapse injects the same current at every voltage; a conductance synapse drives the voltage towards its reversal potential and its effect shrinks near it.";
+    misconception "A neuron fires as soon as any input arrives. Inputs must push the voltage all the way to threshold before the leak drains them away; weak or spread-out inputs never make it.";
+    misconception "The generated version is a different model from the standard leaky integrate-and-fire neuron. The equations and defaults are identical; only the way BioNet runs it differs, so spike times agree to within rounding.";
+    experiment "Drive this neuron and a standard leaky integrate-and-fire neuron with the same i_e of 300 pA and compare the spike times; both should give 39.4 Hz.";
+    experiment "Connect a single-spike source through the exponential current synapse with w = 100 pA and read the PSP peak; double w and check that the PSP exactly doubles.";
+    experiment "Lower tau_m to 5 ms while keeping c_m: the PSP becomes shorter and smaller, and inputs must arrive closer together to sum.";
+    status "useful abstraction";
+  }
+}

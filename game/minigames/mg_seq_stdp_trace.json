@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "mg_seq_stdp_trace",
+  "kind": "sequence",
+  "title": "STDP with traces",
+  "book": {
+    "pages": [
+      103,
+      106
+    ],
+    "figures": [
+      "3.9"
+    ],
+    "equations": [
+      "3.30",
+      "3.37"
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_13_stdp_implementation",
+  "prompt": "These steps apply the same learning with fading traces instead of lists. Put them in order.",
+  "cards": [
+    "Give each synapse a pre trace and the cell a post trace.",
+    "Each step, let both traces fade toward zero.",
+    "When the pre cell fires, bump the pre trace up.",
+    "At that moment, weaken the weight by the post trace.",
+    "When the post cell fires, bump the post trace up.",
+    "At that moment, strengthen the weight by the pre trace.",
+    "Keep the weight between its two bounds."
+  ],
+  "explain": "A trace remembers recent spikes without a list. The weights change exactly as with the pair method."
+}

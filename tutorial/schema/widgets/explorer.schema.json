@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/explorer.schema.json",
+  "title": "Widget kind 'explorer': sliders, computed outputs, optional line or bar plot over one variable",
+  "description": "Scope of an expression: pi, every const, every slider, every earlier output (outputs are evaluated in order), and inside plot series also the plot variable (which replaces the slider of the same name, or is a new name). Checks: names unique; every expression parses and evaluates to a finite number at the default values; each plot series is finite at one or more plot points; bar plots have n <= 201.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "id", "title", "vars", "outputs"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "explorer"},
+    "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "vars": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/slider"}},
+    "consts": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/const"}},
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "label", "expr"],
+        "properties": {
+          "name": {"$ref": "common.schema.json#/$defs/name"},
+          "label": {"type": "string"},
+          "unit": {"type": "string"},
+          "expr": {"$ref": "common.schema.json#/$defs/expr"},
+          "digits": {"type": "integer", "minimum": 0, "maximum": 8}
+        }
+      }
+    },
+    "plot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "x", "series"],
+      "properties": {
+        "type": {"enum": ["line", "bar"]},
+        "x": {
+          "type": "object", "additionalProperties": false, "required": ["var", "from", "to", "n"],
+          "properties": {
+            "var": {"$ref": "common.schema.json#/$defs/name"},
+            "from": {"oneOf": [{"type": "number"}, {"$ref": "common.schema.json#/$defs/expr"}]},
+            "to": {"oneOf": [{"type": "number"}, {"$ref": "common.schema.json#/$defs/expr"}], "description": "A number or an expression of sliders/consts (e.g. 'N' for a binomial)."},
+            "n": {"type": "integer", "minimum": 2, "maximum": 2001}
+          }
+        },
+        "series": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["label", "expr"],
+            "properties": {
+              "label": {"type": "string"},
+              "expr": {"$ref": "common.schema.json#/$defs/expr"},
+              "unit": {"type": "string"},
+              "style": {"enum": ["solid", "dashed", "points", "bars"]}
+            }
+          }
+        },
+        "x_label": {"type": "string"},
+        "y_label": {"type": "string"},
+        "y_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "questions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/question"}}
+  }
+}

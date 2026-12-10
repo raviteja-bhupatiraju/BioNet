@@ -1,0 +1,15 @@
+[package]
+name = "bionet-audit-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Test-only crate of lane L-audit: mechanically checks that every book item (book-gap Appendix A) is a playable lesson/lab/boss step, against data/gaps.json"
+autotests = false
+
+[dependencies]
+serde_json = { workspace = true }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

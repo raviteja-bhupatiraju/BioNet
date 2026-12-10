@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig5_11",
+  "kind": "sequence",
+  "title": "Crank-Nicolson",
+  "book": {
+    "pages": [
+      171
+    ],
+    "figures": [
+      "5.11"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_08_cn_boundaries",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Choose the grid and the time step.",
+    "Build matrix A for the new step, with half of eta.",
+    "Build matrix B for the old step, with the other half.",
+    "Set the end rows for the boundary conditions.",
+    "Each step: multiply the old voltages by B.",
+    "Solve A times new = that product.",
+    "Go on with the new voltages."
+  ],
+  "explain": "Half old, half new: Crank-Nicolson is both stable and more accurate."
+}

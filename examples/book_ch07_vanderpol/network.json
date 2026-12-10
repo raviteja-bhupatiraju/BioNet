@@ -1,0 +1,109 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_start_neg_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "start_neg",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (-1, 0) x1"
+    },
+    "probe_start_neg_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "start_neg",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (-1, 0) x2"
+    },
+    "probe_start_pos_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "start_pos",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1, 0) x1"
+    },
+    "probe_start_pos_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "start_pos",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1, 0) x2"
+    },
+    "raster_start_neg": {
+      "kind": {
+        "target": {
+          "node": "start_neg",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Start (-1, 0)"
+    },
+    "raster_start_pos": {
+      "kind": {
+        "target": {
+          "node": "start_pos",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Start (1, 0)"
+    }
+  },
+  "meta": {
+    "description": "Two different starts end on the same repeating loop, the stable limit cycle of a self-sustained oscillator.",
+    "title": "The van der Pol limit cycle"
+  },
+  "populations": {
+    "start_neg": {
+      "component": "book.vanderpol",
+      "label": "Start (-1, 0)",
+      "params": {
+        "c": 3.0,
+        "x1_0": -1.0,
+        "x2_0": 0.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    },
+    "start_pos": {
+      "component": "book.vanderpol",
+      "label": "Start (1, 0)",
+      "params": {
+        "c": 3.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 40.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

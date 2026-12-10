@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_receptive_field",
+  "title": "An on-centre receptive field",
+  "caption": "A spot of light grows from the middle of the field. The centre excites, the surround inhibits. The response is the difference.",
+  "vars": [
+    {
+      "name": "r",
+      "label": "Spot radius",
+      "unit": "deg",
+      "min": 0,
+      "max": 3,
+      "step": 0.05,
+      "value": 0.5
+    },
+    {
+      "name": "sc",
+      "label": "Centre size",
+      "unit": "deg",
+      "min": 0.2,
+      "max": 1.5,
+      "step": 0.05,
+      "value": 0.5
+    },
+    {
+      "name": "ss",
+      "label": "Surround size",
+      "unit": "deg",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.05,
+      "value": 1.5
+    }
+  ],
+  "consts": [
+    {
+      "name": "kc",
+      "value": 1.0,
+      "label": "centre strength"
+    },
+    {
+      "name": "ks",
+      "value": 1.0,
+      "label": "surround strength"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "resp",
+      "label": "Response (arbitrary units)",
+      "unit": "",
+      "expr": "kc*(1 - exp(-r*r/(sc*sc))) - ks*(1 - exp(-r*r/(ss*ss)))",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "r",
+      "from": 0,
+      "to": 3,
+      "n": 121
+    },
+    "series": [
+      {
+        "label": "response",
+        "expr": "kc*(1 - exp(-r*r/(sc*sc))) - ks*(1 - exp(-r*r/(ss*ss)))"
+      }
+    ],
+    "x_label": "spot radius (deg)",
+    "y_label": "response"
+  },
+  "questions": [
+    {
+      "id": "best_spot",
+      "prompt": "With the default sizes, roughly which spot radius gives the biggest response?",
+      "answer": {
+        "options": [
+          "A tiny spot",
+          "A spot about the size of the centre",
+          "A spot much bigger than the surround"
+        ],
+        "correct": 1
+      },
+      "explanation": "The response peaks near the centre size. Larger spots also light the inhibitory surround."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_16_quantal_release",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_05_temporal_summation"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "variable_psps": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "noise",
+      "figures": [
+        "3.10"
+      ],
+      "note": "deviation: book.quantal_syn allows at most 20 active zones, so the calyx of Held (about 1000) is discussed, not simulated | design: detector cells (book.lif_curr, 1 mV per quantum) with thresholds at 0.5, 4.5 and 5.5 quanta count events with k >= 1, k >= 5, k >= 6; perfect_if counters integrate 0.08 mV per quantum. Every quantal projection has its own seed param, so results do not depend on the network seed or pop ids."
+    },
+    "coins": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "binomial",
+      "widgets": [
+        "w_binomial"
+      ],
+      "figures": [
+        "3.11"
+      ]
+    },
+    "predict_zero": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "predict_five": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "simulated_release": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "binomial",
+      "figures": [
+        "3.11"
+      ]
+    },
+    "reliable_synapse": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "why_unreliable": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "why-noise"
+    },
+    "redundancy": {
+      "plan": [
+        "S8"
+      ]
+    },
+    "psp_spread": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "noise",
+      "figures": [
+        "3.10"
+      ],
+      "note": "design: 100 subthreshold lif_curr cells, one quantal_syn per cell (seed 15), 1 mV per quantum; the PSP peaks 5.1 ms after arrival at 51 ms, so the last sample in [40, 56.05) is the PSP size"
+    }
+  },
+  "pins": [
+    {
+      "step": "reliable_synapse",
+      "condition": "spike_count of det1 in [0, 10000) ms",
+      "value": 9887.0,
+      "tol": 9.887
+    },
+    {
+      "step": "simulated_release",
+      "condition": "spike_count of pre in [0, 10000) ms",
+      "value": 10000.0,
+      "tol": 10.0
+    },
+    {
+      "step": "simulated_release",
+      "condition": "spike_count of det1 in [0, 10000) ms",
+      "value": 8902.0,
+      "tol": 8.902
+    },
+    {
+      "step": "simulated_release",
+      "condition": "spike_count of det5 in [0, 10000) ms",
+      "value": 334.0,
+      "tol": 0.334
+    },
+    {
+      "step": "simulated_release",
+      "condition": "spike_count of det6 in [0, 10000) ms",
+      "value": 68.0,
+      "tol": 0.068
+    },
+    {
+      "step": "simulated_release",
+      "condition": "(spike_count of det5 in [0, 10000) ms) - (spike_count of det6 in [0, 10000) ms)",
+      "value": 266.0,
+      "tol": 0.266
+    },
+    {
+      "step": "simulated_release",
+      "condition": "trace_last of count.v in [9000, 10000) ms",
+      "value": -83.565501,
+      "tol": 0.083566
+    },
+    {
+      "step": "psp_spread",
+      "condition": "frac_in of psp.v in [40, 56.05) ms",
+      "value": 0.12,
+      "tol": 0.001
+    },
+    {
+      "step": "psp_spread",
+      "condition": "trace_last of psp.v in [40, 56.05) ms",
+      "value": -63.093124,
+      "tol": 0.063093
+    },
+    {
+      "step": "psp_spread",
+      "condition": "trace_max of psp.v in [40, 100) ms",
+      "value": -59.873989,
+      "tol": 0.059874
+    }
+  ]
+}

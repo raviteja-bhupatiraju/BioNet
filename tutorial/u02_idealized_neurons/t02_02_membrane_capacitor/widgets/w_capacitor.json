@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_capacitor",
+  "title": "How fast a capacitor charges",
+  "caption": "The slope of the voltage is the current divided by the capacitance. A bigger membrane area means a bigger capacitance.",
+  "vars": [
+    {
+      "name": "I",
+      "label": "Current",
+      "unit": "pA",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "value": 250,
+      "glossary": "current"
+    },
+    {
+      "name": "area",
+      "label": "Membrane area",
+      "unit": "1000 um^2",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "value": 25
+    }
+  ],
+  "consts": [
+    {
+      "name": "cm",
+      "value": 10,
+      "unit": "pF per 1000 um^2",
+      "label": "specific capacitance (1 uF/cm^2)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "C",
+      "label": "Capacitance",
+      "unit": "pF",
+      "expr": "cm*area",
+      "digits": 0
+    },
+    {
+      "name": "slope",
+      "label": "Slope dV/dt",
+      "unit": "mV/ms",
+      "expr": "I/C",
+      "digits": 3
+    },
+    {
+      "name": "rise2",
+      "label": "Rise in 2 ms (no leak)",
+      "unit": "mV",
+      "expr": "2*I/C",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "tms",
+      "from": 0,
+      "to": 10,
+      "n": 51
+    },
+    "series": [
+      {
+        "label": "voltage change",
+        "unit": "mV",
+        "expr": "tms*I/C"
+      }
+    ],
+    "x_label": "time (ms)",
+    "y_label": "voltage change (mV)"
+  }
+}

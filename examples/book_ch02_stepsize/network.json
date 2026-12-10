@@ -1,0 +1,89 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_rs_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "rs",
+        "type": "state_probe"
+      },
+      "label": "Probe: Regular spiking, 70 pA from 100 ms v_pad"
+    },
+    "raster_rs": {
+      "kind": {
+        "target": {
+          "node": "rs",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Regular spiking, 70 pA from 100 ms"
+    }
+  },
+  "meta": {
+    "description": "A regular-spiking neuron fires almost at the same times whether it is stepped at 1 ms or at 0.01 ms.",
+    "title": "Izhikevich spike times at 1 ms and 0.01 ms steps"
+  },
+  "populations": {
+    "rs": {
+      "component": "book.izhikevich2007",
+      "label": "Regular spiking, 70 pA from 100 ms",
+      "params": {
+        "a": 0.03,
+        "b": -2.0,
+        "c": -50.0,
+        "c_m": 100.0,
+        "d": 100.0,
+        "i_e": 0.0,
+        "k": 0.7,
+        "v_peak": 35.0,
+        "v_rest": -60.0,
+        "v_thresh": -40.0
+      },
+      "size": 1
+    },
+    "trigger": {
+      "component": "bionet.single_spike",
+      "label": "Silent trigger for the electrodes (never fires)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "stim_rs": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "70 pA from 100 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 100.0
+      },
+      "post": {
+        "node": "rs",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 70.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

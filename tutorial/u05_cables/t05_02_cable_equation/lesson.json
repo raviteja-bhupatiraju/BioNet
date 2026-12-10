@@ -1,0 +1,701 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_02_cable_equation",
+ "title": "Building the cable equation from slices",
+ "version": "0.1.0",
+ "summary": "Cut a dendrite into slices and you get the cable equation. You compare one slice alone with the joined-up cable, and you convert per-area units.",
+ "misconception": {
+  "statement": "The cable equation is a new kind of physics.",
+  "why_plausible": "It is a partial differential equation with a second derivative in space, which looks nothing like the RC equation.",
+  "correct_view": "It is the RC membrane equation of Unit 2 plus the current that flows in from the neighbours. Drop the neighbours and Unit 2 is back.",
+  "how_attacked": "isolated_rc runs one slice alone and recovers the RC charging curve; coupled shows the same current spreading along the cable."
+ },
+ "learning_goals": [
+  "Describe the cable equation as RC slices joined by core resistance.",
+  "Recover the RC equation of Unit 2 when the neighbours are removed.",
+  "Convert per-area membrane values (r_m, gL) and per-length core values (r_L)."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 146-152."
+ ],
+ "network": {
+  "dt_ms": 0.1,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "cable",
+    "size": 201,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      201.0
+     ],
+     [
+      "seg1_len_um",
+      4020.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg1_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      100.0
+     ],
+     [
+      "inj1_amp",
+      251.0
+     ]
+    ]
+   },
+   {
+    "id": "slice",
+    "size": 1,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      1.0
+     ],
+     [
+      "seg1_len_um",
+      20.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "inj1_comp",
+      0.0
+     ],
+     [
+      "inj1_amp",
+      251.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 200.0,
+  "probes": [
+   {
+    "pop": "cable",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200
+    ]
+   },
+   {
+    "pop": "slice",
+    "state": "v",
+    "neurons": [
+     0
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "cable": [
+   300.0,
+   0.0
+  ],
+  "slice": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.1"
+  ],
+  "figures": [
+   "5.1"
+  ],
+  "pages": [
+   146,
+   152
+  ]
+ },
+ "steps": [
+  {
+   "id": "slices",
+   "title": "Cut it into slices",
+   "body": {
+    "type": "narrative",
+    "text": "Imagine the cable cut into thin slices. Each slice is the RC circuit you know from Unit 2.\n\nNeighbouring slices are joined by the resistance of the salty core. Current can flow along the core from slice to slice.\n\nOn the canvas: cable is a 4 mm dendrite in 201 slices of 20 um. slice is one lonely slice with no neighbours."
+   }
+  },
+  {
+   "id": "four_steps",
+   "title": "Four steps to the cable equation",
+   "body": {
+    "type": "narrative",
+    "text": "Step 1: Ohm's law along the core gives the current between two slices.\nStep 2: Kirchhoff at each slice balances that current against the membrane's.\nStep 3: write everything per unit length.\nStep 4: let the slices shrink to zero.\n\nThe result says: the membrane charges like an RC circuit, plus current that flows in from the neighbours."
+   }
+  },
+  {
+   "id": "predict_isolated",
+   "title": "Guess: a slice alone",
+   "body": {
+    "type": "prediction",
+    "prompt": "The lonely slice gets the same 251 pA as the middle of the cable. It cannot pass current to neighbours. What does it do?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "It charges like a single RC circuit, to a huge voltage",
+      "It stays at rest",
+      "It oscillates"
+     ],
+     "correct": 0
+    },
+    "explanation": "With nowhere else to go, all the current charges its own tiny membrane. Unit 2's RC circuit is back."
+   },
+   "extra_observe": [
+    {
+     "metric": "trace_at",
+     "pop": "slice",
+     "neurons": [
+      0
+     ],
+     "t_ms": 200.0
+    }
+   ]
+  },
+  {
+   "id": "isolated_rc",
+   "title": "Back to Unit 2",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is. The slice should charge toward about 2000 mV.",
+    "explanation": "The slice charges to about 2000 mV, and it has 63% of that after one time constant, 20 ms. That is the RC charging curve. No real membrane survives 2 volts, of course: this is a thought experiment."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "slice",
+      "neurons": [
+       0
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1997.0,
+      "tol": 20.0
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "slice",
+      "neurons": [
+       0
+      ],
+      "t_ms": 20.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "slice",
+      "neurons": [
+       0
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.632,
+      "tol": 0.01
+     }
+    }
+   ],
+   "run_ms": 200.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "slice",
+       "state": "v",
+       "neurons": [
+        0
+       ]
+      }
+     ],
+     "title": "The lonely slice"
+    }
+   ]
+  },
+  {
+   "id": "coupled",
+   "title": "Joined slices share",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is. The middle of the cable should rise far less than the slice.",
+    "explanation": "The cable's middle reaches only about 19 mV, a hundred times less than the lonely slice. The current spreads into the neighbours, so 0.5 mm away the voltage is still well above rest."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       100
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 18.0,
+      "hi": 21.0
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       100
+      ],
+      "t_ms": 200.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "slice",
+      "neurons": [
+       0
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.2
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       125
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 1.0
+     }
+    }
+   ],
+   "run_ms": 200.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "cable",
+     "state": "v",
+     "t_ms": [
+      5.0,
+      20.0,
+      200.0
+     ],
+     "title": "Voltage along the cable"
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "title": "Per length and per area",
+   "body": {
+    "type": "narrative",
+    "text": "Membrane properties come per area: r_m in ohm cm2, c_m in uF per cm2. The core comes per length: r_L in ohm cm.\n\nA cable of radius a has 2 pi a of membrane per unit length. Its core has a cross-section of pi a squared.\n\nBioNet's cable uses the leak conductance gL in mS per cm2. Conductance is 1 / resistance, and the 1000 turns siemens into millisiemens: gL = 1000 / r_m. So r_m = 20,000 ohm cm2 is gL = 0.05."
+   }
+  },
+  {
+   "id": "predict_gm",
+   "title": "Quick conversion",
+   "body": {
+    "type": "prediction",
+    "prompt": "The classic squid membrane has r_m = 3.34 kilo-ohm cm2, which is 3340 ohm cm2. Use gL = 1000 / r_m. What is its leak conductance gL in mS per cm2?",
+    "answer": {
+     "kind": "numeric",
+     "value": 0.3,
+     "tol": 0.01,
+     "unit": "mS/cm2"
+    },
+    "explanation": "gL = 1000 / 3340 = 0.3 mS per cm2. That is exactly the Hodgkin-Huxley leak from Unit 4."
+   }
+  },
+  {
+   "id": "match_slice",
+   "title": "Bonus: make the slice behave",
+   "controls": {
+    "visible": [
+     {
+      "pop": "slice",
+      "name": "inj1_amp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "slice",
+      "name": "inj1_amp",
+      "min": 0.0,
+      "max": 300.0,
+      "step": 0.5
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "The lonely slice overshoots to 2 volts. Lower its input current so that it ends near the cable's 19 mV.",
+    "conditions": [],
+    "hints": [
+     "The slice is an RC circuit: V = I R, so V is proportional to I.",
+     "2000 mV at 251 pA means you need about one hundredth of the current."
+    ],
+    "explanation": "About 2.5 pA does it. A slice alone needs only a tiny current, because nothing drains it away."
+   },
+   "solution": [
+    {
+     "pop": "slice",
+     "name": "inj1_amp",
+     "value": 2.5
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "slice",
+      "neurons": [
+       0
+      ],
+      "t_ms": 200.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 17.0,
+      "hi": 21.0
+     }
+    }
+   ],
+   "run_ms": 200.0
+  },
+  {
+   "id": "sign",
+   "title": "The sign trap again",
+   "body": {
+    "type": "reflection",
+    "prompt": "In the derivation the injected current gets a minus sign. Why?",
+    "model_answer": "By convention, current flowing into the cell across the membrane is negative. Injected current depolarises like an inward current, so it enters Kirchhoff's sum with a minus sign."
+   }
+  }
+ ],
+ "recap": [
+  "c_m dV/dt = (a / 2 r_L) d2V/dx2 - g_m V + i_inj: an RC slice plus current from the neighbours.",
+  "Without neighbours a slice is the RC circuit of Unit 2.",
+  "Membrane values are per area (r_m, c_m, gL); the core is per length (r_L)."
+ ],
+ "quiz": [
+  {
+   "question": "Dropping the d2V/dx2 term from the cable equation gives...",
+   "options": [
+    "The RC membrane equation",
+    "The Nernst equation",
+    "Nothing useful"
+   ],
+   "correct": 0,
+   "why": "Without the coupling term each slice is on its own: an RC circuit."
+  },
+  {
+   "question": "r_m = 3.34 kilo-ohm cm2 corresponds to...",
+   "options": [
+    "gL = 0.3 mS per cm2",
+    "gL = 3 S per cm2",
+    "gL = 3340 mS per cm2"
+   ],
+   "correct": 0,
+   "why": "gL = 1000 / r_m with r_m in ohm cm2: 1000 / 3340 = 0.3."
+  }
+ ]
+}

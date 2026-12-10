@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c2_doorbell",
+  "title": "Doorbell",
+  "version": "0.1.0",
+  "summary": "Build challenge: a bell that rings only when two buttons are pressed at the same moment.",
+  "misconception": {
+    "statement": "A neuron with two inputs fires whenever both have arrived, whatever the gap.",
+    "why_plausible": "Adding things up does not usually depend on when they arrive.",
+    "correct_view": "Bumps fade within milliseconds, so links that are each too weak alone fire the bell only when they arrive together.",
+    "how_attacked": "The learner wires two buttons to a fast-leaking bell and tunes the strength so only the simultaneous press rings it."
+  },
+  "learning_goals": ["Wire a coincidence detector from scratch."],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "button_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 25.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "button_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 25.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "bell",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 5.0],
+          ["c_m", 62.5],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 200.0, "probes": [{"pop": "bell", "state": "v", "neurons": [0]}]},
+  "layout": {"button_a": [0.0, -140.0], "button_b": [0.0, 140.0], "bell": [364.0, 0.0]},
+  "instruments": [
+    {"kind": "trace", "title": "Bell's voltage", "traces": [{"pop": "bell", "state": "v", "neurons": [0]}]},
+    {"kind": "raster", "title": "Spikes", "pops": ["button_a", "button_b", "bell"]}
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Doorbell",
+      "body": {
+        "type": "challenge",
+        "goal": "Both buttons are pressed together at 50 ms. Later, at 150 and 160 ms, they are pressed 10 ms apart. Link the buttons to the bell so it rings only for the together press.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "bell", "window": {"t_start_ms": 50.0, "t_end_ms": 70.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "The bell rings for the together press",
+            "hint": "The two presses together do not reach the firing line: make each link a little stronger."
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "bell", "window": {"t_start_ms": 140.0, "t_end_ms": 200.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The bell stays quiet for the presses 10 ms apart",
+            "hint": "One button alone rings the bell: make each link weaker (try about 6)."
+          }
+        ],
+        "hints": [
+          "Link each button to the bell.",
+          "If one press alone rings the bell, the links are too strong. Make each link weaker.",
+          "Try a strength of about 6 on each link."
+        ],
+        "explanation": "Each press alone is too weak to ring the bell, but two together are enough. Ten milliseconds apart, the first bump has faded: this bell is a coincidence detector."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 6},
+      "protocol": [
+        {"at_ms": 50.0, "pop": "button_a", "name": "i_e", "value": 5000.0},
+        {"at_ms": 50.0, "pop": "button_b", "name": "i_e", "value": 5000.0},
+        {"at_ms": 51.0, "pop": "button_a", "name": "i_e", "value": 0.0},
+        {"at_ms": 51.0, "pop": "button_b", "name": "i_e", "value": 0.0},
+        {"at_ms": 150.0, "pop": "button_a", "name": "i_e", "value": 5000.0},
+        {"at_ms": 151.0, "pop": "button_a", "name": "i_e", "value": 0.0},
+        {"at_ms": 160.0, "pop": "button_b", "name": "i_e", "value": 5000.0},
+        {"at_ms": 161.0, "pop": "button_b", "name": "i_e", "value": 0.0}
+      ],
+      "extra_conditions": [
+        {"kind": "path_exists", "from": "button_a", "to": "bell", "say": "Button A is linked to the bell"},
+        {"kind": "path_exists", "from": "button_b", "to": "bell", "say": "Button B is linked to the bell"}
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why doesn't the bell ring when the presses are 10 ms apart?",
+        "model_answer": "Each link alone is too weak to ring the bell. The first bump fades before the second arrives, so they never add up to the firing line."
+      }
+    }
+  ],
+  "remember": "Two links too weak alone fire the bell when their spikes arrive together.",
+  "recap": ["You wired a bell that rings only when two inputs arrive together."],
+  "labels": {"button_a": {"text": "Button A"}, "button_b": {"text": "Button B"}, "bell": {"text": "Bell"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "button_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 25.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "button_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 25.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "bell",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 5.0],
+          ["c_m", 62.5],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "a_to_bell",
+        "pre": "button_a",
+        "post": "bell",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 6.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "b_to_bell",
+        "pre": "button_b",
+        "post": "bell",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 6.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  }
+}

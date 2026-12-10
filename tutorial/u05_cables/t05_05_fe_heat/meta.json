@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_05_fe_heat",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_02_cable_equation",
+    "t02_08_euler_methods"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "pc_problem": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "pc-problem"
+    },
+    "second_difference": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "stencil",
+      "widgets": [
+        "w_stencil"
+      ],
+      "figures": [
+        "5.6"
+      ]
+    },
+    "predict_steady": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "pc-problem"
+    },
+    "fe_run": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "fe-run",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.5"
+      ]
+    },
+    "flat": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fe-run",
+      "note": "Added run so the prediction of S3 is checked."
+    },
+    "matrix": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "matrix",
+      "widgets": [
+        "w_matrix"
+      ],
+      "figures": [
+        "5.7"
+      ]
+    },
+    "typo": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "matrix"
+    },
+    "charge_leaks": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "pc-problem"
+    }
+  },
+  "pins": [
+    {
+      "step": "fe_run",
+      "condition": "trace_at of rod[10].v at 0.018 ms",
+      "value": 0.3479231297969818,
+      "tol": 6.958462595939637e-05
+    },
+    {
+      "step": "fe_run",
+      "condition": "trace_at of rod[10].v at 0.048 ms",
+      "value": 0.25301775336265564,
+      "tol": 5.060355067253113e-05
+    },
+    {
+      "step": "flat",
+      "condition": "trace_max of rod.v in [0.5, 0.6) ms",
+      "value": 0.002853896701708436,
+      "tol": 1e-06
+    }
+  ]
+}

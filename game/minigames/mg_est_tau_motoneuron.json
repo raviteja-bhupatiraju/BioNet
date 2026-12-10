@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_tau_motoneuron",
+  "kind": "estimate",
+  "title": "Time constant of a motor neuron",
+  "book": {
+    "pages": [
+      51
+    ]
+  },
+  "lesson": "bionet.tutorial.t02_03_rc_discharge",
+  "question": "A cat motor neuron has R = 1.2 megaohm and C = 3 nanofarad. What is its time constant RC in ms?",
+  "answer": 3.6,
+  "unit": "ms",
+  "range": [
+    0.001,
+    10000
+  ],
+  "explain": "1.2 times 10^6 times 3 times 10^-9 gives 3.6 times 10^-3 seconds, so 3.6 ms.",
+  "page": 51
+}

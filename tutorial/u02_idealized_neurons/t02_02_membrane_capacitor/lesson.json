@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_02_membrane_capacitor",
+  "title": "The membrane is a capacitor",
+  "version": "0.1.0",
+  "summary": "The thin cell membrane between two salty fluids is a capacitor. Inject a current and measure how fast the voltage climbs: dV/dt = I/C. Then double the capacitance and halve the slope.",
+  "misconception": {
+    "statement": "Current makes the voltage jump instantly.",
+    "why_plausible": "In a plain resistor circuit the voltage follows the current at once, and switches seem to act instantly.",
+    "correct_view": "A current changes the rate of voltage change, dV/dt = I/C; the membrane capacitance must charge first. Honest caveat: a real membrane also leaks, so the pure-capacitor picture holds only for the first few ms, as slope_check shows.",
+    "how_attacked": "predict_slope and slope_check measure a 1 mV/ms climb; bigger_c halves it."
+  },
+  "learning_goals": [
+    "Use Q = C V and I = C dV/dt.",
+    "Explain why the membrane, 7 nm of lipid between salty fluids, is a capacitor.",
+    "Predict the initial slope of the voltage under a current step."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.2.1 (capacitance; the membrane as a biocapacitor), pp. 46-48.",
+    "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            200.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            20.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            200.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            20.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 20.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell_b",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "plates",
+      "title": "Two plates and an insulator",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "A capacitor is two conductors separated by a thin insulator. In a cell, the salty fluids inside and outside are the plates. The membrane is the insulator. It is only about 7 nanometres thick."
+      }
+    },
+    {
+      "id": "q_cv",
+      "title": "Charge and voltage",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Move a charge Q from one plate to the other and a voltage V = Q/C appears. C is the capacitance. If a current I flows in, the voltage changes at the rate dV/dt = I/C. A handy fact: 1 pA into 1 pF changes the voltage by 1 mV every ms."
+      }
+    },
+    {
+      "id": "predict_slope",
+      "title": "How fast does it rise?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "c_m"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "We inject 250 pA into a 250 pF membrane. How far does the voltage rise in the first 2 ms, in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": 2.0,
+          "tol": 0.2,
+          "unit": "mV"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 2.05
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "dV/dt = I/C = 250/250 = 1 mV per ms. So the voltage rises by about 2 mV in 2 ms. The leak has barely started to matter."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "slope_check",
+      "title": "Measured",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "c_m"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2.05
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -63.01,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.05
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -55.246,
+              "tol": 0.02
+            }
+          }
+        ],
+        "on_fail": "After 2 ms cell A should be near -63.0 mV, and after 10 ms near -55.2 mV.",
+        "explanation": "A perfect capacitor would give -63.0 and -55.0 mV. The model gives -63.01 and -55.25 mV. After 10 ms the leak has taken away a quarter of a millivolt. The start is capacitor-like; then the resistor joins in."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "bigger_c",
+      "title": "Double the capacitance",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_b",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_b",
+            "name": "c_m"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_b",
+            "name": "c_m",
+            "min": 100.0,
+            "max": 1000.0,
+            "step": 50.0
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Give cell B a capacitance of 500 pF, twice the area, with the same 250 pA. Predict the rise in 2 ms, then run.",
+        "expect_params": [
+          {
+            "pop": "cell_b",
+            "name": "c_m",
+            "value": 500.0,
+            "tol": 1.0
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2.05
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.005,
+              "tol": 0.02
+            }
+          }
+        ],
+        "explanation": "Twice the capacitance gives half the slope: about 1 mV in 2 ms."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_b",
+          "name": "c_m",
+          "value": 500.0
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "title": "A battery inside",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "A real cell rests near -65 mV, not at 0. Differences in ion concentrations act like batteries. Unit 4 explains them."
+      }
+    },
+    {
+      "id": "why_slow",
+      "title": "Why can't the voltage jump?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Use I = C dV/dt to explain why a small current cannot change a neuron's voltage instantly.",
+        "model_answer": "A current only sets the speed of the change. Charging the membrane capacitance takes time, so the voltage follows the input with a delay."
+      }
+    }
+  ],
+  "recap": [
+    "C = Q/V and dV/dt = I/C.",
+    "Membranes have about 1 microfarad per square centimetre.",
+    "A bigger area means a bigger C and a slower voltage change."
+  ],
+  "quiz": [
+    {
+      "question": "250 pA into 250 pF changes the voltage at...",
+      "options": [
+        "0.25 mV/ms",
+        "1 mV/ms",
+        "250 mV/ms"
+      ],
+      "correct": 1,
+      "why": "pA/pF = mV/ms, and 250/250 = 1.",
+      "option_why": [
+        "This divides the current by a thousand by mistake. The units fit directly, since pA divided by pF gives mV per ms.",
+        "",
+        "This uses only the current and forgets the capacitance. You must divide 250 pA by 250 pF."
+      ]
+    },
+    {
+      "question": "Doubling C makes the initial slope...",
+      "options": [
+        "twice as steep",
+        "half as steep",
+        "the same"
+      ],
+      "correct": 1,
+      "why": "dV/dt = I/C.",
+      "option_why": [
+        "A bigger capacitor is like a wider bucket. The same current fills it more slowly, not faster.",
+        "",
+        "The slope depends on the capacitance as well as the current. A bigger capacitor needs more charge for each mV."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ],
+    "cell_b": [
+      0.0,
+      140.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.3"
+    ],
+    "pages": [
+      46,
+      48
+    ]
+  }
+}

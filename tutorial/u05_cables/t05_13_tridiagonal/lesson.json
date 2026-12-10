@@ -1,0 +1,332 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_13_tridiagonal",
+ "title": "Under the hood: tridiagonal solvers",
+ "version": "0.1.0",
+ "summary": "Open the engine room. You run the Thomas algorithm by hand, compare its cost with full elimination, and push a solver to an absurd step to see why it stays safe.",
+ "misconception": {
+  "statement": "Solving a matrix equation always costs n cubed.",
+  "why_plausible": "That is the cost of general Gaussian elimination taught in every linear-algebra course.",
+  "correct_view": "A tridiagonal system needs only O(n) work and memory with the Thomas algorithm.",
+  "how_attacked": "predict_cost contrasts the two growth rates; the w_thomas widget performs the O(n) sweeps by hand."
+ },
+ "learning_goals": [
+  "Run the Thomas algorithm by hand on a small system.",
+  "Explain O(n) time and memory, against n cubed for a full matrix.",
+  "Check diagonal dominance, and know why the solve dominates on parallel hardware."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 186-202."
+ ],
+ "network": {
+  "dt_ms": 0.0012,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "rod",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 0.0492,
+  "probes": [
+   {
+    "pop": "rod",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "rod": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.16"
+  ],
+  "figures": [
+   "5.18",
+   "5.19",
+   "5.25",
+   "5.26"
+  ],
+  "pages": [
+   186,
+   202
+  ]
+ },
+ "steps": [
+  {
+   "id": "three_diagonals",
+   "title": "Only three diagonals",
+   "body": {
+    "type": "narrative",
+    "text": "Every implicit step solves A V(new) = b. Our matrices have numbers only on the main diagonal and its two neighbours. Every other entry is zero. That makes them easy to solve."
+   }
+  },
+  {
+   "id": "thomas_by_hand",
+   "title": "Eliminate, then substitute",
+   "body": {
+    "type": "narrative",
+    "text": "The Thomas algorithm works in two sweeps. Down: use each row to remove the entry below the diagonal in the next row. Up: the last row now has one unknown; solve it, then work back to the top. It is the school method of eliminating unknowns, applied row by row.\n\nStep through a 5 by 5 example in the widget and predict the middle unknown."
+   }
+  },
+  {
+   "id": "predict_cost",
+   "title": "Guess: how does the cost grow?",
+   "body": {
+    "type": "prediction",
+    "prompt": "Doubling the number of points doubles the work of the Thomas algorithm. What does general Gaussian elimination on a full matrix do?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Doubles too",
+      "About 8 times the work",
+      "Stays the same"
+     ],
+     "correct": 1
+    },
+    "explanation": "Full elimination costs about n cubed: doubling n gives 8 times the work."
+   }
+  },
+  {
+   "id": "dominance",
+   "title": "Why it is safe",
+   "body": {
+    "type": "narrative",
+    "text": "Rounding errors could build up during elimination. They do not here. Each row's diagonal is at least as big as the rest of the row combined: the matrix is diagonally dominant. For backward Euler that is 1 + 2 eta against eta + eta."
+   }
+  },
+  {
+   "id": "huge_step",
+   "title": "Mission: an absurd step",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run backward Euler at dt = 1.0, an eta of 400.",
+    "explanation": "Even at eta = 400 the solve stays calm: every value stays between 0 and 0.5. Diagonal dominance keeps the elimination safe."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 5.0
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_min",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 5.0
+      }
+     },
+     "test": {
+      "op": "ge",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       10
+      ],
+      "t_ms": 1.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.0,
+      "hi": 0.5
+     }
+    }
+   ],
+   "run_ms": 5.0,
+   "dt_ms": 1.0
+  },
+  {
+   "id": "scaling",
+   "title": "Measured cost",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the rod as it is.",
+    "explanation": "The engine's statistics show the time per compartment and step staying flat from 100 to 10,000 compartments: linear cost."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.048
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 0.0492
+  },
+  {
+   "id": "appendix_code",
+   "title": "Solvers in a few lines of code",
+   "body": {
+    "type": "narrative",
+    "text": "Every solver of this unit fits in a few lines of Python or MATLAB. Check one detail in such code: for a clamped right end, the last diagonal entry of A must be 1."
+   }
+  },
+  {
+   "id": "gpu",
+   "title": "What to parallelise",
+   "body": {
+    "type": "reflection",
+    "prompt": "On a graphics card, which part of an active-cable step runs easily in parallel, and which does not?",
+    "model_answer": "Gate updates are independent per compartment and parallelise easily. The tridiagonal solve is sequential along the cable and becomes the bottleneck."
+   }
+  }
+ ],
+ "recap": [
+  "Thomas algorithm = forward elimination plus back substitution.",
+  "It costs O(n) time and memory instead of n cubed.",
+  "Diagonal dominance keeps it stable; on a GPU the solve is the sequential bottleneck."
+ ],
+ "quiz": [
+  {
+   "question": "The Thomas algorithm's cost for n points grows like...",
+   "options": [
+    "n",
+    "n cubed",
+    "n squared"
+   ],
+   "correct": 0,
+   "why": "One sweep down and one back up, a fixed amount of work per row."
+  },
+  {
+   "question": "Diagonal dominance means...",
+   "options": [
+    "Each diagonal entry is at least the sum of the other entries in its row, in size",
+    "All entries are equal",
+    "The matrix is symmetric"
+   ],
+   "correct": 0,
+   "why": "It is the property that keeps elimination from amplifying rounding errors."
+  }
+ ]
+}

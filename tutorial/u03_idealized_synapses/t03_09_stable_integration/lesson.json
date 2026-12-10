@@ -1,0 +1,747 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_09_stable_integration",
+  "title": "Keeping the simulation stable; spike-time interpolation",
+  "version": "0.1.0",
+  "summary": "Thousands of synapses can make forward Euler explode. You will break it, fix it with a semi-implicit update, and estimate spike times between steps.",
+  "misconception": {
+    "statement": "If the method was fine yesterday, it is fine with more synapses.",
+    "why_plausible": "Forward Euler worked well for single neurons in unit 2, so it seems safe to keep using it.",
+    "correct_view": "With a large summed conductance forward Euler on the synaptic term becomes unstable (dt G / C > 2); treating that linear term implicitly makes it stable for any conductance. Honest caveat: the generated Euler cell does not reach non-finite numbers here, because its reset catches every overshoot; it fires nonsense spikes instead (L-ch3syn plan section 5).",
+    "how_attacked": "predict_blowup and blowup show the failure; tame_kick shows the stability limit; same_when_moderate shows both methods agree when calm."
+  },
+  "learning_goals": [
+    "Explain why forward Euler fails when dt x G_total / C exceeds 2.",
+    "Apply the semi-implicit update of eq. 3.23.",
+    "Show that both methods agree when the input is moderate.",
+    "Interpolate a spike time inside a step (eq. 3.24)."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "bionet.poisson",
+    "book.stim_sine",
+    "book.alpha_cond_inh",
+    "book.alpha_direct",
+    "book.izh2007_cond",
+    "book.izh2007_cond_si"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Izhikevich EM (2010) Hybrid spiking models. Phil Trans R Soc A 368:5061-5070."
+  ],
+  "network": {
+    "dt_ms": 1.0,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "electrode",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "kick",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            50.0
+          ]
+        ]
+      },
+      {
+        "id": "fe_strong",
+        "size": 1,
+        "component": "book.izh2007_cond",
+        "params": []
+      },
+      {
+        "id": "si_strong",
+        "size": 1,
+        "component": "book.izh2007_cond_si",
+        "params": []
+      },
+      {
+        "id": "inputs",
+        "size": 3,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.03
+          ]
+        ]
+      },
+      {
+        "id": "fe_mod",
+        "size": 1,
+        "component": "book.izh2007_cond",
+        "params": []
+      },
+      {
+        "id": "si_mod",
+        "size": 1,
+        "component": "book.izh2007_cond_si",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "k_fe",
+        "pre": "kick",
+        "post": "fe_strong",
+        "synapse": "book.alpha_cond_inh",
+        "conn": "AllToAll",
+        "weight": 2000.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "k_si",
+        "pre": "kick",
+        "post": "si_strong",
+        "synapse": "book.alpha_cond_inh",
+        "conn": "AllToAll",
+        "weight": 2000.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "sine_fe",
+        "pre": "electrode",
+        "post": "fe_mod",
+        "synapse": "book.stim_sine",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "dc",
+            115.0
+          ],
+          [
+            "freq",
+            0.025
+          ],
+          [
+            "t_on",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "sine_si",
+        "pre": "electrode",
+        "post": "si_mod",
+        "synapse": "book.stim_sine",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "dc",
+            115.0
+          ],
+          [
+            "freq",
+            0.025
+          ],
+          [
+            "t_on",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_fe",
+        "pre": "inputs",
+        "post": "fe_mod",
+        "synapse": "book.alpha_direct",
+        "conn": "AllToAll",
+        "weight": 1.4715177646857693,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "kernel",
+            0.0
+          ],
+          [
+            "tau",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_si",
+        "pre": "inputs",
+        "post": "si_mod",
+        "synapse": "book.alpha_direct",
+        "conn": "AllToAll",
+        "weight": 1.4715177646857693,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "kernel",
+            0.0
+          ],
+          [
+            "tau",
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "fe_strong",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "si_strong",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fe_mod",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "si_mod",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "si_mod",
+        "state": "t_spike",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "why_unstable",
+      "title": "Too much conductance",
+      "body": {
+        "type": "narrative",
+        "text": "A cortical cell can have 10,000 excitatory synapses, and their conductances add. Forward Euler with a 1 ms step can then fail.\n\nHere is why. The synaptic term pulls V toward E_syn with a rate of G_total / C. Forward Euler moves V by dt x G_total / C times the distance to E_syn in one step. If that factor is above 2, V overshoots E_syn by more than it started away. The next step overshoots back, further. The numbers explode.\n\nWorked numbers: call the factor a. Each step multiplies the distance to E_syn by (1 - a). With a = 0.5 the distance halves. With a = 1.5 it flips sign but shrinks to half. With a = 3 it flips and doubles, every step.\n\nFor the RS cell (C = 100 pF) at dt = 1 ms, trouble starts above G_total = 200 nS."
+      }
+    },
+    {
+      "id": "predict_blowup",
+      "title": "Guess first: which cell survives?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two RS cells receive a huge inhibitory conductance, peaking at 2000 nS, at 50 ms. One uses forward Euler. The other uses the semi-implicit update. Which one behaves?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both",
+            "Only the semi-implicit one",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "dt x G / C = 1 x 2000 / 100 = 20, far above 2. Forward Euler overshoots wildly. The semi-implicit update cannot."
+      }
+    },
+    {
+      "id": "blowup",
+      "title": "Watch: forward Euler breaks",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fe_strong",
+              "window": {
+                "t_start_ms": 50.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "si_strong",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The forward-Euler cell should fire nonsense spikes and the semi-implicit cell should sit near -80 mV. If not, please report it.",
+        "explanation": "After the inhibitory spike arrives, the forward-Euler voltage leaps by hundreds of millivolts and the cell 'fires' every step or two. Pure nonsense: inhibition cannot make a cell fire. The semi-implicit cell is pulled toward the -80 mV battery and never passes it."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "fe_strong",
+            "window": {
+              "t_start_ms": 50.0,
+              "t_end_ms": 150.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": -100.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "si_strong",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -79.73,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "si_strong",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 40.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "fe_strong",
+              "state": "v"
+            },
+            {
+              "pop": "si_strong",
+              "state": "v"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "fe_strong",
+            "si_strong"
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.16"
+        ],
+        "pages": [
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "id": "si_formula",
+      "title": "The fix: one implicit term",
+      "body": {
+        "type": "narrative",
+        "text": "Izhikevich's fix changes just one thing. In the synaptic term, use the new voltage V(t + dt) instead of the old one. Everything else stays forward Euler. Using the unknown new value is called implicit; using only known old values is explicit. Mixing the two is semi-implicit.\n\nBecause the synaptic term is linear in V, the equation is easy to solve. With phi = dt / C:\nV(t + dt) = [V + phi x (f(V, U) + I_inj + sum of E_k G_k)] / (1 + phi x sum of G_k)\n\nHere f(V, U) is the Izhikevich part of the current, with U the recovery variable from unit 2. More conductance only makes the denominator bigger. So the new voltage is always a weighted average that cannot run away. With a huge conductance it simply lands on the batteries' average."
+      }
+    },
+    {
+      "id": "predict_tame",
+      "title": "Guess first: a smaller kick",
+      "body": {
+        "type": "prediction",
+        "prompt": "dt x G / C must stay below 2. With C = 100 pF and dt = 1 ms, which peak conductance should forward Euler survive?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "150 nS",
+            "500 nS",
+            "1000 nS"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "1 x 150 / 100 = 1.5, below 2. The others are above."
+      }
+    },
+    {
+      "id": "tame_kick",
+      "title": "Try it: a gentler kick",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Lower the forward-Euler cell's inhibitory weight (k_fe) to 150 nS. Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fe_strong",
+              "window": {
+                "t_start_ms": 50.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "explanation": "With 150 nS forward Euler is stable again: no nonsense spikes. Its voltage is pulled down toward -80 mV like the semi-implicit cell's."
+      },
+      "expect_proj": [
+        {
+          "proj": "k_fe",
+          "name": "weight",
+          "value": 150.0,
+          "tol": 0.5
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "k_fe",
+          "name": "weight",
+          "value": 150.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "k_fe",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "k_fe",
+            "name": "weight",
+            "min": 0.0,
+            "max": 2000.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "fe_strong",
+            "window": {
+              "t_start_ms": 50.0,
+              "t_end_ms": 150.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": -80.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_when_moderate",
+      "title": "Watch: same answer when calm",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fe_mod",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 4.0,
+              "hi": 12.0
+            }
+          }
+        ],
+        "on_fail": "With moderate input both cells should fire at nearly the same steps. Small differences are normal.",
+        "explanation": "With the gentle input of lesson 3.8 the two methods agree: the same number of spikes, and spike times within a step or two. The graphs are almost identical."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "spike_count",
+            "pop": "fe_mod",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "b": {
+            "metric": "spike_count",
+            "pop": "si_mod",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -1.0,
+            "hi": 1.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "first_spike_time",
+            "pop": "fe_mod",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "b": {
+            "metric": "first_spike_time",
+            "pop": "si_mod",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -2.5,
+            "hi": 2.5
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "fe_mod",
+            "si_mod"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpolate",
+      "title": "Between two steps",
+      "body": {
+        "type": "narrative",
+        "text": "With a 1 ms step we only know V before and after it crossed the spike peak. Where in between did it cross?\n\nDraw a straight line between the two points and find where it reaches V_peak: t_spike = t + dt x (V_peak - V(t)) / (V(t + dt) - V(t)). This is linear interpolation. Example: V(t) = 20 mV, V(t + dt) = 40 mV and V_peak = 30 mV give halfway, t + 0.5 dt. With dt = 1 ms the factor dt changes nothing, but any other step needs it."
+      }
+    },
+    {
+      "id": "predict_tspike",
+      "title": "Guess first: where is the spike?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the semi-implicit cell gets only the sine current. It fires in the step that ends at 36 ms. Where does the interpolated spike time lie?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Exactly at 36 ms",
+            "Somewhere between 35 and 36 ms",
+            "After 36 ms"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "The crossing happened during the step from 35 to 36 ms, so the interpolated time lies inside it."
+      }
+    },
+    {
+      "id": "t_spike",
+      "title": "Watch: a spike time between steps",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "si_mod",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 36.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "The interpolated spike time should lie inside the step. If not, please report it.",
+        "explanation": "The interpolated time is about 35.8 ms, inside the step. Spike times are no longer stuck to the 1 ms grid."
+      },
+      "proj_setup": [
+        {
+          "proj": "syn_si",
+          "name": "weight",
+          "value": 0.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "si_mod",
+            "state": "t_spike",
+            "t_ms": 36.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 35.0,
+            "hi": 36.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "stiff",
+      "title": "Think about it: the general lesson",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why is it smart to treat only the dangerous term implicitly?",
+        "model_answer": "The synaptic term is linear in V, so the implicit equation is solved with one division. The rest stays explicit and cheap. You get stability without a full implicit solver."
+      }
+    }
+  ],
+  "recap": [
+    "Forward Euler on the synaptic term is unstable when dt x G_total / C > 2.",
+    "Semi-implicit: V(t+dt) = [V + phi (f + I + sum E G)] / (1 + phi sum G) is stable for any conductance.",
+    "With moderate input both methods give almost the same spikes.",
+    "Linear interpolation places spike times inside a step."
+  ],
+  "quiz": [
+    {
+      "question": "In the semi-implicit update, more conductance makes the denominator...",
+      "options": [
+        "smaller",
+        "larger"
+      ],
+      "correct": 1,
+      "why": "It is 1 + phi x sum of G."
+    },
+    {
+      "question": "Interpolation estimates...",
+      "options": [
+        "the spike time inside a step",
+        "the threshold"
+      ],
+      "correct": 0,
+      "why": "It finds where a straight line crosses V_peak."
+    },
+    {
+      "question": "With C = 100 pF and dt = 1 ms, forward Euler fails above about...",
+      "options": [
+        "2 nS",
+        "200 nS",
+        "20,000 nS"
+      ],
+      "correct": 1,
+      "why": "dt G / C > 2 means G > 200 nS."
+    }
+  ],
+  "layout": {
+    "electrode": [
+      40,
+      100
+    ],
+    "kick": [
+      40,
+      -140
+    ],
+    "fe_strong": [
+      300,
+      -180
+    ],
+    "si_strong": [
+      300,
+      -100
+    ],
+    "inputs": [
+      40,
+      220
+    ],
+    "fe_mod": [
+      300,
+      100
+    ],
+    "si_mod": [
+      300,
+      180
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.16",
+      "3.17"
+    ],
+    "pages": [
+      94,
+      95
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+// BCM rule (Bienenstock, Cooper and Munro 1982; quoted in the book p. 16 and p. 108): dw/dt = eta r_pre
+// r_post (r_post - theta_m), with a sliding threshold theta_m that follows the recent mean of r_post^2/r_target.
+// Low postsynaptic rates depress, high rates potentiate, and the threshold moves so that the cell settles near
+// r_target: a homeostatic brake on Hebbian growth (book pp. 99, 109). Rate traces and exponential conductance
+// as book.hebb_rate. Kind plasticity (CONTRACT A4).
+component bcm : plasticity {
+  id "book.bcm"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS       = 1     [0 .. 1000]   live "Initial weight: conductance jump per presynaptic spike (set by the link's weight).";
+  param eta       : nS*ms*ms = 5     [0 .. 100000] live "Learning rate: weight change per ms when all three rate factors are 1 per ms.";
+  param r_target  : Hz       = 10    [0.1 .. 500]  live "Target postsynaptic rate; the sliding threshold settles where r_post equals it.";
+  param theta0    : Hz       = 10    [0 .. 500]    live "Initial value of the sliding threshold.";
+  param tau_theta : ms       = 10000 [10 .. 1e6]   live "Time constant of the sliding threshold (much slower than tau_r).";
+  param tau_r     : ms       = 200   [1 .. 10000]  live "Averaging time of the two rate estimates.";
+  param tau_syn   : ms       = 5     [0.1 .. 100]  live "Decay time constant of the synaptic conductance.";
+  param w_min     : nS       = 0     [0 .. 1000]   live "Lower weight bound.";
+  param w_max     : nS       = 10    [0 .. 1000]   live "Upper weight bound.";
+
+  state w       : nS = w0     "Synaptic weight.";
+  state theta_m : Hz = theta0 "Sliding modification threshold: postsynaptic rates above it potentiate, below it depress.";
+  state r_pre   : Hz = 0 Hz   "Presynaptic rate estimate: jumps by 1/tau_r at each presynaptic spike and decays with tau_r.";
+  state r_post  : Hz = 0 Hz   "Postsynaptic rate estimate: jumps by 1/tau_r at each postsynaptic spike and decays with tau_r.";
+  state g_e     : nS = 0 nS   "Conductance of this synapse: jumps by w at each presynaptic spike and decays with tau_syn.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(r_pre)/dt = -r_pre/tau_r;
+    d(r_post)/dt = -r_post/tau_r;
+    d(g_e)/dt = -g_e/tau_syn;
+  }
+
+  on when t >= 0 ms {
+    w = clamp(w + dt*eta*r_pre*r_post*(r_post - theta_m), w_min, w_max);
+    theta_m = theta_m + dt*(r_post*r_post/r_target - theta_m)/tau_theta;
+  }
+
+  on pre { r_pre += 1/tau_r; g_e += w; }
+
+  on post { r_post += 1/tau_r; }
+
+  doc {
+    one "A Hebbian synapse with a moving bar: it strengthens when the cell fires faster than a threshold and weakens when slower, and the threshold itself rises when the cell has been busy.";
+    paragraph "Experiments show that low postsynaptic activity during presynaptic stimulation leads to depression and high activity to potentiation, with a variable frequency threshold between the two. The BCM rule makes this precise. The weight changes in proportion to the input rate times phi(r_post) = r_post (r_post - theta_m), which is negative below the threshold theta_m and positive above it. The threshold slides: it follows the recent average of r_post squared divided by r_target, so a cell that fires a lot raises its own bar and a quiet cell lowers it. The result is Hebbian learning with a built-in thermostat (homeostatic plasticity): the postsynaptic rate settles near r_target instead of running away.";
+    derivation "Rule: dw/dt = eta r_pre r_post (r_post - theta_m), w clipped to [w_min, w_max]; d theta_m/dt = (r_post^2/r_target - theta_m)/tau_theta, both advanced once per step by Euler with the rates of the end of the step (tau_theta = 10 s is far above dt). Fixed point: if the input is steady, theta_m tends to <r_post^2>/r_target; the weight stops changing when r_post = theta_m, which together give r_post close to r_target (exactly r_target for a rate without fluctuations). Stability: above the fixed point the threshold grows faster than the rate (quadratic), so excess activity is depressed. Rate estimates as in the Hebbian rate rule (jump 1/tau_r, decay tau_r, mean = firing rate). Units: rates in 1/ms internally, eta in nS ms^2. Synaptic output: g jumps by w per presynaptic spike and decays with tau_syn.";
+    grounding "Established: in visual cortex and hippocampus, low-frequency stimulation depresses and high-frequency stimulation potentiates, and the crossover frequency shifts with the recent activity history (Kirkwood et al. 1996; Abraham and Bear 1996, metaplasticity). Abstraction: rate-based, one global threshold per synapse computed from the postsynaptic rate; the biological sliding threshold involves NMDA receptor composition and calcium signalling over hours. Engineering: rate traces and a fast tau_theta (10 s) so the effect is visible within a few minutes of simulated time.";
+    ref "Bienenstock EL, Cooper LN, Munro PW (1982) Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex. J Neurosci 2:32-48.";
+    ref "Maida AS (2015) Brain Simulation, Chapter 1, p. 16, and Chapter 3, pp. 98-99 and 108-109.";
+    ref "Kirkwood A, Rioult MC, Bear MF (1996) Experience-dependent modification of synaptic plasticity in visual cortex. Nature 381:526-528.";
+    ref "Abraham WC, Bear MF (1996) Metaplasticity: the plasticity of synaptic plasticity. Trends Neurosci 19:126-130.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 8.";
+    elaborates "book.hebb_rate";
+    misconception "A fixed threshold between depression and potentiation is enough. A fixed threshold still lets activity run away once the cell is above it; the sliding threshold is what makes the rule stable.";
+    misconception "Homeostatic plasticity stores memories. It keeps the cell's activity in a working range; the selective, input-specific changes do the storing.";
+    experiment "Drive a cell with 20 Poisson inputs at 10 Hz and watch its rate settle near r_target while theta_m rises (see the example LTP by tetanus, LTD by slow stimulation, column bcm).";
+    experiment "Double the input rate halfway through: the cell first fires more, then the threshold climbs and the weights fall until the rate is back near r_target.";
+    status "useful abstraction";
+  }
+}

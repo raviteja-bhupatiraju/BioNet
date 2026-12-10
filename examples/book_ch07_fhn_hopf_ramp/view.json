@@ -1,0 +1,24 @@
+{
+  "nodes": {
+    "fixed": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        100.0
+      ]
+    },
+    "ramp": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

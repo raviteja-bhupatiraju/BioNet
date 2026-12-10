@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "sim_mini",
+  "id": "w_paired_pulse",
+  "title": "Paired pulses and refractoriness",
+  "caption": "A second pulse soon after the first fails. A little later it works again.",
+  "example": "book_ch04_refractory_pairs",
+  "run_ms": 60,
+  "plot": {
+    "kind": "trace",
+    "pop": "p_rel_12_same",
+    "state": "v"
+  }
+}

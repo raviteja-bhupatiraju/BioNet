@@ -1,0 +1,85 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.3"
+    ],
+    "items": [
+      "4.3"
+    ],
+    "pages": [
+      124,
+      125,
+      126
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        2,
+        2
+      ],
+      "metric": "spike_count",
+      "pop": "cell",
+      "window_ms": [
+        0,
+        250
+      ]
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "cell",
+      "window_ms": [
+        0,
+        170
+      ]
+    },
+    {
+      "approx": 176.02,
+      "metric": "first_spike_ms",
+      "neuron": 0,
+      "pop": "cell",
+      "tol": 0.15
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 250.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 2,
+        "count_min": 2,
+        "pop": "cell"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "electrode"
+      }
+    ]
+  },
+  "one_line": "Six current steps of growing size charge the membrane like a capacitor until the fifth one reaches threshold.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "Increasing current steps: the threshold",
+  "try_this": [
+    "Change the weight of step 5 to 200 pA and see that the spike disappears: the threshold is between 200 and 250 pA.",
+    "Stretch step 4 (200 pA) to 100 ms by changing its t_off. It never fires: below the rheobase, more time does not help.",
+    "Compare the two spikes. Both reach about the same height even though the second current is larger: spikes are all or none."
+  ],
+  "what_to_watch": "The lower graph shows the injected current in six steps, each 50 pA larger than the last. The first four only move the voltage up and back like a charging capacitor. The fifth step, 250 pA, is above threshold and triggers a full action potential. The sixth does the same."
+}

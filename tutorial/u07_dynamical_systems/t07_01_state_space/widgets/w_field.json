@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "field2d",
+  "id": "w_field",
+  "title": "Direction field of the spring",
+  "caption": "Click a start point. The trajectory follows the arrows and closes on itself.",
+  "plane": "state",
+  "x": {
+    "name": "x1",
+    "label": "x1 (position)",
+    "min": -2,
+    "max": 2
+  },
+  "y": {
+    "name": "x2",
+    "label": "x2 (speed)",
+    "min": -2,
+    "max": 2
+  },
+  "dx": "x2",
+  "dy": "-2*x1",
+  "vector_field": true,
+  "fixed_points": true,
+  "starts": [
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 1
+    }
+  ],
+  "draggable_starts": true,
+  "integrate": {
+    "dt": 0.01,
+    "t_max": 10
+  }
+}

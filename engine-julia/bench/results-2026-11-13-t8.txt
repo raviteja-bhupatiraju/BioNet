@@ -1,0 +1,7 @@
+case=B1 build_s=0.019 ns_per_neuron_step=0.5432 step_ms=0.0543 alloc_per_step=2976.0 synapses=0 threads=8 maxrss_mb=353.8
+case=B2base build_s=0.0279 step_ms=0.0778 alloc_per_step=2976.0 threads=8 maxrss_mb=353.8
+case=B2 build_s=0.7572 step_ms=0.3962 events_per_step=99561.8953 ns_per_syn_event=3.1979 alloc_per_step=5952.0 synapses=10000000 threads=8 maxrss_mb=564.6
+case=B3 build_s=0.6573 step_ms=0.1632 events_per_step=10002.718 realtime_factor=0.6126 alloc_per_step=5952.0 threads=8 maxrss_mb=570.7
+case=B4base build_s=0.0945 step_ms=0.0907 ns_per_neuron_step=0.9068 alloc_per_step=2976.0 threads=8 maxrss_mb=570.7
+case=B4 build_s=0.6109 step_ms=0.245 events_per_step=99562.291 ns_per_on_pre_event=1.5496 ns_per_neuron_step_total=2.4496 alloc_per_step=2976.0 synapses=10000000 threads=8 maxrss_mb=570.7
+case=B5 build_s=0.0262 step_ms=0.0606 events_per_step=933.4632 realtime_factor=1.6515 alloc_per_step=5952.0 synapses=530000 threads=8 maxrss_mb=570.7

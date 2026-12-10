@@ -1,0 +1,710 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.04_balance",
+  "title": "Balance: how inhibition keeps a network calm",
+  "version": "0.1.0",
+  "summary": "Excitatory neurons excite each other, so a network of them could run wild. You will build a network of 400 excitatory and 100 inhibitory neurons and switch the inhibitory ones off. You will see that they are not a small brake. They are half of a balance that keeps the whole network calm.",
+  "misconception": {
+    "statement": "Inhibitory neurons are just a brake. Without them the network would simply fire a little more.",
+    "why_plausible": "Inhibitory neurons are only about one in five cortical neurons, so it seems they can only make a small difference. And 'inhibition makes neurons fire less' sounds like a gentle brake on top of the real work done by excitation.",
+    "correct_view": "In a network where excitatory neurons excite each other, excitation feeds itself. Strong inhibition that rises together with excitation cancels most of it, so the network fires calmly (here about 10 spikes per second) and irregularly, driven by the left-over wobbles. Remove inhibition and the network runs away to more than 100 spikes per second, ticking like clocks. This is the balanced state of van Vreeswijk and Sompolinsky (1996) and Brunel (2000). Honest caveat: this is a small, randomly connected toy network with simple neurons. Real cortex has many kinds of inhibitory cells, and silencing all of them at once is an extreme experiment, but blocking inhibition in real cortex does cause runaway, seizure-like activity.",
+    "how_attacked": "In predict_brakes the learner guesses the effect of switching inhibition off; no_brakes shows the excitatory rate jumping from about 10 to over 100 spikes per second while the firing becomes clock-like (CV below 0.15)."
+  },
+  "learning_goals": [
+    "Describe a network with excitatory and inhibitory populations that excite and inhibit each other.",
+    "Explain why excitatory neurons that excite each other can run away.",
+    "Measure that the balanced network fires calmly (about 10 spikes per second) and irregularly (CV about 0.6).",
+    "Show that switching inhibition off makes the excitatory rate jump more than tenfold and the firing clock-like.",
+    "Explain balance: inhibition grows with excitation and cancels most of it, so the left-over wobbles drive irregular spikes."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "van Vreeswijk C, Sompolinsky H (1996) Chaos in neuronal networks with balanced excitatory and inhibitory activity. Science 274:1724-1726.",
+    "Brunel N (2000) Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. J Comput Neurosci 8:183-208.",
+    "Shu Y, Hasenstaub A, McCormick DA (2003) Turning on and off recurrent balanced cortical activity. Nature 423:288-293.",
+    "Haider B, Duque A, Hasenstaub AR, McCormick DA (2006) Neocortical network activity in vivo is generated through a dynamic balance of excitation and inhibition. J Neurosci 26:4535-4545.",
+    "Isaacson JS, Scanziani M (2011) How inhibition shapes cortical activity. Neuron 72:231-243."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "external",
+        "size": 400,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ]
+        ]
+      },
+      {
+        "id": "exc",
+        "size": 400,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inh",
+        "size": 100,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "exc_to_exc",
+        "pre": "exc",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "exc_to_inh",
+        "pre": "exc",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "external_to_exc",
+        "pre": "external",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "external_to_inh",
+        "pre": "external",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inh_to_exc",
+        "pre": "inh",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "inh_to_inh",
+        "pre": "inh",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "exc",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "A small piece of cortex",
+      "controls": {
+        "visible": [
+          {
+            "pop": "external",
+            "name": "rate"
+          },
+          {
+            "pop": "inh",
+            "name": "v_th"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Now we build a little network, like a tiny piece of the cortex.\n\nThere are 400 excitatory neurons (exc) and 100 inhibitory neurons (inh). That is the same mix as in the real cortex: about four excitatory neurons for every inhibitory one.\n\nEvery neuron listens to 40 random neurons from outside (external). Each one fires at random, about 20 times per second, like raindrops on a roof. Every neuron also listens to 40 random excitatory neighbours. It also listens to 10 inhibitory neighbours. Those inhibitory synapses are strong (4 nS instead of 0.5 nS) and slow (10 ms instead of 5 ms).\n\nHere is the danger: excitatory neurons excite each other. If one fires, it pushes its neighbours, they push theirs, and so on."
+      }
+    },
+    {
+      "id": "predict_calm",
+      "title": "Guess first: what will the network do?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "external",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "We run the network for one second. What do you expect the excitatory neurons to do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Explode: all fire as fast as they can",
+            "Go silent",
+            "Fire calmly and irregularly, about 10 times per second",
+            "Fire together in big waves"
+          ],
+          "correct": 2
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "exc",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          {
+            "metric": "isi_cv",
+            "pop": "exc",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "The network stays calm. The excitatory neurons fire about 10 times per second, at irregular moments. The raster looks like a starry sky, without big waves."
+      }
+    },
+    {
+      "id": "balanced",
+      "title": "Watch: calm and irregular",
+      "controls": {
+        "visible": [
+          {
+            "pop": "external",
+            "name": "rate"
+          },
+          {
+            "pop": "inh",
+            "name": "v_th"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "external",
+          "name": "rate",
+          "value": 0.02
+        },
+        {
+          "pop": "inh",
+          "name": "v_th",
+          "value": -50.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "external",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 19.0,
+              "hi": 21.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 6.0,
+              "hi": 14.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "inh",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 6.0,
+              "hi": 14.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.45,
+              "hi": 0.8
+            }
+          }
+        ],
+        "on_fail": "The network does not fire in the calm, irregular way the lesson expects. Check that the external rate is 0.02 per ms and the inhibitory threshold is -50 mV. If so, please report it.",
+        "explanation": "Both groups fire about 10 times per second, with a CV of about 0.6. Each neuron fires only now and then, at random-looking moments, although nothing in the network itself is random except the outside rain."
+      }
+    },
+    {
+      "id": "predict_brakes",
+      "title": "Guess first: switch inhibition off",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inh",
+            "name": "v_th"
+          },
+          {
+            "pop": "external",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Now we switch the inhibitory neurons off. We move their threshold up to +20 mV, where they can never get. Everything else stays the same. What will the excitatory neurons do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Fire a little more, maybe 12 times per second",
+            "Stay about the same",
+            "Fire more than ten times as much, over 100 times per second",
+            "Fire less"
+          ],
+          "correct": 2
+        },
+        "explanation": "Without inhibition nothing holds the excitation back. Each spike makes more spikes, and the network runs away until every excitatory neuron fires about as fast as it can."
+      }
+    },
+    {
+      "id": "no_brakes",
+      "title": "Try it: no inhibition",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inh",
+            "name": "v_th"
+          },
+          {
+            "pop": "external",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "inh",
+            "name": "v_th",
+            "min": -50.0,
+            "max": 20.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "external",
+          "name": "rate",
+          "value": 0.02
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the inhibitory neurons' firing threshold to 20 mV, so they can never fire. Run.",
+        "expect_params": [
+          {
+            "pop": "inh",
+            "name": "v_th",
+            "value": 20.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "inh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 100.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.15
+            }
+          }
+        ],
+        "explanation": "The excitatory neurons now fire about 140 times per second: fourteen times more, not a little more. And they fire like clocks (CV about 0.05), all marching in step. Only one neuron in five was switched off, but the whole network changed. Inhibition is not a small brake. It is half of a balance."
+      },
+      "solution": [
+        {
+          "pop": "inh",
+          "name": "v_th",
+          "value": 20.0
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "title": "Why the network stays calm",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inh",
+            "name": "v_th"
+          },
+          {
+            "pop": "external",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Think of a tug of war between two strong teams. Excitation pulls the voltage up and inhibition pulls it down. Both pull hard.\n\nWhen the excitatory neurons fire more, they also excite the inhibitory neurons, and those pull back harder. So the two teams stay almost even. This is called balance.\n\nBecause the two big pulls nearly cancel, what is left is small and wobbly. Wobbles like these make neurons fire at irregular moments. That is why the balanced network fires calmly and irregularly, like real cortex.\n\nTake one team away and the other wins at once. That is what happened when you switched inhibition off."
+      }
+    },
+    {
+      "id": "tune_drive",
+      "title": "Challenge: turn up the volume",
+      "controls": {
+        "visible": [
+          {
+            "pop": "external",
+            "name": "rate"
+          },
+          {
+            "pop": "inh",
+            "name": "v_th"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "external",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.05,
+            "step": 0.001
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "inh",
+          "name": "v_th",
+          "value": -50.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Inhibition is back on. Change the outside rain (the external rate) so that the excitatory neurons fire between 13 and 19 times per second. They must stay irregular (CV at least 0.45).",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 13.0,
+              "hi": 19.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 0.45
+            }
+          }
+        ],
+        "hints": [
+          "0.02 per ms gives about 10 spikes per second. You need a bit more.",
+          "0.03 per ms gives about 21 spikes per second. That is a bit too much.",
+          "Try 0.025 per ms."
+        ],
+        "explanation": "About 0.024 to 0.026 per ms works. Notice that the network follows its input smoothly: more rain, a bit more firing. It never explodes, because inhibition grows with excitation. The balanced network can turn its volume up and down without losing control."
+      },
+      "solution": [
+        {
+          "pop": "external",
+          "name": "rate",
+          "value": 0.025
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'Inhibitory neurons are just a small brake. Without them the brain would fire a little more.' What would you tell your friend, using your measurements?",
+        "model_answer": "With inhibition the excitatory neurons fired about 10 times per second, irregularly (CV about 0.6). When I switched off the inhibitory neurons, only one neuron in five, the excitatory neurons fired about 140 times per second, like clocks. That is not a little more, it is a runaway. Excitatory neurons excite each other, so excitation feeds itself. Inhibition grows together with excitation and cancels most of it. That balance keeps the network calm, lets it follow its input smoothly, and the left-over wobbles make the firing irregular."
+      }
+    }
+  ],
+  "recap": [
+    "Excitatory neurons excite each other, so excitation can feed itself and run away.",
+    "With strong inhibition the network fires calmly (about 10 per second) and irregularly.",
+    "Switching inhibition off made the excitatory neurons fire about 14 times more, like clocks.",
+    "Balance: inhibition grows with excitation and cancels most of it. The left-over wobbles make the firing irregular.",
+    "A balanced network follows its input smoothly without exploding."
+  ],
+  "quiz": [
+    {
+      "question": "Why can a network of excitatory neurons run away?",
+      "options": [
+        "Because each spike makes neighbours fire, which makes more spikes",
+        "Because neurons get tired",
+        "Because the outside input stops"
+      ],
+      "correct": 0,
+      "why": "Excitatory neurons excite each other. Without something pulling back, activity feeds itself."
+    },
+    {
+      "question": "Only one neuron in five is inhibitory. What happened when they were switched off?",
+      "options": [
+        "Almost nothing",
+        "The excitatory rate rose a little",
+        "The excitatory rate jumped more than ten times"
+      ],
+      "correct": 2,
+      "why": "Inhibition is half of a balance. Without it, excitation wins at once."
+    },
+    {
+      "question": "In the balanced network, why is firing irregular?",
+      "options": [
+        "Excitation and inhibition nearly cancel, and the left-over wobbles cross the threshold now and then",
+        "The neurons are broken",
+        "The inhibitory neurons fire like clocks"
+      ],
+      "correct": 0,
+      "why": "Two big pulls nearly cancel. What is left is small and wobbly, like a random rain of input."
+    }
+  ],
+  "layout": {
+    "external": [
+      40.0,
+      0.0
+    ],
+    "exc": [
+      300.0,
+      -90.0
+    ],
+    "inh": [
+      300.0,
+      110.0
+    ]
+  }
+}

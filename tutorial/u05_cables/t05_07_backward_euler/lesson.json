@@ -1,0 +1,520 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_07_backward_euler",
+ "title": "Backward Euler: stable at any step",
+ "version": "0.1.0",
+ "summary": "Backward Euler takes huge steps without exploding. You test it at eight times the forward-Euler limit, then find out what those big steps cost in accuracy.",
+ "misconception": {
+  "statement": "A stable method is an accurate method.",
+  "why_plausible": "Instability was the big failure in the last lesson, so curing it feels like curing everything.",
+  "correct_view": "Backward Euler never explodes, but with big steps it is inaccurate: it damps too much. Stability and accuracy are different properties.",
+  "how_attacked": "predict_accuracy asks whether a stable big step is accurate; accurate_small and accurate_big measure the error at two step sizes."
+ },
+ "learning_goals": [
+  "Write the implicit update A V(new) = V(old).",
+  "See backward Euler stay stable at any step.",
+  "Separate stability from accuracy."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 166-168."
+ ],
+ "network": {
+  "dt_ms": 0.0012,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "fe",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "be",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 0.048,
+  "probes": [
+   {
+    "pop": "fe",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "pop": "be",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "fe": [
+   300.0,
+   0.0
+  ],
+  "be": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.8"
+  ],
+  "figures": [
+   "5.9"
+  ],
+  "pages": [
+   166,
+   168
+  ]
+ },
+ "steps": [
+  {
+   "id": "implicit",
+   "title": "Use the future",
+   "body": {
+    "type": "narrative",
+    "text": "Backward Euler evaluates the curvature at the new time instead of the old one. The unknown new values then appear on both sides of the update, so you cannot just compute them: you must solve for them.\n\nSo each step solves a set of linear equations: A V(new) = V(old). A has 1 + 2 eta on its diagonal and -eta beside it.\n\nOn the canvas: fe runs forward Euler, be runs backward Euler, on the same rod."
+   }
+  },
+  {
+   "id": "predict_be_large",
+   "title": "Guess: a huge step",
+   "body": {
+    "type": "prediction",
+    "prompt": "Both rods take steps of dt = 0.01, eight times the forward-Euler limit. Which one explodes?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Both",
+      "Only forward Euler",
+      "Neither"
+     ],
+     "correct": 1
+    },
+    "explanation": "Backward Euler is stable at any step. Forward Euler is far past eta = 1/2."
+   }
+  },
+  {
+   "id": "be_stable",
+   "title": "Always stable",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run both rods at dt = 0.01 for 5 steps.",
+    "explanation": "Forward Euler explodes within five steps. Backward Euler stays smooth and positive, even with eta = 4."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "be",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.05
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_min",
+      "pop": "be",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.05
+      }
+     },
+     "test": {
+      "op": "ge",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "fe",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.05
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 1.0
+     }
+    }
+   ],
+   "run_ms": 0.05,
+   "dt_ms": 0.01,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "be",
+     "state": "v",
+     "t_ms": [
+      0.01,
+      0.05
+     ],
+     "title": "Backward Euler at dt = 0.01"
+    }
+   ]
+  },
+  {
+   "id": "agree",
+   "title": "Small steps agree",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run both rods at the safe step dt = 0.0012.",
+    "explanation": "At a small step the two methods agree to within 0.004. They differ only in what happens past the limit."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "fe",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.018
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "be",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.018
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.01,
+      "hi": 0.01
+     }
+    }
+   ],
+   "run_ms": 0.018,
+   "dt_ms": 0.0012
+  },
+  {
+   "id": "predict_accuracy",
+   "title": "Guess: stable means right?",
+   "body": {
+    "type": "prediction",
+    "prompt": "Backward Euler never explodes. Is a run with ten-times-larger steps just as accurate?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Yes, stable means accurate",
+      "No, big steps smear the answer"
+     ],
+     "correct": 1
+    },
+    "explanation": "Stability only promises no explosion. Accuracy still needs small steps."
+   }
+  },
+  {
+   "id": "accurate_small",
+   "title": "Accuracy at dt = 0.0012",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the backward-Euler rod at dt = 0.0012.",
+    "explanation": "At t = 0.048 the exact answer is 0.2538. Backward Euler gives 0.2547: off by less than 0.001."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "be",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.048
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.25468209712641565,
+      "tol": 0.0002
+     }
+    }
+   ],
+   "run_ms": 0.0492,
+   "dt_ms": 0.0012
+  },
+  {
+   "id": "accurate_big",
+   "title": "Accuracy at dt = 0.012",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the backward-Euler rod at dt = 0.012.",
+    "explanation": "With ten-times-larger steps the error grows ten times, to 0.009. Calm, but wrong in the third digit. Backward Euler damps too much: the tip stays too high."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "be",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.048
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.2625220971264156,
+      "tol": 0.001
+     }
+    }
+   ],
+   "run_ms": 0.048,
+   "dt_ms": 0.012,
+   "setup": [
+    {
+     "pop": "fe",
+     "name": "theta",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "solve_not_invert",
+   "title": "Solve, do not invert",
+   "body": {
+    "type": "narrative",
+    "text": "Never compute the inverse matrix (the matrix that undoes A). Solve the system instead. For these three-diagonal matrices that takes time proportional to the number of points (lesson 5.13)."
+   }
+  },
+  {
+   "id": "price",
+   "title": "The price of stability",
+   "body": {
+    "type": "reflection",
+    "prompt": "What does backward Euler cost per step that forward Euler does not?",
+    "model_answer": "A linear solve every step instead of a simple multiply. For a tridiagonal matrix the solve is cheap, so the large steps usually win."
+   }
+  }
+ ],
+ "recap": [
+  "Backward Euler: A V(new) = V(old), with 1 + 2 eta on the diagonal.",
+  "It is stable at any step, but only first-order accurate.",
+  "Each step needs a linear solve: cheap for a tridiagonal matrix."
+ ],
+ "quiz": [
+  {
+   "question": "Backward Euler's matrix A has the diagonal...",
+   "options": [
+    "1 - 2 eta",
+    "1 + 2 eta",
+    "eta"
+   ],
+   "correct": 1,
+   "why": "The curvature term moves to the left side with a plus sign."
+  },
+  {
+   "question": "Stable means...",
+   "options": [
+    "Accurate",
+    "Does not blow up",
+    "Fast"
+   ],
+   "correct": 1,
+   "why": "Stability says nothing about the size of the error."
+  }
+ ]
+}

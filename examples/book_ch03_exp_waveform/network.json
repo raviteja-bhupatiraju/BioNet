@@ -1,0 +1,190 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_dual_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "dual",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with a dual-exponential input g_e_obs"
+    },
+    "probe_one_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "one",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with one exponential input g_e_obs"
+    },
+    "probe_two_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "two",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with two exponential inputs g_e_obs"
+    },
+    "raster_spk1": {
+      "kind": {
+        "target": {
+          "node": "spk1",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Spike at 1 ms"
+    },
+    "raster_spk2": {
+      "kind": {
+        "target": {
+          "node": "spk2",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Spike at 2 ms"
+    }
+  },
+  "meta": {
+    "description": "A decaying-exponential synapse jumps at once and fades; two spikes 1 ms apart sum; a dual exponential adds a separate rise time.",
+    "title": "Exponential and dual-exponential conductances"
+  },
+  "populations": {
+    "dual": {
+      "component": "book.lif_cond",
+      "label": "Cell with a dual-exponential input",
+      "params": {},
+      "size": 1
+    },
+    "one": {
+      "component": "book.lif_cond",
+      "label": "Cell with one exponential input",
+      "params": {},
+      "size": 1
+    },
+    "spk1": {
+      "component": "bionet.single_spike",
+      "label": "Spike at 1 ms",
+      "params": {
+        "t_spike": 1.0
+      },
+      "size": 1
+    },
+    "spk2": {
+      "component": "bionet.single_spike",
+      "label": "Spike at 2 ms",
+      "params": {
+        "t_spike": 2.0
+      },
+      "size": 1
+    },
+    "two": {
+      "component": "book.lif_cond",
+      "label": "Cell with two exponential inputs",
+      "params": {},
+      "size": 1
+    }
+  },
+  "projections": {
+    "spk1_dual": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Dual-exponential synapse",
+      "params": {
+        "tau_decay": 1.0,
+        "tau_rise": 0.2
+      },
+      "post": {
+        "node": "dual",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk1",
+        "port": "spikes"
+      },
+      "synapse": "book.dual_exp_cond",
+      "weight": 1.0
+    },
+    "spk1_one": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Exponential synapse (spike 1)",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "one",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk1",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 1.0
+    },
+    "spk1_two": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Exponential synapse (spike 1)",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "two",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk1",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 1.0
+    },
+    "spk2_two": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Exponential synapse (spike 2)",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "two",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk2",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 6.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

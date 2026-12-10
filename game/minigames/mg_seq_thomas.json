@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "mg_seq_thomas",
+  "kind": "sequence",
+  "title": "The Thomas algorithm",
+  "book": {
+    "pages": [
+      195,
+      196,
+      197,
+      198,
+      199,
+      200
+    ],
+    "figures": [
+      "5.25"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_13_tridiagonal",
+  "prompt": "These steps solve a system with three diagonals. Put them in order.",
+  "cards": [
+    "Write the system with three diagonals: below, on and above.",
+    "Go down the rows and remove the entry below the diagonal.",
+    "Update the diagonal and the right side of each row as you go.",
+    "At the last row, solve for the last unknown.",
+    "Go back up: each unknown uses the one below it.",
+    "Stop at the first row, when every unknown is found."
+  ],
+  "explain": "One sweep down and one sweep up. The work grows only in step with the number of points."
+}

@@ -1,0 +1,68 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.4"
+    ],
+    "items": [
+      "2.3"
+    ],
+    "pages": [
+      49,
+      51
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 3.6788,
+      "metric": "probe_at",
+      "probe": "cell.v",
+      "t_ms": 3.6,
+      "tol": 0.0037
+    },
+    {
+      "approx": 3.6788,
+      "metric": "probe_at",
+      "probe": "cell_slow.v",
+      "t_ms": 7.2,
+      "tol": 0.0037
+    },
+    {
+      "approx": 0.0674,
+      "metric": "probe_at",
+      "probe": "cell.v",
+      "t_ms": 18.0,
+      "tol": 0.001
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 20.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell_slow"
+      }
+    ]
+  },
+  "one_line": "A charged capacitor drains through a resistor and its voltage falls to 37 percent of its start after one time constant.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "RC circuit: discharge through a resistor",
+  "try_this": [
+    "Set V0 to 20 mV. The curve starts higher but the time to reach 37 percent of the start stays 3.6 ms.",
+    "Halve the capacitance C from 3 nF to 1.5 nF and check that the decay becomes twice as fast.",
+    "Set E to 5 mV and t_switch to 0 ms: the voltage now settles at 5 mV instead of 0, with the same time constant."
+  ],
+  "what_to_watch": "Open the two voltage probes. Both start at 10 mV and decay smoothly towards 0. The first circuit has a time constant of 3.6 ms: after 3.6 ms its voltage is 3.68 mV, about 37 percent of the start. Doubling the resistance doubles the time constant, so the second circuit takes twice as long. No neuron fires: this is only the passive membrane."
+}

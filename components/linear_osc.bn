@@ -1,0 +1,42 @@
+// Book chapter 7, eq. 7.16-7.18 (pp. 255-257, 263-264): a general two-variable linear system
+// x' = M x + b. The defaults are the undamped oscillator of eq. 7.6 whose solution is
+// x1 = cos(sqrt(2) t) (Fig 7.1). Book time units are milliseconds, the states are plain numbers.
+component linear_osc : neuron {
+  id "book.linear_osc"; version "0.1.0"; rung 1; differentiable none;
+
+  param m11  : 1/ms = 0  [-5 .. 5]   live "Coefficient m11: how strongly x1 drives its own rate of change.";
+  param m12  : 1/ms = 1  [-5 .. 5]   live "Coefficient m12: how strongly x2 drives the rate of change of x1.";
+  param m21  : 1/ms = -2 [-5 .. 5]   live "Coefficient m21: how strongly x1 drives the rate of change of x2.";
+  param m22  : 1/ms = 0  [-5 .. 5]   live "Coefficient m22: how strongly x2 drives its own rate of change.";
+  param b1   : 1/ms = 0  [-5 .. 5]   live "Constant push b1 on x1; it moves the equilibrium to -M^-1 b.";
+  param b2   : 1/ms = 0  [-5 .. 5]   live "Constant push b2 on x2.";
+  param x1_0 : 1     = 1  [-10 .. 10] live "Start value of x1 (used when the simulation starts or restarts).";
+  param x2_0 : 1     = 0  [-10 .. 10] live "Start value of x2 (used when the simulation starts or restarts).";
+
+  state x1 : 1 = x1_0 "First state variable; for the mass-spring reading it is the position.";
+  state x2 : 1 = x2_0 "Second state variable; for the mass-spring reading it is the velocity.";
+
+  solver rk4; max_dt 0.05 ms;
+
+  dynamics {
+    d(x1)/dt = m11*x1 + m12*x2 + b1;
+    d(x2)/dt = m21*x1 + m22*x2 + b2;
+  }
+
+  doc {
+    one "The simplest two-variable dynamical system, in which each variable's rate of change is a weighted sum of both variables, set by default to a perfect oscillator.";
+    paragraph "The natural starting point is a system you can solve on paper: two numbers x1 and x2 that change together. How fast x1 changes depends on x1 and x2, and likewise for x2, through four coefficients m11, m12, m21 and m22 (the matrix M) plus two constant pushes b1 and b2. With the default values the system is the classic first example, a mass on an undamped spring with stiffness 2: x1 is the position, x2 the velocity, and they swing back and forth like a cosine and a minus sine, each period 2 pi / sqrt(2) = 4.44 time units. Plotted against each other the pair (x1, x2) draws an ellipse: that picture is the phase portrait. Change the matrix and the same component gives the other classic pictures of linear systems, such as spirals that wind in or out, nodes and saddles. Here one time unit is one millisecond and the states are plain numbers without units.";
+    derivation "System: dx1/dt = m11 x1 + m12 x2 + b1, dx2/dt = m21 x1 + m22 x2 + b2, in matrix form dx/dt = M x + b. Equilibrium: 0 = M x + b gives x_eq = -M^-1 b when M is invertible. Defaults: M = [[0, 1], [-2, 0]], b = 0. Then d2x1/dt2 = dx2/dt = -2 x1, so x1 = cos(sqrt(2) t) and x2 = -sqrt(2) sin(sqrt(2) t) for the start (1, 0); the eigenvalues of M are +-i sqrt(2) (purely imaginary), which is why the orbit is a closed ellipse, a centre. The quantity x2^2 + 2 x1^2 stays constant: it is twice the energy of the spring. Numerics: classical fourth-order Runge-Kutta at dt <= 0.05 ms; at dt = 0.01 ms the error against the closed form stays below 1e-6 over 20 time units. The start values are parameters read when the simulation (re)starts.";
+    grounding "Established mathematics, not neuroscience: a linear system is the local picture of every smooth nonlinear system near an equilibrium (linearisation), so the classification by eigenvalues taught with this component is reused for the neuron models of the other models in this library. A real neuron is never linear over its whole range; the oscillation here neither grows nor shrinks, which no biological oscillator does on its own, because any small disturbance would change its amplitude for ever (the next components fix this).";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.6, 7.16-7.20, Fig 7.1, pp. 255-257 and 263-264.";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapter 4.";
+    ref "Strogatz SH (2015) Nonlinear Dynamics and Chaos, 2nd edition. Westview Press, chapter 5.";
+    simplifies "book.damped_spring";
+    misconception "An oscillation needs a clock inside the model. Here there is no clock and no time-dependent term: the oscillation comes from the two variables pushing each other round and round.";
+    misconception "If a system oscillates once, it will return to the same orbit after a disturbance. In a linear system a disturbance simply moves the state to a different orbit and the system stays there.";
+    experiment "Run with the defaults and compare x1 with cos(sqrt(2) t): at t = 5 ms the value is cos(7.071) = 0.7053.";
+    experiment "Set m22 to -0.5 and watch the ellipse turn into an inward spiral; set it to +0.5 for an outward spiral.";
+    experiment "Set m21 to +2 (instead of -2) and describe what happens to the state: the origin becomes a saddle and the state runs away.";
+    status "useful abstraction";
+  }
+}

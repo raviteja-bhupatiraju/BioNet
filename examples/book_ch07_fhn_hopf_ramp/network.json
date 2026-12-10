@@ -1,0 +1,121 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_fixed_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "fixed",
+        "type": "state_probe"
+      },
+      "label": "Probe: I fixed at 0 x1"
+    },
+    "probe_ramp_i_in": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "i_in",
+        "target": "ramp",
+        "type": "state_probe"
+      },
+      "label": "Probe: Slow ramp of I from 0 downwards i_in"
+    },
+    "probe_ramp_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "ramp",
+        "type": "state_probe"
+      },
+      "label": "Probe: Slow ramp of I from 0 downwards x1"
+    },
+    "probe_ramp_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "ramp",
+        "type": "state_probe"
+      },
+      "label": "Probe: Slow ramp of I from 0 downwards x2"
+    },
+    "raster_fixed": {
+      "kind": {
+        "target": {
+          "node": "fixed",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I fixed at 0"
+    },
+    "raster_ramp": {
+      "kind": {
+        "target": {
+          "node": "ramp",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Slow ramp of I from 0 downwards"
+    }
+  },
+  "meta": {
+    "description": "Lowering the input I slowly from 0 makes the resting neuron suddenly start oscillating at full size: a Hopf bifurcation.",
+    "title": "A slow ramp of the input drives FitzHugh-Nagumo into oscillation"
+  },
+  "populations": {
+    "fixed": {
+      "component": "book.fhn",
+      "label": "I fixed at 0",
+      "params": {
+        "I": 0.0,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": 0.0,
+        "t_ramp": 0.0,
+        "x1_0": 1.2,
+        "x2_0": -0.62,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    },
+    "ramp": {
+      "component": "book.fhn",
+      "label": "Slow ramp of I from 0 downwards",
+      "params": {
+        "I": 0.0,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": -0.04,
+        "t_ramp": 5.0,
+        "x1_0": 1.2,
+        "x2_0": -0.62,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 45.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

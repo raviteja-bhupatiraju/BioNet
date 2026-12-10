@@ -1,0 +1,608 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_05_compartment_accuracy",
+ "title": "One big compartment spoils the spike",
+ "version": "0.1.0",
+ "summary": "Make one compartment five times too long and watch the spike stumble as it passes. Then fix it and compare mirror twins.",
+ "misconception": {
+  "statement": "A model's error is spread evenly; one coarse piece hardly matters.",
+  "why_plausible": "Averages hide local problems, and 1 bad piece in 100 sounds harmless.",
+  "correct_view": "One coarse compartment visibly distorts the spike passing through it (Fig. 6.8).",
+  "how_attacked": "predict_mirror asks whether two mirror spikes stay alike; distorted measures the delay and the changed height."
+ },
+ "learning_goals": [
+  "See how one oversized compartment degrades a spike.",
+  "Use the mirror-image spike as a reference for the error.",
+  "Know that plots interpolate between compartment centres."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 219-220."
+ ],
+ "network": {
+  "dt_ms": 0.02,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "one_big",
+    "size": 100,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "nseg",
+      3.0
+     ],
+     [
+      "seg1_ncomp",
+      24.0
+     ],
+     [
+      "seg1_len_um",
+      960.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      1.0
+     ],
+     [
+      "seg2_len_um",
+      200.0
+     ],
+     [
+      "seg2_radius_um",
+      1.0
+     ],
+     [
+      "seg3_parent",
+      2.0
+     ],
+     [
+      "seg3_ncomp",
+      75.0
+     ],
+     [
+      "seg3_len_um",
+      3000.0
+     ],
+     [
+      "seg3_radius_um",
+      1.0
+     ],
+     [
+      "seg3_bc1",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "uniform",
+    "size": 101,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      101.0
+     ],
+     [
+      "seg1_len_um",
+      4040.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ],
+     [
+      "seg1_bc1",
+      3.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 8.0,
+  "probes": [
+   {
+    "pop": "one_big",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99
+    ]
+   },
+   {
+    "pop": "uniform",
+    "state": "v",
+    "neurons": [
+     25,
+     75
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "one_big": [
+   300.0,
+   0.0
+  ],
+  "uniform": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.6"
+  ],
+  "figures": [
+   "6.8"
+  ],
+  "pages": [
+   219,
+   220
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "One odd piece",
+   "body": {
+    "type": "narrative",
+    "text": "one_big is the 4 mm axon again, with one change: compartment 24, at 1.06 mm, is 200 um long instead of 40. uniform is the same axon with all compartments equal. Spikes start at both ends of each."
+   }
+  },
+  {
+   "id": "predict_mirror",
+   "title": "Guess: mirror images?",
+   "body": {
+    "type": "prediction",
+    "prompt": "The axon is symmetric except for the one long compartment on the left. Will the left spike look like the mirror image of the right one?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Identical",
+      "The left one is distorted where it crosses the long compartment"
+     ],
+     "correct": 1
+    },
+    "explanation": "The long compartment must be charged as a whole. The spike stalls there and its shape is spoiled."
+   }
+  },
+  {
+   "id": "distorted",
+   "title": "One coarse piece (Fig. 6.8)",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "The long compartment fires 0.06 ms later than its mirror twin and peaks 0.9 mV higher, a coarse blob instead of a sharp front. In the uniform axon, mirror twins match exactly. One coarse piece spoils the spike where it passes, nowhere else."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "crossing_time",
+      "pop": "one_big",
+      "neurons": [
+       24
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "b": {
+      "metric": "crossing_time",
+      "pop": "one_big",
+      "neurons": [
+       73
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.02
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "one_big",
+      "neurons": [
+       24
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "one_big",
+      "neurons": [
+       73
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "crossing_time",
+      "pop": "uniform",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "b": {
+      "metric": "crossing_time",
+      "pop": "uniform",
+      "neurons": [
+       75
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.002
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "one_big",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "one_big",
+     "state": "v",
+     "t_ms": [
+      3.0
+     ],
+     "title": "Voltage along the axon at 3 ms"
+    }
+   ]
+  },
+  {
+   "id": "shrink_it",
+   "title": "Make it normal again",
+   "controls": {
+    "visible": [
+     {
+      "pop": "one_big",
+      "name": "seg2_len_um"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "one_big",
+      "name": "seg2_len_um",
+      "min": 40.0,
+      "max": 400.0,
+      "step": 20.0
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Set the long compartment back to 40 um (seg2_len_um) and run again.",
+    "expect_params": [
+     {
+      "pop": "one_big",
+      "name": "seg2_len_um",
+      "value": 40.0,
+      "tol": 0.5
+     }
+    ],
+    "conditions": [],
+    "explanation": "With all compartments 40 um long, compartment 24 and its mirror twin 75 fire at the same time and peak at the same height."
+   },
+   "solution": [
+    {
+     "pop": "one_big",
+     "name": "seg2_len_um",
+     "value": 40.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "crossing_time",
+      "pop": "one_big",
+      "neurons": [
+       24
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "b": {
+      "metric": "crossing_time",
+      "pop": "one_big",
+      "neurons": [
+       75
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.002
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "one_big",
+      "neurons": [
+       24
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "one_big",
+      "neurons": [
+       75
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.05
+     }
+    }
+   ],
+   "run_ms": 8.0
+  },
+  {
+   "id": "interpolate",
+   "title": "Values between centres",
+   "body": {
+    "type": "narrative",
+    "text": "We only know voltages at compartment centres. Between them a plot draws straight lines. Near a big compartment those straight lines hide the true shape of the spike."
+   }
+  },
+  {
+   "id": "adaptive",
+   "title": "Where to be fine",
+   "body": {
+    "type": "reflection",
+    "prompt": "Where in a neuron would you use the smallest compartments?",
+    "model_answer": "Where the voltage changes fastest in space and time: the spike initiation zone, the nodes, thin branches and near inputs."
+   }
+  }
+ ],
+ "recap": [
+  "One oversized compartment delays and lowers the spike passing through it.",
+  "A mirror-image spike is a handy reference for the error.",
+  "Compartments are isopotential; plots interpolate between centres."
+ ],
+ "quiz": [
+  {
+   "question": "The distorted spike in Fig 6.8 is on the side with...",
+   "options": [
+    "The big compartment",
+    "The small ones"
+   ],
+   "correct": 0,
+   "why": "The error is local to the coarse piece."
+  },
+  {
+   "question": "Each compartment is assumed to be...",
+   "options": [
+    "Isopotential: one voltage",
+    "Empty",
+    "Sealed"
+   ],
+   "correct": 0,
+   "why": "One voltage per compartment, at its centre."
+  }
+ ]
+}

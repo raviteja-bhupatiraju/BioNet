@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p2_4_timing_is_everything",
+  "title": "Timing is everything",
+  "version": "0.1.0",
+  "summary": "Two One spike parts feed a fast-leaking detector. It fires only when the two spikes arrive together.",
+  "misconception": {
+    "statement": "A neuron that gets two inputs counts them, whenever they arrive.",
+    "why_plausible": "Adding things up does not usually depend on when they arrive.",
+    "correct_view": "Synaptic bumps fade. A neuron with a short time constant only sums inputs that arrive within a few milliseconds of each other.",
+    "how_attacked": "predict_two and predict_late ask about spikes at the same moment and 4 ms apart; latest finds the latest B that still fires the detector."
+  },
+  "learning_goals": [
+    "Use One spike parts to send spikes at chosen times.",
+    "Show that two inputs add up only when they arrive close together.",
+    "Explain what a coincidence detector does."
+  ],
+  "components": ["bionet.lif", "bionet.single_spike", "bionet.exp_cond"],
+  "references": [
+    "Joris PX, Smith PH, Yin TCT (1998) Coincidence detection in the auditory system: 50 years after Jeffress. Neuron 21:1235-1238."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "spike_a", "size": 1, "component": "bionet.single_spike", "params": [["t_spike", 20.0]]},
+      {"id": "spike_b", "size": 1, "component": "bionet.single_spike", "params": [["t_spike", 20.0]]},
+      {
+        "id": "detector",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 5.0],
+          ["c_m", 62.5],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "a_to_det",
+        "pre": "spike_a",
+        "post": "detector",
+        "synapse": "bionet.exp_cond",
+        "conn": "OneToOne",
+        "weight": 14.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 1.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "b_to_det",
+        "pre": "spike_b",
+        "post": "detector",
+        "synapse": "bionet.exp_cond",
+        "conn": "OneToOne",
+        "weight": 14.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 1.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 60.0, "probes": [{"pop": "detector", "state": "v", "neurons": [0]}]},
+  "layout": {"spike_a": [0.0, -182.0], "spike_b": [0.0, 182.0], "detector": [448.0, 0.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Detector's voltage",
+      "traces": [{"pop": "detector", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["spike_a", "spike_b", "detector"]}
+  ],
+  "steps": [
+    {
+      "id": "two_buttons",
+      "title": "Two buttons",
+      "body": {
+        "type": "narrative",
+        "text": "A One spike part fires once, at the time you choose. Think of it as a button.\n\nDrop a One spike on each dashed outline. Then link each one to the detector."
+      },
+      "build": [{"pop": "spike_a"}, {"pop": "spike_b"}, {"proj": "a_to_det"}, {"proj": "b_to_det"}]
+    },
+    {
+      "id": "one_press",
+      "title": "One button",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The detector does not fire"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "spike_a", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 1.0, "tol": 0.0},
+            "say": "Spike A fires once"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Only button A is pressed, at 20 ms. The detector's line bumps up, but it does not fire.",
+        "watch": "Only button A is pressed, at 20 ms. Run it and watch the detector's line."
+      },
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 1000.0}]
+    },
+    {
+      "id": "predict_two",
+      "title": "Guess first",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now both buttons fire at 20 ms, the same moment. Will the detector fire?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Yes: two bumps together are enough", "No: it needs more than two"],
+          "correct": 0
+        },
+        "observe": [{"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}}],
+        "explanation": "Two bumps arriving together carry it over the firing line.",
+        "option_why": ["", "Each bump here is big, more than half the climb. Two add up."]
+      },
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 20.0}],
+      "controls": {"visible": [{"pop": "spike_b", "name": "t_spike"}]}
+    },
+    {
+      "id": "two_presses",
+      "title": "Two together",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 1.0, "tol": 0.0},
+            "say": "The detector fires once"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Both bumps arrive together and the detector fires.",
+        "watch": "Run it and watch the detector."
+      },
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 20.0}]
+    },
+    {
+      "id": "predict_late",
+      "title": "A late press",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now B fires at 24 ms, 4 ms after A. Will the detector fire?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Yes: two bumps are two bumps", "No: the first bump has faded"],
+          "correct": 1
+        },
+        "observe": [{"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}}],
+        "explanation": "The first bump fades before the second one arrives.",
+        "option_why": ["Watch the detector's line between the two bumps.", ""]
+      },
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 24.0}],
+      "controls": {"visible": [{"pop": "spike_b", "name": "t_spike"}]}
+    },
+    {
+      "id": "late",
+      "title": "Too late",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The detector does not fire"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Look at the detector's line: two separate bumps, each too small. Four milliseconds apart is too late.",
+        "watch": "Run it and watch the detector's line."
+      },
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 24.0}],
+      "controls": {"visible": [{"pop": "spike_b", "name": "t_spike"}]}
+    },
+    {
+      "id": "explain",
+      "title": "A coincidence detector",
+      "body": {
+        "type": "narrative",
+        "text": "This detector leaks fast, so each bump fades within a few milliseconds. Two bumps add up only if they arrive close together.\n\nIt fires for \"together\", not for \"both\". Your ears use cells like this to tell where a sound comes from."
+      },
+      "under_the_hood": "The detector is small and leaky, so its voltage forgets in about 5 ms. Each One spike part fires once, at the time set by its When.\n\n**Go deeper:** Textbook lessons 3.4 and 3.5."
+    },
+    {
+      "id": "latest",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Set when B fires so it comes as late as possible after A, while the detector still fires.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "detector", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "The detector fires"
+          }
+        ],
+        "hints": ["Later is fine, up to a point.", "Between 20 ms (together) and 24 ms (too late).", "Try 22."],
+        "explanation": "The detector forgives a small delay, up to about 2.5 ms, but not 3."
+      },
+      "controls": {
+        "visible": [{"pop": "spike_b", "name": "t_spike"}],
+        "changeable": [{"pop": "spike_b", "name": "t_spike", "min": 20.0, "max": 30.0, "step": 0.5}]
+      },
+      "solution": [{"pop": "spike_b", "name": "t_spike", "value": 22.0}],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {"metric": "first_spike_time", "pop": "spike_b", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+          "b": {"metric": "first_spike_time", "pop": "spike_a", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+          "test": {"op": "ge", "value": 1.0},
+          "say": "B fires at least 1 ms after A"
+        }
+      ],
+      "setup": [{"pop": "spike_b", "name": "t_spike", "value": 24.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does the detector fire for two spikes together but not for two spikes 4 ms apart?",
+        "model_answer": "Each bump fades fast, so only bumps that arrive close together add up to reach the firing line."
+      }
+    }
+  ],
+  "remember": "Bumps fade fast, so only inputs that arrive together add up.",
+  "recap": [
+    "Bumps fade within a few milliseconds.",
+    "A coincidence detector fires only for inputs that arrive together.",
+    "Timing carries information, not just the number of spikes."
+  ],
+  "labels": {
+    "spike_a": {"text": "Spike A"},
+    "spike_b": {"text": "Spike B"},
+    "detector": {"text": "Detector"},
+    "spike_b.t_spike": {"text": "When B fires", "unit": "ms"}
+  }
+}

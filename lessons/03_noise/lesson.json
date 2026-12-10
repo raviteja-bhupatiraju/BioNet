@@ -1,0 +1,739 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.03_noise",
+  "title": "Random rain: why real neurons fire irregularly",
+  "version": "0.1.0",
+  "summary": "Real neurons are hit by a rain of spikes that arrive at random moments. You will see that this rain makes identical neurons fire at irregular, different times. It can even make a neuron fire when its average push is too weak to reach the threshold.",
+  "misconception": {
+    "statement": "If a neuron's average input is below threshold, it never fires, and when it does fire it ticks like a clock.",
+    "why_plausible": "A steady current shows exactly this: below the rheobase the neuron stays silent, and above it the spikes come at perfectly regular intervals. It is natural to think the average input is all that matters.",
+    "correct_view": "Real input is not steady. It arrives as random spikes, so the voltage wobbles up and down around its average. The wobbles can carry the voltage over the threshold even when the average stays below it, and they make the spike times irregular (ISI CV around 0.5 to 1, as in cortex). Honest caveat: here the randomness comes from Poisson inputs, a useful stand-in for thousands of unobserved neurons. Real neurons also have some noise of their own (for example random channel openings), and real spike trains are not perfectly Poisson.",
+    "how_attacked": "predict_lockstep asks whether identical cells fire together; storm shows irregular, different spike times. predict_twin and twin compare a steady push of about the same average size (silent, stuck at -51.4 mV) with the random rain (firing about 10 times per second). clock shows that the same neuron model ticks like a clock under a steady push."
+  },
+  "learning_goals": [
+    "Describe Poisson input: spikes that arrive at random moments with a fixed average rate.",
+    "Explain why identical neurons that receive different random input fire at different, irregular times.",
+    "Measure how irregular the spike timing is: a clock scores near 0, random firing near 1.",
+    "Explain how voltage wobbles let a neuron fire although its average input is below threshold.",
+    "Predict that doubling a random input more than doubles the firing rate near threshold."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Softky WR, Koch C (1993) The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs. J Neurosci 13:334-350.",
+    "Shadlen MN, Newsome WT (1998) The variable discharge of cortical neurons: implications for connectivity, computation, and information coding. J Neurosci 18:3870-3896.",
+    "Destexhe A, Rudolph M, Pare D (2003) The high-conductance state of neocortical neurons in vivo. Nat Rev Neurosci 4:739-751.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapters 1 and 5.",
+    "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 8."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "noise",
+        "size": 200,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ]
+        ]
+      },
+      {
+        "id": "cells",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "twin",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            170.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "noise_to_cells",
+        "pre": "noise",
+        "post": "cells",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 31
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "cells",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "twin",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "A rain of random spikes",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "So far a neuron got a smooth, steady push. In the brain, a neuron is pushed by thousands of other neurons, and their spikes arrive at random moments, like raindrops on a roof.\n\nThe orange group, noise, makes such a rain. Each of its 200 neurons fires about 10 times per second, but at random moments. In BioNet the rate is written per millisecond: 0.01 per ms is 10 per second. This kind of random spiking is called Poisson.\n\nThe blue group, cells, has 20 identical neurons. Each one listens to 31 noise neurons, through synapses of 2 nS. Every raindrop is one incoming spike. It gives the cell a small nudge through a synapse."
+      }
+    },
+    {
+      "id": "predict_lockstep",
+      "title": "Guess first: together or apart?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "All 20 cells are exactly the same, and they all get the same kind of rain (but not the same raindrops). How will they fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "All at the same moments, like an orchestra",
+            "Each at its own moments, irregularly",
+            "Each ticks like a clock, but at different speeds",
+            "They will not fire at all"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "cells",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          {
+            "metric": "isi_cv",
+            "pop": "cells",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 2000.0
+            }
+          }
+        ],
+        "explanation": "Each cell gets its own random raindrops, so each one fires at its own moments. And the gaps between its spikes are uneven: sometimes short, sometimes long. The neurons themselves are not random at all. The randomness comes from their input."
+      }
+    },
+    {
+      "id": "storm",
+      "title": "Watch: irregular spikes",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "noise",
+          "name": "rate",
+          "value": 0.01
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "noise",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 9.0,
+              "hi": 11.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 6.0,
+              "hi": 16.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.5,
+              "hi": 0.85
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": -51.0,
+              "hi": -49.5
+            }
+          }
+        ],
+        "on_fail": "The cells do not fire the way the lesson expects. Check that the noise rate is 0.01 per ms. If it is, please report it.",
+        "explanation": "The cells fire about 10 times per second, at irregular moments. A number called the ISI CV measures how uneven the gaps between spikes are. A perfect clock has CV = 0. Here it is about 0.67. Neurons in the cortex of awake animals fire just as irregularly (CV close to 1). Look at the voltage line too: it wobbles up and down, and now and then a wobble reaches the threshold."
+      }
+    },
+    {
+      "id": "predict_twin",
+      "title": "Guess first: the steady twin",
+      "controls": {
+        "visible": [
+          {
+            "pop": "twin",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "On average, the rain pushes each cell with about 170 pA. The twin is the same kind of neuron, but it gets a smooth, steady 170 pA instead of the rain. This neuron needs a steady push of at least 187.5 pA to fire. Below that, its voltage levels off under the threshold. Will the twin fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, about as often as the cells",
+            "No, never",
+            "Yes, much more often than the cells"
+          ],
+          "correct": 1
+        },
+        "explanation": "170 pA is below the rheobase of 187.5 pA. The twin's voltage climbs to -65 + 170 x 0.08 = -51.4 mV and stops there, 1.4 mV short of the threshold, forever."
+      }
+    },
+    {
+      "id": "twin",
+      "title": "Watch: same average, different result",
+      "controls": {
+        "visible": [
+          {
+            "pop": "twin",
+            "name": "i_e"
+          },
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "twin",
+          "name": "i_e",
+          "value": 170.0
+        },
+        {
+          "pop": "noise",
+          "name": "rate",
+          "value": 0.01
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "twin",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "twin",
+              "window": {
+                "t_start_ms": 1000.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -51.4,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 5.0
+            }
+          }
+        ],
+        "on_fail": "The twin should stay silent at -51.4 mV while the cells fire. Check that the twin's push is 170 pA and the noise rate is 0.01 per ms. If so, please report it.",
+        "explanation": "The twin never fires: its voltage sits flat at -51.4 mV. The cells get about the same average push, but it comes in random bursts. When a few raindrops happen to fall close together, the voltage wobbles up past the threshold. So the wobbles matter, not just the average. (The 170 pA is an estimate. 31 inputs x 10 spikes per second x 2 nS x 5 ms gives about 3.1 nS. At a typical voltage of -55 mV, that pushes about 170 pA.)"
+      }
+    },
+    {
+      "id": "clock",
+      "title": "Try it: a clock for comparison",
+      "controls": {
+        "visible": [
+          {
+            "pop": "twin",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "twin",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 500.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "noise",
+          "name": "rate",
+          "value": 0.01
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Give the twin a steady push of 250 pA, above its rheobase. Run, and compare its spikes with the cells' spikes in the raster.",
+        "expect_params": [
+          {
+            "pop": "twin",
+            "name": "i_e",
+            "value": 250.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "twin",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "twin",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 29.2,
+              "tol": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 0.5
+            }
+          }
+        ],
+        "explanation": "With a steady push the twin ticks like a clock, about 29 times per second, and its CV is 0: every gap is exactly the same. The cells are the very same model, yet their CV is about 0.67. Same neuron, different input, completely different rhythm."
+      },
+      "solution": [
+        {
+          "pop": "twin",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ]
+    },
+    {
+      "id": "predict_double",
+      "title": "Guess first: twice the rain",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The cells fire about 10 times per second. Now the noise neurons fire twice as often: 20 per second instead of 10. How often will the cells fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About the same, 10 per second",
+            "About twice as often, 20 per second",
+            "More than three times as often, over 30 per second",
+            "Less often"
+          ],
+          "correct": 2
+        },
+        "explanation": "Twice the rain gives a higher average push, and the average now sits much closer to the threshold. Then even small wobbles get across. The rate jumps to about 45 per second, more than four times as much."
+      }
+    },
+    {
+      "id": "double_rain",
+      "title": "Try it: double the rain",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "noise",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.05,
+            "step": 0.001
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the noise rate to 0.02 per ms (20 spikes per second). Run.",
+        "expect_params": [
+          {
+            "pop": "noise",
+            "name": "rate",
+            "value": 0.02,
+            "tol": 0.0001
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "noise",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 19.0,
+              "hi": 21.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 35.0,
+              "hi": 60.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.25,
+              "hi": 0.5
+            }
+          }
+        ],
+        "explanation": "The input doubled, but the output went from about 10 to about 45 spikes per second. Near the threshold, a neuron is very sensitive to its input. Notice also that the CV dropped to about 0.38: with a strong average push the cells fire a bit more like clocks again."
+      },
+      "solution": [
+        {
+          "pop": "noise",
+          "name": "rate",
+          "value": 0.02
+        }
+      ]
+    },
+    {
+      "id": "tune_rain",
+      "title": "Challenge: 20 to 30 spikes per second",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noise",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "noise",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.05,
+            "step": 0.001
+          }
+        ]
+      },
+      "body": {
+        "type": "challenge",
+        "goal": "Choose the noise rate so that the cells fire between 20 and 30 times per second (measured from 200 ms to 2000 ms).",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cells",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 20.0,
+              "hi": 30.0
+            }
+          }
+        ],
+        "hints": [
+          "0.01 per ms gave about 10 spikes per second and 0.02 per ms gave about 45. The answer lies in between.",
+          "Because the curve bends upwards, the answer is closer to 0.01 than to 0.02.",
+          "Try 0.014 per ms."
+        ],
+        "explanation": "Rates from about 0.013 to 0.015 per ms work (0.014 gives about 25 spikes per second). Each run uses new random raindrops, so the result moves a little from run to run. That is why the goal is a range."
+      },
+      "solution": [
+        {
+          "pop": "noise",
+          "name": "rate",
+          "value": 0.014
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {
+        "type": "reflection",
+        "prompt": "A simple rule says: 'below 187.5 pA this neuron never fires, and above it, it ticks like a clock.' Using what you saw, explain when that is true and when not.",
+        "model_answer": "It is true for a smooth, steady push: the twin with 170 pA stayed silent at -51.4 mV, and with 250 pA it ticked like a clock with CV 0. It is not true for random input. The cells got about the same average push from the rain, but their voltage wobbled. The wobbles crossed the threshold about 10 times per second, at irregular moments (CV about 0.67). Doubling the rain increased the rate about four times. In the brain, input is random, so neurons fire irregularly even though the neurons themselves are not random."
+      }
+    }
+  ],
+  "recap": [
+    "Real input arrives as a rain of spikes at random moments (Poisson input).",
+    "Identical neurons with different random input fire at different, irregular times.",
+    "The ISI CV tells a clock (CV = 0) from irregular firing (CV around 0.5 to 1).",
+    "Wobbles can carry the voltage over the threshold even when the average push is too weak.",
+    "Near the threshold, twice the input can give much more than twice the output."
+  ],
+  "quiz": [
+    {
+      "question": "A neuron gets a steady push that is a bit too weak to reach its threshold. Another identical neuron gets random input with the same average. Which one can fire?",
+      "options": [
+        "Only the steady one",
+        "Only the one with random input",
+        "Neither"
+      ],
+      "correct": 1,
+      "why": "The random input makes the voltage wobble, and the wobbles sometimes reach the threshold. The steady push stops just below it."
+    },
+    {
+      "question": "A neuron's ISI CV is 0. What does that mean?",
+      "options": [
+        "It never fires",
+        "It fires like a clock: every gap is the same",
+        "It fires completely at random"
+      ],
+      "correct": 1,
+      "why": "The CV measures how uneven the gaps between spikes are. 0 means perfectly even."
+    },
+    {
+      "question": "Where does the irregular firing of the cells in this lesson come from?",
+      "options": [
+        "The neurons are random inside",
+        "Their input arrives at random moments",
+        "The computer makes mistakes"
+      ],
+      "correct": 1,
+      "why": "The LIF neuron has no randomness of its own. With a steady push it ticks like a clock."
+    }
+  ],
+  "layout": {
+    "noise": [
+      40.0,
+      0.0
+    ],
+    "cells": [
+      300.0,
+      0.0
+    ],
+    "twin": [
+      300.0,
+      160.0
+    ]
+  }
+}

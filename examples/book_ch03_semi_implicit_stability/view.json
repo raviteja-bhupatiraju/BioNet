@@ -1,0 +1,59 @@
+{
+  "nodes": {
+    "electrode": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        260.0
+      ]
+    },
+    "fe_mod": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        270.0
+      ]
+    },
+    "fe_strong": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        40.0
+      ]
+    },
+    "inputs": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "kick": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "si_mod": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        380.0
+      ]
+    },
+    "si_strong": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        150.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

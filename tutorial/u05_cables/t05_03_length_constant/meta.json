@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_03_length_constant",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_02_cable_equation"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "two_constants": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "two-constants",
+      "widgets": [
+        "w_lambda"
+      ]
+    },
+    "predict_lambda": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "two-constants",
+      "widgets": [
+        "w_lambda"
+      ]
+    },
+    "predict_one_lambda": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "decay"
+    },
+    "exp_decay": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "decay",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.2"
+      ]
+    },
+    "predict_vpeak": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "vpeak"
+    },
+    "thicker": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "decay"
+    },
+    "electrotonic": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "electrotonic"
+    },
+    "electrotonic_check": {
+      "reader_anchor": "electrotonic",
+      "note": "Added lab (user mandate): electrotonic length measured."
+    },
+    "why_spikes": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "electrotonic"
+    }
+  },
+  "pins": [
+    {
+      "step": "exp_decay",
+      "condition": "trace_at of dend[200].v at 150 ms",
+      "value": 19.994903564453125,
+      "tol": 0.003998980712890625
+    },
+    {
+      "step": "exp_decay",
+      "condition": "(trace_at of dend[240].v at 150 ms) / (trace_at of dend[200].v at 150 ms)",
+      "value": 0.36772621292504654,
+      "tol": 7.35452425850093e-05
+    },
+    {
+      "step": "exp_decay",
+      "condition": "(trace_at of dend[280].v at 150 ms) / (trace_at of dend[200].v at 150 ms)",
+      "value": 0.13494824950434453,
+      "tol": 2.698964990086891e-05
+    },
+    {
+      "step": "exp_decay",
+      "condition": "(trace_at of dend[320].v at 150 ms) / (trace_at of dend[200].v at 150 ms)",
+      "value": 0.04882951116121509,
+      "tol": 9.765902232243018e-06
+    },
+    {
+      "step": "electrotonic_check",
+      "condition": "(trace_at of dend[210].v at 150 ms) / (trace_at of dend[200].v at 150 ms)",
+      "value": 0.7787619449536244,
+      "tol": 0.00015575238899072488
+    }
+  ]
+}

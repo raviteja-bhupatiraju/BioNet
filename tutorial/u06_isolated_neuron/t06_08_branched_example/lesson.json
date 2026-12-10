@@ -1,0 +1,1028 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_08_branched_example",
+ "title": "A branched dendrite responds",
+ "version": "0.1.0",
+ "summary": "Run a branched dendrite with clamped and with sealed tips. You read a tree drawn on a line and check the branch point.",
+ "misconception": {
+  "statement": "A plot with a jump means the voltage is discontinuous.",
+  "why_plausible": "On a single cable a jump really would be a discontinuity.",
+  "correct_view": "In Fig 6.15 the jump at x = 1 is where two different branch tips are drawn side by side. Along real connections the voltage is continuous.",
+  "how_attacked": "continuity measures the voltages at the branch point and at the two unconnected ends that sit side by side on the plot."
+ },
+ "learning_goals": [
+  "Run a branched passive tree and compare clamped and sealed tips.",
+  "Read a tree's voltage plotted on a line.",
+  "Check continuity at a branch point."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 231-233 and 243-244."
+ ],
+ "network": {
+  "dt_ms": 0.05,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "dirichlet",
+    "size": 160,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      3.0
+     ],
+     [
+      "seg2_attach",
+      0.0
+     ],
+     [
+      "seg2_rev",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ],
+     [
+      "seg3_parent",
+      1.0
+     ],
+     [
+      "seg3_attach",
+      1.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg4_parent",
+      3.0
+     ],
+     [
+      "seg4_attach",
+      1.0
+     ],
+     [
+      "seg4_ncomp",
+      40.0
+     ],
+     [
+      "seg4_len_um",
+      1000.0
+     ],
+     [
+      "seg4_radius_um",
+      2.0
+     ],
+     [
+      "seg4_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      60.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "sealed",
+    "size": 160,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      2.0
+     ],
+     [
+      "seg2_parent",
+      3.0
+     ],
+     [
+      "seg2_attach",
+      0.0
+     ],
+     [
+      "seg2_rev",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg2_bc1",
+      2.0
+     ],
+     [
+      "seg3_parent",
+      1.0
+     ],
+     [
+      "seg3_attach",
+      1.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg4_parent",
+      3.0
+     ],
+     [
+      "seg4_attach",
+      1.0
+     ],
+     [
+      "seg4_ncomp",
+      40.0
+     ],
+     [
+      "seg4_len_um",
+      1000.0
+     ],
+     [
+      "seg4_radius_um",
+      2.0
+     ],
+     [
+      "seg4_bc1",
+      2.0
+     ],
+     [
+      "inj1_comp",
+      60.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 10.0,
+  "probes": [
+   {
+    "pop": "dirichlet",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159
+    ]
+   },
+   {
+    "pop": "sealed",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "dirichlet": [
+   300.0,
+   0.0
+  ],
+  "sealed": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.8",
+   "6.9"
+  ],
+  "figures": [
+   "6.15"
+  ],
+  "pages": [
+   231,
+   233,
+   243,
+   244
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "A branched dendrite",
+   "body": {
+    "type": "narrative",
+    "text": "Four 1 mm segments of 40 compartments each, numbered from the tips to the root. Segments 1 and 2 meet segment 3; segment 4 continues from it.\n\nA brief alpha current enters compartment 61 (index 60), in segment 2. dirichlet clamps the three tips at 0. sealed closes them."
+   }
+  },
+  {
+   "id": "predict_sealed_higher",
+   "title": "Guess: sealed or open tips?",
+   "body": {
+    "type": "prediction",
+    "prompt": "Sealed tips keep charge in; clamped tips let it out. Which tree shows the higher voltage at the input at 2.5 ms?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Sealed",
+      "Clamped",
+      "The same"
+     ],
+     "correct": 0
+    },
+    "explanation": "Charge that cannot leave through the tips stays in the tree a little longer."
+   }
+  },
+  {
+   "id": "fig615",
+   "title": "Snapshots (Fig. 6.15)",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "At 2.5 ms both trees peak near 6 mV at the input, the sealed one a little higher. By 10 ms the sealed tree still holds over 2 mV there. The clamped tips stay at exactly 0."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "sealed",
+      "neurons": [
+       60
+      ],
+      "t_ms": 2.5
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       60
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       60
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "between",
+      "lo": 5.0,
+      "hi": 7.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "sealed",
+      "neurons": [
+       60
+      ],
+      "t_ms": 9.9
+     },
+     "test": {
+      "op": "between",
+      "lo": 1.0,
+      "hi": 3.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "dirichlet",
+      "neurons": [
+       0,
+       40,
+       159
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-09
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "dirichlet",
+     "state": "v",
+     "t_ms": [
+      2.5,
+      9.9
+     ],
+     "title": "Clamped tips"
+    },
+    {
+     "kind": "profile",
+     "pop": "sealed",
+     "state": "v",
+     "t_ms": [
+      2.5,
+      9.9
+     ],
+     "title": "Sealed tips"
+    }
+   ]
+  },
+  {
+   "id": "reading_plot",
+   "title": "Reading a tree on a line",
+   "body": {
+    "type": "narrative",
+    "text": "The plot lines up segments 1, 2, 3 and 4 from left to right. At x = 1 mm the end of segment 1 sits next to the tip of segment 2, but they are not connected. The jump there is expected."
+   }
+  },
+  {
+   "id": "continuity",
+   "title": "Continuous at the branch point",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "Compartments 40, 80 and 81 (indices 39, 79, 80) meet at the branch point and agree to within a fraction of a mV. Index 40, the far tip of segment 2, sits next to index 39 on the plot but is clamped at 0: the jump is two unconnected ends."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       39
+      ],
+      "t_ms": 2.5
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       80
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.3,
+      "hi": 0.3
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       79
+      ],
+      "t_ms": 2.5
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       80
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.3,
+      "hi": 0.3
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       39
+      ],
+      "t_ms": 2.5
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "dirichlet",
+      "neurons": [
+       40
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 10.0
+  },
+  {
+   "id": "move_input",
+   "title": "Try: inject on the far branch",
+   "controls": {
+    "visible": [
+     {
+      "pop": "sealed",
+      "name": "inj1_comp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "sealed",
+      "name": "inj1_comp",
+      "min": 0.0,
+      "max": 159.0,
+      "step": 1.0
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Move the sealed tree's input to compartment index 140, in the middle of segment 4.",
+    "expect_params": [
+     {
+      "pop": "sealed",
+      "name": "inj1_comp",
+      "value": 140.0,
+      "tol": 0.5
+     }
+    ],
+    "conditions": [],
+    "explanation": "The local response is almost the same, about 9 mV, wherever the input lands. Segment 1, two branches away, barely notices it."
+   },
+   "solution": [
+    {
+     "pop": "sealed",
+     "name": "inj1_comp",
+     "value": 140.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "sealed",
+      "neurons": [
+       140
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "between",
+      "lo": 8.0,
+      "hi": 10.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "sealed",
+      "neurons": [
+       20
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 10.0
+  },
+  {
+   "id": "tips_biology",
+   "title": "Real tips",
+   "body": {
+    "type": "reflection",
+    "prompt": "Which boundary condition fits a real dendrite tip better, and why?",
+    "model_answer": "Sealed: the membrane closes the tip, so no current flows out of the end. Clamped ends are a numerical convenience."
+   }
+  }
+ ],
+ "recap": [
+  "A branched passive tree spreads a brief input to all its branches.",
+  "Sealed tips keep charge in: higher and longer responses.",
+  "Jumps in a tree plotted on a line can be unconnected tips."
+ ],
+ "quiz": [
+  {
+   "question": "A sealed-end boundary means...",
+   "options": [
+    "V = 0",
+    "Zero slope: no current out of the end",
+    "A Dirichlet clamp"
+   ],
+   "correct": 1,
+   "why": "No current leaves the tip."
+  },
+  {
+   "question": "In this lesson's numbering, compartment 40 (index 39) connects to...",
+   "options": [
+    "Compartment 41",
+    "Compartment 81 (index 80)"
+   ],
+   "correct": 1,
+   "why": "Segment 1 joins segment 3; segment 2's tip sits next to it on the plot only."
+  }
+ ]
+}

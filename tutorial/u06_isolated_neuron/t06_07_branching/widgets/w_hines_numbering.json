@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "kind": "stepper",
+ "id": "w_hines_numbering",
+ "title": "Number the tree",
+ "caption": "Click the compartments in an order where every child comes before its parent. The adjacency matrix fills in as you go.",
+ "algorithm": "hines_numbering",
+ "data": {
+  "nodes": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "edges": [
+   [
+    "a",
+    "c"
+   ],
+   [
+    "b",
+    "c"
+   ],
+   [
+    "c",
+    "f"
+   ],
+   [
+    "d",
+    "f"
+   ],
+   [
+    "e",
+    "f"
+   ]
+  ],
+  "root": "f"
+ },
+ "predictions": [
+  {
+   "at_step": 0,
+   "prompt": "Which number does the root get?",
+   "answer": {
+    "value": 6,
+    "tol": 0
+   }
+  }
+ ]
+}

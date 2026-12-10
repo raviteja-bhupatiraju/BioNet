@@ -1,0 +1,695 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.finale_model_chooser",
+  "title": "The Model Chooser",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "The Summit. Four questions, six models. For each question pick the simplest model that can answer it, then run that model and see the answer.",
+  "misconception": {
+    "statement": "The most detailed model is always the best model.",
+    "why_plausible": "Detail feels like accuracy, and the Hodgkin-Huxley and compartment models are the most realistic in this course. It seems safest to always use them.",
+    "correct_view": "A model should be as simple as the question allows. Izhikevich (2004) counted costs of about 5, 13 and 1200 operations per millisecond for integrate-and-fire, Izhikevich and Hodgkin-Huxley cells. Each unit's review matches its model to the questions it answers. Honest caveat: the best choice also depends on what data you have; this finale only asks about the models of this course.",
+    "how_attacked": "Each case asks for the simplest model first; the run then shows that this model already answers the question."
+  },
+  "learning_goals": [
+    "Match a question to the simplest model that answers it.",
+    "Recall what each model of the course can and cannot show.",
+    "Read the answer from a short run of that model."
+  ],
+  "components": [
+    "book.lif_cond",
+    "book.hh_book",
+    "bionet.cable_passive",
+    "book.fhn"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, pp. 17, 69, 141, 186-187, 237, 273-277."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "lif",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            25.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            5000.0
+          ]
+        ]
+      },
+      {
+        "id": "hh",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            630.0
+          ],
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "hh_drug",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            630.0
+          ],
+          [
+            "phi",
+            1.0
+          ],
+          [
+            "g_k",
+            1800.0
+          ]
+        ]
+      },
+      {
+        "id": "dend",
+        "size": 81,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            81.0
+          ],
+          [
+            "seg1_len_um",
+            2000.0
+          ],
+          [
+            "seg1_radius_um",
+            1.0
+          ],
+          [
+            "seg1_bc0",
+            0.0
+          ],
+          [
+            "seg1_bc1",
+            0.0
+          ],
+          [
+            "inj1_comp",
+            0.0
+          ],
+          [
+            "inj1_kind",
+            1.0
+          ],
+          [
+            "inj1_amp",
+            200.0
+          ],
+          [
+            "inj1_t0",
+            1.0
+          ],
+          [
+            "inj1_tau",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "fhn",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "I",
+            -0.36
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "i_scale",
+            100.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 100.0,
+    "probes": [
+      {
+        "pop": "hh",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "hh_drug",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "dend",
+        "state": "v",
+        "neurons": [
+          0,
+          80
+        ]
+      },
+      {
+        "pop": "fhn",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "lif": [
+      100.0,
+      -150.0
+    ],
+    "hh": [
+      100.0,
+      -50.0
+    ],
+    "hh_drug": [
+      100.0,
+      50.0
+    ],
+    "dend": [
+      300.0,
+      0.0
+    ],
+    "fhn": [
+      100.0,
+      150.0
+    ]
+  },
+  "book": {
+    "items": [
+      "1.2",
+      "2.17",
+      "4.13",
+      "5.13",
+      "7.12"
+    ],
+    "pages": [
+      17,
+      69,
+      141,
+      186,
+      187,
+      237,
+      276
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltages",
+      "traces": [
+        {
+          "pop": "hh",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "hh_drug",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "The Summit",
+      "body": {
+        "type": "narrative",
+        "text": "You made it to the top! From here you can see every model of the course.\n\nFour scientists bring you a question each. For each one, pick the simplest model that can answer it.\n\nThen run it and see the answer for yourself."
+      }
+    },
+    {
+      "id": "case1_choose",
+      "title": "Case 1: the speed limit",
+      "body": {
+        "type": "prediction",
+        "prompt": "How fast can a cell fire at most, given a 2 ms rest after each spike? Pick the simplest model that answers it.",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Integrate-and-fire",
+            "Izhikevich",
+            "Hodgkin-Huxley",
+            "Cable",
+            "Compartments",
+            "Phase plane"
+          ],
+          "correct": 0
+        },
+        "explanation": "Integrate-and-fire with a refractory period is enough. The rest time alone sets the ceiling of 1 / 2 ms = 500 spikes per second."
+      }
+    },
+    {
+      "id": "case1_run",
+      "title": "Run case 1",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "lif",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 400.0,
+              "hi": 500.0
+            }
+          }
+        ],
+        "on_fail": "A huge current should push the cell close to 500 spikes per second, never above. Reload the summit.",
+        "explanation": "Even with a huge current the cell stays just below 500 spikes per second. The rest time is the speed limit."
+      }
+    },
+    {
+      "id": "case2_choose",
+      "title": "Case 2: a drug for potassium",
+      "body": {
+        "type": "prediction",
+        "prompt": "A drug halves the potassium conductance. How does the cell's firing change? Pick the simplest model that answers it.",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Integrate-and-fire",
+            "Izhikevich",
+            "Hodgkin-Huxley",
+            "Cable",
+            "Compartments",
+            "Phase plane"
+          ],
+          "correct": 2
+        },
+        "explanation": "You need Hodgkin-Huxley: only it has a potassium conductance to halve."
+      }
+    },
+    {
+      "id": "case2_run",
+      "title": "Run case 2",
+      "run_ms": 40.0,
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_mean",
+            "pop": "hh_drug",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "trace_mean",
+            "pop": "hh",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 3.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_count",
+            "pop": "hh_drug",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "crossing_count",
+            "pop": "hh",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 1.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "With half the potassium conductance the voltage should stay higher and the cell should fire more. Reload the summit.",
+        "explanation": "With less potassium current the voltage is pulled back down more weakly. It stays about 5 mV higher on average, and the cell fires 3 spikes instead of 2."
+      }
+    },
+    {
+      "id": "case3_choose",
+      "title": "Case 3: far from the soma",
+      "body": {
+        "type": "prediction",
+        "prompt": "Does an input at the tip of a dendrite reach the soma, and how late? Pick the simplest model that answers it.",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Integrate-and-fire",
+            "Izhikevich",
+            "Hodgkin-Huxley",
+            "Cable",
+            "Compartments",
+            "Phase plane"
+          ],
+          "correct": 3
+        },
+        "explanation": "A cable is enough: one passive cable shows both the fading and the delay."
+      }
+    },
+    {
+      "id": "case3_run",
+      "title": "Run case 3",
+      "run_ms": 40.0,
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_max",
+            "pop": "dend",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              80
+            ]
+          },
+          "den": {
+            "metric": "trace_max",
+            "pop": "dend",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              0
+            ]
+          },
+          "test": {
+            "op": "le",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_time",
+            "pop": "dend",
+            "neurons": [
+              80
+            ],
+            "level": 0.2,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "crossing_time",
+            "pop": "dend",
+            "neurons": [
+              0
+            ],
+            "level": 0.2,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 1.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "dend",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              80
+            ]
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "dend",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              0
+            ]
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "The input should arrive at the far end smaller and later. Reload the summit.",
+        "explanation": "It arrives at the far end 2 mm away with only 2 percent of its size, and it needs more than 10 ms to get there. That is the cable's fading and delay."
+      }
+    },
+    {
+      "id": "case4_choose",
+      "title": "Case 4: a sudden start",
+      "body": {
+        "type": "prediction",
+        "prompt": "Why does this cell start firing at a high rate instead of slowly? Pick the simplest model that answers it.",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Integrate-and-fire",
+            "Izhikevich",
+            "Hodgkin-Huxley",
+            "Cable",
+            "Compartments",
+            "Phase plane"
+          ],
+          "correct": 5
+        },
+        "explanation": "The phase plane explains it: the rest point loses stability at a Hopf bifurcation and the cell jumps onto a big loop."
+      }
+    },
+    {
+      "id": "case4_run",
+      "title": "Run case 4",
+      "run_ms": 100.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "fhn",
+              "window": {
+                "t_start_ms": 40.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 60.0
+            }
+          }
+        ],
+        "on_fail": "Just past the Hopf point the cell should already fire at more than 60 per second. Reload the summit.",
+        "explanation": "Just past the edge, the cell fires about 80 times per second at once. There is no slow start."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "Which model would you choose to simulate a whole brain area of a million cells, and why?",
+        "model_answer": "Integrate-and-fire or Izhikevich cells: they are cheap enough to run in large numbers and still fire realistic spikes."
+      }
+    }
+  ],
+  "recap": [
+    "Pick the simplest model that answers the question.",
+    "Integrate-and-fire sets rate limits; Hodgkin-Huxley handles channels and drugs.",
+    "Cables show fading and delay; the phase plane explains sudden starts.",
+    "Simple models are cheap: 5, 13 or 1200 operations per millisecond."
+  ],
+  "quiz": [
+    {
+      "question": "Which model is the cheapest to simulate?",
+      "options": [
+        "Integrate-and-fire",
+        "Hodgkin-Huxley",
+        "Compartments"
+      ],
+      "correct": 0,
+      "why": "About 5 operations per millisecond."
+    },
+    {
+      "question": "You need to know what a sodium-channel blocker does. Which model?",
+      "options": [
+        "Hodgkin-Huxley",
+        "Integrate-and-fire",
+        "Izhikevich"
+      ],
+      "correct": 0,
+      "why": "Only Hodgkin-Huxley has separate sodium and potassium channels."
+    },
+    {
+      "question": "What does a phase plane show best?",
+      "options": [
+        "Why a cell rests or oscillates",
+        "The cost of a model",
+        "Where synapses sit on a dendrite"
+      ],
+      "correct": 0,
+      "why": "Fixed points, their stability and limit cycles live in the phase plane."
+    }
+  ]
+}

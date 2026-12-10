@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_01_networks_graphs",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_05_if_neuron"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "graph": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "graphs",
+      "widgets": [
+        "w_graph"
+      ]
+    },
+    "divergence": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "graphs"
+    },
+    "predict_crowd": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "weak-synapses"
+    },
+    "one_crowd": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "weak-synapses"
+    },
+    "two_crowds": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "signs": {
+      "reader_anchor": "dale"
+    },
+    "privileged": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "privileged"
+    },
+    "veto": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "veto"
+    },
+    "multigraph": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "multigraph"
+    }
+  },
+  "pins": [
+    {
+      "step": "divergence",
+      "condition": "v_max of fan1 in [0, 28.75) ms",
+      "value": -65.0
+    },
+    {
+      "step": "divergence",
+      "condition": "v_max of fan1 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "divergence",
+      "condition": "v_max of fan2 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "divergence",
+      "condition": "v_max of fan3 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "divergence",
+      "condition": "first_spike_time of hub in [0, 60) ms",
+      "value": 27.8
+    },
+    {
+      "step": "one_crowd",
+      "condition": "spike_count of crowd_a in [0, 60) ms",
+      "value": 15.0
+    },
+    {
+      "step": "one_crowd",
+      "condition": "spike_count of listener in [0, 60) ms",
+      "value": 0.0
+    },
+    {
+      "step": "one_crowd",
+      "condition": "v_max of listener in [28.75, 60) ms",
+      "value": -53.929699
+    },
+    {
+      "step": "predict_fan",
+      "condition": "v_max of fan1",
+      "value": -64.17926
+    },
+    {
+      "step": "predict_fan",
+      "condition": "v_max of fan2",
+      "value": -64.17926
+    },
+    {
+      "step": "two_crowds",
+      "condition": "spike_count of listener in [0, 60) ms",
+      "value": 1.0
+    },
+    {
+      "step": "two_crowds",
+      "condition": "first_spike_time of listener in [0, 60) ms",
+      "value": 32.0
+    }
+  ]
+}

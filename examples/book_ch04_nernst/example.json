@@ -1,0 +1,67 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "Table 4.1"
+    ],
+    "items": [
+      "4.2"
+    ],
+    "pages": [
+      123,
+      124
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.5,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 55.2,
+      "metric": "probe_at",
+      "probe": "na.e_ion",
+      "t_ms": 5.0,
+      "tol": 0.1
+    },
+    {
+      "approx": -75.9,
+      "metric": "probe_at",
+      "probe": "k.e_ion",
+      "t_ms": 5.0,
+      "tol": 0.1
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 10.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "k"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "na"
+      }
+    ]
+  },
+  "one_line": "Two ions with different concentration ratios give two batteries: sodium near +55 mV and potassium near -76 mV.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "ion_channels"
+  ],
+  "title": "Nernst potentials of the squid axon",
+  "try_this": [
+    "Change c_out of the sodium population from 440 to 220 and see how much the sodium battery drops: about 17 mV for every halving.",
+    "Raise the temperature from 293 to 310 kelvin (body temperature) and see that both batteries grow a little.",
+    "Set z to -1 on a copy of the sodium population and see that the sign of the battery flips."
+  ],
+  "what_to_watch": "Each population is one ion. The probe shows its reversal potential, the voltage at which diffusion and the electric force cancel. Sodium is more crowded outside, so its battery is positive. Potassium is more crowded inside, so its battery is negative."
+}

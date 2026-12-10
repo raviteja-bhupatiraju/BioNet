@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t00_01_welcome",
+  "title": "Welcome: how this course works",
+  "version": "0.1.0",
+  "summary": "Meet the course and your lab bench. Each lesson pairs a short reading with a live experiment. In this first lesson you find your way around, press Run, and listen to one neuron.",
+  "misconception": {
+    "statement": "A brain simulation is a black box that you can only watch.",
+    "why_plausible": "Simulations are often shown as finished movies, and the software that runs them looks large and opaque. Newcomers expect to admire the output, not to read or change the model.",
+    "correct_view": "Every model in this course is a few equations you can read, change and test. The course gives reference programs to check your own understanding against. Honest caveat: the app hides solver details such as event ordering, which later lessons open up one at a time.",
+    "how_attacked": "In predict_firing the learner predicts the firing rate from one number (300 pA of steady current) before running. In first_run the run confirms it, and in listen the voltage trace shows the rule at work: climb to the threshold, reset, repeat."
+  },
+  "learning_goals": [
+    "Find the course map, the Reference and Lesson tabs, and the canvas.",
+    "Run, pause and step a simulation and listen to one neuron.",
+    "Explain how the course turns key results into experiments you predict and check."
+  ],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Preface, pp. 7-8."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "drive", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "cells", "size": 100, "component": "bionet.lif", "params": [["tau_m", 20.0], ["c_m", 250.0], ["v_rest", -65.0], ["v_reset", -70.0], ["v_th", -50.0], ["t_ref", 2.0], ["i_e", 300.0]]}
+    ],
+    "projs": [
+      {"id": "drive_to_cells", "pre": "drive", "post": "cells", "synapse": "bionet.exp_cond", "conn": {"FixedInDegree": 10}, "weight": 0.5, "delay_ms": 1.0, "params": [["tau_syn", 5.0], ["e_rev", 0.0]]}
+    ]
+  },
+  "record": {"duration_ms": 200.0, "probes": [{"pop": "cells", "state": "v", "neurons": [0]}]},
+  "layout": {"drive": [40.0, 0.0], "cells": [280.0, 0.0]},
+  "book": {"pages": [7, 8]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["drive", "cells"]},
+    {"kind": "trace", "title": "Voltage of one cell", "traces": [{"pop": "cells", "state": "v", "neurons": [0]}]}
+  ],
+  "steps": [
+    {
+      "id": "hello",
+      "title": "What this course is",
+      "body": {"type": "narrative", "text": "Welcome! In this course you build small brains out of model neurons and watch them work.\n\nEach lesson pairs a short reading with a live experiment. You guess, you run, and you check. No biology is needed.\n\nThe course follows the textbook Brain Simulation by Anthony Maida. You do not need the book. Page numbers are only there for readers who have it."}
+    },
+    {
+      "id": "predict_reading",
+      "title": "How the course works",
+      "body": {
+        "type": "prediction",
+        "prompt": "What will you do in almost every lesson?",
+        "answer": {"kind": "choice", "options": ["Read a long chapter and take notes", "Guess what an experiment will show, run it, and check", "Only watch videos"], "correct": 1},
+        "explanation": "Every lesson works this way: you guess, you run, and you check. Where a published figure shows a curve, the course re-creates it live. You will do it for the first time in a minute.",
+        "option_why": ["Reading matters, but here each short reading comes with a live experiment. You learn most by testing your own guess.", "", "There are no videos here. You build and run small models yourself, so you see each idea happen."]
+      }
+    },
+    {
+      "id": "panels",
+      "title": "Where to look",
+      "body": {"type": "narrative", "text": "On the left is the course map: every unit and lesson.\n\nOn the right are two tabs. Reference is the reading for this lesson. Lesson is this card: it tells you what to do next.\n\nThe canvas in the middle is your lab bench. Try it: drag the empty canvas to move around, and scroll to zoom in on the blue group. Each group holds 100 model neurons. A neuron is a brain cell that sends brief electrical pulses called spikes."},
+      "tasks": [{"kind": "pan"}, {"kind": "zoom_in", "min_zoom": 2.0}],
+      "demo": [
+        {"at_ms": 0.0, "action": {"do": "say", "text": "The course map on the left lists the units and lessons."}},
+        {"at_ms": 1800.0, "action": {"do": "say", "text": "The Reference tab on the right holds the reading for this lesson."}},
+        {"at_ms": 3600.0, "action": {"do": "say", "text": "The canvas in the middle is the lab bench. Here are the blue cells."}},
+        {"at_ms": 4200.0, "action": {"do": "highlight", "pop": "cells"}},
+        {"at_ms": 6000.0, "action": {"do": "say", "text": "The orange group sends them random input."}},
+        {"at_ms": 6400.0, "action": {"do": "highlight", "pop": "drive"}},
+        {"at_ms": 8200.0, "action": {"do": "say", "text": "The Lesson tab next to it tells you what to do next."}}
+      ]
+    },
+    {
+      "id": "predict_firing",
+      "title": "Guess first",
+      "controls": {"visible": [{"pop": "cells", "name": "i_e"}, {"pop": "cells", "name": "v_th"}]},
+      "body": {
+        "type": "prediction",
+        "prompt": "Each blue cell gets a steady push of 300 pA (picoamperes, a tiny electric current). On its own, that makes a cell fire like a clock. About how many spikes per second will one cell fire? Guess before you peek at the explorer in the Reference tab.",
+        "answer": {"kind": "choice", "options": ["About 4", "About 40", "About 400"], "correct": 1},
+        "observe": [{"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 100.0, "t_end_ms": 200.0}}],
+        "explanation": "About 40. On its own a cell at 300 pA fires about 39 times a second. The random input from the orange group adds a little. Spikes per second is called the firing rate, measured in hertz (Hz).",
+        "option_why": ["Four spikes a second would mean a long wait between spikes. A steady 300 pA push charges the cell much faster than that.", "", "That would leave only 2.5 ms per spike. Each cell needs time to charge up again after every spike."]
+      }
+    },
+    {
+      "id": "first_run",
+      "title": "Press Run",
+      "controls": {"visible": [{"pop": "cells", "name": "i_e"}]},
+      "run_ms": 200.0,
+      "tasks": [{"kind": "run", "min_ms": 200.0}, {"kind": "pause"}],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {"query": {"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 100.0, "t_end_ms": 200.0}}, "test": {"op": "ge", "value": 30.0}},
+          {"query": {"metric": "spike_count", "pop": "drive", "window": {"t_start_ms": 0.0, "t_end_ms": 200.0}}, "test": {"op": "gt", "value": 0.0}}
+        ],
+        "on_fail": "Something went wrong with this run. Press Start over and try again.",
+        "explanation": "Each dot that flashed was one spike of one neuron. The blue cells fire about 40 times a second. The orange dots fire at random: they are the input."
+      }
+    },
+    {
+      "id": "listen",
+      "title": "Listen to one neuron",
+      "run_ms": 200.0,
+      "tasks": [{"kind": "probe", "pop": "cells"}, {"kind": "see_trace", "pop": "cells", "min_samples": 500}],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {"query": {"metric": "v_max", "pop": "cells", "neurons": [0], "window": {"t_start_ms": 0.0, "t_end_ms": 200.0}}, "test": {"op": "between", "lo": -51.0, "hi": -49.5}}
+        ],
+        "on_fail": "The voltage line did not show up. Click one blue neuron, then run again.",
+        "explanation": "The voltage, in millivolts (mV), climbs, jumps back down, and climbs again. It never goes above about -50 mV. That is the threshold: the moment the cell reaches it, it fires and resets. This model skips drawing the spike itself; it just records the time."
+      }
+    },
+    {
+      "id": "goals",
+      "title": "Your goal",
+      "body": {"type": "reflection", "prompt": "Write one sentence: what would you like to understand about brains by the end?", "model_answer": "For example: how a cell decides to fire, and how its connections learn."}
+    }
+  ],
+  "recap": [
+    "The course has eight units, and each one builds on the last.",
+    "Every lesson goes read, predict, run, check.",
+    "In the raster each dot is one spike. The voltage line climbs to the threshold, resets and climbs again."
+  ],
+  "quiz": [
+    {"question": "What does a prediction mean in this course?", "options": ["Your best guess before you run", "The right answer", "A score"], "correct": 0, "why": "You guess first, then run and check. Wrong guesses show you what to watch for.", "option_why": ["", "A prediction is made before you know the result. It can be wrong, and that is useful.", "A guess is not a grade. It tells you what to watch for when you run."]},
+    {"question": "What is one dot in the raster plot?", "options": ["One spike of one neuron", "A voltage level", "A synapse"], "correct": 0, "why": "A raster plots spike times. Each row is one neuron and each dot is one spike.", "option_why": ["", "Voltage is drawn as a line in the trace plot. A raster only marks when spikes happen.", "Synapses are the links between cells, and a raster does not draw them. It only marks spike times."]},
+    {"question": "A cell gets a steady push. What does its voltage do?", "options": ["It stays flat", "It climbs to the threshold, resets and climbs again", "It rises forever"], "correct": 1, "why": "That saw-tooth is the integrate-and-fire rule you will build in Unit 2.", "option_why": ["A steady push keeps adding charge. So the voltage cannot stay at rest.", "", "It would, without a limit. But at the threshold the cell fires and its voltage drops back."]}
+  ]
+}

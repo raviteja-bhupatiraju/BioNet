@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_circuit",
+  "title": "The Hodgkin-Huxley circuit",
+  "caption": "Five branches in parallel: a capacitor, three conductances with batteries, and the input.",
+  "svg": "assets/hh_circuit.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 4.5 (p. 128)",
+  "hotspots": [
+    {
+      "svg_id": "c_m",
+      "label": "Membrane capacitance c_m",
+      "glossary": "capacitance"
+    },
+    {
+      "svg_id": "g_na",
+      "label": "Sodium conductance g_na with battery e_na"
+    },
+    {
+      "svg_id": "g_k",
+      "label": "Potassium conductance g_k with battery e_k"
+    },
+    {
+      "svg_id": "g_l",
+      "label": "Leak conductance g_l with battery e_l"
+    },
+    {
+      "svg_id": "i_e",
+      "label": "Injected current i_e"
+    }
+  ]
+}

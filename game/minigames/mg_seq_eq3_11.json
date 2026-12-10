@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "mg_seq_eq3_11",
+  "kind": "sequence",
+  "title": "Add up the past",
+  "book": {
+    "pages": [
+      86,
+      88
+    ],
+    "figures": [
+      "3.4"
+    ],
+    "equations": [
+      "3.11",
+      "3.12"
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_05_temporal_summation",
+  "prompt": "These steps sum the conductance of a spike train directly. Put them in order.",
+  "cards": [
+    "Make a list of the input spike times.",
+    "Pick the time t where you want the conductance.",
+    "For each spike before t: find how long ago it came.",
+    "Put that delay into the alpha function.",
+    "Add up the alpha values of all past spikes.",
+    "Scale the sum by the peak conductance."
+  ],
+  "explain": "This direct method must remember every spike. A trace forgets them and still gets the same answer."
+}

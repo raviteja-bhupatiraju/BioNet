@@ -1,0 +1,38 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 200.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "hh_rest"
+      },
+      {
+        "count_max": 16,
+        "count_min": 12,
+        "pop": "hh_strong"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "hh_weak"
+      }
+    ]
+  },
+  "one_line": "Three Hodgkin-Huxley neurons show where spikes come from: sodium rushes in, then potassium flows out.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron",
+    "firing_patterns"
+  ],
+  "title": "The real shape of a spike: Hodgkin-Huxley",
+  "try_this": [
+    "Find the current where steady firing starts. Try 600, 625 and 650 pA.",
+    "Set the Sodium conductance to 0 in the strong neuron. Can it still make a spike?",
+    "Halve the Potassium conductance in the strong neuron and look at the width of each spike."
+  ],
+  "what_to_watch": "The voltage probes show the real shape of a spike: a fast rise to well above 0 mV and a fall below rest, all within about 2 ms. The neuron without input rests at -65 mV. The weak input of 300 pA gives one spike at the start and then nothing. The strong input of 1000 pA gives steady firing, 14 spikes in 200 ms. Probe m, h and n to see the gates move."
+}

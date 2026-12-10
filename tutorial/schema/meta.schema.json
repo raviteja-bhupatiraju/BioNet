@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/meta.schema.json",
+  "title": "tutorial/u<UU>_<slug>/t<UU>_<LL>_<slug>/meta.json: tutorial data of one lesson that bionet-lesson does not carry (owner: the unit lane)",
+  "description": "bionet-lesson (L-lessonfmt) has no fields for tier, prerequisites, step requires, reader anchors, widgets, figure links or pinned values, and keeps deny_unknown_fields. They live here. Required for every authored lesson.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "lesson", "tier"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "lesson": {"$ref": "common.schema.json#/$defs/lesson_full_id", "description": "Must equal lesson.json id."},
+    "tier": {"$ref": "common.schema.json#/$defs/tier", "description": "Must equal the manifest tier. R0: engine any, builtins only. R0j: engine julia, every component in components/ today. needs: 'needs' non-empty."},
+    "needs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lane"}},
+    "prerequisites": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lesson_short_id"}, "description": "Direct prerequisites (plan §2.3); must be manifest lessons that come earlier in the course order, except t07_* may depend on t04_*."},
+    "requires": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/requirement"}, "description": "Lesson-level needs; the app shows 'coming soon' for the whole lesson while one is missing."},
+    "labs": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{2}_[a-z0-9_]+$"}, "description": "Optional per-chapter lab lessons under lessons/ (e.g. 10_book_ch2) linked as practice."},
+    "seed_count": {"type": "integer", "minimum": 5, "maximum": 20, "description": "Seeds 1..n over which Poisson-dependent conditions must pass on bionet-ref (default 20, plan §1.5)."},
+    "steps": {
+      "type": "object",
+      "description": "Keyed by step id of lesson.json (every key must exist there).",
+      "additionalProperties": {"$ref": "#/$defs/step_meta"}
+    },
+    "pins": {"type": "array", "items": {"$ref": "#/$defs/pin"}}
+  },
+  "$defs": {
+    "step_meta": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/plan_step"}, "description": "Plan step labels this step implements (coverage.json refers to S<k>)."},
+        "reader_anchor": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Anchor in reader.md ({#anchor}) the reader scrolls to."},
+        "requires": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/requirement"}, "description": "Unmet: the app hides the step with 'This part arrives in a later update' and the checker skips it (T-D5)."},
+        "widgets": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/widget_id"}, "description": "Widgets shown with the step (files widgets/<id>.json of this lesson)."},
+        "figures": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/figure_id"}, "description": "Book figures this step re-creates or explains (must agree with figures.json targets)."},
+        "note": {"type": "string"}
+      }
+    },
+    "pin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["step", "condition", "value"],
+      "description": "A measured value (regression golden). The checker runs the lesson with its reference learner (seed = lesson seed unless given) on the lesson's engine and compares the measured value of the first condition (or observed metric) of that step whose description starts with 'condition'.",
+      "properties": {
+        "step": {"$ref": "common.schema.json#/$defs/step_id"},
+        "condition": {"type": "string", "description": "Prefix of ConditionReport.description, e.g. 'mean_rate of cells in [100, 200)'."},
+        "value": {"type": "number"},
+        "tol": {"type": "number", "minimum": 0, "description": "Default 1e-4 (deterministic); use a band for solver-dependent Julia values."},
+        "seed": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

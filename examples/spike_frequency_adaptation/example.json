@@ -1,0 +1,33 @@
+{
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 48,
+        "count_min": 38,
+        "pop": "adapting"
+      },
+      {
+        "count_max": 58,
+        "count_min": 56,
+        "pop": "plain"
+      }
+    ]
+  },
+  "one_line": "A plain neuron fires like a metronome, while an adapting neuron starts fast and then slows down.",
+  "schema": 1,
+  "tags": [
+    "adaptation",
+    "single_neuron",
+    "firing_patterns"
+  ],
+  "title": "Neurons that get tired",
+  "try_this": [
+    "Set Tiring per spike to 0. Does the adapting neuron now fire like the plain one?",
+    "Make the tiredness last longer: Adaptation fade time 1000 ms. Does the slowing down take longer to appear?",
+    "Raise the input to 800 pA in both neurons. Which one gains more spikes?"
+  ],
+  "what_to_watch": "Both neurons get the same steady 400 pA. The plain neuron fires 57 times, evenly spaced. The adapting neuron starts at the same speed, but every spike adds a little to its tiredness, so the gaps between spikes grow. After a few spikes it settles into a slower rhythm and fires about 43 times. Probe its tiredness (the state a) to watch it build up."
+}

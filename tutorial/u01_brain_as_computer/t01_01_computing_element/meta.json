@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_01_computing_element",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t00_01_welcome"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "parts": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "parts",
+      "widgets": [
+        "w_neuron"
+      ],
+      "figures": [
+        "1.2",
+        "1.4"
+      ]
+    },
+    "numbers": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "numbers",
+      "widgets": [
+        "w_scale"
+      ]
+    },
+    "predict_spike_size": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "all-or-none",
+      "figures": [
+        "1.1"
+      ]
+    },
+    "all_or_none": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "all-or-none",
+      "figures": [
+        "1.1"
+      ]
+    },
+    "below_threshold": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "threshold"
+    },
+    "trigger_zone": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "threshold"
+    },
+    "why_rate": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "code"
+    }
+  },
+  "pins": [
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_a in [0, 10) ms in [39, 40.3]",
+      "value": 39.661507,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_b in [0, 10) ms in [39.6, 40.9]",
+      "value": 40.228615,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_a in [50, 100) ms in [30, 31.3]",
+      "value": 30.675625,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_b in [50, 100) ms in [29.8, 31.1]",
+      "value": 30.424694,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "spike_count of patch_a in [0, 100) ms = 6 +/- 0",
+      "value": 6.0,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "spike_count of patch_b in [0, 100) ms = 7 +/- 0",
+      "value": 7.0,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "(trace_max of patch_a.v in [50, 100) ms) - (trace_max of patch_b.v in [50, 100) ms) in [-1, 1]",
+      "value": 0.250931,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "spike_count of patch_a in [0, 100) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "v_max of patch_a in [0, 100) ms in [-61, -59]",
+      "value": -60.042469,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "trace_last of patch_a.v in [90, 100) ms in [-64.1, -62.9]",
+      "value": -63.482418,
+      "tol": 0.001
+    }
+  ]
+}

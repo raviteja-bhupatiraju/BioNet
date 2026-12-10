@@ -1,0 +1,824 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_08_fhn_hopf",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Stability of FitzHugh-Nagumo and the Hopf bifurcation",
+  "summary": "Compute the FitzHugh-Nagumo equilibria and their stability at I = 0 and I = -0.4, then watch the Hopf bifurcation happen on a slow ramp. It explains the type II jump of the Hodgkin-Huxley patch.",
+  "misconception": {
+    "statement": "Firing starts gradually: first tiny oscillations, then bigger ones.",
+    "why_plausible": "Many quantities in nature grow smoothly from zero when a control is turned up.",
+    "correct_view": "At this subcritical Hopf bifurcation oscillations start suddenly at a large amplitude and a finite frequency, just like the Hodgkin-Huxley jump to about 52 Hz. Honest caveat: at a supercritical Hopf bifurcation, which other models have, the amplitude does grow from zero.",
+    "how_attacked": "predict_onset_shape and ramp lower I slowly and show the jump to full-size oscillations."
+  },
+  "learning_goals": [
+    "Compute FitzHugh-Nagumo equilibria and their stability at two inputs.",
+    "Watch the Hopf bifurcation on a slow ramp of I.",
+    "Connect it to the type II onset of the Hodgkin-Huxley patch.",
+    "Apply the Poincaré-Bendixson theorem."
+  ],
+  "components": [
+    "book.fhn"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 273-277.",
+    "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "fhn0",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.3
+          ],
+          [
+            "x2_0",
+            -0.62
+          ]
+        ]
+      },
+      {
+        "id": "fhnm",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            -0.4
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "x1_0",
+            0.92
+          ],
+          [
+            "x2_0",
+            -0.26
+          ]
+        ]
+      },
+      {
+        "id": "ramp",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "ramp_rate",
+            -0.0005
+          ],
+          [
+            "x1_0",
+            1.199408
+          ],
+          [
+            "x2_0",
+            -0.62426
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1200.0,
+    "probes": [
+      {
+        "pop": "fhn0",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn0",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhnm",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhnm",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ramp",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ramp",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ramp",
+        "state": "i_in",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "fhn_recap",
+      "title": "Back to FitzHugh-Nagumo",
+      "body": {
+        "type": "narrative",
+        "text": "In Lesson 7.4 the model rested at I = 0 and fired at I = -0.4. Now we use the tools of the last two lessons to see why.\n\nFind the equilibrium where the nullclines cross, linearise there, and read the type from τ and Δ."
+      }
+    },
+    {
+      "id": "predict_stable",
+      "title": "I = 0",
+      "run_ms": 80.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "At I = 0 the equilibrium is (1.199, -0.624). Its Jacobian has τ ≈ -1.58 and Δ ≈ 1.35. What type is it?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A stable spiral",
+            "An unstable spiral",
+            "A saddle"
+          ],
+          "correct": 0
+        },
+        "explanation": "τ < 0 and τ² - 4Δ ≈ -2.9 < 0: complex eigenvalues with a negative real part. Pushed off, the state circles back in."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_min",
+          "pop": "fhn0",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "stable_at_0",
+      "title": "I = 0: a stable spiral",
+      "run_ms": 80.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn0",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 80.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "fhn0 needs I = 0 and start (1.3, -0.62). Reload the lesson to restore it.",
+        "explanation": "Pushed off the equilibrium, the state swings past it, turns and comes back: one turn of a tightly wound inward spiral. A node would creep in without overshooting. The Jacobian there has τ ≈ -1.58 and Δ ≈ 1.35."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "fhn0",
+            "state": "x1",
+            "t_ms": 80.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.199408,
+            "tol": 0.002
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "fhn0",
+            "state": "x2",
+            "t_ms": 80.0
+          },
+          "test": {
+            "op": "approx",
+            "value": -0.62426,
+            "tol": 0.002
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "fhn0",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "level": 1.19
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "fhn0",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.18758,
+            "tol": 0.002
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhn0",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhn0",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.6a re-created (I = 0)",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "predict_minus04",
+      "title": "I = -0.4",
+      "run_ms": 100.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "At I = -0.4 the equilibrium moves to about (0.91, -0.26). Its Jacobian has τ ≈ 0.27 and Δ ≈ 0.86. What type is it?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A stable spiral",
+            "An unstable spiral",
+            "A saddle"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "fhnm",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          }
+        ],
+        "explanation": "τ > 0 and τ² - 4Δ < 0: complex eigenvalues with a positive real part. The state spirals out."
+      }
+    },
+    {
+      "id": "unstable_at_m04",
+      "title": "Unstable spiral, stable cycle",
+      "run_ms": 100.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhnm",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "lt",
+              "value": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhnm",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 5.0
+            }
+          }
+        ],
+        "on_fail": "fhnm needs I = -0.4 and start (0.92, -0.26). Reload the lesson to restore it.",
+        "explanation": "Started right next to the equilibrium, the state stays close for a while, then spirals out and joins the limit cycle: period 11.23. An unstable spiral inside a stable cycle."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "fhnm",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 50.0,
+              "t_end_ms": 100.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 11.2279,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhnm",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhnm",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.6b re-created (I = -0.4)",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "predict_onset_shape",
+      "title": "How does firing begin?",
+      "body": {
+        "type": "prediction",
+        "prompt": "We lower I slowly from 0. When oscillations begin, will they start tiny and grow, or appear at full size?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Tiny, then growing",
+            "Suddenly, at a large size"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "ramp",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1200.0
+            }
+          }
+        ],
+        "explanation": "At this subcritical Hopf point they appear suddenly, with x1 swinging from about +2 to -2 at once, at a finite frequency."
+      }
+    },
+    {
+      "id": "ramp",
+      "title": "The ramp (Fig. 7.7)",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "ramp",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 700.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "ramp",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 915.31,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "The ramp model needs ramp_rate = -0.0005 and the I = 0 rest state as its start. Reload the lesson to restore it.",
+        "explanation": "I falls by 0.0005 per time unit. Nothing visible happens until t ≈ 915, when I ≈ -0.458. Then x1 jumps straight into full swings. The linear Hopf point is I ≈ -0.3465; on a slow ramp the state lingers near the weakening rest point before it lets go."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "ramp",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 900.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "ramp",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 1000.0,
+              "t_end_ms": 1200.0
+            }
+          },
+          "test": {
+            "op": "lt",
+            "value": -1.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "ramp",
+            "state": "i_in",
+            "t_ms": 915.31
+          },
+          "test": {
+            "op": "approx",
+            "value": -0.457655,
+            "tol": 0.003
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Fig 7.7a re-created",
+          "traces": [
+            {
+              "pop": "ramp",
+              "state": "x1"
+            },
+            {
+              "pop": "ramp",
+              "state": "i_in"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_7a.csv",
+              "x_col": "t",
+              "y_col": "x1",
+              "label": "reference, x1",
+              "figure": "7.7"
+            },
+            {
+              "csv": "book/reference/out/fig7_7a.csv",
+              "x_col": "t",
+              "y_col": "I",
+              "label": "reference, I",
+              "figure": "7.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "Bifurcation diagram",
+      "run_ms": 80.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Reload the lesson to restore the scan model.",
+        "explanation": "Scanning I from 0.2 down to -1.2, the model rests until I = -0.34 and then fires with full-size swings at once: the bifurcation diagram of a subcritical Hopf point."
+      },
+      "sweep": {
+        "pop": "fhn0",
+        "name": "I",
+        "values": [
+          0.2,
+          0.18,
+          0.16,
+          0.14,
+          0.12,
+          0.1,
+          0.08,
+          0.06,
+          0.04,
+          0.02,
+          0.0,
+          -0.02,
+          -0.04,
+          -0.06,
+          -0.08,
+          -0.1,
+          -0.12,
+          -0.14,
+          -0.16,
+          -0.18,
+          -0.2,
+          -0.22,
+          -0.24,
+          -0.26,
+          -0.28,
+          -0.3,
+          -0.32,
+          -0.34,
+          -0.36,
+          -0.38,
+          -0.4,
+          -0.42,
+          -0.44,
+          -0.46,
+          -0.48,
+          -0.5,
+          -0.52,
+          -0.54,
+          -0.56,
+          -0.58,
+          -0.6,
+          -0.62,
+          -0.64,
+          -0.66,
+          -0.68,
+          -0.7,
+          -0.72,
+          -0.74,
+          -0.76,
+          -0.78,
+          -0.8,
+          -0.82,
+          -0.84,
+          -0.86,
+          -0.88,
+          -0.9,
+          -0.92,
+          -0.94,
+          -0.96,
+          -0.98,
+          -1.0,
+          -1.02,
+          -1.04,
+          -1.06,
+          -1.08,
+          -1.1,
+          -1.12,
+          -1.14,
+          -1.16,
+          -1.18,
+          -1.2
+        ],
+        "y": {
+          "metric": "crossing_count",
+          "pop": "fhn0",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 40.0,
+            "t_end_ms": 80.0
+          },
+          "level": 0.0
+        },
+        "label": "oscillation (crossings of x1 = 0) vs I",
+        "conditions": [
+          {
+            "kind": "first_above",
+            "level": 0.5,
+            "test": {
+              "op": "approx",
+              "value": -0.34,
+              "tol": 0.005
+            }
+          },
+          {
+            "kind": "y_at",
+            "x": -0.32,
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "kind": "y_at",
+            "x": -0.34,
+            "test": {
+              "op": "ge",
+              "value": 3.0
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "bifurcation",
+          "pop": "fhn0",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 40.0,
+            "t_end_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "type2_link",
+      "title": "Back to Hodgkin-Huxley",
+      "body": {
+        "type": "narrative",
+        "text": "Remember the Hodgkin-Huxley patch: silent at 620 pA, then suddenly 52 Hz at 630 pA. FitzHugh-Nagumo shows why.\n\nThe resting point loses stability in a Hopf bifurcation, and a large cycle with a finite frequency takes over. That is type II excitability."
+      }
+    },
+    {
+      "id": "trap",
+      "title": "A trap for trajectories",
+      "body": {
+        "type": "narrative",
+        "text": "The Poincaré-Bendixson theorem works in the plane. Take a region with no equilibrium inside, where every trajectory crossing the edge goes in. Then a limit cycle lives inside.\n\nFor I = -0.4, draw a box around the cycle and cut a small hole around the unstable point. Every edge lets trajectories in, so a cycle must be there. A trapped trajectory cannot rest and cannot cross itself, so it must loop."
+      }
+    },
+    {
+      "id": "why_matters",
+      "title": "Why bifurcations matter",
+      "body": {
+        "type": "reflection",
+        "prompt": "How does knowing the bifurcation type help a modeller choose a neuron model?",
+        "model_answer": "It predicts how firing starts, at zero or at a finite frequency, and how the neuron treats weak inputs. A model should share the real cell's bifurcation to behave like it."
+      }
+    }
+  ],
+  "recap": [
+    "I = 0: stable spiral; I = -0.4: unstable spiral inside a stable limit cycle.",
+    "Subcritical Hopf: sudden large oscillations at a finite frequency (type II).",
+    "On a slow ramp the onset lags the linear Hopf point.",
+    "Poincaré-Bendixson: a trapping region without equilibria holds a cycle."
+  ],
+  "quiz": [
+    {
+      "question": "At this Hopf bifurcation the equilibrium changes from a stable spiral to...",
+      "options": [
+        "A saddle",
+        "An unstable spiral"
+      ],
+      "correct": 1,
+      "why": "The trace changes sign while the determinant stays positive."
+    },
+    {
+      "question": "The Hodgkin-Huxley jump to about 50 Hz is explained by...",
+      "options": [
+        "A Hopf bifurcation",
+        "A saddle-node bifurcation"
+      ],
+      "correct": 0,
+      "why": "Like FitzHugh-Nagumo, the HH patch loses its rest state in a Hopf bifurcation."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.11",
+      "7.12",
+      "7.13"
+    ],
+    "figures": [
+      "7.6",
+      "7.7"
+    ],
+    "pages": [
+      273,
+      274,
+      275,
+      276,
+      277
+    ]
+  }
+}

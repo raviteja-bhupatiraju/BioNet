@@ -1,0 +1,87 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.5"
+    ],
+    "items": [
+      "2.4"
+    ],
+    "pages": [
+      51,
+      53
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 6.3212,
+      "metric": "probe_at",
+      "probe": "charge.v",
+      "t_ms": 3.6,
+      "tol": 0.0063
+    },
+    {
+      "approx": 13.6788,
+      "metric": "probe_at",
+      "probe": "from_2e.v",
+      "t_ms": 3.6,
+      "tol": 0.0137
+    },
+    {
+      "approx": 9.9326,
+      "metric": "probe_at",
+      "probe": "charge.v",
+      "t_ms": 18.0,
+      "tol": 0.01
+    },
+    {
+      "approx": 9.753,
+      "metric": "probe_at",
+      "probe": "late_switch.v",
+      "t_ms": 20.0,
+      "tol": 0.01
+    },
+    {
+      "approx": 10.0674,
+      "metric": "probe_at",
+      "probe": "from_2e.v",
+      "t_ms": 18.0,
+      "tol": 0.01
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 20.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "charge"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "from_2e"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "late_switch"
+      }
+    ]
+  },
+  "one_line": "A battery charges the capacitor towards its own voltage, whether the capacitor starts empty or twice as full.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "RC circuit: charging from a battery",
+  "try_this": [
+    "Change t_switch of the third circuit to 3.6 ms and see where the turn-around happens.",
+    "Set E to 20 mV in the first circuit: the final voltage doubles, but the time to reach 63 percent of the way stays the same.",
+    "Make the resistance R four times larger and measure how long the first circuit needs to come within 1 percent of the battery."
+  ],
+  "what_to_watch": "Open the three voltage probes. The first circuit charges from 0 towards the 10 mV battery and reaches 6.3 mV, 63 percent of the way, after one time constant of 3.6 ms. The second starts at 20 mV, twice the battery, and falls towards 10 mV. The third drains towards 0 until the battery is connected at 7.2 ms and then climbs to 10 mV."
+}

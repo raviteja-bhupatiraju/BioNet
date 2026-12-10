@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p5_2_before_or_after",
+  "title": "Before or after?",
+  "version": "0.1.0",
+  "summary": "Same senders, same pairings, opposite order: the link grows when the sender fires first and shrinks when it fires after.",
+  "misconception": {
+    "statement": "Any two neurons that fire at about the same time strengthen their link.",
+    "why_plausible": "'Fire together, wire together' sounds like timing order does not matter.",
+    "correct_view": "STDP is asymmetric: pre-before-post potentiates, post-before-pre depresses, within about 20 ms.",
+    "how_attacked": "predict_order asks which listener learns; train shows only the pre-before-post one does; move_b flips the order."
+  },
+  "learning_goals": [
+    "Show that the order of spikes decides whether a link grows or shrinks.",
+    "Explain which inputs a neuron learns to listen to."
+  ],
+  "components": ["bionet.lif", "bionet.regular_input", "bionet.exp_cond", "bionet.exp_cond_stdp"],
+  "references": [
+    "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 18:10464-10472.",
+    "Hebb DO (1949) The Organization of Behavior. Wiley."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 10,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.02], ["phase0", 0.5], ["t_start", 0.0], ["t_stop", 10000000.0]]
+      },
+      {
+        "id": "helper_a",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.02], ["phase0", 0.4], ["t_start", 0.0], ["t_stop", 1500.0]]
+      },
+      {
+        "id": "helper_b",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.02], ["phase0", 0.7], ["t_start", 0.0], ["t_stop", 1500.0]]
+      },
+      {
+        "id": "listener_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "listener_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sender_to_a",
+        "pre": "sender",
+        "post": "listener_a",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          ["tau_syn", 5.0],
+          ["e_rev", 0.0],
+          ["tau_plus", 20.0],
+          ["tau_minus", 20.0],
+          ["a_plus", 0.1],
+          ["a_minus", 0.12],
+          ["w_min", 0.0],
+          ["w_max", 4.0]
+        ]
+      },
+      {
+        "id": "sender_to_b",
+        "pre": "sender",
+        "post": "listener_b",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          ["tau_syn", 5.0],
+          ["e_rev", 0.0],
+          ["tau_plus", 20.0],
+          ["tau_minus", 20.0],
+          ["a_plus", 0.1],
+          ["a_minus", 0.12],
+          ["w_min", 0.0],
+          ["w_max", 4.0]
+        ]
+      },
+      {
+        "id": "helper_a_to_a",
+        "pre": "helper_a",
+        "post": "listener_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "helper_b_to_b",
+        "pre": "helper_b",
+        "post": "listener_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2500.0,
+    "probes": [{"pop": "listener_a", "state": "v", "neurons": [0]}, {"pop": "listener_b", "state": "v", "neurons": [0]}]
+  },
+  "layout": {
+    "sender": [0.0, 0.0],
+    "helper_a": [196.0, -196.0],
+    "helper_b": [196.0, 196.0],
+    "listener_a": [420.0, -98.0],
+    "listener_b": [420.0, 98.0]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": ["sender", "helper_a", "helper_b", "listener_a", "listener_b"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "predict_order",
+      "title": "Before or after",
+      "body": {
+        "type": "prediction",
+        "prompt": "Both listeners get the same senders and the same helper rhythm. Helper A fires 5 ms after each sender volley; helper B fires 10 ms before it. After training, which listener will the senders fire on their own?",
+        "answer": {"kind": "choice", "options": ["Both", "Only A", "Only B"], "correct": 1},
+        "observe": [
+          {"metric": "spike_count", "pop": "listener_a", "window": {"t_start_ms": 1600.0, "t_end_ms": 2500.0}},
+          {"metric": "spike_count", "pop": "listener_b", "window": {"t_start_ms": 1600.0, "t_end_ms": 2500.0}}
+        ],
+        "explanation": "Only A. Order matters.",
+        "option_why": [
+          "Both fire together with the senders, yes. But in which order?",
+          "",
+          "B fires first and the senders come after. Does that look like the senders helped?"
+        ]
+      }
+    },
+    {
+      "id": "train",
+      "title": "Train both",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener_a",
+              "window": {"t_start_ms": 1600.0, "t_end_ms": 2500.0}
+            },
+            "test": {"op": "ge", "value": 10.0},
+            "say": "Afterwards the senders fire listener A"
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener_b",
+              "window": {"t_start_ms": 1600.0, "t_end_ms": 2500.0}
+            },
+            "test": {"op": "le", "value": 0.0},
+            "say": "Afterwards they do not fire listener B"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Press Run. In the last second the helpers are gone. The senders now fire listener A, but not listener B.",
+        "watch": "Run the training and watch both listeners in the last second."
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Timing decides",
+      "body": {
+        "type": "narrative",
+        "text": "A link grows when its sender fires just before the listener: the sender looks like it helped. It shrinks when the sender fires just after: it came too late to help.\n\nSo a neuron learns which inputs predict its firing."
+      },
+      "under_the_hood": "This rule is called **spike-timing-dependent plasticity (STDP)**. The change is biggest when the two spikes are a few milliseconds apart and fades over about 20 ms either way. Before means grow, after means shrink.\n\n**Go deeper:** Textbook lessons 3.12 and 3.13."
+    },
+    {
+      "id": "move_b",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Change when helper B starts so that it fires just after the senders. Then listener B learns too.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener_b",
+              "window": {"t_start_ms": 1600.0, "t_end_ms": 2500.0}
+            },
+            "test": {"op": "ge", "value": 10.0},
+            "say": "Afterwards the senders fire listener B"
+          }
+        ],
+        "hints": [
+          "Helper B fires 10 ms too early. Start it later.",
+          "Helper B needs to fire a few milliseconds after the senders.",
+          "Try a start of 15 ms."
+        ],
+        "explanation": "Moving the helper from before to after turned shrinking into growing. Only the order changed."
+      },
+      "controls": {
+        "visible": [{"pop": "helper_b", "name": "t_start"}],
+        "changeable": [{"pop": "helper_b", "name": "t_start", "min": 0.0, "max": 40.0, "step": 1.0}]
+      },
+      "solution": [{"pop": "helper_b", "name": "t_start", "value": 15.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Two inputs fire together with a neuron, one just before it and one just after. Which link grows, and why?",
+        "model_answer": "The one that fires just before, because it looks like it helped cause the spike; the one after shrinks."
+      }
+    }
+  ],
+  "remember": "Just before: the link grows. Just after: it shrinks. Timing within about 20 ms decides.",
+  "recap": [
+    "A link grows when its sender fires just before the listener.",
+    "It shrinks when the sender fires just after.",
+    "A neuron learns which inputs predict its firing."
+  ],
+  "labels": {
+    "sender": {"text": "Senders"},
+    "helper_a": {"text": "Helper A"},
+    "helper_b": {"text": "Helper B"},
+    "listener_a": {"text": "Listener A"},
+    "listener_b": {"text": "Listener B"},
+    "helper_b.t_start": {"text": "Helper B starts at", "unit": "ms"}
+  }
+}

@@ -1,0 +1,47 @@
+// Dual-exponential conductance synapse (book p. 86, Sterratt et al. 2011 p. 174): G(t) = w*N*(exp(-t/
+// tau_decay) - exp(-t/tau_rise)), normalised so the single-event peak is w. Out port g_e. Two exact
+// decays (exact_linear) and g_e = a - b set in an always-true event rule (idiom I3). tau_decay must be
+// larger than tau_rise; it is clamped to at least 1.001*tau_rise in the normalisation.
+component dual_exp_cond : synapse {
+  id "book.dual_exp_cond"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_rise  : ms = 0.2 [0.01 .. 100]   live "Rise time constant (must be smaller than tau_decay).";
+  param tau_decay : ms = 2   [0.05 .. 1000]  live "Decay time constant.";
+  param w         : nS = 1   [0 .. 10000]    live "Weight: peak conductance per presynaptic spike (set by the link's weight).";
+
+  state a   : nS = 0 nS "Slow component: jumps by w*N at a spike and decays with tau_decay.";
+  state b   : nS = 0 nS "Fast component: jumps by w*N at a spike and decays with tau_rise.";
+  state g_e : nS = 0 nS "Summed conductance a - b onto one postsynaptic neuron.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(a)/dt = -a/tau_decay;
+    d(b)/dt = -b/tau_rise;
+  }
+
+  on pre {
+    a += w/(exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/max(tau_decay, 1.001*tau_rise)) - exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/tau_rise));
+    b += w/(exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/max(tau_decay, 1.001*tau_rise)) - exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/tau_rise));
+  }
+
+  on when t >= 0 ms { g_e = a - b; }
+
+  doc {
+    one "A conductance synapse whose rise and decay times can be set independently: the dual exponential, used when the alpha function is too rigid.";
+    paragraph "The alpha function ties the rise and the decay of the synaptic conductance to one time constant. Real synapses rise much faster than they decay (AMPA: rise about 0.2 ms, decay about 2 ms; NMDA: rise a few ms, decay about 100 ms), so the dual exponential is the usual alternative. It is the difference of two exponential decays started together: the fast one is subtracted from the slow one, so the conductance starts at zero, rises with roughly tau_rise and falls with tau_decay. The two amplitudes are scaled by a factor N so that the peak of one event is exactly the weight w. The conductance leaves on the g_e port.";
+    derivation "Kernel: G(t) = w N (e^{-t/tau_d} - e^{-t/tau_r}) for t >= 0 with tau_d > tau_r. dG/dt = 0 at t_peak = tau_r tau_d/(tau_d - tau_r) ln(tau_d/tau_r); N = 1/(e^{-t_peak/tau_d} - e^{-t_peak/tau_r}) makes G(t_peak) = w. Defaults tau_r = 0.2 ms, tau_d = 2 ms: t_peak = 0.512 ms, N = 1.435. Charge per spike: w N (tau_d - tau_r) = 2.58 w nS*ms for the defaults. As tau_r -> tau_d the kernel tends to the alpha function with tau = tau_d. Numerics: a and b are exact exponential decays (exact_linear) and g_e = a - b is set after each step, so the conductance is exact at the grid; at the arrival step both jump equally and g_e does not change, as the kernel requires. Linear, so lumping per postsynaptic neuron is exact.";
+    grounding "Established: difference-of-exponentials kernels fit measured AMPA, GABA_A and NMDA conductances well (Roth and van Rossum 2009; Sterratt et al. 2011). Abstraction: a fixed waveform per spike (no receptor kinetics, saturation or desensitisation) and reliable release. Engineering choice: tau_decay is clamped to at least 1.001 tau_rise inside the normalisation so the factor N stays finite when the two are set equal.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, p. 86.";
+    ref "Sterratt D, Graham B, Gillies A, Willshaw D (2011) Principles of Computational Modelling in Neuroscience. Cambridge University Press, p. 174.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    elaborates "book.alpha_cond";
+    misconception "tau_rise is the time to peak. The peak comes at tau_r tau_d/(tau_d - tau_r) ln(tau_d/tau_r), 0.51 ms for 0.2 and 2 ms, not 0.2 ms.";
+    misconception "The two exponentials have amplitudes w. Both are scaled by N (1.435 for the defaults) so that their difference peaks at w.";
+    experiment "Record g_e_obs of an integrate-and-fire neuron with conductance inputs receiving one spike and check the peak w at 0.51 ms after arrival for the default time constants.";
+    experiment "Set tau_rise = 2 ms and tau_decay = 100 ms for an NMDA-like time course and compare with an alpha synapse of the same peak.";
+    status "useful abstraction";
+  }
+}

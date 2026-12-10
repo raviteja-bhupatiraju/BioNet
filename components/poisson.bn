@@ -1,0 +1,41 @@
+// Homogeneous Poisson spike source: one Bernoulli trial per neuron per time step.
+// Builtin id and engine intrinsic: contract v0 IR has no random function, so this file declares only
+// the interface, the parameter and the didactic half. Engines draw u from the counter-based SplitMix64
+// stream of the population (keyed by the seed and pop:<id>) and spike when u < 1 - exp(-rate*dt).
+// The source fires only while t_start <= t < t_stop (t at the start of the step); the stream is keyed by step
+// and cell, so the spikes while on are those of an untimed source.
+// The dsl warns W0701 because the parameters are never used in an expression; that is expected.
+component poisson : input {
+  id "bionet.poisson"; version "0.1.0"; rung 1; differentiable none;
+
+  param rate    : 1/ms = 0.01 [0 .. 1]   live "Mean firing rate in spikes per ms (0.01 per ms = 10 Hz).";
+  param t_start : ms   = 0    [0 .. 1e7] live "Time at which the source switches on.";
+  param t_stop  : ms   = 1e7  [0 .. 1e7] live "Time at which the source switches off.";
+
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  doc {
+    one "Each neuron of this source fires at random with a fixed mean rate, independently of its own past and of every other neuron.";
+    paragraph "A Poisson process is the simplest model of an irregular spike train: in every short interval the chance of a spike is proportional to the interval length and independent of everything else. In each time step dt every neuron of the source draws one uniform random number and fires if it is below p = 1 - exp(-rate*dt), the probability that a Poisson process of that rate produces at least one event in dt. Spike counts in a window then have a variance close to their mean (Fano factor about 1) and interspike intervals are approximately exponential with a coefficient of variation about 1. Each group draws from its own random-number stream, keyed by the network seed and the group's id, so the same seed reproduces exactly the same spikes and adding another group does not change this one. Use it as background input that stands in for thousands of unmodelled presynaptic neurons, or as a controlled random drive.";
+    derivation "Poisson process with rate r (1/ms): P(k events in T) = (rT)^k exp(-rT)/k!, mean and variance rT, ISI density r exp(-r t), ISI CV = 1. Discretisation: one Bernoulli trial per neuron per step with p = 1 - exp(-r dt), a pure number because rate (1/ms) times dt (ms) is dimensionless. The trial reports whether at least one event happened, so a step never holds more than one spike and the realised rate p/dt is slightly below r: at 10 Hz (r = 0.01 per ms) and dt = 0.1 ms, p = 0.0009995 and the realised rate is 9.995 Hz; at 1000 Hz it is 951.6 Hz. Counts over N steps have mean N p and variance N p (1 - p), so the Fano factor is 1 - p; ISIs are geometric with mean dt/p and CV sqrt(1 - p). Keep r dt well below 1 for Poisson-like statistics. Units: rate is stored in 1/ms; the interface shows Hz (multiply by 1000).";
+    grounding "Established: cortical neurons in vivo often fire irregularly, with ISI CVs near 1 and spike-count Fano factors near 1 over short windows (Softky and Koch 1993; Shadlen and Newsome 1998). Abstraction: real spike trains have refractoriness (no ISIs shorter than about 1 to 2 ms), bursting, rate changes over time, correlations between neurons and, depending on the area, CVs below or above 1 (Maimon and Assad 2009). A homogeneous Poisson source has none of these. Engineering: the Bernoulli-per-step scheme caps the rate at one spike per step and slightly reduces variability; the random numbers come from a counter-based SplitMix64 generator keyed by seed, stream and index, so runs are reproducible and independent of thread count.";
+    ref "Softky WR, Koch C (1993) The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs. J Neurosci 13:334-350.";
+    ref "Shadlen MN, Newsome WT (1998) The variable discharge of cortical neurons: implications for connectivity, computation, and information coding. J Neurosci 18:3870-3896.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 1.";
+    ref "Brunel N (2000) Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. J Comput Neurosci 8:183-208.";
+    ref "Maimon G, Assad JA (2009) Beyond Poisson: increased spike-time regularity across primate parietal cortex. Neuron 62:426-440.";
+    ref "Steele GL, Lea D, Flood CH (2014) Fast splittable pseudorandom number generators. Proc ACM OOPSLA 2014, 453-472. (verify pages)";
+    simplifies "bionet.gamma_input";
+    simplifies "bionet.inhomogeneous_poisson";
+    elaborates "bionet.regular_input";
+    misconception "Random means evenly spread. Poisson spikes cluster: short intervals are the most likely ones, and the same mean rate can look bursty.";
+    misconception "Real neurons fire like Poisson processes. They are often irregular, but refractoriness, bursting and correlations make them deviate, and some areas are far more regular.";
+    misconception "A random simulation cannot be reproduced. With a counter-based generator and a fixed seed every run yields bit-identical spikes.";
+    experiment "Record 100 neurons at 10 Hz for 10 s: compare the ISI histogram with r exp(-r t), and measure the CV and the Fano factor of 100 ms counts.";
+    experiment "Raise the rate to 1000 Hz at dt = 0.1 ms and measure the realised rate and the Fano factor: where do 951.6 Hz and 1 - p come from?";
+    experiment "Run twice with the same seed and once with another seed; compare the rasters.";
+    status "useful abstraction";
+  }
+}

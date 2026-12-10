@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig5_18",
+  "kind": "sequence",
+  "title": "Crank-Nicolson in Python",
+  "book": {
+    "pages": [
+      188,
+      189
+    ],
+    "figures": [
+      "5.18",
+      "5.19"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_13_tridiagonal",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Import the numeric library.",
+    "Make the grid of points.",
+    "Set the starting triangle of values.",
+    "Fill the two Crank-Nicolson matrices.",
+    "Fix the first and last rows with 1 on the diagonal.",
+    "Loop over time: multiply, then solve the system.",
+    "Add each new column to the result."
+  ],
+  "explain": "The first and last rows get a 1 on the diagonal. That keeps both clamped ends fixed."
+}

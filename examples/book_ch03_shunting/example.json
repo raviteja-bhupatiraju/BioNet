@@ -1,0 +1,115 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.13"
+    ],
+    "pages": [
+      91,
+      92
+    ]
+  },
+  "book_checks": [
+    {
+      "le": -64.9,
+      "metric": "probe_max",
+      "note": "shunt alone: no PSP (e_i = v_rest)",
+      "probe": "shunt.v",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "ge": -65.1,
+      "metric": "probe_min",
+      "probe": "shunt.v",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "a": {
+        "a": {
+          "metric": "probe_max",
+          "probe": "both.v",
+          "window_ms": [
+            0,
+            100
+          ]
+        },
+        "b": {
+          "metric": "probe_at",
+          "probe": "both.v",
+          "t_ms": 20.0
+        },
+        "metric": "difference"
+      },
+      "b": {
+        "a": {
+          "metric": "probe_max",
+          "probe": "exc.v",
+          "window_ms": [
+            0,
+            100
+          ]
+        },
+        "b": {
+          "metric": "probe_at",
+          "probe": "exc.v",
+          "t_ms": 20.0
+        },
+        "metric": "difference"
+      },
+      "le": 0.7,
+      "metric": "ratio",
+      "note": "the shunt cuts the EPSP by at least 30%"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 100.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "both"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "exc"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "shunt"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk_e"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk_i"
+      }
+    ]
+  },
+  "one_line": "An inhibitory synapse with its battery at rest does nothing on its own, yet it cuts an excitatory PSP by more than a third.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "inhibition"
+  ],
+  "title": "Shunting inhibition",
+  "try_this": [
+    "Set e_i of the shunted cells to -80 mV: now the inhibition also hyperpolarises.",
+    "Delay the shunt spike to 40 ms. Does it still reduce the EPSP?",
+    "Halve the shunt weight and measure how much of the EPSP comes back."
+  ],
+  "what_to_watch": "Compare the three voltage probes. The shunt alone leaves the voltage flat at -65 mV. The EPSP alone rises about 3 mV. With the shunt open at the same time the same EPSP reaches only about 2 mV."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p276",
+  "kind": "spot_the_slip",
+  "title": "Plus or minus?",
+  "book": {
+    "pages": [
+      276
+    ]
+  },
+  "lesson": "bionet.tutorial.t07_08_fhn_hopf",
+  "page": 276,
+  "claim": "The textbook traps the limit cycle in a region and calls it the case I = 0.4.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "Which input gives that limit cycle?",
+    "options": [
+      "I = 0.4",
+      "I = -0.4",
+      "I = 0"
+    ],
+    "correct": 1
+  },
+  "correction": "The cycle exists at I = -0.4. The minus sign got lost."
+}

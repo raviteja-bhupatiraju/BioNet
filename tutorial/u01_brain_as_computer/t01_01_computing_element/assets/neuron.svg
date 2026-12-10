@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <title>A neuron: dendrites, soma, trigger zone and axon (original BioNet drawing)</title>
+  <g id="dendrites" stroke="#2b6cb0" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M150 130 L90 70 L60 40"/>
+    <path d="M90 70 L70 85"/>
+    <path d="M150 130 L80 130 L40 120"/>
+    <path d="M80 130 L55 150"/>
+    <path d="M150 130 L95 195 L70 225"/>
+    <path d="M95 195 L60 190"/>
+  </g>
+  <circle id="soma" cx="170" cy="130" r="32" fill="#f6ad55" stroke="#c05621" stroke-width="3"/>
+  <path id="trigger_zone" d="M200 120 L230 126 L230 134 L200 140 Z" fill="#e53e3e"/>
+  <g id="axon" stroke="#2f855a" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M230 130 L520 130"/>
+    <path d="M520 130 L580 90"/>
+    <path d="M520 130 L590 130"/>
+    <path d="M520 130 L580 170"/>
+  </g>
+  <g id="terminals" fill="#2f855a">
+    <circle cx="583" cy="88" r="7"/>
+    <circle cx="594" cy="130" r="7"/>
+    <circle cx="583" cy="172" r="7"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#1a202c">
+    <text x="20" y="25">dendrites</text>
+    <text x="140" y="190">soma</text>
+    <text x="190" y="105">trigger zone</text>
+    <text x="330" y="118">axon</text>
+    <text x="540" y="215">axon terminals</text>
+  </g>
+</svg>

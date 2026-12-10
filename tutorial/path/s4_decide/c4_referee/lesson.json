@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c4_referee",
+  "title": "Referee",
+  "version": "0.1.0",
+  "summary": "Build challenge: build the referee that makes three groups pick a winner.",
+  "misconception": {
+    "statement": "Picking a winner needs someone to compare the groups.",
+    "why_plausible": "People compare.",
+    "correct_view": "Shared inhibition picks a winner with no comparing unit.",
+    "how_attacked": "The learner builds the shared inhibitory population."
+  },
+  "learning_goals": ["Build winner-take-all from scratch."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Wang XJ (2002) Probabilistic decision making by slow reverberation in cortical circuits. Neuron 36:955-968.",
+    "Amari S, Arbib MA (1977) Competition and cooperation in neural nets. In: Systems Neuroscience, Academic Press, pp. 119-165."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {"id": "input_a", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.012]]},
+      {"id": "input_b", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "input_c", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.008]]}
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_itself",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_b_to_itself",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_c_to_itself",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 2000.0, "probes": [{"pop": "choice_a", "state": "v", "neurons": [0]}]},
+  "layout": {
+    "input_a": [0.0, 0.0],
+    "input_b": [0.0, 196.0],
+    "input_c": [0.0, 392.0],
+    "choice_a": [336.0, 0.0],
+    "choice_b": [336.0, 196.0],
+    "choice_c": [336.0, 392.0]
+  },
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["choice_a", "choice_b", "choice_c"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Referee",
+      "body": {
+        "type": "challenge",
+        "goal": "Three choices, one winner. The inputs are 12, 10 and 8 spikes a second; don't touch them. Add a referee so that A fires at least 12 times a second and C at most 5.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 12.0},
+            "say": "A fires at least 12 times a second"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 5.0},
+            "say": "C fires 5 times a second or less"
+          }
+        ],
+        "hints": [
+          "Add a group of about 10 neurons: the referee.",
+          "Link each choice to the referee, and the referee to each choice with an Inhibit link.",
+          "If C still fires too much, make the Inhibit links stronger."
+        ],
+        "explanation": "Your referee hears every group and holds every group down. The strongest input survives."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 10},
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": {"component": "bionet.lif", "exclude": ["choice_a", "choice_b", "choice_c"]},
+          "post": "choice_a",
+          "sign": "inh",
+          "say": "Something inhibits choice A"
+        },
+        {
+          "kind": "has_proj",
+          "pre": {"component": "bionet.lif", "exclude": ["choice_a", "choice_b", "choice_c"]},
+          "post": "choice_b",
+          "sign": "inh",
+          "say": "Something inhibits choice B"
+        },
+        {
+          "kind": "has_proj",
+          "pre": {"component": "bionet.lif", "exclude": ["choice_a", "choice_b", "choice_c"]},
+          "post": "choice_c",
+          "sign": "inh",
+          "say": "Something inhibits choice C"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how does your referee pick the winner?",
+        "model_answer": "Every group excites the referee and the referee inhibits every group by the same amount. The weaker groups fall below their firing line, the strongest keeps firing."
+      }
+    }
+  ],
+  "remember": "One shared brake picks a winner. Nobody has to compare the groups.",
+  "recap": ["You built a referee that picks a winner on its own."],
+  "labels": {
+    "input_a": {"text": "Input A"},
+    "input_b": {"text": "Input B"},
+    "input_c": {"text": "Input C"},
+    "choice_a": {"text": "Choice A"},
+    "choice_b": {"text": "Choice B"},
+    "choice_c": {"text": "Choice C"},
+    "input_c.rate": {"text": "Input C", "unit": "spikes/s", "scale": 1000.0}
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "referee",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 10.0],
+          ["c_m", 100.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {"id": "input_a", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.012]]},
+      {"id": "input_b", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "input_c", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.008]]}
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_itself",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_b_to_itself",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_c_to_itself",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_referee",
+        "pre": "choice_a",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_a",
+        "pre": "referee",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_b_to_referee",
+        "pre": "choice_b",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_b",
+        "pre": "referee",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_c_to_referee",
+        "pre": "choice_c",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_c",
+        "pre": "referee",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  }
+}

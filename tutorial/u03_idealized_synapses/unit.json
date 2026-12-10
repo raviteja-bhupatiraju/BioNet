@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "unit": 3,
+  "title": "Idealized Synapses",
+  "chapter_title": "Chapter 3: Idealized Synapses",
+  "pages": [
+    75,
+    117
+  ],
+  "summary": "Neurons talk through synapses. You will model a synapse as a conductance with a battery, add up many synapses, and keep the simulation stable. Then synapses learn, and finally they turn out to be unreliable.",
+  "lessons": [
+    "t03_01_networks_graphs",
+    "t03_02_synaptic_biology",
+    "t03_03_alpha_conductance",
+    "t03_04_synaptic_delay",
+    "t03_05_temporal_summation",
+    "t03_06_conductance_traces",
+    "t03_07_shunting",
+    "t03_08_rs_with_synapses",
+    "t03_09_stable_integration",
+    "t03_10_hebb_ltp",
+    "t03_11_plasticity_types",
+    "t03_12_stdp_rule",
+    "t03_13_stdp_implementation",
+    "t03_14_stdp_many_inputs",
+    "t03_15_nmda_plasticity",
+    "t03_16_quantal_release",
+    "t03_17_efficacy_sites"
+  ],
+  "recap": [
+    "A synapse is a conductance in series with a battery; its current is G (E_syn - V).",
+    "Responses of many spikes and many synapses add up; traces compute the sum cheaply.",
+    "Strong total conductance needs a semi-implicit step to stay stable.",
+    "Synapses learn: Hebb's idea, LTP and LTD, and spike-timing-dependent plasticity.",
+    "Release is random: a synapse's mean effect is E = N s K."
+  ],
+  "goals": [
+    "Model a chemical synapse as a time-varying conductance with a reversal potential.",
+    "Sum synaptic inputs over time and over many synapses, and simulate them stably.",
+    "Explain and simulate Hebbian learning, LTP and STDP.",
+    "Model unreliable, quantal transmitter release."
+  ]
+}

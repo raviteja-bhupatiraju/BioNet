@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_stability_1d",
+  "title": "Forward Euler against the implicit step",
+  "caption": "Each step multiplies the distance to the battery by a factor. Here g = G/C. Forward Euler's factor 1 - g dt flips sign and grows beyond g dt = 2. The implicit factor always shrinks.",
+  "vars": [
+    {
+      "name": "gdt",
+      "label": "g x dt / C",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "value": 1.5
+    }
+  ],
+  "outputs": [
+    {
+      "name": "fe",
+      "label": "forward Euler factor",
+      "expr": "1 - gdt",
+      "digits": 2
+    },
+    {
+      "name": "be",
+      "label": "implicit factor",
+      "expr": "1/(1 + gdt)",
+      "digits": 3
+    },
+    {
+      "name": "fe_after10",
+      "label": "forward Euler after 10 steps",
+      "expr": "(1 - gdt)^10",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "n",
+      "from": 0,
+      "to": 10,
+      "n": 11
+    },
+    "series": [
+      {
+        "label": "forward Euler",
+        "expr": "(1 - gdt)^n",
+        "style": "points"
+      },
+      {
+        "label": "implicit",
+        "expr": "(1/(1 + gdt))^n",
+        "style": "points"
+      }
+    ],
+    "x_label": "step",
+    "y_label": "distance to the battery (relative)"
+  }
+}

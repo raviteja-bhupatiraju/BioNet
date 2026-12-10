@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "burst": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        210.0
+      ]
+    },
+    "dep_cell": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        100.0
+      ]
+    },
+    "fac_cell": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        320.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

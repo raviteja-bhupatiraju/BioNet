@@ -1,0 +1,139 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [],
+    "items": [
+      "4.13"
+    ],
+    "pages": [
+      124,
+      127
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "pop": "p_abs_4",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "pop": "p_rel_12_same",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "between": [
+        2,
+        2
+      ],
+      "metric": "spike_count",
+      "pop": "p_rel_20_same",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "between": [
+        2,
+        2
+      ],
+      "metric": "spike_count",
+      "pop": "p_rel_8_strong",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "pop": "p_rel_8_weak",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "approx": 7.28,
+      "metric": "first_spike_ms",
+      "neuron": 0,
+      "pop": "p_abs_4",
+      "tol": 0.15
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 60.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "p_abs_4"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "p_rel_12_same"
+      },
+      {
+        "count_max": 2,
+        "count_min": 2,
+        "pop": "p_rel_20_same"
+      },
+      {
+        "count_max": 2,
+        "count_min": 2,
+        "pop": "p_rel_8_strong"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "p_rel_8_weak"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "A second pulse right after a spike fails, even if it is very strong; later it works if it is big, and even later a normal pulse works.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "refractoriness",
+    "single_neuron"
+  ],
+  "title": "Refractory periods: two pulses in a row",
+  "try_this": [
+    "Change the second pulse of the 4 ms neuron to 10000 pA (its largest value). It cannot fire. Then shift its pulse to 6 ms after the first.",
+    "Find the smallest second pulse that works at a gap of 12 ms. It should be near 18 uA/cm2, which is 1800 pA.",
+    "Look at the voltage of the neuron with the 4 ms gap. What is the sodium inactivation gate h doing while the second pulse fails?"
+  ],
+  "what_to_watch": "Every neuron gets a 1 ms pulse of 10 uA/cm2 at 5 ms, which makes it fire. Then a second pulse starts after a gap, measured from the start of the first. At a gap of 4 ms even a 100 uA/cm2 pulse fails: this is the absolute refractory period. At 8 ms only a very strong pulse works: this is the relative period."
+}

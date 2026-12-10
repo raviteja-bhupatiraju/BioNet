@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_02_synaptic_biology",
+  "title": "Inside a chemical synapse",
+  "version": "0.1.0",
+  "summary": "Follow a signal across a chemical synapse, from calcium to transmitter to channel. You will see one spike excite, do nothing to, and inhibit three listeners. Then you will measure a synaptic delay.",
+  "misconception": {
+    "statement": "A neurotransmitter is excitatory or inhibitory by itself.",
+    "why_plausible": "Textbooks often call glutamate 'excitatory' and GABA 'inhibitory', as if the molecule carried the sign.",
+    "correct_view": "The receptor channel and its reversal potential decide the sign. Glutamate channels pass sodium and potassium and reverse near 0 mV, so they excite a cell at rest. Honest caveat: in practice each transmitter mostly opens one family of channels, so the shorthand usually works; BioNet shows the underlying rule.",
+    "how_attacked": "predict_reversal asks for a guess; three_reversals shows one spike lifting, ignoring and lowering three listeners."
+  },
+  "learning_goals": [
+    "Put the steps of chemical transmission in order.",
+    "Explain that transmitter comes in packets (quanta).",
+    "Show that the channel's reversal potential, not the transmitter, sets the sign of the response.",
+    "Measure a synaptic delay and say where it comes from."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Savtchenko LP, Rusakov DA (2007) The optimal height of the synaptic cleft. PNAS 104:1823-1828."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "l_ampa",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_rest",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_k",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_slow",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "to_ampa",
+        "pre": "sender",
+        "post": "l_ampa",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "to_rest",
+        "pre": "sender",
+        "post": "l_rest",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "to_k",
+        "pre": "sender",
+        "post": "l_k",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "to_slow",
+        "pre": "sender",
+        "post": "l_slow",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 5.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "l_ampa",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_rest",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_k",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_slow",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "steps",
+      "title": "Five steps across a gap",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "A spike cannot jump from one neuron to the next. The two cells are separated by a gap of about 20 nm (nanometres, billionths of a metre), the synaptic cleft. A chemical messenger carries the signal across.\n\n1. The spike reaches the sender's axon terminal.\n2. Calcium channels in the terminal open and calcium flows in.\n3. Calcium makes docked vesicles (tiny bubbles of transmitter) fuse with the membrane and release their transmitter.\n4. The transmitter drifts across the cleft in a fraction of a millisecond.\n5. It binds to channels in the receiver and opens them for a few milliseconds. These are ligand-gated channels: a chemical, not a voltage, opens them.\n\nThen the transmitter is cleared away, so the next signal starts clean."
+      }
+    },
+    {
+      "id": "quantal",
+      "title": "Packets of transmitter",
+      "body": {
+        "type": "narrative",
+        "text": "A vesicle is a tiny bubble, 30 to 40 nm wide, holding about 5,000 transmitter molecules. It opens all at once or not at all. So transmitter comes in whole packets, called quanta. At most one vesicle opens per release site and spike. Lesson 3.16 shows why this makes synapses unreliable."
+      }
+    },
+    {
+      "id": "predict_reversal",
+      "title": "Guess first: same transmitter, three channels",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "One sender drives three listeners. Their synaptic channels have batteries (reversal potentials: the voltage each channel pulls toward) at 0 mV, at -65 mV and at -80 mV. Each listener rests at -65 mV. What does each one do when the spike arrives?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Up, nothing, down",
+            "Up, up, up",
+            "Down, nothing, up"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "An open channel pulls the voltage toward its own battery. From -65 mV, a 0 mV battery pulls up and a -80 mV battery pulls down. A battery at -65 mV has nothing to pull."
+      }
+    },
+    {
+      "id": "three_reversals",
+      "title": "Watch: three listeners",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_ampa",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_rest",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_k",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_k",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "lt",
+              "value": -65.0
+            }
+          }
+        ],
+        "on_fail": "The three listeners should go up, stay flat and go down. Check that the sender gets 250 pA. If so, please report it.",
+        "explanation": "The 0 mV listener rises by 0.8 mV. The -65 mV listener does not move at all, although its channels open. The -80 mV listener dips by about 0.2 mV. The dip is small because -65 mV is close to -80 mV. The same transmitter excites or inhibits. The channel decides."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "l_k",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -65.189,
+            "tol": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_delay",
+      "title": "Guess first: when does it arrive?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The sender fires at 27.8 ms. One synapse adds a delay of 1 ms, another a delay of 5 ms. At what time does the 5 ms listener start to move?",
+        "answer": {
+          "kind": "numeric",
+          "value": 32.8,
+          "tol": 0.5,
+          "unit": "ms"
+        },
+        "observe": [],
+        "explanation": "27.8 + 5 = 32.8 ms. The delay shifts the whole response later."
+      }
+    },
+    {
+      "id": "delay",
+      "title": "Watch: the slow synapse",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_slow",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 32.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_slow",
+              "window": {
+                "t_start_ms": 32.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_ampa",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 32.75
+              }
+            },
+            "test": {
+              "op": "gt",
+              "value": -65.0
+            }
+          }
+        ],
+        "on_fail": "The slow listener should stay flat until 32.8 ms. Check that the sender gets 250 pA. If so, please report it.",
+        "explanation": "The 1 ms listener is already rising when the 5 ms listener starts. Then both reach the same peak. In real fast synapses the delay is 1 to 2 ms. Most of it is the slow opening of the calcium channels in the terminal."
+      }
+    },
+    {
+      "id": "ampa_nmda",
+      "title": "Glutamate opens two kinds of channel",
+      "body": {
+        "type": "narrative",
+        "text": "Glutamate is the main excitatory transmitter of the cortex. Its channels let both sodium and potassium through. Their battery ends up near 0 mV, about 65 mV above rest. That is why they excite.\n\nGlutamate opens two main channel types. AMPA channels are simple and fast. NMDA channels are slower and need two conditions to open. They control learning, as lesson 3.15 shows."
+      }
+    },
+    {
+      "id": "drug",
+      "title": "Think about it: why drugs act here",
+      "body": {
+        "type": "reflection",
+        "prompt": "Many drugs that act on the brain work at synapses, not on spikes. Why is the synapse a good target?",
+        "model_answer": "Transmission is chemical. A drug can change how much transmitter is released, how it binds to receptors, or how fast it is cleared. The electrical spike itself is much harder to change selectively."
+      }
+    }
+  ],
+  "recap": [
+    "Spike, calcium in, vesicles fuse, transmitter crosses the cleft, channels open.",
+    "Transmitter is released in whole packets, called quanta.",
+    "An open channel pulls the voltage toward its battery: 0 mV excites, -80 mV inhibits, -65 mV does nothing at rest.",
+    "Synaptic delay is about 1 to 2 ms, mostly from slow presynaptic calcium channels."
+  ],
+  "quiz": [
+    {
+      "question": "AMPA channels reverse near...",
+      "options": [
+        "-80 mV",
+        "0 mV",
+        "+50 mV"
+      ],
+      "correct": 1,
+      "why": "They pass sodium and potassium about equally, which puts their battery near 0 mV."
+    },
+    {
+      "question": "Synaptic delay comes mostly from...",
+      "options": [
+        "diffusion across the cleft",
+        "slow opening of presynaptic calcium channels",
+        "the length of the axon"
+      ],
+      "correct": 1,
+      "why": "Diffusion and vesicle fusion are fast. The calcium channels take the longest."
+    },
+    {
+      "question": "A channel's battery equals the cell's voltage. When it opens...",
+      "options": [
+        "the voltage jumps",
+        "no net current flows",
+        "the cell fires"
+      ],
+      "correct": 1,
+      "why": "Current is the conductance G times (E_syn - V). If E_syn equals V, the current is zero."
+    }
+  ],
+  "layout": {
+    "sender": [
+      40,
+      0
+    ],
+    "l_ampa": [
+      300,
+      -150
+    ],
+    "l_rest": [
+      300,
+      -50
+    ],
+    "l_k": [
+      300,
+      50
+    ],
+    "l_slow": [
+      300,
+      150
+    ]
+  },
+  "book": {
+    "items": [
+      "3.2"
+    ],
+    "figures": [
+      "3.1"
+    ],
+    "pages": [
+      78,
+      79,
+      80,
+      81
+    ]
+  }
+}

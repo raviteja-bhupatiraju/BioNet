@@ -1,0 +1,221 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_i_18_9_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "i_18_9",
+        "type": "state_probe"
+      },
+      "label": "Probe: 18.9 uA/cm2 voltage"
+    },
+    "probe_i_2_2_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "i_2_2",
+        "type": "state_probe"
+      },
+      "label": "Probe: 2.2 uA/cm2 voltage"
+    },
+    "probe_i_2_3_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "i_2_3",
+        "type": "state_probe"
+      },
+      "label": "Probe: 2.3 uA/cm2 voltage"
+    },
+    "probe_i_6_2_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "i_6_2",
+        "type": "state_probe"
+      },
+      "label": "Probe: 6.2 uA/cm2 voltage"
+    },
+    "probe_i_6_3_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "i_6_3",
+        "type": "state_probe"
+      },
+      "label": "Probe: 6.3 uA/cm2 voltage"
+    },
+    "raster_i_18_9": {
+      "kind": {
+        "target": {
+          "node": "i_18_9",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 18.9 uA/cm2"
+    },
+    "raster_i_2_2": {
+      "kind": {
+        "target": {
+          "node": "i_2_2",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 2.2 uA/cm2"
+    },
+    "raster_i_2_3": {
+      "kind": {
+        "target": {
+          "node": "i_2_3",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 2.3 uA/cm2"
+    },
+    "raster_i_6_2": {
+      "kind": {
+        "target": {
+          "node": "i_6_2",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 6.2 uA/cm2"
+    },
+    "raster_i_6_3": {
+      "kind": {
+        "target": {
+          "node": "i_6_3",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 6.3 uA/cm2"
+    }
+  },
+  "meta": {
+    "description": "At 2.3 uA/cm2 the squid axon fires one spike; from 6.3 uA/cm2 it fires steadily, never slower than about 52 Hz.",
+    "title": "Rheobase and the lowest sustained firing rate"
+  },
+  "populations": {
+    "i_18_9": {
+      "component": "book.hh_book",
+      "label": "18.9 uA/cm2 (1890 pA)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 1890.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "i_2_2": {
+      "component": "book.hh_book",
+      "label": "2.2 uA/cm2 (220 pA)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 220.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "i_2_3": {
+      "component": "book.hh_book",
+      "label": "2.3 uA/cm2 (230 pA)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 230.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "i_6_2": {
+      "component": "book.hh_book",
+      "label": "6.2 uA/cm2 (620 pA)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 620.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "i_6_3": {
+      "component": "book.hh_book",
+      "label": "6.3 uA/cm2 (630 pA)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 630.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 100.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.02,
+    "seed": 1
+  }
+}

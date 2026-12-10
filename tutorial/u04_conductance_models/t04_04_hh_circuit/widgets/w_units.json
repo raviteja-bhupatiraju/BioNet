@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_units",
+  "title": "From per-area values to a patch",
+  "caption": "Multiply a per-area value by the patch area to get the value for the patch.",
+  "vars": [
+    {
+      "name": "area_mm2",
+      "label": "Patch area",
+      "unit": "mm²",
+      "min": 0.001,
+      "max": 0.1,
+      "step": 0.001,
+      "value": 0.01
+    },
+    {
+      "name": "spec",
+      "label": "Specific value",
+      "unit": "per cm²",
+      "min": 0,
+      "max": 200,
+      "step": 0.1,
+      "value": 120
+    }
+  ],
+  "outputs": [
+    {
+      "name": "cap",
+      "label": "capacitance for 1 µF/cm²",
+      "unit": "pF",
+      "expr": "1e6*area_mm2*0.01",
+      "digits": 1
+    },
+    {
+      "name": "cond",
+      "label": "conductance for the value in mS/cm²",
+      "unit": "nS",
+      "expr": "spec*1e6*area_mm2*0.01",
+      "digits": 1
+    },
+    {
+      "name": "cur",
+      "label": "current for the value in µA/cm²",
+      "unit": "pA",
+      "expr": "spec*1e6*area_mm2*0.01",
+      "digits": 1
+    }
+  ]
+}

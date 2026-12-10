@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_attention_gate",
+  "title": "Attention gate",
+  "version": "0.1.0",
+  "summary": "Build challenge: a gate that passes a message only while attention is on.",
+  "misconception": {
+    "statement": "A message that reaches a neuron always gets through.",
+    "why_plausible": "Every link so far passed its spikes on.",
+    "correct_view": "A neuron can need two inputs at once: the message alone stays below the firing line, and attention lifts it over.",
+    "how_attacked": "The learner weakens the message link so that only message plus attention fires the output."
+  },
+  "learning_goals": [
+    "Build a gate from two inputs that must arrive together."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Reynolds JH, Heeger DJ (2009) The normalization model of attention. Neuron 61:168-185."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "message",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.04
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "attention",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.04
+          ],
+          [
+            "t_start",
+            500.0
+          ],
+          [
+            "t_stop",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1500.0,
+    "probes": [
+      {
+        "pop": "output",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "message": [
+      0.0,
+      0.0
+    ],
+    "attention": [
+      0.0,
+      224.0
+    ],
+    "output": [
+      364.0,
+      112.0
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "message",
+        "attention",
+        "output"
+      ]
+    },
+    {
+      "kind": "trace",
+      "title": "Output's voltage",
+      "traces": [
+        {
+          "pop": "output",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Attention gate",
+      "body": {
+        "type": "challenge",
+        "goal": "The message plays all the time. The attention input is on only from 500 to 1000 ms. Wire both to the output so it fires at least 10 times a second while attention is on, and stays quiet before and after.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 1.0
+            },
+            "say": "Quiet before attention",
+            "hint": "The message alone gets through: make its link weaker."
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            },
+            "say": "The message gets through while attention is on",
+            "hint": "Message and attention together do not fire it: make the attention link stronger."
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 1100.0,
+                "t_end_ms": 1500.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 1.0
+            },
+            "say": "Quiet again after attention"
+          }
+        ],
+        "hints": [
+          "Link both the message and the attention input to the output.",
+          "The message alone must stay below the firing line, and attention adds the rest. Make the message link weaker.",
+          "Try about 1 for the message link, and keep the attention link at its shelf strength."
+        ],
+        "explanation": "The message alone keeps the output just below the firing line. While attention is on, its spikes add to the message's and lift the output over. Attention in your brain works a little like this: it adds input to the cells that carry the message."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.exp_cond"
+        ],
+        "max_pops": 6
+      },
+      "extra_conditions": [
+        {
+          "kind": "path_exists",
+          "from": "message",
+          "to": "output",
+          "say": "The message is linked to the output"
+        },
+        {
+          "kind": "path_exists",
+          "from": "attention",
+          "to": "output",
+          "say": "Attention is linked to the output"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does the message get through only while attention is on?",
+        "model_answer": "The message link is too weak to fire the output by itself. Attention adds enough excitation that together they reach the firing line."
+      }
+    }
+  ],
+  "remember": "A neuron that needs two inputs at once is a gate: one input lets the other through.",
+  "recap": [
+    "You built a gate that passes a message only while attention is on."
+  ],
+  "labels": {
+    "message": {
+      "text": "Message"
+    },
+    "attention": {
+      "text": "Attention"
+    },
+    "output": {
+      "text": "Output"
+    }
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "message",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.04
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "attention",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.04
+          ],
+          [
+            "t_start",
+            500.0
+          ],
+          [
+            "t_stop",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "message_to_output",
+        "pre": "message",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "attention_to_output",
+        "pre": "attention",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  }
+}

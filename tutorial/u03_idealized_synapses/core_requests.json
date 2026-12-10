@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "unit": "u03_idealized_synapses",
+  "glossary_add": [
+    {
+      "term": "presynaptic",
+      "aliases": [
+        "presynaptic neuron"
+      ],
+      "short": "Describes the neuron that sends a signal across a synapse.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "term": "postsynaptic",
+      "aliases": [
+        "postsynaptic neuron"
+      ],
+      "short": "Describes the neuron that receives a signal across a synapse.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "term": "directed graph",
+      "aliases": [
+        "multigraph"
+      ],
+      "short": "Dots joined by arrows. In a neural network the dots are neurons and the arrows are synapses.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        76
+      ]
+    },
+    {
+      "term": "synaptic cleft",
+      "aliases": [
+        "cleft"
+      ],
+      "short": "The narrow gap, about 20 nm wide, between the sending terminal and the receiving membrane.",
+      "lessons": [
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        79
+      ]
+    },
+    {
+      "term": "vesicle",
+      "aliases": [
+        "vesicles",
+        "synaptic vesicle"
+      ],
+      "short": "A tiny bubble in the axon terminal that holds about 5,000 transmitter molecules.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        79,
+        80
+      ]
+    },
+    {
+      "term": "active zone",
+      "aliases": [
+        "active zones",
+        "release site"
+      ],
+      "short": "A spot in the axon terminal where docked vesicles can release transmitter.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        78,
+        114
+      ]
+    },
+    {
+      "term": "ligand-gated channel",
+      "aliases": [
+        "ligand-gated channels"
+      ],
+      "short": "An ion channel that opens when a chemical, such as a transmitter, binds to it.",
+      "lessons": [
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        80
+      ]
+    },
+    {
+      "term": "AMPA receptor",
+      "aliases": [
+        "AMPA channel",
+        "AMPA"
+      ],
+      "short": "A fast glutamate channel that passes sodium and potassium. Its reversal potential is near 0 mV.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        81,
+        82
+      ]
+    },
+    {
+      "term": "GABA",
+      "aliases": [
+        "GABA_A",
+        "GABA_B"
+      ],
+      "short": "The main inhibitory transmitter of the cortex. GABA_A channels are fast; GABA_B channels are slow.",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        92
+      ]
+    },
+    {
+      "term": "postsynaptic current",
+      "aliases": [
+        "PSC",
+        "EPSC",
+        "IPSC"
+      ],
+      "short": "The current a synapse drives into the receiving cell: conductance times (E_syn - V).",
+      "lessons": [
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        85
+      ]
+    },
+    {
+      "term": "step function",
+      "aliases": [
+        "Heaviside function",
+        "unit step function"
+      ],
+      "short": "H(x) is 0 for negative x and 1 otherwise. It switches a curve on at a chosen time.",
+      "lessons": [
+        "t03_04_synaptic_delay"
+      ],
+      "pages": [
+        86
+      ]
+    },
+    {
+      "term": "semi-implicit method",
+      "aliases": [
+        "semi-implicit update"
+      ],
+      "short": "A step that treats one dangerous term with the new value and the rest with the old one, to stay stable.",
+      "lessons": [
+        "t03_09_stable_integration"
+      ],
+      "pages": [
+        94,
+        95
+      ]
+    },
+    {
+      "term": "spike-time interpolation",
+      "aliases": [
+        "interpolation"
+      ],
+      "short": "Estimating when the voltage crossed the spike peak inside a time step, using a straight line.",
+      "lessons": [
+        "t03_09_stable_integration"
+      ],
+      "pages": [
+        95
+      ]
+    },
+    {
+      "term": "tetanus",
+      "aliases": [
+        "tetanic stimulation"
+      ],
+      "short": "A short burst of rapid stimulation, used to induce long-term potentiation.",
+      "lessons": [
+        "t03_10_hebb_ltp"
+      ],
+      "pages": [
+        97,
+        98
+      ]
+    },
+    {
+      "term": "homeostatic plasticity",
+      "short": "Slow changes that scale all synapses of a neuron together, keeping its activity in range.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "short-term plasticity",
+      "aliases": [
+        "facilitation",
+        "short-term depression"
+      ],
+      "short": "Changes in synaptic strength that last less than about a second after a burst.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "Dirac delta",
+      "aliases": [
+        "delta function",
+        "unit impulse"
+      ],
+      "short": "An idealised pulse that is infinitely thin and tall, with area exactly 1.",
+      "lessons": [
+        "t03_13_stdp_implementation"
+      ],
+      "pages": [
+        105
+      ]
+    },
+    {
+      "term": "balanced excitation",
+      "short": "A state in which the average input sits just below threshold, so the cell fires on fluctuations.",
+      "lessons": [
+        "t03_14_stdp_many_inputs"
+      ],
+      "pages": [
+        106,
+        107
+      ]
+    },
+    {
+      "term": "release probability",
+      "short": "The chance that one active zone releases a vesicle when a spike arrives.",
+      "lessons": [
+        "t03_16_quantal_release",
+        "t03_17_efficacy_sites"
+      ],
+      "pages": [
+        112,
+        113
+      ]
+    },
+    {
+      "term": "back-propagating action potential",
+      "aliases": [
+        "BPAP"
+      ],
+      "short": "A spike that travels from the cell body back into the dendrites.",
+      "lessons": [
+        "t03_15_nmda_plasticity"
+      ],
+      "pages": [
+        110
+      ]
+    },
+    {
+      "term": "driving force",
+      "aliases": [
+        "E_syn - V"
+      ],
+      "short": "The gap between a channel's reversal potential and the present voltage. The current through an open channel is proportional to it.",
+      "lessons": [
+        "t03_01_networks_graphs",
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        84
+      ]
+    },
+    {
+      "term": "paired-pulse ratio",
+      "aliases": [
+        "PPR"
+      ],
+      "short": "The second response of a quick pair of spikes divided by the first. Above 1 means facilitation, below 1 depression.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "synapse",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "term": "reversal potential",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_07_shunting"
+      ],
+      "pages": [
+        81,
+        91
+      ]
+    },
+    {
+      "term": "synaptic delay",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_04_synaptic_delay"
+      ],
+      "pages": [
+        83,
+        86
+      ]
+    },
+    {
+      "term": "temporal summation",
+      "lessons": [
+        "t03_05_temporal_summation"
+      ],
+      "pages": [
+        86
+      ]
+    },
+    {
+      "term": "exponential Euler",
+      "lessons": [
+        "t03_06_conductance_traces"
+      ],
+      "pages": [
+        89
+      ]
+    },
+    {
+      "term": "forward Euler",
+      "lessons": [
+        "t03_06_conductance_traces",
+        "t03_09_stable_integration"
+      ],
+      "pages": [
+        90,
+        94
+      ]
+    },
+    {
+      "term": "shunting inhibition",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        92
+      ]
+    },
+    {
+      "term": "excitatory synapse",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        91
+      ]
+    },
+    {
+      "term": "inhibitory synapse",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        91
+      ]
+    },
+    {
+      "term": "Hebbian learning",
+      "lessons": [
+        "t03_10_hebb_ltp"
+      ],
+      "pages": [
+        96,
+        97
+      ]
+    },
+    {
+      "term": "long-term potentiation",
+      "lessons": [
+        "t03_10_hebb_ltp",
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        98,
+        99
+      ]
+    },
+    {
+      "term": "long-term depression",
+      "lessons": [
+        "t03_10_hebb_ltp",
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        98,
+        99
+      ]
+    },
+    {
+      "term": "STDP",
+      "lessons": [
+        "t03_12_stdp_rule",
+        "t03_13_stdp_implementation",
+        "t03_14_stdp_many_inputs"
+      ],
+      "pages": [
+        99,
+        102,
+        106
+      ]
+    },
+    {
+      "term": "NMDA receptor",
+      "lessons": [
+        "t03_15_nmda_plasticity"
+      ],
+      "pages": [
+        109
+      ]
+    },
+    {
+      "term": "quantal release",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        80,
+        113
+      ]
+    },
+    {
+      "term": "binomial distribution",
+      "lessons": [
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        113,
+        116
+      ]
+    },
+    {
+      "term": "synaptic efficacy",
+      "lessons": [
+        "t03_01_networks_graphs",
+        "t03_17_efficacy_sites"
+      ],
+      "pages": [
+        77,
+        114
+      ]
+    },
+    {
+      "term": "Dale's law",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        76
+      ]
+    },
+    {
+      "term": "plasticity",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "synaptic conductance",
+      "lessons": [
+        "t03_03_alpha_conductance",
+        "t03_06_conductance_traces",
+        "t03_13_stdp_implementation"
+      ],
+      "pages": [
+        82,
+        89
+      ]
+    },
+    {
+      "term": "alpha function",
+      "lessons": [
+        "t03_05_temporal_summation"
+      ],
+      "pages": [
+        87
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t03_03_alpha_conductance",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "all steps run on Julia with L-ch3syn components"
+    },
+    {
+      "id": "t03_05_temporal_summation",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t03_06_conductance_traces",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "difference instrument is display-only"
+    },
+    {
+      "id": "t03_08_rs_with_synapses",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t03_09_stable_integration",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t03_10_hebb_ltp",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "builtin STDP on Julia with weight probes; the rate-rule step waits for L-ch3plast"
+    },
+    {
+      "id": "t03_14_stdp_many_inputs",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "the weight split (S4) is graded with decimated weight probes; the correlation (S5, book.poisson_corr) and latency steps are not authored yet"
+    },
+    {
+      "id": "t03_15_nmda_plasticity",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "NMDA, back-propagation, veto and early/late LTP labs use generated components and bionet.cable_hh on Julia"
+    },
+    {
+      "id": "t03_16_quantal_release",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t03_17_efficacy_sites",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t03_12_stdp_rule",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "all steps run on Julia with L-ch3plast components (book.stdp_mult_alpha)"
+    },
+    {
+      "id": "t03_13_stdp_implementation",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "all steps run on Julia with L-ch3plast components (book.stdp_mult_direct, book.stdp_mult_alpha)"
+    }
+  ],
+  "notes": "Tier changes reflect what is runnable now that L-ch3syn, L-stoch and L-plasticity have merged (measured and pinned on bionet-ref / Julia). t03_12 and t03_13 are drafts against docs/plans/l-ch3plast.md component names."
+}

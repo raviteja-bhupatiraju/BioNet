@@ -1,0 +1,335 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_det_apart_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "det_apart",
+        "type": "state_probe"
+      },
+      "label": "Probe: Detector: far apart v"
+    },
+    "probe_det_together_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "det_together",
+        "type": "state_probe"
+      },
+      "label": "Probe: Detector: together v"
+    },
+    "raster_det_apart": {
+      "kind": {
+        "target": {
+          "node": "det_apart",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Detector: far apart"
+    },
+    "raster_det_offset": {
+      "kind": {
+        "target": {
+          "node": "det_offset",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Detector: small offset"
+    },
+    "raster_det_one_input": {
+      "kind": {
+        "target": {
+          "node": "det_one_input",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Detector: one input"
+    },
+    "raster_det_together": {
+      "kind": {
+        "target": {
+          "node": "det_together",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Detector: together"
+    },
+    "raster_sender_a": {
+      "kind": {
+        "target": {
+          "node": "sender_a",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Sender A"
+    },
+    "raster_sender_b": {
+      "kind": {
+        "target": {
+          "node": "sender_b",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Sender B"
+    }
+  },
+  "meta": {
+    "description": "A detector neuron fires only when two input spikes arrive at almost the same moment.",
+    "title": "Coincidence detector: timing decides"
+  },
+  "populations": {
+    "det_apart": {
+      "component": "bionet.lif",
+      "label": "Detector: far apart",
+      "params": {
+        "c_m": 62.5,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 5.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "det_offset": {
+      "component": "bionet.lif",
+      "label": "Detector: small offset",
+      "params": {
+        "c_m": 62.5,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 5.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "det_one_input": {
+      "component": "bionet.lif",
+      "label": "Detector: one input",
+      "params": {
+        "c_m": 62.5,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 5.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "det_together": {
+      "component": "bionet.lif",
+      "label": "Detector: together",
+      "params": {
+        "c_m": 62.5,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 5.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "sender_a": {
+      "component": "bionet.lif",
+      "label": "Sender A",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 250.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "sender_b": {
+      "component": "bionet.lif",
+      "label": "Sender B",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 250.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "a_to_apart": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "A to apart",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_apart",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "a_to_offset": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "A to offset",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_offset",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "a_to_one_input": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "A to one input",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_one_input",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "a_to_together": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "A to together",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_together",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "b_to_apart": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 6.0,
+      "label": "B to apart (much slower)",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_apart",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "b_to_offset": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 2.0,
+      "label": "B to offset (slower)",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_offset",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    },
+    "b_to_together": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "B to together",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 1.0
+      },
+      "post": {
+        "node": "det_together",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "sender_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 14.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

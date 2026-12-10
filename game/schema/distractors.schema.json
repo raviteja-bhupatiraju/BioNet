@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/distractors.schema.json",
+  "title": "game/review/distractors.json: three wrong values per numeric prediction step, so it can enter the review deck as a 4-choice card (§10.2)",
+  "type": "object", "additionalProperties": false, "required": ["schema", "items"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "items": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["lesson", "step", "values"],
+      "properties": {
+        "lesson": {"$ref": "common.schema.json#/$defs/lesson_id"},
+        "step": {"$ref": "common.schema.json#/$defs/step_id"},
+        "values": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}, "description": "Distinct and each outside the step's tolerance of the right answer."}
+      }}}
+  }
+}

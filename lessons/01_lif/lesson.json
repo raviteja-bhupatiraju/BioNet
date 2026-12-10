@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.01_lif",
+  "title": "The membrane as an RC circuit, then threshold: the LIF",
+  "version": "0.2.0",
+  "summary": "Build the leaky integrate-and-fire neuron in two moves. First the membrane: a resistor and a capacitor side by side, which charge slowly toward a steady voltage. Then a rule: fire and reset at a threshold. Predict each result before you run it. Input strength changes how often the cell fires, never how big a spike is.",
+  "misconception": {
+    "statement": "A stronger input makes a neuron fire bigger spikes.",
+    "why_plausible": "Most everyday systems respond in proportion: push harder, get more. Artificial neural networks also output a graded activation that grows with the input, so it is natural to expect the spike itself to grow with the stimulus.",
+    "correct_view": "Above threshold, input strength is encoded in spike frequency (and timing), not spike size. In the LIF a spike is a pure event with no amplitude at all; in real neurons the action potential is close to all-or-none with a nearly constant amplitude, while its rate rises with the stimulus (Adrian 1914; Adrian and Zotterman 1926). Honest caveat: real spike amplitude is not perfectly constant (it shrinks in fast bursts, and analog somatic voltage can modulate transmission, Shu et al. 2006), but these effects are small compared with the change in rate.",
+    "how_attacked": "In predict_double the learner commits to an answer about 400 pA versus 800 pA; amplitude_vs_rate then shows both cells peaking at the same threshold voltage while the rate doubles. rheobase_test adds the converse surprise: a non-zero input of 175 pA produces no spikes at all."
+  },
+  "learning_goals": [
+    "Treat the membrane as a leaky capacitor and find the voltage it settles at.",
+    "See why the voltage covers about 63 percent of the way in one time constant.",
+    "Find the weakest steady current that makes the cell fire (the rheobase).",
+    "Predict when the first spike comes and how often the cell fires.",
+    "Show that a stronger input changes how often the cell fires, not how big each spike is."
+  ],
+  "components": ["bionet.lif"],
+  "references": [
+    "Lapicque L (1907) Recherches quantitatives sur l'excitation electrique des nerfs traitee comme une polarisation. J Physiol Pathol Gen 9:620-635.",
+    "Abbott LF (1999) Lapicque's introduction of the integrate-and-fire model neuron (1907). Brain Res Bull 50:303-304.",
+    "Adrian ED (1914) The all-or-none principle in nerve. J Physiol 47:460-474. (verify pages)",
+    "Adrian ED, Zotterman Y (1926) The impulses produced by sensory nerve-endings. Part 2. The response of a single end-organ. J Physiol 61:151-171.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.",
+    "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 1.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.",
+    "Softky WR, Koch C (1993) The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs. J Neurosci 13:334-350.",
+    "Shu Y, Hasenstaub A, Duque A, Yu Y, McCormick DA (2006) Modulation of intracortical synaptic potentials by presynaptic somatic membrane potential. Nature 441:761-765."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [["tau_m", 20.0], ["c_m", 250.0], ["v_rest", -65.0], ["v_reset", -70.0], ["v_th", -50.0], ["t_ref", 2.0], ["i_e", 0.0]]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [["tau_m", 20.0], ["c_m", 250.0], ["v_rest", -65.0], ["v_reset", -70.0], ["v_th", -50.0], ["t_ref", 2.0], ["i_e", 0.0]]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      { "pop": "cell_a", "state": "v", "neurons": [0] },
+      { "pop": "cell_b", "state": "v", "neurons": [0] }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "The membrane is a leaky capacitor",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" },
+          { "pop": "cell_a", "name": "v_rest" }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "A neuron's membrane is a thin sheet between two salty fluids. Electrically it does two jobs.\n\nIt stores charge, like a capacitor. And a few ion channels are always open, so charge leaks out, like a resistor. The resting voltage, -65 mV here, acts like a small battery behind that leak.\n\nTogether they give one equation for the voltage v:\n\ndv/dt = (v_rest - v)/tau_m + I/c_m\n\nHere tau_m is the membrane time constant (20 ms), c_m the capacitance (250 pF) and I the input current. The resistance is R = tau_m/c_m = 0.08 mV per pA, or 80 megaohms.\n\nBioNet's units fit together: pA divided by pF gives mV per ms.\n\nHonesty check: this treats the whole cell as one point and the leak as a fixed resistor. It is a useful sketch, not the biology itself."
+      }
+    },
+    {
+      "id": "predict_steady",
+      "title": "Predict: where does the voltage settle?",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" },
+          { "pop": "cell_a", "name": "v_rest" }
+        ]
+      },
+      "setup": [{ "pop": "cell_a", "name": "i_e", "value": 100.0 }],
+      "run_ms": 200.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A starts at rest (-65 mV). We switch on a steady 100 pA and leave it on for 200 ms. That is too weak to reach the threshold, which comes later. Where will the voltage settle, in mV?",
+        "answer": { "kind": "numeric", "value": -57.0, "tol": 1.0, "unit": "mV" },
+        "observe": [
+          { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 100.0, "t_end_ms": 200.0 } }
+        ],
+        "explanation": "At the steady state the voltage stops changing, so all the input current leaves through the leak. So v_inf = v_rest + I x R = -65 mV + 100 pA x 0.08 mV/pA = -57 mV. This is just Ohm's law. The capacitor only decides how fast the voltage gets there."
+      }
+    },
+    {
+      "id": "observe_rc",
+      "title": "Observe: the RC charging curve",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" }
+        ]
+      },
+      "setup": [{ "pop": "cell_a", "name": "i_e", "value": 100.0 }],
+      "run_ms": 200.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 0.0, "t_end_ms": 20.05 } },
+            "test": { "op": "approx", "value": -59.94, "tol": 0.1 }
+          },
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 100.0, "t_end_ms": 200.0 } },
+            "test": { "op": "approx", "value": -57.0, "tol": 0.1 }
+          },
+          {
+            "query": { "metric": "spike_count", "pop": "cell_a", "window": { "t_start_ms": 0.0, "t_end_ms": 200.0 } },
+            "test": { "op": "le", "value": 0.0 }
+          }
+        ],
+        "on_fail": "The voltage does not follow the charging curve. Check that cell A has a membrane time constant of 20 ms, a capacitance of 250 pF and an input current of 100 pA. If it does, please report it: the engine disagrees with the formula.",
+        "explanation": "The voltage follows v(t) = v_inf + (v_rest - v_inf) e^(-t/tau_m). After one time constant (20 ms) it has covered 1 - 1/e = 63 percent of the way: -65 + 8 x 0.632 = -59.94 mV. After five time constants it is within 1 percent of -57 mV. The membrane smooths fast changes in its input, like a low-pass filter."
+      }
+    },
+    {
+      "id": "bigger_cell",
+      "title": "Guided: a cell twice as big",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" }
+        ],
+        "changeable": [{ "pop": "cell_a", "name": "c_m", "min": 100.0, "max": 1000.0, "step": 50.0 }]
+      },
+      "setup": [
+        { "pop": "cell_a", "name": "i_e", "value": 100.0 },
+        { "pop": "cell_a", "name": "c_m", "value": 250.0 }
+      ],
+      "run_ms": 200.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Imagine a cell with twice the membrane area. Set cell A's capacitance to 500 pF. The membrane time constant stays 20 ms. Run with the same 100 pA.",
+        "expect_params": [{ "pop": "cell_a", "name": "c_m", "value": 500.0, "tol": 1.0 }],
+        "conditions": [
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 100.0, "t_end_ms": 200.0 } },
+            "test": { "op": "approx", "value": -61.0, "tol": 0.1 }
+          },
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 0.0, "t_end_ms": 20.05 } },
+            "test": { "op": "approx", "value": -62.47, "tol": 0.1 }
+          }
+        ],
+        "explanation": "Twice the area means twice the capacitance and twice as many leak channels, so half the resistance: R = 20 ms / 500 pF = 0.04 mV/pA. The same 100 pA now moves the voltage only 4 mV, to -61 mV. But the timing is unchanged: still 63 percent of the way after 20 ms (-62.47 mV). The time constant belongs to the membrane material, not to the cell's size. That is why this neuron takes the time constant and the capacitance as its settings and works out R."
+      }
+    },
+    {
+      "id": "threshold",
+      "title": "Add a threshold: integrate-and-fire",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "v_th" },
+          { "pop": "cell_a", "name": "v_reset" },
+          { "pop": "cell_a", "name": "t_ref" }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Now add one rule. When v reaches the firing threshold, -50 mV, the model records a spike. It resets v to -70 mV and holds it there for a refractory time of 2 ms. Then the charging starts again. The reset lies 5 mV below rest, a rough stand-in for the dip after a real spike. That is the whole leaky integrate-and-fire (LIF) neuron. Louis Lapicque proposed its core idea in 1907.\n\nNotice what is missing: the spike itself. A real spike is a jump of about 100 mV that lasts about 1 ms. Sodium and potassium channels make it. The LIF replaces all of that with an event and a reset. It keeps spike timing and throws away spike shape. So the voltage line never rises above the threshold. The spike shows up as a dot in the raster, not as a voltage."
+      }
+    },
+    {
+      "id": "predict_rheobase",
+      "title": "Predict: the weakest current that fires",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" },
+          { "pop": "cell_a", "name": "v_rest" },
+          { "pop": "cell_a", "name": "v_th" }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "What is the smallest steady current, in pA, that will in the end make cell A fire? Its capacitance is 250 pF, its time constant 20 ms, its resting voltage -65 mV and its threshold -50 mV.",
+        "answer": { "kind": "numeric", "value": 187.5, "tol": 10.0, "unit": "pA" },
+        "explanation": "The voltage can only reach the threshold if its steady state does: v_rest + I x R >= v_th. So I >= (v_th - v_rest)/R = 15 mV / (0.08 mV/pA) = 187.5 pA. This current is called the rheobase. Below it the neuron settles under the threshold and never fires, however long you wait."
+      }
+    },
+    {
+      "id": "rheobase_test",
+      "title": "Guided: just below and just above rheobase",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_b", "name": "i_e" },
+          { "pop": "cell_a", "name": "v_th" }
+        ],
+        "changeable": [
+          { "pop": "cell_a", "name": "i_e", "min": 0.0, "max": 500.0, "step": 5.0 },
+          { "pop": "cell_b", "name": "i_e", "min": 0.0, "max": 500.0, "step": 5.0 }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set cell A's input current to 175 pA and cell B's to 200 pA. Then run for one second.",
+        "expect_params": [
+          { "pop": "cell_a", "name": "i_e", "value": 175.0, "tol": 0.5 },
+          { "pop": "cell_b", "name": "i_e", "value": 200.0, "tol": 0.5 }
+        ],
+        "conditions": [
+          {
+            "query": { "metric": "spike_count", "pop": "cell_a", "window": { "t_start_ms": 0.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "le", "value": 0.0 }
+          },
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 500.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": -51.0, "tol": 0.1 }
+          },
+          {
+            "query": { "metric": "spike_count", "pop": "cell_b", "window": { "t_start_ms": 0.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "ge", "value": 1.0 }
+          },
+          {
+            "query": { "metric": "first_spike_time", "pop": "cell_b", "window": { "t_start_ms": 0.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 55.45, "tol": 1.0 }
+          }
+        ],
+        "explanation": "Cell A settles at -65 + 175 x 0.08 = -51 mV, one millivolt below the threshold, forever. A real input gives no output at all. Cell B, only 25 pA stronger, aims for -49 mV. It gets there slowly, because the last millivolt takes longest. Its first spike comes at 20 x ln(16/1) = 55.5 ms. After that every climb starts at the reset voltage, -70 mV, so the next gaps are longer: 2 + 20 x ln(21/1) = 62.9 ms. That gives 16 spikes in the second. Near the rheobase, spike timing is very sensitive to the input."
+      }
+    },
+    {
+      "id": "predict_double",
+      "title": "Predict: what does twice the current do?",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_b", "name": "i_e" }
+        ]
+      },
+      "setup": [
+        { "pop": "cell_a", "name": "i_e", "value": 400.0 },
+        { "pop": "cell_b", "name": "i_e", "value": 800.0 }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A gets 400 pA and cell B gets 800 pA, both well above the rheobase. Compared with cell A, what will cell B's spikes look like?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Taller: each spike reaches a higher peak voltage",
+            "More frequent: the same spikes, but more of them per second",
+            "Wider: each spike lasts longer",
+            "Identical: once above threshold, more current changes nothing"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+          { "metric": "v_max", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+          { "metric": "mean_rate", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+          { "metric": "mean_rate", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } }
+        ],
+        "explanation": "Input strength sets how often the neuron fires, not how big each spike is. Both cells peak at the threshold, -50 mV. Doubling the current from 400 to 800 pA about doubles the rate here, from 57 to 113 spikes per second. But the f-I curve is not a straight line: from 200 to 400 pA the rate more than triples, from 16 to 57."
+      }
+    },
+    {
+      "id": "amplitude_vs_rate",
+      "title": "Observe: same peak, different rate",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_b", "name": "i_e" }
+        ]
+      },
+      "setup": [
+        { "pop": "cell_a", "name": "i_e", "value": 400.0 },
+        { "pop": "cell_b", "name": "i_e", "value": 800.0 }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": { "metric": "v_max", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "between", "lo": -51.0, "hi": -49.5 }
+          },
+          {
+            "query": { "metric": "v_max", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "between", "lo": -51.0, "hi": -49.5 }
+          },
+          {
+            "query": { "metric": "mean_rate", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 57.0, "tol": 2.5 }
+          },
+          {
+            "query": { "metric": "mean_rate", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 113.0, "tol": 3.0 }
+          },
+          {
+            "query": { "metric": "isi_cv", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 0.0, "tol": 0.05 }
+          }
+        ],
+        "on_fail": "The spikes do not match the formula. Check both cells. Each needs a time constant of 20 ms, a capacitance of 250 pF and a threshold of -50 mV. The reset voltage must be -70 mV and the refractory time 2 ms. If they are right, please report it: the engine disagrees with the model.",
+        "explanation": "At 400 pA the cell fires 57 times a second. At 800 pA it fires 113 times. In both cells the highest voltage is the threshold, -50 mV. In this model a spike is just an event, so its size carries no information. Real neurons agree on the main point: spikes are nearly all-or-none, and a stronger stimulus gives a higher rate. One difference: with a steady input this model ticks like a perfect clock. Real cortical neurons fire much more irregularly. The extra lab \"Random rain\" shows why."
+      }
+    },
+    {
+      "id": "predict_first_spike",
+      "title": "Predict: the first spike at 250 pA",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" },
+          { "pop": "cell_a", "name": "v_th" }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A starts at rest and gets 250 pA. At what time, in ms, does it fire its first spike? Use v(t) = v_inf + (v_rest - v_inf) e^(-t/tau_m) and solve v(t) = v_th.",
+        "answer": { "kind": "numeric", "value": 27.7, "tol": 3.0, "unit": "ms" },
+        "explanation": "v_inf = -65 + 250 x 0.08 = -45 mV. Solving gives t1 = tau_m x ln((v_inf - v_rest)/(v_inf - v_th)) = 20 x ln(20/5) = 20 x 1.386 = 27.7 ms."
+      }
+    },
+    {
+      "id": "fi_points",
+      "title": "Observe: two points on the f-I curve",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_b", "name": "i_e" }
+        ]
+      },
+      "setup": [
+        { "pop": "cell_a", "name": "i_e", "value": 250.0 },
+        { "pop": "cell_b", "name": "i_e", "value": 600.0 }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": { "metric": "first_spike_time", "pop": "cell_a", "window": { "t_start_ms": 0.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 27.73, "tol": 0.5 }
+          },
+          {
+            "query": { "metric": "first_spike_time", "pop": "cell_b", "window": { "t_start_ms": 0.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 7.49, "tol": 0.5 }
+          },
+          {
+            "query": { "metric": "mean_rate", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 29.2, "tol": 2.5 }
+          },
+          {
+            "query": { "metric": "mean_rate", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 87.1, "tol": 2.5 }
+          },
+          {
+            "query": { "metric": "isi_cv", "pop": "cell_b", "window": { "t_start_ms": 200.0, "t_end_ms": 1000.0 } },
+            "test": { "op": "approx", "value": 0.0, "tol": 0.05 }
+          }
+        ],
+        "on_fail": "The first-spike times or rates differ from the formula. Check the cell settings. If they match the lesson, please report it.",
+        "explanation": "At 250 pA the first spike comes at 27.7 ms. But the steady gap is 2 + 20 ln(25/5) = 34.2 ms, so 29.2 spikes per second. After a spike the climb starts at the reset voltage, -70 mV, below rest, so it takes longer. At 600 pA (v_inf = -17 mV) the first spike comes at 7.5 ms and the gap is 11.5 ms: 87.1 spikes per second. As the current grows, the rate keeps rising but bends toward 1/(2 ms) = 500 per second. The refractory time sets that ceiling. The measured values differ a little from the formula. The simulation notices a threshold crossing only at the end of a 0.1 ms step."
+      }
+    },
+    {
+      "id": "hit_40hz",
+      "title": "Challenge: make it fire at 40 Hz",
+      "controls": {
+        "visible": [
+          { "pop": "cell_a", "name": "i_e" },
+          { "pop": "cell_a", "name": "tau_m" },
+          { "pop": "cell_a", "name": "c_m" },
+          { "pop": "cell_a", "name": "v_th" },
+          { "pop": "cell_a", "name": "v_reset" },
+          { "pop": "cell_a", "name": "t_ref" }
+        ],
+        "changeable": [{ "pop": "cell_a", "name": "i_e", "min": 0.0, "max": 1000.0, "step": 0.5 }]
+      },
+      "setup": [{ "pop": "cell_b", "name": "i_e", "value": 0.0 }],
+      "run_ms": 2000.0,
+      "solution": [{ "pop": "cell_a", "name": "i_e", "value": 303.5 }],
+      "body": {
+        "type": "challenge",
+        "goal": "Choose cell A's current so that it fires at 40 Hz (between 38 and 42 Hz), measured from 200 ms to 2000 ms.",
+        "conditions": [
+          {
+            "query": { "metric": "mean_rate", "pop": "cell_a", "window": { "t_start_ms": 200.0, "t_end_ms": 2000.0 } },
+            "test": { "op": "between", "lo": 38.0, "hi": 42.0 }
+          }
+        ],
+        "hints": [
+          "40 Hz means one spike every 25 ms. Take away the 2 ms refractory time. The voltage must then climb from -70 mV (the reset voltage) to -50 mV (the firing threshold) in 23 ms.",
+          "Call the voltage the cell is heading for V. Solve 20 x ln((V + 70)/(V + 50)) = 23. The ratio must be e^1.15, about 3.158.",
+          "That gives V = -40.73 mV. The current is (V + 65 mV) / (0.08 mV per pA), about 303 pA."
+        ],
+        "explanation": "Anything from about 293 to 314 pA works. The f-I curve is steep just above the rheobase, so a few pA move the rate by several spikes per second. Far above the rheobase the same few pA barely matter. A cell that reads this neuron's rate would have to undo the f-I curve in the same way."
+      }
+    },
+    {
+      "id": "reflect",
+      "title": "Reflect",
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'a stronger stimulus makes a neuron fire bigger spikes.' Use what you measured. What changes with input strength in the LIF, and what does not? Name one way in which the LIF is less realistic than a real neuron.",
+        "model_answer": "Input strength changes how often the neuron fires: about 57 times a second at 400 pA and 113 at 800 pA. It also changes how soon the first spike comes. Below the rheobase of 187.5 pA the cell does not fire at all. The spike itself does not change. In the LIF it is an event at the threshold, so the highest voltage was -50 mV in both cells. Real neurons agree that spikes are nearly all-or-none and that strength is coded in the rate. But the LIF has no spike shape at all. It also fires like a perfect clock under a steady input, while real cortical neurons are irregular."
+      }
+    }
+  ]
+}

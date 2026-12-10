@@ -1,0 +1,11 @@
+[package]
+name = "bionet-dsl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+
+[dev-dependencies]
+serde_json = { workspace = true }

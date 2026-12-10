@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_17_efficacy_sites",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_16_quantal_release"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "efficacy": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "efficacy",
+      "widgets": [
+        "w_efficacy"
+      ]
+    },
+    "predict_e": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "mean_response": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "efficacy"
+    },
+    "sites": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "sites"
+    },
+    "unfinished": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "revised-circuit",
+      "widgets": [
+        "w_revised_circuit"
+      ],
+      "note": "drawing: assets/revised_circuit.svg via widget w_revised_circuit (BioNet's sketch, not from the book)"
+    },
+    "two_ways_weaker": {
+      "plan": [
+        "S6"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "halve",
+      "condition": "spike_count of pre in [0, 10000) ms",
+      "value": 10000.0,
+      "tol": 10.0
+    },
+    {
+      "step": "halve",
+      "condition": "trace_last of cnt_a.v in [9000, 10000) ms",
+      "value": -91.734361,
+      "tol": 0.091734
+    },
+    {
+      "step": "mean_response",
+      "condition": "spike_count of pre in [0, 10000) ms",
+      "value": 10000.0,
+      "tol": 10.0
+    },
+    {
+      "step": "mean_response",
+      "condition": "trace_last of cnt_b.v in [9000, 10000) ms",
+      "value": -83.596664,
+      "tol": 0.083597
+    },
+    {
+      "step": "mean_response",
+      "condition": "(trace_last of cnt_a.v in [9000, 10000) ms) / (trace_last of cnt_b.v in [9000, 10000) ms)",
+      "value": 0.999608,
+      "tol": 0.001
+    },
+    {
+      "step": "mean_response",
+      "condition": "(trace_last of cnt_c.v in [9000, 10000) ms) / (trace_last of cnt_b.v in [9000, 10000) ms)",
+      "value": 1.000932,
+      "tol": 0.001001
+    }
+  ]
+}

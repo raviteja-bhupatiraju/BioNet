@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "kind": "stepper",
+ "id": "w_matrix",
+ "title": "Backward Euler's matrix A",
+ "caption": "The matrix behind one time step. Change the mesh ratio eta and see the entries change.",
+ "algorithm": "matrix_fd",
+ "data": {
+  "nx": 21,
+  "eta": 0.48,
+  "theta": 1.0
+ }
+}

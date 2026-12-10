@@ -1,0 +1,40 @@
+// Inhibitory alpha-function conductance synapse placed at one compartment of a cable neuron: book.alpha_cond_inh
+// with a site parameter, on the g_i port (the cable's e_i sets the reversal potential). Lumped per post
+// instance (julia-engine D3); on a bionet.cable* population every compartment is an instance, and the
+// conductance opens only in the instance whose index idx (L-whitelist) equals site. Used to compare inhibition
+// at the soma with the same inhibition out on the dendrites (book pp. 77-78, the veto of somatic inhibition).
+component alpha_cond_inh_site : synapse {
+  id "book.alpha_cond_inh_site"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_alpha : ms = 5 [0.05 .. 500] live "Time to peak of the conductance, also its decay time constant (GABA_A: a few ms).";
+  param w         : nS = 1 [0 .. 10000]  live "Weight: peak conductance per presynaptic spike, G_peak (set by the link's weight).";
+  param site      : 1  = 0 [0 .. 4095]   live "Compartment where the synapse sits, counted from 0 along the cable; 0 = the cell body (soma).";
+
+  state x   : nS/ms = (0 nS)/(1 ms) "Hidden drive: jumps by K = e*w/tau_alpha at a spike in the site compartment and decays with tau_alpha.";
+  state g_i : nS    = 0 nS    "Inhibitory alpha conductance in this compartment (zero everywhere except at the site).";
+
+  port out g_i : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { x += (if idx > site - 0.5 and idx < site + 0.5 then 2.718281828459045*w/tau_alpha else (0 nS)/(1 ms)); }
+
+  on when t >= 0 ms { g_i = (g_i + dt*x)*exp(-dt/tau_alpha); x = x*exp(-dt/tau_alpha); }
+
+  doc {
+    one "An inhibitory alpha-function synapse that sits at one chosen compartment, so you can compare inhibition on the cell body with the same inhibition out on the dendrites.";
+    paragraph "Inhibitory synapses are often found on the cell body or at the base of the dendrites, and this placement gives them a veto: a small inhibitory input can cancel a large excitatory input coming in from the dendritic tree. Near the soma the inhibitory conductance sits between all dendritic excitation and the place where the spike starts; every excitatory current must pass through the leaky, inhibited membrane. Out on a side branch the same conductance only affects the input arriving at that branch. This synapse is the inhibitory alpha synapse with a site parameter: the compartment of a passive or active cable, counted from 0, where the conductance opens on the cable's g_i input, with the cable's e_i as reversal potential. Connect the source to every compartment (all_to_all); the synapse ignores all but its site.";
+    derivation "Kernel and map as the inhibitory alpha synapse (G(t) = K t e^{-t/tau}, K = e w/tau, peak w at tau; exact two-state map), gated by the instance index: x jumps only where idx = site. Veto argument: at the soma the inhibitory conductance g_i adds to the somatic leak, so the somatic voltage driven by the axial current I_ax from the dendrite is about I_ax/(g_soma + g_i) and is pulled toward e_i; with g_i of the same order as the somatic input conductance the depolarisation is cut by half or more, whatever the dendrite delivers. A conductance at the end of another branch is separated from the soma by that branch's axial resistance and draws only a small current from the soma.";
+    grounding "Established: perisomatic inhibition by basket cells controls the output of pyramidal cells, and its effect on somatic depolarisation is larger than that of the same conductance on distal dendrites (Miles et al. 1996; Koch 1999, ch. 5). Strongest of all, in passive theory, is inhibition on the path between the excitation and the soma (Koch, Poggio and Torre 1983). Abstraction: one GABA_A-like alpha conductance at one compartment, a fixed reversal potential, reliable release.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 77-78 (strategic placement of inhibitory synapses) and p. 92 (GABA).";
+    ref "Koch C, Poggio T, Torre V (1983) Nonlinear interactions in a dendritic tree: localization, timing, and role in information processing. Proc Natl Acad Sci USA 80:2799-2802.";
+    ref "Miles R, Toth K, Gulyas AI, Hajos N, Freund TF (1996) Differences between somatic and dendritic inhibition in the hippocampus. Neuron 16:815-823.";
+    ref "Koch C (1999) Biophysics of Computation. Oxford University Press, chapter 5.";
+    elaborates "book.alpha_cond_inh";
+    misconception "Inhibition works the same wherever it lands. At the soma it vetoes input from the whole tree; on a distant side branch the same conductance hardly changes the somatic response.";
+    misconception "A veto needs more inhibition than excitation. A somatic inhibitory conductance smaller than the dendritic excitatory one can stop the spike, because it acts where the spike is decided.";
+    experiment "Excite the tip of one dendrite strongly enough to fire the soma, then add an inhibitory synapse with a fifth of the excitatory weight at the soma (site 0): no spike.";
+    experiment "Move the same inhibitory synapse to the tip of the other dendrite: the soma fires again.";
+    status "useful abstraction";
+  }
+}

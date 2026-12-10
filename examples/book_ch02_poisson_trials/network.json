@@ -1,0 +1,57 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_rate_25hz": {
+      "kind": {
+        "target": {
+          "node": "rate_25hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 100 neurons at 25 Hz"
+    },
+    "raster_trials": {
+      "kind": {
+        "target": {
+          "node": "trials",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Six trials at 30 Hz"
+    }
+  },
+  "meta": {
+    "description": "Six Poisson neurons with the same 30 Hz rate give six different irregular spike trains, and 100 neurons at 25 Hz check the statistics.",
+    "title": "Poisson spike trains: same rate, different trials"
+  },
+  "populations": {
+    "rate_25hz": {
+      "component": "bionet.poisson",
+      "label": "100 neurons at 25 Hz",
+      "params": {
+        "rate": 0.025
+      },
+      "size": 100
+    },
+    "trials": {
+      "component": "bionet.poisson",
+      "label": "Six trials at 30 Hz",
+      "params": {
+        "rate": 0.03
+      },
+      "size": 6
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 10000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

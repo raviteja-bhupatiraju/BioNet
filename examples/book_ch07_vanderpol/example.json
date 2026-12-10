@@ -1,0 +1,117 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "7.2"
+    ],
+    "items": [
+      "7.4"
+    ],
+    "pages": [
+      258,
+      259
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        4,
+        6
+      ],
+      "metric": "spike_count",
+      "pop": "start_pos",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "approx": 8.86,
+      "metric": "isi_mean",
+      "neuron": 0,
+      "pop": "start_pos",
+      "tol": 0.05,
+      "window_ms": [
+        5,
+        40
+      ]
+    },
+    {
+      "between": [
+        1.95,
+        2.1
+      ],
+      "metric": "probe_max",
+      "probe": "start_pos.x1",
+      "window_ms": [
+        20,
+        40
+      ]
+    },
+    {
+      "between": [
+        4,
+        6
+      ],
+      "metric": "spike_count",
+      "pop": "start_neg",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "approx": 8.86,
+      "metric": "isi_mean",
+      "neuron": 0,
+      "pop": "start_neg",
+      "tol": 0.05,
+      "window_ms": [
+        5,
+        40
+      ]
+    },
+    {
+      "between": [
+        1.95,
+        2.1
+      ],
+      "metric": "probe_max",
+      "probe": "start_neg.x1",
+      "window_ms": [
+        20,
+        40
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 40.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 6,
+        "count_min": 4,
+        "pop": "start_neg"
+      },
+      {
+        "count_max": 6,
+        "count_min": 4,
+        "pop": "start_pos"
+      }
+    ]
+  },
+  "one_line": "Two different starts end on the same repeating loop, the stable limit cycle of a self-sustained oscillator.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics"
+  ],
+  "title": "The van der Pol limit cycle",
+  "try_this": [
+    "Lower c from 3 to 0.3 and compare the wave shape with the sine of the linear oscillator.",
+    "Raise c to 8 and watch the jumps become sharper and the period longer.",
+    "Start both cells very close to the origin and measure how long the small swing takes to grow."
+  ],
+  "what_to_watch": "The first swing of x1 is smaller because the start is not yet on the loop. After one or two cycles both neurons repeat the same shape with a period of 8.86 ms. The wave is not a sine: slow stretches alternate with fast jumps."
+}

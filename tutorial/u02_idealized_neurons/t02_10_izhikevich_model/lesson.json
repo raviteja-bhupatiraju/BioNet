@@ -1,0 +1,999 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_10_izhikevich_model",
+  "engine": "julia",
+  "title": "Izhikevich's simple model: three cortical cells",
+  "version": "0.1.0",
+  "summary": "Two coupled equations and a reset rule reproduce three kinds of cortical neuron. Re-create the regular-spiking, intrinsically bursting and chattering cells of published Fig. 2.12, then turn a regular spiker into a burster.",
+  "misconception": {
+    "statement": "All cortical neurons fire single spikes at a steady rhythm.",
+    "why_plausible": "Textbook diagrams and the integrate-and-fire model show tidy regular trains.",
+    "correct_view": "Regular-spiking cells adapt, intrinsic bursters start with a burst and chattering cells fire fast groups (Fig. 2.12). Honest caveat: the model reproduces firing patterns, not the ion channels that cause them.",
+    "how_attacked": "rs, ib and ch show three patterns; make_burster turns one into another by changing only c and d."
+  },
+  "learning_goals": [
+    "Read the two coupled equations and the reset.",
+    "Explain the roles of U and of the reset parameters c and d.",
+    "Reproduce the three firing types with their published parameter sets.",
+    "Say why no explicit refractory period is needed."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "book.izhikevich2007",
+    "book.stim_step"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.4.1, pp. 65-67.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press, ch. 8."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "trigger",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "rs",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "ib",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            150.0
+          ],
+          [
+            "v_rest",
+            -75.0
+          ],
+          [
+            "v_thresh",
+            -45.0
+          ],
+          [
+            "k",
+            1.2
+          ],
+          [
+            "a",
+            0.01
+          ],
+          [
+            "b",
+            5.0
+          ],
+          [
+            "c",
+            -56.0
+          ],
+          [
+            "d",
+            130.0
+          ],
+          [
+            "v_peak",
+            50.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "ch",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            50.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            1.5
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            1.0
+          ],
+          [
+            "c",
+            -40.0
+          ],
+          [
+            "d",
+            150.0
+          ],
+          [
+            "v_peak",
+            25.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "burster",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            150.0
+          ],
+          [
+            "v_rest",
+            -75.0
+          ],
+          [
+            "v_thresh",
+            -45.0
+          ],
+          [
+            "k",
+            1.2
+          ],
+          [
+            "a",
+            0.01
+          ],
+          [
+            "b",
+            5.0
+          ],
+          [
+            "c",
+            -75.0
+          ],
+          [
+            "d",
+            130.0
+          ],
+          [
+            "v_peak",
+            50.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "stim_rs",
+        "pre": "trigger",
+        "post": "rs",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 85.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "t_on",
+            30.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      },
+      {
+        "id": "stim_ib",
+        "pre": "trigger",
+        "post": "ib",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 550.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "t_on",
+            30.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      },
+      {
+        "id": "stim_ch",
+        "pre": "trigger",
+        "post": "ch",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 600.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "t_on",
+            30.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      },
+      {
+        "id": "stim_burster",
+        "pre": "trigger",
+        "post": "burster",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 550.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "t_on",
+            30.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "rs",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ib",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ch",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "burster",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "two_variables",
+      "title": "Two variables",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Izhikevich's model has two variables. V is the voltage. U is a slow 'recovery' that pushes back after spikes, a bit like tiredness. Each changes the other: they are coupled."
+      },
+      "equations": [
+        {
+          "component": "book.izhikevich2007",
+          "ode": 0,
+          "caption": "Voltage: a quadratic term, the recovery U and the input."
+        },
+        {
+          "component": "book.izhikevich2007",
+          "ode": 1,
+          "caption": "Recovery: U slowly follows the voltage."
+        }
+      ]
+    },
+    {
+      "id": "reset_rule",
+      "title": "The reset",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "V's equation makes it run away upward once it passes a certain point. When V reaches V_peak, the model resets V to c and adds d to U. V_peak is a cut-off for drawing the spike, not a threshold."
+      },
+      "equations": [
+        {
+          "component": "book.izhikevich2007",
+          "event": 1,
+          "caption": "At V_peak: V jumps to c and U grows by d."
+        }
+      ]
+    },
+    {
+      "id": "predict_rs",
+      "title": "Regular spiking",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "The regular-spiking cell gets 85 pA from 30 ms on. How many spikes will it fire in the first 300 ms?",
+        "answer": {
+          "kind": "numeric",
+          "value": 3.0,
+          "tol": 1.0,
+          "unit": "spikes"
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "rs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "Three spikes, about 100 ms apart. The first comes late because the cell starts at rest."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Regular spiking (RS), 85 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_rs.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "title": "Regular spiking (RS)",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The RS cell should fire three spikes, near 94, 194 and 295 ms.",
+        "explanation": "A slow, steady train: 94, 194 and 295 ms, as in published Fig. 2.12. Regular-spiking cells are the most common neurons in neocortex."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Regular spiking (RS), 85 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_rs.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "rs"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 94.2,
+            "tol": 2.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 194.1,
+            "tol": 2.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 294.7,
+            "tol": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_ib",
+      "title": "Intrinsic burster",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "The intrinsically bursting cell gets 550 pA. Look at its first spikes. What is special about them?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The first two come close together, then the rest are spaced out.",
+            "Nothing, they are evenly spaced.",
+            "There are no spikes."
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "ib",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "It starts with a quick pair, a small burst, and then settles into a slower train.",
+        "option_why": [
+          "",
+          "Even spacing is what a regular-spiking cell does. This cell's reset values give its slow variable a different start.",
+          "550 pA is a strong push for this cell. It fires, and the question is how the spikes are spaced."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "ib",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Intrinsic burster (IB), 550 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_ib.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "ib"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib",
+      "title": "Intrinsic burster (IB)",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "ib",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 5.0,
+              "tol": 1.0
+            }
+          }
+        ],
+        "on_fail": "The IB cell should fire about 5 spikes, the first two close together.",
+        "explanation": "An initial burst, then regular spikes. The large jump d in U after the burst slows the cell down."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "ib",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Intrinsic burster (IB), 550 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_ib.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "ib"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "ib",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 48.5,
+            "tol": 2.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "ib",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 62.2,
+            "tol": 2.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "ib",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 90.3,
+            "tol": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch",
+      "title": "Chattering (CH)",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "ch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 26.0,
+              "hi": 30.0
+            }
+          }
+        ],
+        "on_fail": "The CH cell should fire 26 to 30 spikes, in groups.",
+        "explanation": "Fast groups of spikes, about every 33 ms. Chattering cells may help make fast brain rhythms."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "ch",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Chattering (CH), 600 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_ch.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "ch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "make_burster",
+      "title": "From regular to bursting",
+      "controls": {
+        "visible": [
+          {
+            "pop": "burster",
+            "name": "a"
+          },
+          {
+            "pop": "burster",
+            "name": "b"
+          },
+          {
+            "pop": "burster",
+            "name": "c"
+          },
+          {
+            "pop": "burster",
+            "name": "d"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "burster",
+            "name": "c",
+            "min": -80.0,
+            "max": -40.0,
+            "step": 1.0
+          },
+          {
+            "pop": "burster",
+            "name": "d",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "body": {
+        "type": "challenge",
+        "goal": "This cell has the burster's parameters except one: it resets deep, to c = -75 mV. It fires an ordinary slowing train. Raise its reset c so that it starts with a burst: a first interval under 15 ms, then intervals longer than 25 ms after 100 ms. You may also tune d.",
+        "conditions": [],
+        "hints": [
+          "A higher reset c brings V back close to the run-away point, so the next spike comes fast.",
+          "Too high a reset and the cell never slows down. Try the IB cell's own reset, c = -56 mV, and leave d at 130 pA."
+        ],
+        "explanation": "With c = -56 mV and d = 130 pA, the burster's own values, the cell fires a quick pair and then slows down. With c = -50 mV it fires a triplet but keeps firing fast afterwards."
+      },
+      "solution": [
+        {
+          "pop": "burster",
+          "name": "c",
+          "value": -56.0
+        },
+        {
+          "pop": "burster",
+          "name": "d",
+          "value": 130.0
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "burster",
+              "state": "v_pad"
+            }
+          ],
+          "title": "Burster with a deep reset, 550 pA",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_12_burster.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig. 2.12",
+              "figure": "2.12"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "burster"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "spike_time",
+            "pop": "burster",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 1
+          },
+          "b": {
+            "metric": "spike_time",
+            "pop": "burster",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "lt",
+            "value": 15.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "isi_mean",
+            "pop": "burster",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": 25.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_refractory",
+      "title": "Refractoriness for free",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "There is no refractory timer in this model. After a spike, U is high and V is low, so the cell cannot fire again at once. The dynamics make the pause by themselves."
+      }
+    },
+    {
+      "id": "parameters_meaning",
+      "title": "What do c and d do?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "In your own words: what do c and d control?",
+        "model_answer": "c is where V restarts after a spike. d is how much the recovery variable jumps, so how 'tired' one spike makes the cell."
+      }
+    }
+  ],
+  "recap": [
+    "V and U are coupled; at V_peak, V resets to c and U jumps by d.",
+    "Three published parameter sets give regular spiking, bursting and chattering.",
+    "Refractoriness emerges from the dynamics.",
+    "A higher reset c (-56 instead of -75 mV) brings V back near the run-away point and turns a slowing train into a burst."
+  ],
+  "quiz": [
+    {
+      "question": "The variable U represents...",
+      "options": [
+        "voltage",
+        "recovery",
+        "input"
+      ],
+      "correct": 1,
+      "why": "U is the slow recovery variable.",
+      "option_why": [
+        "V is the voltage. U is a second, slower variable that pulls the voltage back after spikes.",
+        "",
+        "The input is the current I. U is a variable inside the cell that changes slowly."
+      ]
+    },
+    {
+      "question": "V_peak is...",
+      "options": [
+        "the spike threshold",
+        "a cut-off that triggers the reset",
+        "the resting voltage"
+      ],
+      "correct": 1,
+      "why": "The run-away happens earlier; V_peak only marks where to reset.",
+      "option_why": [
+        "The spike starts earlier, when the voltage runs away by itself. V_peak only marks where the model stops the climb.",
+        "",
+        "Rest is far below V_peak, near -60 to -70 mV. V_peak sits at the top of a spike."
+      ]
+    }
+  ],
+  "layout": {
+    "trigger": [
+      0.0,
+      180.0
+    ],
+    "rs": [
+      220.0,
+      0.0
+    ],
+    "ib": [
+      220.0,
+      120.0
+    ],
+    "ch": [
+      220.0,
+      240.0
+    ],
+    "burster": [
+      220.0,
+      360.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.12"
+    ],
+    "pages": [
+      65,
+      67
+    ]
+  }
+}

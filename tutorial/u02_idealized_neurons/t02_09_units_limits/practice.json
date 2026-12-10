@@ -1,0 +1,478 @@
+{
+  "about": "Practice version of t02 for the built-in engine (bionet-ref, builtin components only). The app plays it instead of lesson.json when the full (Julia) engine is not running. Same step ids as lesson.json, so the reader anchors and meta.json apply; the three Izhikevich cells are left out; predict_patterns keeps its question without a run, and teaser_patterns runs the integrate-and-fire cell with its threshold at -50 mV. Pins measured on bionet-ref (app test tutorial::practice::tests::practice_variants_play_on_ref). Made from lesson.json by tutorial/schema/tools/backlog3.py (backlog 3).",
+  "note": "What differs: the bursting and chattering cells are described, not run, and the last check shows the simple cell's even rhythm instead.",
+  "lesson": {
+    "schema": 1,
+    "id": "bionet.tutorial.t02_09_units_limits",
+    "title": "Real units, and what the IF neuron cannot do",
+    "version": "0.1.0",
+    "summary": "Convert textbook volts and seconds into the millivolts, picoamperes and milliseconds of real neurons. Check a real time constant and steady voltage. Then see firing patterns the integrate-and-fire neuron cannot make.",
+    "misconception": {
+      "statement": "The integrate-and-fire neuron can mimic any firing pattern if tuned well.",
+      "why_plausible": "It has several parameters, and many network models use it for every cell type.",
+      "correct_view": "With one variable and a fixed threshold it can only fire regularly; bursts and adaptation need a second, slower variable. Honest caveat: extended versions (adaptive LIF) add such a variable and can adapt.",
+      "how_attacked": "too_simple and teaser_patterns show three firing patterns from a two-variable model under the same input."
+    },
+    "learning_goals": [
+      "Convert between SI units and neuron units (pA, pF, mV, ms; pA/pF = mV/ms).",
+      "Compute tau and V_inf in real units.",
+      "List behaviours the integrate-and-fire neuron cannot produce."
+    ],
+    "components": [
+      "bionet.lif"
+    ],
+    "references": [
+      "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.3.7 and section 2.4 introduction, pp. 64-65.",
+      "Izhikevich EM (2003) Simple model of spiking neurons. IEEE Trans Neural Netw 14:1569-1572.",
+      "Izhikevich EM (2004) Which model to use for cortical spiking neurons? IEEE Trans Neural Netw 15:1063-1070."
+    ],
+    "network": {
+      "dt_ms": 0.1,
+      "seed": 1,
+      "pops": [
+        {
+          "id": "cell",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              56.0
+            ],
+            [
+              "c_m",
+              8000.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              20.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              5000.0
+            ]
+          ]
+        }
+      ],
+      "projs": []
+    },
+    "record": {
+      "duration_ms": 400.0,
+      "probes": [
+        {
+          "pop": "cell",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "units",
+        "title": "Units that fit together",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Textbooks often start with volts, amperes and seconds to keep the maths clean. Real neurons use millivolts, picoamperes and milliseconds. BioNet's units fit together: 1 pA into 1 pF changes the voltage by 1 mV per ms. And 1 megaohm times 1 nF is 1 ms."
+        }
+      },
+      {
+        "id": "predict_tau56",
+        "title": "A real time constant",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell",
+              "name": "c_m"
+            },
+            {
+              "pop": "cell",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "prediction",
+          "prompt": "A neuron has C = 8 nF and R = 7 megaohms. What is tau = R x C, in ms?",
+          "answer": {
+            "kind": "numeric",
+            "value": 56.0,
+            "tol": 2.0,
+            "unit": "ms"
+          },
+          "observe": [
+            {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 56.05
+              },
+              "state": "v"
+            }
+          ],
+          "explanation": "7 megaohms x 8 nF = 56 ms."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predict_vinf",
+        "title": "A real steady voltage",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell",
+              "name": "c_m"
+            },
+            {
+              "pop": "cell",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "prediction",
+          "prompt": "We inject 5 nA, which is 5000 pA. How far above rest does the voltage settle, in mV?",
+          "answer": {
+            "kind": "numeric",
+            "value": 35.0,
+            "tol": 1.0,
+            "unit": "mV"
+          },
+          "observe": [
+            {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 300.0,
+                "t_end_ms": 400.0
+              },
+              "state": "v"
+            }
+          ],
+          "explanation": "5000 pA x 7 megaohms = 35 mV. A classic textbook example uses 7 nA: 7 x 7 = 49 mV."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "real_units",
+        "title": "Check both",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell",
+              "name": "c_m"
+            },
+            {
+              "pop": "cell",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 56.05
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "approx",
+                "value": -42.876,
+                "tol": 0.02
+              }
+            },
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell",
+                "window": {
+                  "t_start_ms": 300.0,
+                  "t_end_ms": 400.0
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "approx",
+                "value": -30.03,
+                "tol": 0.05
+              }
+            }
+          ],
+          "on_fail": "After one tau, 56 ms, the cell should be 63 percent of the way up, at -42.88 mV. Later it should settle near -30 mV.",
+          "explanation": "After 56 ms the voltage has covered 63 percent of 35 mV. After 300 ms it is within 0.1 mV of -30 mV."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "too_simple",
+        "title": "Limits of the integrate-and-fire neuron",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Real cortical neurons do more than fire regularly. Some fire bursts. Some slow down as they go on. Some 'chatter' in fast groups. The integrate-and-fire neuron has one variable and a fixed threshold. It cannot do any of this."
+        }
+      },
+      {
+        "id": "predict_patterns",
+        "title": "Three cells, one input",
+        "controls": {},
+        "body": {
+          "type": "prediction",
+          "prompt": "Three model cells have a second, slow variable. They differ only in their reset values. One is regular spiking: a steady train. One bursts, then fires a train. One chatters in fast groups of spikes. All get the same input. Which fires the most spikes in 300 ms?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "The regular-spiking cell",
+              "The chattering cell",
+              "They all fire the same"
+            ],
+            "correct": 1
+          },
+          "observe": [],
+          "explanation": "The chattering cell. Its fast groups pack in far more spikes. The full engine runs these three cells. This practice version only describes them.",
+          "option_why": [
+            "A steady train looks busy, but it is evenly spaced. Fast groups of spikes pack many more into the same time.",
+            "",
+            "Same input does not mean same output. The reset values change how the slow variable shapes the firing."
+          ]
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teaser_patterns",
+        "title": "A preview",
+        "controls": {},
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "cell",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 300.0
+                }
+              },
+              "test": {
+                "op": "between",
+                "lo": 6.0,
+                "hi": 8.0
+              }
+            },
+            {
+              "query": {
+                "metric": "isi_cv",
+                "pop": "cell",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 300.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.01
+              }
+            }
+          ],
+          "on_fail": "The integrate-and-fire cell should fire about 7 evenly spaced spikes in 300 ms.",
+          "explanation": "One variable and a steady push give a perfect clock: every gap between spikes is the same. Bursts and chattering need a second, slow variable, like the Izhikevich cells of the full engine."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell",
+                "state": "v"
+              }
+            ]
+          }
+        ],
+        "setup": [
+          {
+            "pop": "cell",
+            "name": "v_th",
+            "value": -50.0
+          }
+        ]
+      },
+      {
+        "id": "cost",
+        "title": "Cheap or realistic?",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Izhikevich estimated the cost of simulating 1 ms of one neuron. Integrate-and-fire needs about 5 operations. His simple model needs 13. Hodgkin-Huxley needs about 1200. Good models balance realism and cost."
+        }
+      },
+      {
+        "id": "choose_model",
+        "title": "Choosing a model",
+        "controls": {},
+        "body": {
+          "type": "reflection",
+          "prompt": "You must simulate a million neurons on a laptop, and you care about bursting. Which model, and why?",
+          "model_answer": "The Izhikevich simple model. It bursts and chatters at a cost close to integrate-and-fire. Hodgkin-Huxley would be about 100 times slower."
+        }
+      }
+    ],
+    "recap": [
+      "pA, pF, mV and ms fit together: pA/pF = mV/ms and megaohm x nF = ms.",
+      "tau = R C and V_inf - E_rest = R I, in real units too.",
+      "Integrate-and-fire cannot burst or adapt; realism costs computation."
+    ],
+    "quiz": [
+      {
+        "question": "R = 7 megaohms and C = 8 nF give tau = ...",
+        "options": [
+          "5.6 ms",
+          "56 ms",
+          "560 ms"
+        ],
+        "correct": 1,
+        "why": "7 x 8 = 56 ms.",
+        "option_why": [
+          "A decimal point slipped. Megaohms times nanofarads gives milliseconds directly.",
+          "",
+          "A factor of ten crept in. 7 times 8 has only two digits."
+        ]
+      },
+      {
+        "question": "Which behaviour needs a second variable?",
+        "options": [
+          "Regular firing",
+          "Bursting",
+          "A rheobase"
+        ],
+        "correct": 1,
+        "why": "Bursting needs a slow variable that builds up and resets.",
+        "option_why": [
+          "The one-variable integrate-and-fire cell already fires regularly. It needs nothing extra for that.",
+          "",
+          "The integrate-and-fire cell already has a rheobase. It comes from the leak and the threshold."
+        ]
+      }
+    ],
+    "layout": {
+      "cell": [
+        0.0,
+        0.0
+      ]
+    },
+    "book": {
+      "figures": [
+        "2.12"
+      ],
+      "pages": [
+        64,
+        65
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "real_units",
+      "condition": "v_max of cell in [0, 56.05) ms = -42.876 +/- 0.02",
+      "value": -42.875782,
+      "tol": 0.001
+    },
+    {
+      "step": "real_units",
+      "condition": "v_max of cell in [300, 400) ms = -30.03 +/- 0.05",
+      "value": -30.027716,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "setup cell.v_th = -50",
+      "value": -50.0,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "spike_count of cell in [0, 300) ms in [6, 8]",
+      "value": 7.0,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "isi_cv of cell in [0, 300) ms <= 0.01",
+      "value": 0.0,
+      "tol": 0.001
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.4"
+    ],
+    "items": [
+      "3.10"
+    ],
+    "pages": [
+      86,
+      87,
+      88
+    ]
+  },
+  "book_checks": [
+    {
+      "le": 0.00001,
+      "metric": "trace_diff",
+      "note": "direct sum (eq. 3.11) equals the exact alpha trace",
+      "probes": [
+        "alpha_direct.g_e_obs",
+        "alpha_trace.g_e_obs"
+      ]
+    },
+    {
+      "ge": 0.7357588823428847,
+      "metric": "probe_max",
+      "probe": "alpha_direct.g_e_obs",
+      "window_ms": [
+        0,
+        200
+      ]
+    },
+    {
+      "ge": 1.0,
+      "metric": "probe_max",
+      "probe": "exp_direct.g_e_obs",
+      "window_ms": [
+        0,
+        200
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 200.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "alpha_direct"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "alpha_trace"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "exp_direct"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "train"
+      }
+    ]
+  },
+  "one_line": "A 30 Hz Poisson train drives alpha and exponential synapses; when spikes come close together their conductances pile up.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "noise",
+    "numerics"
+  ],
+  "title": "Temporal summation of a spike train",
+  "try_this": [
+    "Raise the Poisson rate to 100 Hz and watch the conductance stop returning to zero.",
+    "Set tau to 10 ms on all three synapses: summation becomes much stronger.",
+    "Compare the exponential cell with the alpha cells: which one sums more?"
+  ],
+  "what_to_watch": "Look at the three g_e_obs probes during the 200 ms. Each input spike adds one pulse; when two spikes come within a few ms the pulses add up. The direct sum and the alpha trace lie exactly on top of each other."
+}

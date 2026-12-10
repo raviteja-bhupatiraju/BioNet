@@ -1,0 +1,67 @@
+// Quantal synapse with binomial transmitter release (book section 3.6, eqs. 3.39 and 3.42, Fig. 3.11).
+// On each presynaptic spike each of n_sites active zones (at most 20) releases one quantum with
+// probability p_rel; every zone is its own rand_uniform call site, so the 20 trials are independent.
+// The k released quanta add k*w to an exponentially decaying current (out port i_syn). Lumped per post
+// neuron: two spikes reaching the same post neuron in the same step reuse the same draws (NEEDS W4).
+component quantal_syn : synapse {
+  id "book.quantal_syn"; version "0.1.0"; rung 3; differentiable none;
+
+  param w       : pA = 10  [0 .. 10000] live "Quantal amplitude K: current step caused by one quantum (set by the link's weight).";
+  param n_sites : 1  = 10  [1 .. 20]    live "Number of active zones N, each releasing at most one quantum per spike (rounded to a whole number).";
+  param p_rel   : 1  = 0.5 [0 .. 1]     live "Release probability s of one active zone per spike.";
+  param tau_syn : ms = 2   [0.1 .. 100] live "Decay time constant of the postsynaptic current.";
+  param seed    : 1  = 1   [0 .. 1e9]   live "Random seed: the start number of this link's random numbers. Give every link its own value.";
+
+  state k_last : 1  = 0    "Number of quanta released by the most recent presynaptic spike.";
+  state i_syn  : pA = 0 pA "Summed postsynaptic current into one postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(i_syn)/dt = -i_syn/tau_syn;
+  }
+
+  on pre {
+    k_last = (if n_sites > 0.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 1.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 2.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 3.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 4.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 5.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 6.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 7.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 8.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 9.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 10.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 11.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 12.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 13.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 14.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 15.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 16.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 17.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 18.5 and rand_uniform(seed) < p_rel then 1 else 0)
+      + (if n_sites > 19.5 and rand_uniform(seed) < p_rel then 1 else 0);
+    i_syn += w*k_last;
+  }
+
+  doc {
+    one "A synapse that is unreliable like a real one: each spike releases a random number of transmitter packets (quanta), sometimes none.";
+    paragraph "Transmitter is released in packets called quanta, one per vesicle, and an active zone of the presynaptic terminal releases at most one vesicle per spike. Whether it does is a matter of chance: the release probability s lies between about 0.1 and 0.9. With N active zones that decide independently, the number of quanta k released by one spike follows the binomial distribution, like the number of heads when tossing N coins. Each quantum adds the same current step w to the postsynaptic current, which then decays with tau_syn. So the response to one spike is k times the response to one quantum, and k changes from spike to spike. For N = 10 and s = 0.2 about one spike in ten releases nothing at all. On average a spike releases N times s quanta, so the mean response, the efficacy E = N s K, grows with the number of zones, the release probability and the quantal size K.";
+    derivation "Release count: P(k) = C(N, k) s^k (1 - s)^(N - k) for k = 0..N, mean N s, variance N s (1 - s). Implementation: k = sum over i = 1..20 of [N > i - 1/2 and u_i < s], with u_i uniform on [0, 1) from 20 separate call sites, so the u_i are independent and k is exactly binomial for whole N up to 20. Current: i_syn jumps by w k at the spike and obeys d(i_syn)/dt = -i_syn/tau_syn (exact one-step decay). Peak response per spike w k with mean E = N s K (K = w); total charge per spike w k tau_syn in continuous time. Examples: N = 10, s = 0.2 gives P(0) = 0.8^10 = 0.107 and P(5) = 0.026; N = 10, s = 0.5 gives P(5) = 0.246. The draws are keyed by (seed, call site, post neuron, step): spikes reaching the same post neuron in different steps are independent, but two spikes onto the same post neuron in one step get the same k, since the synapse is lumped per post neuron.";
+    grounding "Established: quantal release (del Castillo and Katz 1954) and binomial statistics of release at central synapses, with release probabilities from 0.1 to 0.9 and often a single active zone per synapse (Siegelbaum et al. 2013; Allen and Stevens 1994). Abstraction: all zones share one release probability and one quantal size; real synapses vary in both, show short-term facilitation and depression, and the quantal response itself fluctuates. Engineering: one independent random number per zone and spike from a counter-based generator, at most 20 zones, current output only (a conductance version would be a separate component), lumped per postsynaptic neuron.";
+    ref "Maida AS (2015) Brain Simulation, sections 3.6-3.7 and 3.10.1, pp. 111-116 (Fig. 3.11, eqs. 3.39 and 3.42).";
+    ref "del Castillo J, Katz B (1954) Quantal components of the end-plate potential. J Physiol 124:560-573.";
+    ref "Allen C, Stevens CF (1994) An evaluation of causes for unreliability of synaptic transmission. Proc Natl Acad Sci USA 91:10380-10383.";
+    ref "Siegelbaum SA, Kandel ER, Sudhof TC (2013) Transmitter release. In: Principles of Neural Science, 5th ed. McGraw-Hill, p. 271.";
+    elaborates "bionet.exp_curr";
+    misconception "A synapse transmits every spike. Most central synapses fail often; with N = 10 and s = 0.2 one spike in ten has no effect at all.";
+    misconception "The variability is noise that the model could leave out. It is part of how the synapse works, and the mean response N s K is only one of its properties.";
+    experiment "Send 10000 spikes through a synapse with N = 10 and s = 0.2 and histogram k: compare with the binomial probabilities given in the derivation.";
+    experiment "Keep E = N s K = 20 pA but compare (N 10, s 0.2, K 10 pA) with (N 2, s 1, K 10 pA): same mean, very different reliability.";
+    experiment "Raise N to 20 at s = 0.5: the relative spread of k, sqrt((1 - s)/(N s)), shrinks.";
+    status "useful abstraction";
+  }
+}

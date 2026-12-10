@@ -1,0 +1,542 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_10_whole_neuron",
+ "title": "Assembling a neuron",
+ "version": "0.1.0",
+ "summary": "Build a whole neuron from a soma, two dendrites and an axon. You fire it with one synapse near the soma, fail from a far tip, and then beat the boss level.",
+ "misconception": {
+  "statement": "Where a synapse sits on the dendrite does not matter.",
+  "why_plausible": "Point-neuron models simply add all inputs, wherever they are.",
+  "correct_view": "Distance and branching attenuate and delay inputs. The same input may fire the cell from near the soma but not from a distant tip. Honest caveat: our passive dendrites use the Hodgkin-Huxley leak alone, so they rest about 10 mV above the soma.",
+  "how_attacked": "predict_location and far_input move the same input from next to the soma to the far tip; the cell stops firing."
+ },
+ "learning_goals": [
+  "Build soma, dendrites and axon into one neuron.",
+  "Send a dendritic input to the soma and out along the axon.",
+  "Know the change-in-voltage formulation as an equivalent route."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 237 and 243-251."
+ ],
+ "network": {
+  "dt_ms": 0.025,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "neuron",
+    "size": 131,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      1.0
+     ],
+     [
+      "seg1_len_um",
+      20.0
+     ],
+     [
+      "seg1_radius_um",
+      10.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_attach",
+      0.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      1.0
+     ],
+     [
+      "seg2_gna_scale",
+      0.0
+     ],
+     [
+      "seg2_gk_scale",
+      0.0
+     ],
+     [
+      "seg3_parent",
+      1.0
+     ],
+     [
+      "seg3_attach",
+      0.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      1.0
+     ],
+     [
+      "seg3_gna_scale",
+      0.0
+     ],
+     [
+      "seg3_gk_scale",
+      0.0
+     ],
+     [
+      "seg4_parent",
+      1.0
+     ],
+     [
+      "seg4_attach",
+      1.0
+     ],
+     [
+      "seg4_ncomp",
+      50.0
+     ],
+     [
+      "seg4_len_um",
+      2000.0
+     ],
+     [
+      "seg4_radius_um",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      1.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      400.0
+     ],
+     [
+      "inj1_t0",
+      1.0
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 15.0,
+  "probes": [
+   {
+    "pop": "neuron",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     20,
+     40,
+     41,
+     80,
+     81,
+     105,
+     130
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "neuron": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.12"
+  ],
+  "figures": [],
+  "pages": [
+   237,
+   243,
+   251
+  ]
+ },
+ "steps": [
+  {
+   "id": "assemble",
+   "title": "Put the pieces together",
+   "body": {
+    "type": "narrative",
+    "text": "A neuron: two passive dendrites, a soma and an axon with spiking channels. The soma is a short, wide cylinder, 20 um long and 10 um in radius. It has the same surface as a sphere 20 um across.\n\nIndex 0 is the soma. Dendrite A runs from index 1 (next to the soma) to 40 (its tip). Dendrite B is 41 to 80. The axon is 81 to 130.\n\nA brief synaptic current of 400 pA arrives at 1 ms, at index 1."
+   }
+  },
+  {
+   "id": "predict_location",
+   "title": "Guess: near or far?",
+   "body": {
+    "type": "prediction",
+    "prompt": "The same synaptic current is injected next to the soma, then at the far tip of dendrite A. Which one fires the axon?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Both",
+      "Only the near one",
+      "Only the far one"
+     ],
+     "correct": 1
+    },
+    "explanation": "The far input must travel 1 mm of leaky dendrite. Little of it reaches the soma."
+   }
+  },
+  {
+   "id": "near_fires",
+   "title": "Near input fires the axon",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "The soma fires, and the spike reaches the end of the 2 mm axon a few milliseconds later. One synaptic input next to the soma was enough."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "neuron",
+      "neurons": [
+       0
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "neuron",
+      "neurons": [
+       130
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_time",
+      "pop": "neuron",
+      "neurons": [
+       130
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 4.0,
+      "hi": 12.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "neuron",
+      "neurons": [
+       0
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    }
+   ],
+   "run_ms": 15.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "neuron",
+       "state": "v",
+       "neurons": [
+        1,
+        0,
+        130
+       ]
+      }
+     ],
+     "title": "Input site, soma and axon end"
+    }
+   ]
+  },
+  {
+   "id": "far_input",
+   "title": "Try: move it away",
+   "controls": {
+    "visible": [
+     {
+      "pop": "neuron",
+      "name": "inj1_comp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "neuron",
+      "name": "inj1_comp",
+      "min": 1.0,
+      "max": 80.0,
+      "step": 1.0
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Move the input to the far tip of dendrite A (inj1_comp = 40).",
+    "expect_params": [
+     {
+      "pop": "neuron",
+      "name": "inj1_comp",
+      "value": 40.0,
+      "tol": 0.5
+     }
+    ],
+    "conditions": [],
+    "explanation": "Nothing fires. The soma barely moves: the input lost almost everything over 1 mm of leaky dendrite."
+   },
+   "solution": [
+    {
+     "pop": "neuron",
+     "name": "inj1_comp",
+     "value": 40.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "neuron",
+      "neurons": [
+       130
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "neuron",
+      "neurons": [
+       0
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      }
+     },
+     "test": {
+      "op": "lt",
+      "value": -50.0
+     }
+    }
+   ],
+   "run_ms": 15.0
+  },
+  {
+   "id": "boss_tip",
+   "title": "Boss challenge: fire from the tip",
+   "controls": {
+    "visible": [
+     {
+      "pop": "neuron",
+      "name": "inj1_amp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "neuron",
+      "name": "inj1_amp",
+      "min": 100.0,
+      "max": 10000.0,
+      "step": 100.0
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "Keep the input at the far tip (index 40) and make the axon fire anyway. Change only the input amplitude.",
+    "conditions": [],
+    "hints": [
+     "The near input needed 400 pA, and the far input loses most of its strength on the way. Try ten times more.",
+     "Raise inj1_amp in big steps, say 1000, 2000, then 4000 pA. Watch the end of the axon (index 130) for a spike."
+    ],
+    "explanation": "About 4000 pA works, ten times the near input. But the tip is then driven to over +100 mV, far beyond any real synapse's reversal potential. Real distant inputs need help: many synapses together, or active channels in the dendrite."
+   },
+   "solution": [
+    {
+     "pop": "neuron",
+     "name": "inj1_amp",
+     "value": 4000.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "neuron",
+      "neurons": [
+       130
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 15.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 15.0,
+   "setup": [
+    {
+     "pop": "neuron",
+     "name": "inj1_comp",
+     "value": 40.0
+    }
+   ]
+  },
+  {
+   "id": "delta_v",
+   "title": "Another way to write it",
+   "body": {
+    "type": "narrative",
+    "text": "The same method can also be derived by solving for the change in voltage each step, as in Dayan and Abbott's textbook. It gives the same results; use whichever is clearer to you."
+   }
+  },
+  {
+   "id": "next",
+   "title": "Where to go next",
+   "body": {
+    "type": "narrative",
+    "text": "Real neuron shapes can be loaded from files (NeuroML). Synapses on the dendrites (Unit 3) and active channels in them make neurons rich computers.\n\nUnit 7 now looks at spiking through the lens of dynamical systems."
+   }
+  },
+  {
+   "id": "dendrites_compute",
+   "title": "Do dendrites compute?",
+   "body": {
+    "type": "reflection",
+    "prompt": "Unit 1 suggested that important computation happens in dendrites. Using this unit, give one reason why.",
+    "model_answer": "Inputs at different places are attenuated and delayed differently, and interact nonlinearly with active channels. So the tree filters and combines inputs before the soma decides."
+   }
+  }
+ ],
+ "recap": [
+  "The soma is modelled as a cylinder with the same area as a sphere.",
+  "Dendrites, soma and axon form one tree; inputs travel through it.",
+  "Input location matters; the change-in-voltage formulation is equivalent."
+ ],
+ "quiz": [
+  {
+   "question": "A 20 um sphere's equal-area cylinder of radius 10 um has length...",
+   "options": [
+    "20 um",
+    "10 um",
+    "40 um"
+   ],
+   "correct": 0,
+   "why": "Sphere area 4 pi r squared = 2 pi r L gives L = 2 r = 20 um."
+  },
+  {
+   "question": "A distant dendritic input arrives at the soma...",
+   "options": [
+    "Larger and earlier",
+    "Smaller and later"
+   ],
+   "correct": 1,
+   "why": "The leaky cable shrinks and delays it."
+  }
+ ]
+}

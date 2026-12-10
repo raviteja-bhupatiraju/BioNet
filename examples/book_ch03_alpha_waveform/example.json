@@ -1,0 +1,106 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.2",
+      "3.3"
+    ],
+    "items": [
+      "3.4",
+      "3.5",
+      "3.9"
+    ],
+    "pages": [
+      82,
+      83,
+      84,
+      85
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.18393972058572117,
+      "metric": "probe_max",
+      "note": "alpha peak = G_peak = K*tau_alpha/e (eq. 3.3)",
+      "probe": "one.g_e_obs",
+      "rel_tol": 0.01,
+      "window_ms": [
+        0,
+        6
+      ]
+    },
+    {
+      "approx": 0.18393972058572117,
+      "metric": "probe_at",
+      "note": "peak tau_alpha after arrival at 1.00 ms; probes show g(t - dt)",
+      "probe": "one.g_e_obs",
+      "rel_tol": 0.001,
+      "t_ms": 1.51
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "alpha starts at zero",
+      "probe": "one.g_e_obs",
+      "t_ms": 1.01,
+      "tol": 1e-9
+    },
+    {
+      "approx": 0.26505588260006974,
+      "metric": "probe_max",
+      "note": "two spikes 1 ms apart: analytic sum (Fig. 3.3b)",
+      "probe": "two.g_e_obs",
+      "rel_tol": 0.01,
+      "window_ms": [
+        0,
+        6
+      ]
+    },
+    {
+      "approx": 0,
+      "metric": "spike_count",
+      "pop": "one",
+      "tol": 0
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 6.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "one"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk1"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk2"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "two"
+      }
+    ]
+  },
+  "one_line": "An alpha-function synapse opens a smooth conductance pulse that peaks half a millisecond after a spike; two spikes 1 ms apart add up.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "timing"
+  ],
+  "title": "Alpha conductance: one spike and two spikes",
+  "try_this": [
+    "Set tau_alpha to 2 ms on both projections. When does the peak come now, and how high is it?",
+    "Move the second spike to 1.5 ms. Does the summed peak get higher or lower?",
+    "Raise the weight to 5 nS and watch the voltage bump grow."
+  ],
+  "what_to_watch": "Open the two g_e_obs probes. One spike gives a smooth bump of 0.184 nS that peaks 0.5 ms after the spike arrives. With a second spike 1 ms later the second bump rides on the tail of the first and peaks higher. The voltage bumps are tiny because the synapse is weak."
+}

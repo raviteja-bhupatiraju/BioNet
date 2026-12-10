@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_rates",
+  "title": "Steady states and time constants (Fig. 4.6)",
+  "caption": "Move the voltage. The m gate is fast; h and n are slow.",
+  "vars": [
+    {
+      "name": "v",
+      "label": "V",
+      "unit": "mV",
+      "min": -100,
+      "max": 50,
+      "step": 0.5,
+      "value": -65
+    }
+  ],
+  "outputs": [
+    {
+      "name": "m_inf",
+      "label": "m∞",
+      "expr": "(abs(v+40) < 0.0001 ? 1 : 0.1*(v+40)/(1-exp(-(v+40)/10)))/((abs(v+40) < 0.0001 ? 1 : 0.1*(v+40)/(1-exp(-(v+40)/10)))+(4*exp(-(v+65)/18)))",
+      "digits": 3
+    },
+    {
+      "name": "h_inf",
+      "label": "h∞",
+      "expr": "(0.07*exp(-(v+65)/20))/((0.07*exp(-(v+65)/20))+(1/(1+exp(-(v+35)/10))))",
+      "digits": 3
+    },
+    {
+      "name": "n_inf",
+      "label": "n∞",
+      "expr": "(abs(v+55) < 0.0001 ? 0.1 : 0.01*(v+55)/(1-exp(-(v+55)/10)))/((abs(v+55) < 0.0001 ? 0.1 : 0.01*(v+55)/(1-exp(-(v+55)/10)))+(0.125*exp(-(v+65)/80)))",
+      "digits": 3
+    },
+    {
+      "name": "tau_m",
+      "label": "τ_m",
+      "unit": "ms",
+      "expr": "1/((abs(v+40) < 0.0001 ? 1 : 0.1*(v+40)/(1-exp(-(v+40)/10)))+(4*exp(-(v+65)/18)))",
+      "digits": 2
+    },
+    {
+      "name": "tau_h",
+      "label": "τ_h",
+      "unit": "ms",
+      "expr": "1/((0.07*exp(-(v+65)/20))+(1/(1+exp(-(v+35)/10))))",
+      "digits": 2
+    },
+    {
+      "name": "tau_n",
+      "label": "τ_n",
+      "unit": "ms",
+      "expr": "1/((abs(v+55) < 0.0001 ? 0.1 : 0.01*(v+55)/(1-exp(-(v+55)/10)))+(0.125*exp(-(v+65)/80)))",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "v",
+      "from": -100,
+      "to": 50,
+      "n": 301
+    },
+    "series": [
+      {
+        "label": "m∞",
+        "expr": "(abs(v+40) < 0.0001 ? 1 : 0.1*(v+40)/(1-exp(-(v+40)/10)))/((abs(v+40) < 0.0001 ? 1 : 0.1*(v+40)/(1-exp(-(v+40)/10)))+(4*exp(-(v+65)/18)))"
+      },
+      {
+        "label": "h∞",
+        "expr": "(0.07*exp(-(v+65)/20))/((0.07*exp(-(v+65)/20))+(1/(1+exp(-(v+35)/10))))"
+      },
+      {
+        "label": "n∞",
+        "expr": "(abs(v+55) < 0.0001 ? 0.1 : 0.01*(v+55)/(1-exp(-(v+55)/10)))/((abs(v+55) < 0.0001 ? 0.1 : 0.01*(v+55)/(1-exp(-(v+55)/10)))+(0.125*exp(-(v+65)/80)))"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_14_stdp_many_inputs",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_12_stdp_rule",
+    "t02_12_poisson_trains"
+  ],
+  "requires": [],
+  "labs": [
+    "16_book_ch3_plasticity"
+  ],
+  "seed_count": 5,
+  "steps": {
+    "experiment": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "song",
+      "note": "poisson_bands: every graded condition depends on the Poisson inputs. seed_count 5 because each seed costs four 300 s runs on Julia; the bands were measured on seeds 1..20 on bionet-ref, which is bit-identical to Julia for these builtins (post_10 7.98-9.66 Hz, post_20 6.42-8.70 Hz, ratio 0.68-1.09, CV 0.66-0.79, frozen post_20 137.9-138.3 Hz) | calibration: {\"w_max_nS\": 0.1875, \"w0_nS\": 0.1875, \"a_plus_nS\": 0.001875, \"a_minus_over_a_plus\": 1.05, \"w_inh_nS\": 0.625, \"note\": \"Song et al. 2000 translated: g_max = 0.015 g_leak (g_leak = 12.5 nS), A+ = 0.01 g_max (twice Song's 0.005 so that 300 s converge), A-/A+ = 1.05, inhibition 0.05 g_leak; weights start at w_max\"}"
+    },
+    "predict_rate_double": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "balanced": {
+      "plan": [
+        "S3",
+        "S4"
+      ],
+      "reader_anchor": "balanced",
+      "note": "S4 weights split (probe decimation, PF6): stdp_10.w and stdp_20.w are recorded with sample_every_ms 1000 (final weights are exact). Measured on Julia, seeds 1..5: frac_in within 20 percent of a bound (0 or w_max) 0.411-0.434 for stdp_10 (bionet-ref seeds 1..20: 39-44 percent) and 0.630-0.651 for stdp_20; graded >= 0.3 and >= 0.5. The split is under way but Song's full bimodality needs longer runs."
+    },
+    "why_balanced": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "balanced",
+      "note": "pending (component:book.poisson_corr, feature:proj_probes): book.poisson_corr is in main now and probe decimation (PF6) removed the probe-volume block; the step is not authored yet. Plan: half of exc_10 replaced by a correlated group (L-stoch book.poisson_corr, c = 0.2); check: mean final weight of the correlated group >= 2 x the independent group Outline: {\"id\": \"correlation\", \"kind\": \"checkpoint\", \"title\": \"Watch: correlated inputs win\", \"check\": \"ratio(trace_last(w) over correlated synapses, trace_last(w) over independent synapses) >= 2\"} | pending (component:book.latency_volley, lane:L-ch3plast): repeated volleys where input i fires at a latency growing with its index (L-ch3plast); check: post first-spike latency drops >= 30% over 200 volleys Outline: {\"id\": \"latency\", \"kind\": \"checkpoint\", \"title\": \"Watch: learning to be early\", \"check\": \"first_spike_time after the last volley minus volley onset <= 0.7 x the same for the first volley\"}"
+    },
+    "broader": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "broader"
+    },
+    "competition": {
+      "plan": [
+        "S9"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "balanced",
+      "condition": "mean_rate of post_10 in [250000, 300000) ms",
+      "value": 8.32,
+      "tol": 0.00832
+    },
+    {
+      "step": "balanced",
+      "condition": "mean_rate of post_20 in [250000, 300000) ms",
+      "value": 7.52,
+      "tol": 0.00752
+    },
+    {
+      "step": "balanced",
+      "condition": "isi_cv of post_10 in [250000, 300000) ms",
+      "value": 0.74021,
+      "tol": 0.001
+    },
+    {
+      "step": "balanced",
+      "condition": "(mean_rate of post_20 in [250000, 300000) ms) / (mean_rate of post_10 in [250000, 300000) ms)",
+      "value": 0.903846,
+      "tol": 0.001
+    },
+    {
+      "step": "balanced",
+      "condition": "frac_in of stdp_10.w in [0, 300000) ms",
+      "value": 0.421,
+      "tol": 0.001
+    },
+    {
+      "step": "balanced",
+      "condition": "frac_in of stdp_20.w in [0, 300000) ms",
+      "value": 0.63,
+      "tol": 0.001
+    },
+    {
+      "step": "frozen",
+      "condition": "mean_rate of post_20 in [250000, 300000) ms",
+      "value": 138.18,
+      "tol": 0.13818
+    },
+    {
+      "step": "frozen",
+      "condition": "mean_rate of post_10 in [250000, 300000) ms",
+      "value": 8.32,
+      "tol": 0.00832
+    }
+  ]
+}

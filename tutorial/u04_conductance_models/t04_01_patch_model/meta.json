@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_01_patch_model",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_09_units_limits"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "idealized_vs_conductance": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "two-styles"
+    },
+    "compartment": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "compartment"
+    },
+    "predict_rest": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "rest"
+    },
+    "rest": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "rest"
+    },
+    "no_threshold": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "no-threshold"
+    },
+    "tradeoff": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "tradeoff"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_rest",
+      "condition": "v_max of patch in [0, 50) ms",
+      "value": -64.994141
+    },
+    {
+      "step": "rest",
+      "condition": "v_max of patch in [0, 50) ms = -64.9941 +/- 0.05",
+      "value": -64.994141
+    },
+    {
+      "step": "rest",
+      "condition": "spike_count of patch in [0, 50) ms = 0 +/- 0",
+      "value": 0.0
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_04_fhn_excitability",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "FitzHugh-Nagumo: rest or fire",
+  "summary": "FitzHugh's model neuron is van der Pol's oscillator with an input. With I = 0 it rests at a stable equilibrium; with I = -0.4 it fires on a limit cycle. Find the edge between the two.",
+  "misconception": {
+    "statement": "A neuron's resting state and its firing are separate mechanisms.",
+    "why_plausible": "Rest looks like 'nothing happening' and firing looks like a separate machine switching on.",
+    "correct_view": "It is one system with two regimes: changing I changes the stability of the equilibrium, and a limit cycle takes over. Honest caveat: real neurons also have slow currents that can switch regimes.",
+    "how_attacked": "rest and fire run the same equations with two values of I; find_edge has the learner move between the two regimes with one parameter."
+  },
+  "learning_goals": [
+    "Switch a model neuron between rest and repetitive firing with one parameter.",
+    "Locate the resting equilibrium.",
+    "Define a bifurcation."
+  ],
+  "components": [
+    "book.fhn"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 260-262.",
+    "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "fhn_rest",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_fire",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            -0.4
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_b",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            -0.4
+          ],
+          [
+            "x1_0",
+            0.0
+          ],
+          [
+            "x2_0",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_edge",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {
+        "pop": "fhn_rest",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_rest",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_fire",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_fire",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_b",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_b",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_edge",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_edge",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "excitable",
+      "title": "Excitable",
+      "body": {
+        "type": "narrative",
+        "text": "A neuron rests until input pushes it into firing. FitzHugh made van der Pol's oscillator behave like that.\n\nHe added an input I and a slow recovery variable with its own parameters a and b. x1 plays the role of the voltage."
+      },
+      "equations": [
+        {
+          "component": "book.fhn",
+          "ode": 0,
+          "caption": "Voltage-like variable x1 (ramp and port terms set to zero)"
+        },
+        {
+          "component": "book.fhn",
+          "ode": 1,
+          "caption": "Slow recovery variable x2"
+        }
+      ]
+    },
+    {
+      "id": "predict_two_i",
+      "title": "Two inputs",
+      "run_ms": 60.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "One model neuron gets I = 0, another I = -0.4. In this model a negative I is the depolarising input: it pushes the voltage toward firing. Which one oscillates?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "I = 0",
+            "I = -0.4",
+            "Both"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "fhn_rest",
+            "window": {
+              "t_start_ms": 2.0,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "fhn_fire",
+            "window": {
+              "t_start_ms": 2.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "I = -0.4 oscillates. I = 0 settles to rest."
+      }
+    },
+    {
+      "id": "rest",
+      "title": "Rest at I = 0",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_rest",
+              "window": {
+                "t_start_ms": 2.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "fhn_rest needs I = 0 and start (1, 0). Reload the lesson to restore it.",
+        "explanation": "From (1, 0) the state settles at (1.199, -0.624), about (1.2, -0.62). Both rates are zero there, and nearby states return to it: a stable equilibrium."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "fhn_rest",
+            "state": "x1",
+            "t_ms": 60.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.199408,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "fhn_rest",
+            "state": "x2",
+            "t_ms": 60.0
+          },
+          "test": {
+            "op": "approx",
+            "value": -0.62426,
+            "tol": 0.005
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhn_rest",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhn_rest",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.4a re-created (I = 0)",
+          "vector_field": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_4.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, from (1, 0)",
+              "figure": "7.4"
+            }
+          ]
+        },
+        {
+          "kind": "trace",
+          "title": "Fig 7.4b re-created",
+          "traces": [
+            {
+              "pop": "fhn_rest",
+              "state": "x1"
+            },
+            {
+              "pop": "fhn_rest",
+              "state": "x2"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_4.csv",
+              "x_col": "t",
+              "y_col": "x1_ic0",
+              "label": "published curve, x1",
+              "figure": "7.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "Fire at I = -0.4",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_fire",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 5.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "fhn_fire and fhn_b need I = -0.4, starting at (1, 0) and (0, 1). Reload the lesson to restore them.",
+        "explanation": "Both starts join the same limit cycle with period 11.23. The model neuron fires regularly as long as the input stays on."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "fhn_fire",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 60.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 11.2279,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "fhn_b",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 60.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 11.2279,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "fhn_fire",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 60.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "fhn_b",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 60.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -0.01,
+            "hi": 0.01
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhn_fire",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhn_fire",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.3a re-created (I = -0.4)",
+          "vector_field": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_3.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, from (1, 0)",
+              "figure": "7.3"
+            },
+            {
+              "csv": "book/reference/out/fig7_3.csv",
+              "x_col": "x1_ic1",
+              "y_col": "x2_ic1",
+              "label": "published curve, from (0, 1)",
+              "figure": "7.3"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhn_b",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhn_b",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "From (0, 1)"
+        }
+      ]
+    },
+    {
+      "id": "bifurcation",
+      "title": "A bifurcation",
+      "body": {
+        "type": "narrative",
+        "text": "Somewhere between I = 0 and I = -0.4, the resting point loses its stability and the cycle appears.\n\nA small change of a parameter that causes a qualitative change of behaviour is called a bifurcation. I is the bifurcation parameter."
+      }
+    },
+    {
+      "id": "find_edge",
+      "title": "Find the edge",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_edge",
+            "name": "I"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "fhn_edge",
+            "name": "I",
+            "min": -0.36,
+            "max": 0.2,
+            "step": 0.01
+          }
+        ]
+      },
+      "run_ms": 200.0,
+      "body": {
+        "type": "challenge",
+        "goal": "Find the input closest to zero that still makes fhn_edge fire regularly. I can go down to -0.36; try steps of 0.01.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_edge",
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 5.0
+            }
+          }
+        ],
+        "hints": [
+          "Start at I = -0.36, where it surely fires, and move toward zero in steps of 0.01.",
+          "Count spikes only after t = 100, when the start-up has died away. If a value fires once and then stops, go back one step."
+        ],
+        "explanation": "Regular firing starts between I = -0.33 and I = -0.34. Linear analysis puts the loss of stability at I ≈ -0.3465 (lesson 7.8); the cycle already exists a little before that."
+      },
+      "solution": [
+        {
+          "pop": "fhn_edge",
+          "name": "I",
+          "value": -0.34
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "fhn_edge",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "fhn_edge",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Near the edge",
+          "vector_field": true
+        }
+      ]
+    },
+    {
+      "id": "rest_is_equilibrium",
+      "title": "What rest means",
+      "body": {
+        "type": "reflection",
+        "prompt": "In this picture, what is a 'resting neuron'?",
+        "model_answer": "A stable equilibrium of the dynamical system: small disturbances die away and the state returns to it."
+      }
+    }
+  ],
+  "recap": [
+    "FitzHugh-Nagumo is an excitable van der Pol oscillator with input I.",
+    "I = 0: stable equilibrium at (1.199, -0.624).",
+    "I = -0.4: limit cycle with period 11.23.",
+    "A bifurcation is a qualitative change as a parameter varies."
+  ],
+  "quiz": [
+    {
+      "question": "At I = 0, the FitzHugh-Nagumo model...",
+      "options": [
+        "Oscillates",
+        "Rests"
+      ],
+      "correct": 1,
+      "why": "It settles at a stable equilibrium near (1.2, -0.62)."
+    },
+    {
+      "question": "A bifurcation is...",
+      "options": [
+        "A fixed point",
+        "A qualitative change as a parameter varies"
+      ],
+      "correct": 1,
+      "why": "Here the equilibrium loses stability and a cycle appears."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.5"
+    ],
+    "figures": [
+      "7.3",
+      "7.4"
+    ],
+    "pages": [
+      260,
+      261,
+      262
+    ]
+  }
+}

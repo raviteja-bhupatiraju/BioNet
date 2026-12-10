@@ -1,0 +1,171 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_corr": {
+      "kind": {
+        "target": {
+          "node": "corr",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Correlated inputs"
+    },
+    "raster_indep": {
+      "kind": {
+        "target": {
+          "node": "indep",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Independent inputs"
+    },
+    "raster_post": {
+      "kind": {
+        "target": {
+          "node": "post",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Song neuron"
+    }
+  },
+  "meta": {
+    "description": "Inputs that fire together take over a neuron: STDP strengthens 100 correlated inputs out of 1000 (book p. 107).",
+    "title": "Song et al.: correlated inputs win"
+  },
+  "populations": {
+    "corr": {
+      "component": "book.poisson_corr",
+      "label": "100 correlated inputs (c = 0.1)",
+      "params": {
+        "c": 0.1,
+        "rate": 0.01,
+        "seed": 11.0,
+        "seed_mother": 21.0
+      },
+      "size": 100
+    },
+    "indep": {
+      "component": "book.poisson_corr",
+      "label": "900 independent inputs (c = 0)",
+      "params": {
+        "c": 0.0,
+        "rate": 0.01,
+        "seed": 12.0,
+        "seed_mother": 22.0
+      },
+      "size": 900
+    },
+    "inh": {
+      "component": "bionet.poisson",
+      "label": "200 inhibitory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 200
+    },
+    "post": {
+      "component": "bionet.lif",
+      "label": "Song neuron",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -60.0,
+        "v_rest": -70.0,
+        "v_th": -54.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "gaba": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Fixed inhibitory synapses",
+      "params": {
+        "e_rev": -70.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.625
+    },
+    "stdp_corr": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from the correlated group",
+      "params": {
+        "a_minus": 0.00624375,
+        "a_plus": 0.005625,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.5625,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "corr",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.16875
+    },
+    "stdp_indep": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from the independent group",
+      "params": {
+        "a_minus": 0.00624375,
+        "a_plus": 0.005625,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.5625,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "indep",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.16875
+    }
+  },
+  "protocol": {
+    "duration_ms": 200000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_08_hh_review",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Review: IF, Izhikevich and HH side by side",
+  "summary": "Run the three point-neuron models of this course side by side. Compare how they make a spike, how fast they fire and what they cost, and pick the right model for a task.",
+  "misconception": {
+    "statement": "The most detailed model is always the best.",
+    "why_plausible": "More detail sounds like more truth, and the Hodgkin-Huxley model won a Nobel Prize.",
+    "correct_view": "The right model depends on the question. Detail costs computer time and adds parameters you may not know. Honest caveat: when the question is about channels, nothing simpler will do.",
+    "how_attacked": "three_models shows that each model captures different parts of the spike; costs and choose make the price of detail explicit."
+  },
+  "learning_goals": [
+    "Compare the three point-neuron models on mechanism, f-I shape and cost.",
+    "Pick a model for a given task."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.izhikevich",
+    "bionet.hh"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 141.",
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 2, p. 69.",
+    "Izhikevich EM (2004) Which model to use for cortical spiking neurons? IEEE Trans Neural Netw 15:1063-1070.",
+    "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "lif",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "i_e",
+            300.0
+          ]
+        ]
+      },
+      {
+        "id": "izh",
+        "size": 1,
+        "component": "bionet.izhikevich",
+        "params": [
+          [
+            "a",
+            0.02
+          ],
+          [
+            "b",
+            0.2
+          ],
+          [
+            "c",
+            -65.0
+          ],
+          [
+            "d",
+            8.0
+          ],
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "hh",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            700.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 500.0,
+    "probes": [
+      {
+        "pop": "lif",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "izh",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "hh",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "review_intro",
+      "title": "Three models, one input",
+      "body": {
+        "type": "narrative",
+        "text": "You have met three point-neuron models, each treating the cell as one patch with one voltage: integrate-and-fire, Izhikevich and Hodgkin-Huxley. Here they run side by side.\n\nEach gets a steady input that makes it fire. Compare how each one draws a spike."
+      }
+    },
+    {
+      "id": "predict_rank",
+      "title": "Which looks most like a real spike?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Three models get a steady input: a LIF cell, an Izhikevich regular-spiking cell and a Hodgkin-Huxley patch. Whose voltage trace looks most like a real spike?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The LIF",
+            "The Izhikevich cell",
+            "The Hodgkin-Huxley patch"
+          ],
+          "correct": 2
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "lif",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 500.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "izh",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 500.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "hh",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 500.0
+            }
+          }
+        ],
+        "explanation": "Only Hodgkin-Huxley draws the whole waveform: upstroke, peak, downstroke and after-hyperpolarisation."
+      }
+    },
+    {
+      "id": "three_models",
+      "title": "Side by side",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "lif",
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": -50.05,
+              "hi": -49.95
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "izh",
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 22.6,
+              "hi": 23.6
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "hh",
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 30.0,
+              "hi": 31.3
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "lif",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "gt",
+              "value": 5.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "izh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "gt",
+              "value": 5.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "hh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "gt",
+              "value": 5.0
+            }
+          }
+        ],
+        "on_fail": "The three cells need i_e = 300, 1000 and 700 pA. Reload the lesson to restore them.",
+        "explanation": "The LIF trace never rises above its threshold, -50 mV: its spikes exist only as events. The Izhikevich cell climbs to its cut-off and is reset, so the recorded trace peaks below 30 mV. The Hodgkin-Huxley patch builds the full spike, peaking near +31 mV in steady firing."
+      }
+    },
+    {
+      "id": "costs",
+      "title": "What each costs",
+      "body": {
+        "type": "narrative",
+        "text": "Per neuron and millisecond, Izhikevich estimates: LIF about 5 operations, his model about 13, Hodgkin-Huxley about 1200.\n\nBioNet's performance panel shows the real cost on your machine. Watch ns per neuron-step while each model runs. The numbers vary from machine to machine."
+      }
+    },
+    {
+      "id": "reading",
+      "title": "Further reading",
+      "body": {
+        "type": "narrative",
+        "text": "For more on channels, read Hille's classic text. For the physics, Hobbie and Koch.\n\nFor the history of how Hodgkin and Huxley reasoned, Schiff. Dayan and Abbott describe the numerical method you used."
+      }
+    },
+    {
+      "id": "choose",
+      "title": "Choose a model",
+      "body": {
+        "type": "reflection",
+        "prompt": "Pick a model for each task. (1) A million-neuron network of regular cells. (2) Testing a drug that blocks sodium channels. (3) Bursting cells in a cortical rhythm.",
+        "model_answer": "(1) LIF, because it is cheapest. (2) Hodgkin-Huxley, because it has a sodium conductance to block. (3) Izhikevich, which bursts cheaply with the right parameters."
+      }
+    }
+  ],
+  "recap": [
+    "LIF: cheap, keeps spike timing only.",
+    "Izhikevich: cheap, rich firing patterns, fitted parameters.",
+    "Hodgkin-Huxley: mechanistic and expensive.",
+    "Choose the simplest model that answers your question."
+  ],
+  "quiz": [
+    {
+      "question": "Which model can show the effect of a sodium-channel blocker directly?",
+      "options": [
+        "The LIF",
+        "Hodgkin-Huxley"
+      ],
+      "correct": 1,
+      "why": "Only Hodgkin-Huxley has a sodium conductance whose value you can lower."
+    },
+    {
+      "question": "Roughly how much more expensive is Hodgkin-Huxley than LIF per step?",
+      "options": [
+        "2 times",
+        "200 times"
+      ],
+      "correct": 1,
+      "why": "About 1200 against 5 operations per millisecond, a factor of a few hundred."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.5"
+    ],
+    "pages": [
+      69,
+      141
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Three models",
+      "traces": [
+        {
+          "pop": "lif",
+          "state": "v"
+        },
+        {
+          "pop": "izh",
+          "state": "v"
+        },
+        {
+          "pop": "hh",
+          "state": "v"
+        }
+      ]
+    }
+  ]
+}

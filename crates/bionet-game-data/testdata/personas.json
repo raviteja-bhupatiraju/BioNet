@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "world": "practice",
+  "day": 20400,
+  "facts": {
+    "predictions": 18,
+    "choice_predictions": 14,
+    "numeric_predictions": 4,
+    "quiz": 18,
+    "challenges_in": [
+      "bionet.lesson.01_lif",
+      "bionet.lesson.02_synapses",
+      "bionet.lesson.03_noise",
+      "bionet.lesson.04_balance",
+      "bionet.lesson.06_wta"
+    ],
+    "hints_in": [
+      "bionet.lesson.01_lif",
+      "bionet.lesson.02_synapses",
+      "bionet.lesson.03_noise",
+      "bionet.lesson.04_balance",
+      "bionet.lesson.06_wta"
+    ]
+  },
+  "personas": [
+    {
+      "id": "P1",
+      "policy": {
+        "prediction": "right",
+        "quiz": "first_try_right"
+      },
+      "stars": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "total_stars": 21,
+      "xp": 1130,
+      "xp_parts": {
+        "stars": 420,
+        "predictions": 180,
+        "quiz": 180,
+        "boss": 50,
+        "review": 0,
+        "badges": 300
+      },
+      "rank": "Synapse Wrangler",
+      "badges": [
+        "first_level",
+        "world:practice",
+        "boss:practice",
+        "boss_1",
+        "shiny_5",
+        "self_starter",
+        "sharp_eye_10",
+        "quiz_10"
+      ],
+      "deck_due_d1": 0,
+      "deck_due_d3": 18,
+      "deck_kinds_d1": {}
+    },
+    {
+      "id": "P2",
+      "policy": {
+        "prediction": "wrong",
+        "hints": {
+          "*": 99
+        },
+        "show_answer_all": true,
+        "quiz": "first_try_wrong"
+      },
+      "stars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_stars": 7,
+      "xp": 340,
+      "xp_parts": {
+        "stars": 140,
+        "predictions": 0,
+        "quiz": 0,
+        "boss": 50,
+        "review": 0,
+        "badges": 150
+      },
+      "rank": "Membrane Tinkerer",
+      "badges": [
+        "first_level",
+        "world:practice",
+        "boss:practice",
+        "boss_1"
+      ],
+      "deck_due_d1": 39,
+      "deck_due_d3": 0,
+      "deck_kinds_d1": {
+        "quiz": 18,
+        "misconception": 7,
+        "prediction": 14
+      }
+    },
+    {
+      "id": "P3",
+      "policy": {
+        "prediction": "right_except",
+        "wrong": [
+          "bionet.lesson.03_noise/predict_lockstep",
+          "bionet.lesson.03_noise/predict_twin"
+        ],
+        "hints": {
+          "bionet.lesson.01_lif/hit_40hz": 1,
+          "bionet.lesson.02_synapses/goalkeeper": 2
+        },
+        "quiz": "first_try_right"
+      },
+      "stars": [
+        3,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3
+      ],
+      "total_stars": 18,
+      "xp": 1050,
+      "xp_parts": {
+        "stars": 360,
+        "predictions": 160,
+        "quiz": 180,
+        "boss": 50,
+        "review": 0,
+        "badges": 300
+      },
+      "rank": "Synapse Wrangler",
+      "badges": [
+        "first_level",
+        "world:practice",
+        "boss:practice",
+        "boss_1",
+        "shiny_5",
+        "self_starter",
+        "sharp_eye_10",
+        "quiz_10"
+      ],
+      "deck_due_d1": 3,
+      "deck_due_d3": 18,
+      "deck_kinds_d1": {
+        "misconception": 1,
+        "prediction": 2
+      }
+    }
+  ],
+  "next_day": {
+    "persona": "P2",
+    "offered": 5,
+    "due_after": 20404,
+    "box_after": 1,
+    "xp_gain": 25,
+    "streak": 2,
+    "replay_persona": "P1",
+    "replay_level": "bionet.lesson.03_noise"
+  }
+}

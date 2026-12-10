@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_09_units_limits",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_07_isi_fi"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "units": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "units",
+      "widgets": [
+        "w_units"
+      ]
+    },
+    "predict_tau56": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "units"
+    },
+    "predict_vinf": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "units"
+    },
+    "real_units": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "units"
+    },
+    "too_simple": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "limits"
+    },
+    "predict_patterns": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "limits"
+    },
+    "teaser_patterns": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "limits"
+    },
+    "cost": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "cost"
+    },
+    "choose_model": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "cost"
+    }
+  },
+  "pins": [
+    {
+      "step": "real_units",
+      "condition": "v_max of cell in [0, 56.05) ms = -42.876 +/- 0.02",
+      "value": -42.875782,
+      "tol": 0.001
+    },
+    {
+      "step": "real_units",
+      "condition": "v_max of cell in [300, 400) ms = -30.03 +/- 0.05",
+      "value": -30.027716,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "spike_count of rs in [0, 300) ms = 8 +/- 0",
+      "value": 8.0,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "spike_count of ib in [0, 300) ms = 11 +/- 0",
+      "value": 11.0,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "spike_count of ch in [0, 300) ms = 26 +/- 0",
+      "value": 26.0,
+      "tol": 0.001
+    },
+    {
+      "step": "teaser_patterns",
+      "condition": "(spike_count of ch in [0, 300) ms) - (spike_count of rs in [0, 300) ms) > 0",
+      "value": 18.0,
+      "tol": 0.001
+    }
+  ]
+}

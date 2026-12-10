@@ -1,0 +1,418 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_base_drive": {
+      "kind": {
+        "target": {
+          "node": "base_drive",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Base: drive"
+    },
+    "raster_base_exc": {
+      "kind": {
+        "target": {
+          "node": "base_exc",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Base: excitatory"
+    },
+    "raster_base_inh": {
+      "kind": {
+        "target": {
+          "node": "base_inh",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Base: inhibitory"
+    },
+    "raster_boost_drive": {
+      "kind": {
+        "target": {
+          "node": "boost_drive",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Boost: drive"
+    },
+    "raster_boost_exc": {
+      "kind": {
+        "target": {
+          "node": "boost_exc",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Boost: excitatory"
+    },
+    "raster_boost_inh": {
+      "kind": {
+        "target": {
+          "node": "boost_inh",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Boost: inhibitory"
+    }
+  },
+  "meta": {
+    "description": "Giving the inhibitory cells extra input makes them fire less, a surprise that reveals how the network is wired.",
+    "title": "Push the brakes, the brakes let go"
+  },
+  "populations": {
+    "base_drive": {
+      "component": "bionet.poisson",
+      "label": "Base: drive",
+      "params": {
+        "rate": 0.02
+      },
+      "size": 200
+    },
+    "base_exc": {
+      "component": "bionet.lif",
+      "label": "Base: excitatory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 200
+    },
+    "base_inh": {
+      "component": "bionet.lif",
+      "label": "Base: inhibitory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 50
+    },
+    "boost_drive": {
+      "component": "bionet.poisson",
+      "label": "Boost: drive",
+      "params": {
+        "rate": 0.02
+      },
+      "size": 200
+    },
+    "boost_exc": {
+      "component": "bionet.lif",
+      "label": "Boost: excitatory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 200
+    },
+    "boost_inh": {
+      "component": "bionet.lif",
+      "label": "Boost: inhibitory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 50.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 50
+    }
+  },
+  "projections": {
+    "base_drive_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "Drive to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "base_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_drive",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "base_drive_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "Drive to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "base_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_drive",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "base_exc_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "base_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "base_exc_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "base_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "base_inh_to_exc": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to E",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "base_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    },
+    "base_inh_to_inh": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to I",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "base_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "base_inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    },
+    "boost_drive_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "Drive to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "boost_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_drive",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "boost_drive_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "Drive to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "boost_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_drive",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "boost_exc_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "boost_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "boost_exc_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "boost_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "boost_inh_to_exc": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to E",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "boost_exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    },
+    "boost_inh_to_inh": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to I",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "boost_inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "boost_inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 21
+  }
+}

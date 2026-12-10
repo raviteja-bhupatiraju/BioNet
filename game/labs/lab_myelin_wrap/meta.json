@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.lab_myelin_wrap",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "intro": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "predict_factor": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "predict_race": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "race": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "formula": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "reflect": {
+      "plan": [
+        "S4"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "race",
+      "condition": "crossing_time of wrap200[180].v in [0, 20) ms",
+      "value": 7.369581,
+      "tol": 0.0014739162
+    },
+    {
+      "step": "race",
+      "condition": "crossing_time of wrap20[180].v in [0, 20) ms",
+      "value": 14.796743,
+      "tol": 0.0029593486
+    },
+    {
+      "step": "race",
+      "condition": "(crossing_velocity of wrap200[50, 138].v in [0, 20) ms) / (crossing_velocity of wrap20[50, 138].v in [0, 20) ms)",
+      "value": 3.902445,
+      "tol": 0.0007804890000000001
+    },
+    {
+      "step": "race",
+      "condition": "trace_max of wrap2[50].v in [0, 20) ms",
+      "value": -52.846851,
+      "tol": 0.0105693702
+    }
+  ]
+}

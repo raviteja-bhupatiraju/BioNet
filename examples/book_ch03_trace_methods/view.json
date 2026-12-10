@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "direct": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        60.0
+      ]
+    },
+    "exp_euler": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        340.0
+      ]
+    },
+    "fwd_euler": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        200.0
+      ]
+    },
+    "train": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        200.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

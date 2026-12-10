@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p2_3_excite_or_inhibit",
+  "title": "Excite or inhibit",
+  "version": "0.1.0",
+  "summary": "Links come in two kinds. Excite pushes the listener up, Inhibit pushes it down like a brake.",
+  "misconception": {
+    "statement": "Neurons only ever excite each other; 'more activity' is always passed on.",
+    "why_plausible": "The links so far all pushed the listener up, and 'firing' sounds like passing a signal on.",
+    "correct_view": "Inhibitory synapses push the listener's voltage down, away from the threshold. Each real neuron makes one kind of synapse (Dale's principle); about a fifth of cortical neurons are inhibitory.",
+    "how_attacked": "predict_sign asks what a downward push does; choose_types sets the link kinds; brake_busy uses inhibition to slow a firing neuron."
+  },
+  "learning_goals": ["Tell an Excite link from an Inhibit link.", "Use an Inhibit link as a brake on a busy neuron."],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 250.0]
+        ]
+      },
+      {
+        "id": "listener_e",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "listener_i",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "busy",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {
+        "id": "brakes",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 250.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sender_to_e",
+        "pre": "sender",
+        "post": "listener_e",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "sender_to_i",
+        "pre": "sender",
+        "post": "listener_i",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "brakes_to_busy",
+        "pre": "brakes",
+        "post": "busy",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {"pop": "listener_e", "state": "v", "neurons": [0]},
+      {"pop": "listener_i", "state": "v", "neurons": [0]},
+      {"pop": "busy", "state": "v", "neurons": [0]}
+    ]
+  },
+  "layout": {
+    "sender": [0.0, 0.0],
+    "listener_e": [336.0, -126.0],
+    "listener_i": [336.0, 126.0],
+    "brakes": [0.0, 364.0],
+    "busy": [336.0, 364.0]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [
+        {"pop": "listener_e", "state": "v", "neurons": [0]},
+        {"pop": "listener_i", "state": "v", "neurons": [0]},
+        {"pop": "busy", "state": "v", "neurons": [0]}
+      ]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["sender", "brakes", "busy"]}
+  ],
+  "steps": [
+    {
+      "id": "hook",
+      "title": "Up or down",
+      "body": {
+        "type": "narrative",
+        "text": "One sender, two listeners, two links. So far every link pushed the listener up. Some links do the opposite: they push it down, like a brake."
+      }
+    },
+    {
+      "id": "predict_sign",
+      "title": "Guess first",
+      "body": {
+        "type": "prediction",
+        "prompt": "A link that pushes the listener's voltage down is called Inhibit. What will an Inhibit link do to a listener's chance of firing?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Make it more likely to fire",
+            "Make it less likely to fire",
+            "No change: it just makes it fire later"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "v_max", "pop": "listener_e", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}}],
+        "explanation": "Down means further from the firing line, so firing gets harder.",
+        "option_why": [
+          "Down means further from the firing line.",
+          "",
+          "Down moves the voltage away from the firing line, so it needs more help to fire."
+        ]
+      }
+    },
+    {
+      "id": "both_excite",
+      "title": "Two Excite links",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "v_max", "pop": "listener_e", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": -57.34, "tol": 0.05},
+            "say": "Listener E goes up"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Right now both links are Excite links. Both listeners go up when the sender fires.",
+        "watch": "First, two Excite links. Run it and watch both listeners' lines."
+      },
+      "proj_setup": [
+        {"proj": "sender_to_e", "name": "e_rev", "value": 0.0},
+        {"proj": "sender_to_i", "name": "e_rev", "value": 0.0}
+      ]
+    },
+    {
+      "id": "choose_types",
+      "title": "Choose the links",
+      "body": {
+        "type": "challenge",
+        "goal": "Set each link to Excite or Inhibit so that listener E goes up and listener I goes down.",
+        "conditions": [
+          {
+            "query": {"metric": "v_max", "pop": "listener_e", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": -57.34, "tol": 0.05},
+            "say": "Listener E goes up"
+          }
+        ],
+        "hints": [
+          "Listener E needs an Excite link.",
+          "Listener I needs an Inhibit link.",
+          "Flip the switch on the link to listener I."
+        ],
+        "explanation": "Same sender, same spike: one listener goes up, the other goes down. The kind of link decides."
+      },
+      "proj_setup": [
+        {"proj": "sender_to_e", "name": "e_rev", "value": 0.0},
+        {"proj": "sender_to_i", "name": "e_rev", "value": 0.0}
+      ],
+      "controls": {
+        "proj_visible": [{"proj": "sender_to_e", "name": "e_rev"}, {"proj": "sender_to_i", "name": "e_rev"}],
+        "proj_changeable": [
+          {"proj": "sender_to_e", "name": "e_rev", "min": -80.0, "max": 0.0, "step": 80.0},
+          {"proj": "sender_to_i", "name": "e_rev", "min": -80.0, "max": 0.0, "step": 80.0}
+        ]
+      },
+      "proj_solution": [
+        {"proj": "sender_to_e", "name": "e_rev", "value": 0.0},
+        {"proj": "sender_to_i", "name": "e_rev", "value": -80.0}
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {"metric": "trace_min", "pop": "listener_i", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}},
+          "test": {"op": "approx", "value": -68.28, "tol": 0.05},
+          "say": "Listener I goes down"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "The brain's brakes",
+      "body": {
+        "type": "narrative",
+        "text": "In your brain, each neuron sends one kind of link only: it excites, or it inhibits. (Our sender does both, just for this demo.) About one neuron in five is an inhibiting neuron.\n\nThey are the brain's brakes. Without them, excitement would run away."
+      },
+      "under_the_hood": "Each link pulls the listener's voltage toward a target level. Excite pulls toward 0 mV, far above the firing line. Inhibit pulls toward -80 mV, below rest at -65 mV.\n\n**Go deeper:** Textbook lessons 1.2 and 3.7."
+    },
+    {
+      "id": "brake_busy",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "The busy neuron fires about 8 times in 200 ms. The brakes group fires a volley now and then. Make the brake link strong enough to cut busy to 4 spikes or fewer.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "busy", "window": {"t_start_ms": 0.0, "t_end_ms": 200.0}},
+            "test": {"op": "le", "value": 4.0},
+            "say": "Busy fires 4 times or fewer"
+          }
+        ],
+        "hints": [
+          "Each brakes volley pushes busy down for a while.",
+          "A stronger brake pushes it further down. You need more than 6.",
+          "Try 8."
+        ],
+        "explanation": "Every volley of the brakes pulls busy down, and it has to climb back up before it can fire. Brakes slow a neuron down without switching it off."
+      },
+      "controls": {
+        "proj_visible": [{"proj": "brakes_to_busy", "name": "weight"}],
+        "proj_changeable": [{"proj": "brakes_to_busy", "name": "weight", "min": 0.0, "max": 10.0, "step": 0.5}]
+      },
+      "proj_solution": [{"proj": "brakes_to_busy", "name": "weight", "value": 8.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "What is the difference between an Excite link and an Inhibit link?",
+        "model_answer": "An Excite link pushes the listener's voltage up toward the firing line; an Inhibit link pushes it down, away from it."
+      }
+    }
+  ],
+  "remember": "Excite links push the listener up, Inhibit links push it down. Each neuron sends only one kind.",
+  "recap": [
+    "Excite links push the listener up; Inhibit links push it down.",
+    "Each real neuron sends one kind of link.",
+    "Inhibition works like a brake."
+  ],
+  "labels": {
+    "sender": {"text": "Sender"},
+    "listener_e": {"text": "Listener E"},
+    "listener_i": {"text": "Listener I"},
+    "busy": {"text": "Busy"},
+    "brakes": {"text": "Brakes"},
+    "sender_to_e.e_rev": {"text": "Link to listener E"},
+    "sender_to_i.e_rev": {"text": "Link to listener I"},
+    "brakes_to_busy.weight": {"text": "Strength", "unit": "nS"}
+  }
+}

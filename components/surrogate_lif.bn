@@ -1,0 +1,51 @@
+// LIF layer for gradient-based training: exact LIF forward pass without refractoriness, plus a
+// documented surrogate derivative for the backward pass. Not a builtin id: the julia engine runs code
+// that the codegen lane generates from this IR. sg_width is read only by future gradient backends; the
+// forward pass ignores it, so the dsl warns W0701 for sg_width.
+component surrogate_lif : neuron {
+  id "bionet.surrogate_lif"; version "0.1.0"; rung 5; differentiable surrogate;
+
+  param tau_m    : ms = 20  [1 .. 200]      live "Membrane time constant tau_m = R*c_m.";
+  param c_m      : pF = 250 [1 .. 10000]    live "Membrane capacitance.";
+  param v_rest   : mV = -65 [-100 .. 0]     live "Resting potential (reversal potential of the leak).";
+  param v_reset  : mV = -70 [-100 .. 0]     live "Membrane potential right after a spike (there is no refractory period).";
+  param v_th     : mV = -50 [-100 .. 20]    live "Spike threshold.";
+  param i_e      : pA = 0   [-5000 .. 5000] live "Constant injected (bias) current.";
+  param sg_width : mV = 1   [0.01 .. 20]    live "Width of the surrogate derivative h(v) = 1/(1 + abs(v - v_th)/sg_width)^2; backward pass only.";
+
+  state v : mV = v_rest "Membrane potential.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 0.5 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + (i_syn + i_e)/c_m;
+  }
+
+  on when v >= v_th { v = v_reset; emit spikes; }
+
+  doc {
+    one "A layer of leaky integrate-and-fire neurons that spikes exactly like the standard one going forward but, for training with gradient descent, pretends that its all-or-none spike has a smooth slope (a surrogate gradient).";
+    paragraph "Training spiking networks with gradient descent hits a wall: the spike is a step function of the voltage, S = H(v - v_th), whose derivative is zero everywhere except at threshold, where it is infinite, so no useful error signal flows through it. Surrogate-gradient learning keeps the exact spiking forward pass and replaces dS/dv in the backward pass only with a smooth bump centred on threshold. Here the bump is the fast-sigmoid derivative used by SuperSpike, h(v) = 1/(1 + abs(v - v_th)/sg_width)^2, which is 1 at threshold and 0.25 one sg_width away. Unrolled over time steps, the membrane update is a recurrent network with a fixed leak, so backpropagation through time applies. Refractoriness is omitted, as in most deep-learning spiking layers. This is a training device, not a claim about how brains compute gradients.";
+    derivation "Forward pass: the same membrane equation as the standard leaky integrate-and-fire neuron, dv/dt = (v_rest - v)/tau_m + (i_syn + i_e)/c_m. One exact step with constant input is v[t+1] = beta*v[t] + (1 - beta)*v_inf[t] with beta = exp(-dt/tau_m) and v_inf = v_rest + (i_syn + i_e)*tau_m/c_m; at dt = 0.1 ms and tau_m = 20 ms, beta = 0.99501. This is the leaky neuron of deep-learning SNN libraries. Spike: S[t] = H(v[t] - v_th), then v = v_reset where S = 1. Backward pass: dS/dv is replaced by h(v) = 1/(1 + abs(v - v_th)/sg_width)^2 (Zenke and Ganguli 2018 write it with a steepness 1/sg_width). Properties: h(v_th) = 1; h at v_th plus or minus sg_width is 0.25; at plus or minus 3 sg_width it is 0.0625; the integral of h over v is 2*sg_width (in mV), so the scale of h, and with it the gradient magnitude, changes with sg_width. Many implementations also stop the gradient through the reset (they treat the reset term as a constant); this component recommends that choice for gradient backends. Without t_ref the f-I curve is the LIF curve with t_ref = 0: at 300 pA the interval is 23.4 ms (42.7 Hz), capped only by one spike per time step.";
+    grounding "Engineering trick: nothing in the forward dynamics is new; the surrogate derivative is a mathematical substitute that makes gradient descent work and has no biological counterpart. Backpropagation through time needs symmetric weight transport, storage of the whole past and a separate backward phase, none of which neurons are known to have; whether the brain approximates gradient descent by other means is an open research question (Lillicrap et al. 2020). The forward model inherits every LIF abstraction and additionally drops the refractory period. Empirically, learning is robust to the exact surrogate shape but sensitive to its scale (Zenke and Vogels 2021). Compared with a rate unit, this layer keeps discrete spikes, so timing, sparsity and the step nonlinearity remain visible.";
+    ref "Neftci EO, Mostafa H, Zenke F (2019) Surrogate gradient learning in spiking neural networks: bringing the power of gradient-based optimization to spiking neural networks. IEEE Signal Process Mag 36(6):51-63.";
+    ref "Zenke F, Ganguli S (2018) SuperSpike: supervised learning in multilayer spiking neural networks. Neural Comput 30:1514-1541.";
+    ref "Zenke F, Vogels TP (2021) The remarkable robustness of surrogate gradient learning for instilling complex function in spiking neural networks. Neural Comput 33:899-925.";
+    ref "Bellec G, Salaj D, Subramoney A, Legenstein R, Maass W (2018) Long short-term memory and learning-to-learn in networks of spiking neurons. Advances in Neural Information Processing Systems 31.";
+    ref "Bengio Y, Leonard N, Courville A (2013) Estimating or propagating gradients through stochastic neurons for conditional computation. arXiv:1308.3432.";
+    ref "Eshraghian JK, Ward M, Neftci EO, Wang X, Lenz G, Dwivedi G, Bennamoun M, Jeong DS, Lu WD (2023) Training spiking neural networks using lessons from deep learning. Proc IEEE 111:1016-1054. (verify author list)";
+    ref "Lillicrap TP, Santoro A, Marris L, Akerman CJ, Hinton G (2020) Backpropagation and the brain. Nat Rev Neurosci 21:335-346.";
+    simplifies "bionet.lif";
+    elaborates "bionet.rate_unit";
+    misconception "A spike is the same as an activation. The forward output here is still a train of 0/1 events in time; only the backward pass pretends that the step is smooth.";
+    misconception "Surrogate gradients make the neuron smooth. The forward pass is unchanged and exactly as discontinuous as before; the surrogate exists only inside the gradient computation.";
+    misconception "If a spiking network can be trained with backprop, the brain must learn with backprop. Trainability is an engineering result; biological learning mechanisms are a separate empirical question.";
+    experiment "Plot h(v) for sg_width = 0.5, 1 and 5 mV next to the true derivative of the step; check h(v_th) = 1 and the area 2*sg_width.";
+    experiment "Compare the f-I curve of this layer with the standard leaky integrate-and-fire neuron at t_ref = 2 ms; where do they differ, and why does the difference grow with the current?";
+    experiment "When a gradient backend exists: train a two-layer network to fire a target spike count and vary sg_width over two orders of magnitude.";
+    status "engineering trick";
+  }
+}

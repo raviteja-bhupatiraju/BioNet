@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_10_hebb_ltp",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_07_shunting",
+    "t01_07_learning_memory"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "pavlov": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "hebb",
+      "note": "deviation: LTP here comes from BioNet's built-in pair STDP, standing in for the tetanus experiment; the book's rate rule (eq. 3.25) as a component (book.hebb_rate, L-ch3plast) is a pending step | poisson_bands: tetanus, tetanus_weights and runaway depend on the Poisson inputs: bands hold for seeds 1..20 (bionet-ref and Julia agree bit for bit on builtins; weights read with Julia projection probes, L-plasticity D2)"
+    },
+    "hebb_quote": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "hebb"
+    },
+    "bliss_lomo": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "bliss-lomo",
+      "widgets": [
+        "w_protocol"
+      ]
+    },
+    "predict_tetanus": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "tetanus": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "bliss-lomo"
+    },
+    "tetanus_weights": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "rate_rule": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "rate-rule",
+      "note": "pending (component:book.hebb_rate, lane:L-ch3plast): the book's rate rule as a plasticity component (L-ch3plast); check: weight_mean grows monotonically and reaches w_max within 2000 ms Outline: {\"id\": \"rate_rule_runaway\", \"kind\": \"checkpoint\", \"title\": \"Watch: the rate rule runs away\", \"check\": \"trace_last(w) = w_max; trace_mean(w) increasing over 4 windows\"}"
+    },
+    "runaway": {
+      "plan": [
+        "S7"
+      ]
+    },
+    "local_info": {
+      "plan": [
+        "S8"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "runaway",
+      "condition": "mean_rate of cell in [4000, 5000) ms",
+      "value": 157.0,
+      "tol": 0.157
+    },
+    {
+      "step": "runaway",
+      "condition": "(mean_rate of cell in [4000, 5000) ms) / (mean_rate of cell in [0, 1000) ms)",
+      "value": 3.738095,
+      "tol": 0.003738
+    },
+    {
+      "step": "tetanus",
+      "condition": "spike_count of post in [2000, 3000) ms",
+      "value": 193.0,
+      "tol": 0.193
+    },
+    {
+      "step": "tetanus",
+      "condition": "spike_count of path in [2000, 3000) ms",
+      "value": 4825.0,
+      "tol": 4.825
+    },
+    {
+      "step": "tetanus",
+      "condition": "(trace_mean of post.v in [3000, 5000) ms) - (trace_mean of post.v in [0, 2000) ms)",
+      "value": 5.712592,
+      "tol": 0.005713
+    },
+    {
+      "step": "tetanus_weights",
+      "condition": "spike_count of post in [2000, 3000) ms",
+      "value": 193.0,
+      "tol": 0.193
+    },
+    {
+      "step": "tetanus_weights",
+      "condition": "(trace_mean of syn.w in [3500, 5000) ms) - (trace_mean of syn.w in [0, 2000) ms)",
+      "value": 1.960495,
+      "tol": 0.00196
+    }
+  ]
+}

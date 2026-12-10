@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_coin",
+  "title": "One coin per time bin",
+  "caption": "Each bin gets a random number. A number below r x dt makes a spike. Spikes come at random, but their average rate is r.",
+  "algorithm": "coin_poisson",
+  "data": {
+    "rate_hz": 25,
+    "dt_ms": 1,
+    "n_bins": 200,
+    "seed": 1
+  },
+  "predictions": [
+    {
+      "at_step": 0,
+      "prompt": "In 200 bins of 1 ms at 25 Hz, how many spikes do you expect?",
+      "answer": {
+        "value": 5,
+        "tol": 1,
+        "unit": "spikes"
+      },
+      "explanation": "200 x 0.025 = 5 on average; any single run may differ."
+    }
+  ]
+}

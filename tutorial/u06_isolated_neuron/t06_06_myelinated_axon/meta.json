@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_06_myelinated_axon",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_05_compartment_accuracy",
+    "t06_01_myelin"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "build": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "tables",
+      "widgets": [
+        "w_myelin_table"
+      ],
+      "figures": [
+        "6.9"
+      ]
+    },
+    "predict_snapshot": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "snapshots"
+    },
+    "fig610": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "snapshots",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "6.10"
+      ]
+    },
+    "node_times": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "snapshots"
+    },
+    "failure": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "failure"
+    },
+    "implementation": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "implementation"
+    },
+    "unfinished": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "implementation"
+    },
+    "design": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "failure"
+    }
+  },
+  "pins": [
+    {
+      "step": "fig610",
+      "condition": "crossing_time of myelin[33].v in [0, 8) ms",
+      "value": 1.9827928038998404,
+      "tol": 0.00039655856077996807
+    },
+    {
+      "step": "fig610",
+      "condition": "crossing_time of myelin[149].v in [0, 8) ms",
+      "value": 5.837612227847696,
+      "tol": 0.0011675224455695392
+    },
+    {
+      "step": "fig610",
+      "condition": "crossing_time of myelin[127].v in [0, 8) ms",
+      "value": 4.011361282748285,
+      "tol": 0.0008022722565496571
+    },
+    {
+      "step": "node_times",
+      "condition": "(crossing_time of myelin[61].v in [0, 8) ms) - (crossing_time of myelin[50].v in [0, 8) ms)",
+      "value": 0.22532076717114435,
+      "tol": 4.506415343422887e-05
+    },
+    {
+      "step": "node_times",
+      "condition": "(crossing_time of myelin[138].v in [0, 8) ms) - (crossing_time of myelin[127].v in [0, 8) ms)",
+      "value": 0.2532722879105904,
+      "tol": 5.0654457582118084e-05
+    },
+    {
+      "step": "node_times",
+      "condition": "(crossing_velocity of myelin[50, 138].v in [0, 8) ms) / (crossing_velocity of myelin[10, 30].v in [0, 8) ms)",
+      "value": 11.981551108995777,
+      "tol": 0.0023963102217991555
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_03_alpha_conductance",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_02_synaptic_biology",
+    "t02_05_if_neuron"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "circuit": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "circuit",
+      "figures": [
+        "3.2"
+      ]
+    },
+    "predict_epsc_sign": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "psc",
+      "note": "erratum: p85"
+    },
+    "driving_force": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "psc"
+    },
+    "alpha": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "alpha",
+      "widgets": [
+        "w_alpha"
+      ]
+    },
+    "predict_k": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "calibrate"
+    },
+    "alpha_peak": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "calibrate",
+      "figures": [
+        "3.3"
+      ],
+      "note": "overlay: {\"figure\": \"3.3a\", \"note\": \"needs an L-harness reference CSV fig3_3a.csv (K = 1, tau 0.5); not published yet\"}"
+    },
+    "exp_shape": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "other-shapes",
+      "figures": [
+        "3.3"
+      ]
+    },
+    "phenomenological": {
+      "plan": [
+        "S8"
+      ]
+    },
+    "dual_exp": {
+      "reader_anchor": "other-shapes",
+      "note": "book.dual_exp_cond tau_rise 0.2, tau_decay 2: t_peak = 0.512 ms after arrival, N = 1.435; trace_at values are the closed form at the grid"
+    }
+  },
+  "pins": [
+    {
+      "step": "alpha_peak",
+      "condition": "v_max of post_a in [0, 40) ms",
+      "value": -64.686516,
+      "tol": 0.064687
+    },
+    {
+      "step": "alpha_peak",
+      "condition": "trace_max of post_a.g_e_obs in [10, 40) ms",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "alpha_peak",
+      "condition": "trace_at of post_a.g_e_obs at 11.5 ms",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "alpha_peak",
+      "condition": "trace_at of post_a.g_e_obs at 11 ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "driving_force",
+      "condition": "v_max of drv_rest in [0, 11) ms",
+      "value": -65.0,
+      "tol": 0.065
+    },
+    {
+      "step": "driving_force",
+      "condition": "v_max of drv_up in [0, 11) ms",
+      "value": -45.0,
+      "tol": 0.045
+    },
+    {
+      "step": "driving_force",
+      "condition": "trace_max of drv_rest.v in [11, 40) ms",
+      "value": -57.409031,
+      "tol": 0.057409
+    },
+    {
+      "step": "driving_force",
+      "condition": "trace_max of drv_up.v in [11, 40) ms",
+      "value": -39.744713,
+      "tol": 0.039745
+    },
+    {
+      "step": "exp_shape",
+      "condition": "spike_count of post_e in [0, 40) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "exp_shape",
+      "condition": "trace_max of post_e.g_e_obs in [10, 40) ms",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "exp_shape",
+      "condition": "trace_at of post_e.g_e_obs at 11.5 ms",
+      "value": 0.367879,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "v_max of post_d in [0, 40) ms",
+      "value": -64.482674,
+      "tol": 0.064483
+    },
+    {
+      "step": "dual_exp",
+      "condition": "trace_max of post_d.g_e_obs in [10, 40) ms",
+      "value": 0.999996,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "trace_at of post_d.g_e_obs at 11 ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "trace_at of post_d.g_e_obs at 11.2 ms",
+      "value": 0.770564,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "trace_at of post_d.g_e_obs at 13 ms",
+      "value": 0.527862,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "trace_at of post_d.g_e_obs at 15 ms",
+      "value": 0.194214,
+      "tol": 0.001
+    },
+    {
+      "step": "dual_exp",
+      "condition": "crossing_time of post_d[0].g_e_obs in [10, 40) ms",
+      "value": 11.101498,
+      "tol": 0.011101
+    },
+    {
+      "step": "dual_exp",
+      "condition": "(trace_max of post_d.v in [0, 40) ms) - (trace_max of post_a.v in [0, 40) ms)",
+      "value": 0.203842,
+      "tol": 0.001
+    }
+  ]
+}

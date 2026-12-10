@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "mg_seq_twin_a",
+  "kind": "sequence",
+  "title": "Twin derivations: the spike",
+  "book": {
+    "pages": [
+      243,
+      244,
+      245,
+      246,
+      247
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_10_whole_neuron",
+  "prompt": "These steps are a second way to work out how a spike travels. Put them in order.",
+  "cards": [
+    "For each compartment, update its gates for the new step.",
+    "Add up its sodium, potassium and leak conductances.",
+    "Put that total on the compartment's matrix diagonal.",
+    "Build its right side from the old voltage and the currents.",
+    "Solve the whole system for the new voltages."
+  ],
+  "explain": "This route ends at the same equations as before. So both give identical simulations."
+}

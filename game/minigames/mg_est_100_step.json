@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_100_step",
+  "kind": "estimate",
+  "title": "The 100-step puzzle",
+  "book": {
+    "pages": [
+      38
+    ]
+  },
+  "lesson": "bionet.tutorial.t01_06_population_code",
+  "question": "A neuron needs about 2 ms for one step. You can react to a picture in about 200 ms. About how many steps in a row fit?",
+  "answer": 100,
+  "unit": "steps",
+  "range": [
+    1,
+    100000
+  ],
+  "explain": "About 100. This limit is called the 100-step constraint. So the brain must do many things at once, in parallel.",
+  "page": 38
+}

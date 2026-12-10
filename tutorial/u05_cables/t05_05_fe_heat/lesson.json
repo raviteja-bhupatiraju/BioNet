@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_05_fe_heat",
+ "title": "Forward Euler on a grid",
+ "version": "0.1.0",
+ "summary": "Put the cable equation on a grid of 21 points and step it forward in time. You run the classic triangle problem and watch the charge drain out.",
+ "misconception": {
+  "statement": "Clamping the ends at 0 stops current flowing out.",
+  "why_plausible": "A clamped end sounds like a closed door.",
+  "correct_view": "A Dirichlet end holds the voltage, not the current. Charge flows out through it, so the profile decays to 0.",
+  "how_attacked": "predict_steady asks for the final shape; flat runs 500 steps and finds the rod nearly empty."
+ },
+ "learning_goals": [
+  "Approximate the curvature with the centred second difference.",
+  "Step the grid forward with forward Euler: V(new) = D V(old).",
+  "Run the triangle problem and explain why clamped ends leak charge."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 158-164."
+ ],
+ "network": {
+  "dt_ms": 0.0012,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "rod",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 0.0492,
+  "probes": [
+   {
+    "pop": "rod",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "rod": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.5"
+  ],
+  "figures": [
+   "5.5",
+   "5.6",
+   "5.7"
+  ],
+  "pages": [
+   158,
+   164
+  ]
+ },
+ "steps": [
+  {
+   "id": "pc_problem",
+   "title": "The test problem",
+   "body": {
+    "type": "narrative",
+    "text": "Strip the cable equation to its core: dV/dt = d2V/dx2. This is called the passive cable problem.\n\nThe rod has length 1 and its ends are held at 0. It starts as a triangle of voltage with a peak of 0.5 in the middle. All numbers are dimensionless here: no mV, no ms."
+   }
+  },
+  {
+   "id": "second_difference",
+   "title": "Curvature from three points",
+   "body": {
+    "type": "narrative",
+    "text": "The curvature d2V/dx2 at a point is approximated by (left - 2 x middle + right) / dx squared. Example: left 0.40, middle 0.50, right 0.40 gives (0.40 - 1.00 + 0.40) / 0.0025 = -80.\n\nA point above its neighbours' average goes down. A point below goes up. Forward Euler then moves every point by dt times its curvature."
+   }
+  },
+  {
+   "id": "predict_steady",
+   "title": "Guess: where does it end?",
+   "body": {
+    "type": "prediction",
+    "prompt": "The ends are held at 0. After a long time, what shape remains on the rod?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "The same triangle",
+      "A flat line at 0",
+      "A flat line at 0.25"
+     ],
+     "correct": 1
+    },
+    "explanation": "Charge seeps out through the clamped ends until nothing is left. The profile sinks to 0 everywhere."
+   }
+  },
+  {
+   "id": "fe_run",
+   "title": "Run forward Euler",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is: 40 steps of size 0.0012.",
+    "explanation": "The tip drops to 0.35 after 15 steps and to 0.25 after 40. The corners round off first. Left and right stay mirror images, as they must. Compare with Fig. 5.5a."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.018
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.33,
+      "hi": 0.36
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.048
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.24,
+      "hi": 0.27
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       5
+      ],
+      "t_ms": 0.048
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       15
+      ],
+      "t_ms": 0.048
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-06
+     }
+    }
+   ],
+   "run_ms": 0.0492,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "rod",
+     "state": "v",
+     "t_ms": [
+      0.0,
+      0.018,
+      0.048
+     ],
+     "title": "Profiles after 0, 15 and 40 steps"
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "title": "Mission: wait for the end",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network for 500 steps.",
+    "explanation": "After 500 steps the highest point is below 0.02. The rod is almost flat at 0."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.5,
+       "t_end_ms": 0.6
+      }
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.02
+     }
+    }
+   ],
+   "run_ms": 0.6,
+   "instruments": [
+    {
+     "kind": "space_time",
+     "pop": "rod",
+     "state": "v",
+     "title": "The rod over 500 steps"
+    }
+   ]
+  },
+  {
+   "id": "matrix",
+   "title": "One matrix multiply per step",
+   "body": {
+    "type": "narrative",
+    "text": "Write all the updates at once: V(new) = D V(old). D has 1 - 2 eta on the diagonal and eta beside it. The clamped ends get rows that just copy the end value.\n\neta = dt / dx squared is the mesh ratio. Here eta = 0.0012 / 0.0025 = 0.48. Each row of D just says: new value = eta x left + (1 - 2 eta) x me + eta x right."
+   }
+  },
+  {
+   "id": "typo",
+   "title": "Check the grid spacing",
+   "body": {
+    "type": "narrative",
+    "text": "Check the grid spacing yourself: 21 points on a rod of length 1 sit 0.05 apart. A spacing of 0.5 would leave room for only three points."
+   }
+  },
+  {
+   "id": "charge_leaks",
+   "title": "Where does the charge go?",
+   "body": {
+    "type": "reflection",
+    "prompt": "The ends are fixed at 0. How can the voltage on the rod keep falling?",
+    "model_answer": "Near the ends the profile slopes, so current flows out through the clamped ends. Clamping fixes the voltage, not the current."
+   }
+  }
+ ],
+ "recap": [
+  "d2V/dx2 is approximated by (V(j+1) - 2 V(j) + V(j-1)) / dx squared.",
+  "Forward Euler: V(new) = D V(old), with mesh ratio eta = dt / dx squared.",
+  "Dirichlet ends hold the voltage but leak charge; the profile decays to 0."
+ ],
+ "quiz": [
+  {
+   "question": "eta for dt = 0.0012 and dx = 0.05 is...",
+   "options": [
+    "0.024",
+    "0.48",
+    "2.4"
+   ],
+   "correct": 1,
+   "why": "0.0012 / 0.0025 = 0.48."
+  },
+  {
+   "question": "A point higher than both neighbours will...",
+   "options": [
+    "Rise",
+    "Fall",
+    "Stay put"
+   ],
+   "correct": 1,
+   "why": "Its curvature is negative, so forward Euler lowers it."
+  }
+ ]
+}

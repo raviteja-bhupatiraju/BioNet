@@ -1,0 +1,172 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.29"
+    ],
+    "pages": [
+      109,
+      110,
+      111
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.0596,
+      "metric": "probe_at",
+      "note": "at rest only 6 percent of bound channels are free of magnesium (Jahr-Stevens B(-65 mV))",
+      "probe": "nmda_rest.unblock",
+      "t_ms": 140.0,
+      "tol": 0.0005
+    },
+    {
+      "approx": 0.357,
+      "metric": "probe_at",
+      "note": "at -30 mV the block is lifted from 36 percent",
+      "probe": "nmda_dep.unblock",
+      "t_ms": 140.0,
+      "tol": 0.002
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "nmda_dep.g_nmda",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "approx": 1.0,
+      "b": {
+        "metric": "probe_max",
+        "probe": "nmda_rest.g_nmda",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "metric": "ratio",
+      "note": "the same glutamate binds the same channels in both cells",
+      "tol": 1e-6
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "nmda_dep.g_e",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "nmda_rest.g_e",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "between": [
+        5.5,
+        6.1
+      ],
+      "metric": "ratio",
+      "note": "AND gate: the twin at -30 mV passes 6 times more NMDA conductance (B(-30)/B(-65) = 5.98)"
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "nmda_free.g_e",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "approx": 1.0,
+      "b": {
+        "metric": "probe_max",
+        "probe": "nmda_free.g_nmda",
+        "window_ms": [
+          140,
+          500
+        ]
+      },
+      "metric": "ratio",
+      "note": "without magnesium nothing is blocked",
+      "tol": 1e-9
+    },
+    {
+      "approx": 1.0,
+      "metric": "probe_max",
+      "note": "the weight is the peak bound conductance, 1 nS, about 8 ms after the spike",
+      "probe": "nmda_rest.g_nmda",
+      "tol": 0.01,
+      "window_ms": [
+        140,
+        500
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "free.v",
+        "window_ms": [
+          160,
+          500
+        ]
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "rest.v",
+        "window_ms": [
+          160,
+          500
+        ]
+      },
+      "ge": 1.0,
+      "metric": "difference",
+      "note": "the slow NMDA part of the PSP is larger without the block"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 500.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "dep"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "free"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "glu"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "rest"
+      }
+    ]
+  },
+  "one_line": "One glutamate spike barely opens NMDA channels at rest, but the same spike opens six times more in a depolarised twin.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "plasticity",
+    "biophysics"
+  ],
+  "title": "NMDA magnesium block",
+  "try_this": [
+    "Set mg of nmda_rest to 2 mM, as in some slice baths, and measure how much of the NMDA conductance is left.",
+    "Lower i_e of the twin step by step and plot the peak of nmda_dep.g_e against the holding voltage.",
+    "Give glu several spikes 10 ms apart and watch the NMDA tail of the resting cell build up as the cell depolarises."
+  ],
+  "what_to_watch": "Probe g_e and unblock of the three NMDA projections. The glutamate binding g_nmda is identical everywhere. At rest only 6 percent of it conducts, in the twin held at -30 mV 36 percent, and without magnesium all of it. The slow tail of the resting cell's PSP grows when the block is removed."
+}

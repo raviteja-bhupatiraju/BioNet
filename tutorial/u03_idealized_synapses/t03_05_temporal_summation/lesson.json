@@ -1,0 +1,837 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_05_temporal_summation",
+  "title": "Temporal summation of spike trains",
+  "version": "0.1.0",
+  "summary": "When spikes come close together, their synaptic responses add up. You will add two alpha functions, then watch a random spike train build up a conductance that tracks its rate.",
+  "misconception": {
+    "statement": "Each input spike is handled separately.",
+    "why_plausible": "Spikes look like separate, discrete events, so it is natural to treat each response on its own.",
+    "correct_view": "Responses of closely spaced spikes overlap and add (temporal summation, eq. 3.11), so the input rate matters. Honest caveat: linear summation assumes reliable release and no saturation, which real synapses often violate.",
+    "how_attacked": "predict_pair and pair_sum show two responses adding; train_sum and faster_train show the average conductance tracking the rate."
+  },
+  "learning_goals": [
+    "Add the conductance waveforms of successive spikes (eq. 3.11).",
+    "Estimate how many recent spikes matter (7.64 tau_alpha or 5 tau).",
+    "Predict the average conductance from rate x area of one response.",
+    "List the assumptions behind linear summation."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "bionet.poisson",
+    "book.poisson_ref",
+    "book.alpha_cond",
+    "book.exp_cond_gen",
+    "book.lif_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "s1",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10.0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            11.0
+          ]
+        ]
+      },
+      {
+        "id": "post_a",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "post_e",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "train",
+        "size": 1,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.03
+          ]
+        ]
+      },
+      {
+        "id": "post_ta",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "post_te",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "train_ref",
+        "size": 1,
+        "component": "book.poisson_ref",
+        "params": [
+          [
+            "rate",
+            0.03
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "seed",
+            5.0
+          ]
+        ]
+      },
+      {
+        "id": "post_ra",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "a1",
+        "pre": "s1",
+        "post": "post_a",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.18393972058572117,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "a2",
+        "pre": "s2",
+        "post": "post_a",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.18393972058572117,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "e1",
+        "pre": "s1",
+        "post": "post_e",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "e2",
+        "pre": "s2",
+        "post": "post_e",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "ta",
+        "pre": "train",
+        "post": "post_ta",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.7357588823428847,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "te",
+        "pre": "train",
+        "post": "post_te",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "tra",
+        "pre": "train_ref",
+        "post": "post_ra",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.7357588823428847,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {
+        "pop": "post_a",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_e",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_ta",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_te",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_ra",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "pile_up",
+      "title": "When responses overlap",
+      "body": {
+        "type": "narrative",
+        "text": "A synaptic conductance lasts a few milliseconds. What if the next spike arrives before the last response is over?\n\nThe two responses add. This is temporal summation. Write it as a sum over recent spike arrival times: G_tot(t) = sum over i of G(t - t_i). In code: start with g = 0, then for each recent arrival time t_i do g += G(t - t_i).\n\nThis lesson uses round numbers: K = 1 nS/ms for the alpha synapse (peak 0.18 nS with tau_alpha = 0.5 ms) and K = 1 nS for the exponential one."
+      }
+    },
+    {
+      "id": "predict_pair",
+      "title": "Guess first: two spikes, 1 ms apart",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two spikes arrive 1 ms apart at an alpha synapse with tau_alpha = 0.5 ms. One spike alone peaks at 0.18 nS. Will the highest point with two spikes be higher than 0.18 nS?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Higher",
+            "The same",
+            "Lower"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "The first response is still above zero when the second one starts, so they add."
+      }
+    },
+    {
+      "id": "single",
+      "title": "Watch: one spike alone",
+      "setup": [
+        {
+          "pop": "s2",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The alpha conductance should peak at 0.184 nS. If not, please report it.",
+        "explanation": "One spike: the alpha conductance peaks at K x tau_alpha / e = 0.184 nS, 0.5 ms after it arrives at 11 ms."
+      },
+      "run_ms": 30.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_a",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.18394,
+            "tol": 0.0005
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "g_e_obs"
+            },
+            {
+              "pop": "post_e",
+              "state": "g_e_obs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair_sum",
+      "title": "Watch: overlap adds",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The pair should peak near 0.265 nS. If not, please report it.",
+        "explanation": "With two spikes the alpha conductance reaches 0.265 nS, 0.38 ms after the second arrival. That is exactly the sum of two alpha functions. The exponential synapse jumps to 1 nS, decays to 0.14 nS, and the second spike lifts it to 1.14 nS."
+      },
+      "run_ms": 30.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_a",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.26506,
+            "tol": 0.001
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_e",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.13534,
+            "tol": 0.002
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "g_e_obs"
+            },
+            {
+              "pop": "post_e",
+              "state": "g_e_obs"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.9"
+        ],
+        "figures": [
+          "3.3"
+        ],
+        "pages": [
+          84
+        ]
+      }
+    },
+    {
+      "id": "n_rec",
+      "title": "How far back to look",
+      "body": {
+        "type": "narrative",
+        "text": "To compute the sum we must remember recent spike times. How many? An alpha function falls to 1 percent of its peak after 7.64 tau_alpha. Older spikes hardly matter. For an exponential, about 5 tau is enough.\n\nWith tau_alpha = 2 ms we remember about 15 ms of history. At 30 spikes per second that is usually zero, one or two spikes."
+      }
+    },
+    {
+      "id": "predict_train",
+      "title": "Guess first: a random train",
+      "body": {
+        "type": "prediction",
+        "prompt": "A random train of 30 spikes per second drives an alpha synapse with K = 1 nS/ms and tau_alpha = 2 ms. Each response has an area (conductance summed over time) of K x tau_alpha squared = 4 nS ms. What is the average conductance, in nS? Tip: 30 spikes per second is 0.03 spikes per ms.",
+        "answer": {
+          "kind": "numeric",
+          "value": 0.12,
+          "tol": 0.02,
+          "unit": "nS"
+        },
+        "observe": [],
+        "explanation": "Average = rate x area = 0.03 per ms x 4 nS ms = 0.12 nS. Each millisecond brings 0.03 spikes on average, and each spike adds 4 nS ms of conductance. The exponential synapse (area K x tau = 2 nS ms) averages 0.06 nS."
+      }
+    },
+    {
+      "id": "train_sum",
+      "title": "Watch: summation of a random train",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "train",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 30.0,
+              "hi": 90.0
+            }
+          }
+        ],
+        "on_fail": "The average conductances should be near 0.12 nS (alpha) and 0.06 nS (exponential). This depends on the random train, so small differences are normal.",
+        "explanation": "This run lasts 2 s, so the average is reliable. Each spike adds one response. Close spikes pile up into tall peaks, isolated spikes give single bumps. On average the alpha conductance is close to 0.12 nS and the exponential one to 0.06 nS. The ratio is exactly 2, because both see the same train."
+      },
+      "run_ms": 2000.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_mean",
+            "pop": "post_ta",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.08,
+            "hi": 0.17
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_mean",
+            "pop": "post_ta",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 20.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "den": {
+            "metric": "trace_mean",
+            "pop": "post_te",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 20.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 2.0,
+            "tol": 0.1
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "train"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post_ta",
+              "state": "g_e_obs"
+            },
+            {
+              "pop": "post_te",
+              "state": "g_e_obs"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.10"
+        ],
+        "figures": [
+          "3.4"
+        ],
+        "pages": [
+          87
+        ]
+      }
+    },
+    {
+      "id": "faster_train",
+      "title": "Try it: a faster train",
+      "controls": {
+        "visible": [
+          {
+            "pop": "train",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "train",
+            "name": "rate",
+            "min": 0.01,
+            "max": 0.1,
+            "step": 0.01
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Double the input rate: set the train's rate to 0.06 per ms (60 spikes per second). Run.",
+        "expect_params": [
+          {
+            "pop": "train",
+            "name": "rate",
+            "value": 0.06,
+            "tol": 0.0005
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "train",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 35.0,
+              "hi": 90.0
+            }
+          }
+        ],
+        "explanation": "Twice the spikes, twice the average conductance, close to 0.24 nS. Responses now overlap more often, so the peaks are also taller."
+      },
+      "solution": [
+        {
+          "pop": "train",
+          "name": "rate",
+          "value": 0.06
+        }
+      ],
+      "run_ms": 2000.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_mean",
+            "pop": "post_ta",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.18,
+            "hi": 0.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "refractory_train",
+      "title": "Watch: a realistic input train",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "train_ref",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 20.0,
+              "hi": 45.0
+            }
+          }
+        ],
+        "on_fail": "The average should again be near 0.12 nS. If not, please report it.",
+        "explanation": "Fig. 3.4 uses Poisson trains: spikes at random times, each moment equally likely. They add a 2 ms dead time after each spike, during which no new spike can occur. Such a train is a little more regular, but on average it still fires 30 times per second. So the average conductance is again rate x area, close to 0.12 nS."
+      },
+      "run_ms": 2000.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_mean",
+            "pop": "post_ra",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.08,
+            "hi": 0.17
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "train_ref"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post_ra",
+              "state": "g_e_obs"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.10"
+        ],
+        "figures": [
+          "3.4"
+        ],
+        "pages": [
+          87
+        ]
+      }
+    },
+    {
+      "id": "assumptions",
+      "title": "Four assumptions",
+      "body": {
+        "type": "narrative",
+        "text": "Adding responses linearly rests on four assumptions. The conductance is proportional to the number of open channels. The open channels are proportional to the transmitter. Every spike releases the same amount of transmitter. And there are always free channels left to open.\n\nThe last two are often false. Vesicles run out in a burst (short-term depression), release is random (lesson 3.16), and channels can saturate."
+      }
+    },
+    {
+      "id": "rate_matters",
+      "title": "Think about it: why rate matters",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does a fast input train drive a synapse harder than a slow one?",
+        "model_answer": "Closely spaced responses overlap and pile up, so the conductance stays high. The receiver gets a larger, sustained push, and the average conductance grows in proportion to the rate."
+      }
+    }
+  ],
+  "recap": [
+    "G_tot(t) = sum of G(t - t_i) over recent spikes.",
+    "Remember about 7.64 tau_alpha (alpha) or 5 tau (exponential) of history.",
+    "Average conductance = rate x area of one response.",
+    "Linear summation assumes reliable release and no saturation."
+  ],
+  "quiz": [
+    {
+      "question": "With tau_alpha = 2 ms, how far back must we remember spikes?",
+      "options": [
+        "2 ms",
+        "about 15 ms",
+        "100 ms"
+      ],
+      "correct": 1,
+      "why": "7.64 x 2 ms = 15.3 ms."
+    },
+    {
+      "question": "Which assumption fails when vesicles run out?",
+      "options": [
+        "Each spike releases the same amount",
+        "Conductance is proportional to open channels"
+      ],
+      "correct": 0,
+      "why": "Depletion makes later spikes release less."
+    },
+    {
+      "question": "Doubling the input rate makes the average conductance...",
+      "options": [
+        "stay the same",
+        "double",
+        "halve"
+      ],
+      "correct": 1,
+      "why": "Average = rate x area."
+    }
+  ],
+  "layout": {
+    "s1": [
+      40,
+      -150
+    ],
+    "s2": [
+      40,
+      -60
+    ],
+    "post_a": [
+      300,
+      -150
+    ],
+    "post_e": [
+      300,
+      -60
+    ],
+    "train": [
+      40,
+      100
+    ],
+    "post_ta": [
+      300,
+      60
+    ],
+    "post_te": [
+      300,
+      150
+    ],
+    "train_ref": [
+      40,
+      240
+    ],
+    "post_ra": [
+      300,
+      240
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.9",
+      "3.10"
+    ],
+    "figures": [
+      "3.3",
+      "3.4"
+    ],
+    "pages": [
+      86,
+      87,
+      88
+    ]
+  }
+}

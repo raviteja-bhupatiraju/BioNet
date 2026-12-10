@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_04_hh_circuit",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "The Hodgkin-Huxley circuit and its gates",
+  "summary": "Read the Hodgkin-Huxley membrane equation as a circuit of five parallel branches. Learn the per-area units and the m³h and n⁴ gates, then see what removing sodium or changing potassium does.",
+  "misconception": {
+    "statement": "The m, h and n gates are real protein parts that were measured.",
+    "why_plausible": "The gates have letters, exponents and rate laws, so they sound like parts of a molecule.",
+    "correct_view": "They are fitted, hypothetical gating particles. Real channel subunits do not correspond one-to-one to them (Sterratt et al.). Honest caveat: the four-subunit structure of potassium channels does echo n⁴, which is part of why the picture feels real.",
+    "how_attacked": "fitted states it directly; no_na and k_effects show that the model's behaviour depends on conductance values, which is what the fit captures."
+  },
+  "learning_goals": [
+    "Read the membrane equation c_m dV/dt = I - sum of g(V - E).",
+    "Convert per-area units to BioNet's 100 pF patch.",
+    "Explain m³h and n⁴ as independent gates with α and β rates.",
+    "Predict what removing sodium or changing potassium does."
+  ],
+  "components": [
+    "bionet.hh"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 128-133.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.",
+    "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer.",
+    "Sterratt D, Graham B, Gillies A, Willshaw D (2011) Principles of Computational Modelling in Neuroscience. Cambridge University Press."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "normal",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            700.0
+          ]
+        ]
+      },
+      {
+        "id": "no_na",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "g_na",
+            0.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "half_k",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "g_k",
+            1800.0
+          ],
+          [
+            "i_e",
+            700.0
+          ]
+        ]
+      },
+      {
+        "id": "double_k",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "g_k",
+            7200.0
+          ],
+          [
+            "i_e",
+            700.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "normal",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "no_na",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "half_k",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "double_k",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "five_branches",
+      "title": "Five branches in parallel",
+      "body": {
+        "type": "narrative",
+        "text": "The Hodgkin-Huxley circuit has five parallel branches. There is a capacitor, the input current, and three conductances.\n\nThe conductances are sodium, potassium and leak, each with its own battery. The sodium and potassium resistors are variable: their conductance changes with voltage and time."
+      },
+      "equations": [
+        {
+          "component": "bionet.hh",
+          "ode": 0,
+          "caption": "Current balance of the patch (eq. 4.6)"
+        }
+      ]
+    },
+    {
+      "id": "per_area",
+      "title": "Per square centimetre",
+      "body": {
+        "type": "narrative",
+        "text": "Classic values are given per cm² of membrane: 1 µF/cm² for the capacitor and 120 mS/cm² for sodium. Multiply by the area to get a real cell.\n\nBioNet's patch is 0.01 mm², which is 10⁻⁴ cm². So multiply every value by 10⁻⁴: 1 µF/cm² becomes 100 pF, 120 mS/cm² becomes 12000 nS (nanosiemens), and 1 µA/cm² becomes 100 pA."
+      }
+    },
+    {
+      "id": "gates",
+      "title": "Gates that open and close",
+      "body": {
+        "type": "narrative",
+        "text": "A sodium channel is open only if three m gates and one h gate are open. If the gates act independently, their chances multiply, so the open fraction is m × m × m × h = m³h. Example: m = 0.5 and h = 0.6 give 0.125 × 0.6 = 0.075, so 7.5% of sodium channels are open.\n\nA potassium channel needs four n gates: n⁴. Each gate flips open at a rate α (alpha) and closed at a rate β (beta). Both rates depend on the voltage."
+      },
+      "equations": [
+        {
+          "component": "bionet.hh",
+          "ode": 1,
+          "caption": "The m gate (eq. 4.13)"
+        },
+        {
+          "component": "bionet.hh",
+          "ode": 3,
+          "caption": "The n gate (eq. 4.13)"
+        }
+      ]
+    },
+    {
+      "id": "predict_no_na",
+      "title": "No sodium channels",
+      "body": {
+        "type": "prediction",
+        "prompt": "We remove all sodium channels (g_na = 0) and inject a strong 1000 pA. What happens?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Bigger spikes",
+            "No spikes, just a steady rise",
+            "Spikes, but slower"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "no_na",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "Without sodium channels there is no upstroke. The membrane just charges to a new level."
+      }
+    },
+    {
+      "id": "no_na",
+      "title": "No sodium, no spike",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "no_na",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "no_na",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -56.93,
+              "tol": 0.1
+            }
+          }
+        ],
+        "on_fail": "Population no_na needs g_na = 0 and i_e = 1000 pA. Reload the lesson to restore them.",
+        "explanation": "The voltage overshoots to about -57 mV and settles near -61 mV. Potassium channels open as it rises and hold it down. No sodium, no spike."
+      }
+    },
+    {
+      "id": "predict_k_change",
+      "title": "Half and double potassium",
+      "body": {
+        "type": "prediction",
+        "prompt": "With 700 pA the normal patch fires about 59 times per second. What if we halve the potassium conductance? What if we double it?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Half: faster and taller spikes; double: silent",
+            "Both fire faster",
+            "No change in either"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "half_k",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "double_k",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "Potassium repolarises the membrane and holds it down. Less of it lets the patch fire sooner; more of it can stop firing."
+      }
+    },
+    {
+      "id": "k_effects",
+      "title": "Potassium sets the pace",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "normal",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 18.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "half_k",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 24.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "half_k",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 44.51,
+              "tol": 0.1
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "double_k",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Check g_k: 3600 nS (normal), 1800 nS (half_k) and 7200 nS (double_k), all with 700 pA. Reload the lesson to restore them.",
+        "explanation": "Half the potassium: 24 spikes instead of 18, peaking higher, near +44.5 mV. Double the potassium: silence, because 700 pA is no longer enough."
+      }
+    },
+    {
+      "id": "fitted",
+      "title": "Fitted, not seen",
+      "body": {
+        "type": "narrative",
+        "text": "Hodgkin and Huxley found these equations in 1952. Nobody had seen a channel protein then.\n\nThe gates are a brilliant fit to their measurements, not a picture of the molecule. Real channels have subunits, but they do not map one-to-one onto m, h and n."
+      }
+    },
+    {
+      "id": "q10",
+      "title": "Speeding up the gates",
+      "body": {
+        "type": "reflection",
+        "prompt": "To simulate at 18.5 °C instead of 6.3 °C, the simulation multiplies every α and β by 3.82. Where does that number come from?",
+        "model_answer": "With Q10 = 3, rates triple for every 10 °C. The temperature rises by 12.2 °C, so the factor is 3 to the power 1.22, which is about 3.82."
+      }
+    }
+  ],
+  "recap": [
+    "c_m dV/dt = I - g_Na m³h (V - E_Na) - g_K n⁴ (V - E_K) - g_L (V - E_L).",
+    "Gates follow first-order kinetics with voltage-dependent α and β.",
+    "No sodium, no spike; potassium sets recovery and the firing pace.",
+    "1 µA/cm² on BioNet's patch is 100 pA."
+  ],
+  "quiz": [
+    {
+      "question": "The sodium open probability is...",
+      "options": [
+        "m⁴",
+        "m³h",
+        "n⁴"
+      ],
+      "correct": 1,
+      "why": "Three activation gates m and one inactivation gate h must all be open."
+    },
+    {
+      "question": "1 µA/cm² on BioNet's patch is...",
+      "options": [
+        "1 pA",
+        "100 pA",
+        "1 nA"
+      ],
+      "correct": 1,
+      "why": "The patch is 0.01 mm², which is 10⁻⁴ cm²: 1 µA/cm² × 10⁻⁴ cm² = 100 pA."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.5",
+      "4.6"
+    ],
+    "figures": [
+      "4.5"
+    ],
+    "pages": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Four patches",
+      "traces": [
+        {
+          "pop": "normal",
+          "state": "v"
+        },
+        {
+          "pop": "no_na",
+          "state": "v"
+        },
+        {
+          "pop": "half_k",
+          "state": "v"
+        },
+        {
+          "pop": "double_k",
+          "state": "v"
+        }
+      ]
+    }
+  ]
+}

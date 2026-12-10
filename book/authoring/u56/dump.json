@@ -1,0 +1,2541 @@
+{
+  "t01_01_computing_element": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "parts",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "numbers",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_spike_size",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of patch_a in [0, 100) ms",
+            39.66150665283203
+          ],
+          [
+            "v_max of patch_b in [0, 100) ms",
+            40.228614807128906
+          ],
+          [
+            "spike_count of patch_a in [0, 100) ms",
+            6.0
+          ],
+          [
+            "spike_count of patch_b in [0, 100) ms",
+            7.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of patch_a in [0, 10) ms in [39, 40.3]",
+            39.66150665283203,
+            true
+          ],
+          [
+            "v_max of patch_b in [0, 10) ms in [39.6, 40.9]",
+            40.228614807128906,
+            true
+          ],
+          [
+            "v_max of patch_a in [50, 100) ms in [30, 31.3]",
+            30.67562484741211,
+            true
+          ],
+          [
+            "v_max of patch_b in [50, 100) ms in [29.8, 31.1]",
+            30.424694061279297,
+            true
+          ],
+          [
+            "spike_count of patch_a in [0, 100) ms = 6 +/- 0",
+            6.0,
+            true
+          ],
+          [
+            "spike_count of patch_b in [0, 100) ms = 7 +/- 0",
+            7.0,
+            true
+          ],
+          [
+            "(trace_max of patch_a.v in [50, 100) ms) - (trace_max of patch_b.v in [50, 100) ms) in [-1, 1]",
+            0.2509307861328125,
+            true
+          ]
+        ],
+        "id": "all_or_none",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control patch_a.i_e in [0, 1000]",
+            200.0,
+            true
+          ],
+          [
+            "set patch_a.i_e = 200 +/- 1",
+            200.0,
+            true
+          ],
+          [
+            "spike_count of patch_a in [0, 100) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "v_max of patch_a in [0, 100) ms in [-61, -59]",
+            -60.0424690246582,
+            true
+          ],
+          [
+            "trace_last of patch_a.v in [90, 100) ms in [-64.1, -62.9]",
+            -63.482418060302734,
+            true
+          ]
+        ],
+        "id": "below_threshold",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "trigger_zone",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "why_rate",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_02_synapse_dale": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "cleft",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_sign",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of listener_e in [28.75, 60) ms",
+            -57.33924102783203
+          ],
+          [
+            "v_max of listener_i in [35, 42) ms",
+            -68.05874633789062
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of listener_e in [0, 28.75) ms = -65 +/- 0.01",
+            -65.0,
+            true
+          ],
+          [
+            "v_max of listener_e in [28.75, 60) ms = -57.339 +/- 0.05",
+            -57.33924102783203,
+            true
+          ],
+          [
+            "v_max of listener_i in [28.75, 60) ms < -65",
+            -65.11969757080078,
+            true
+          ],
+          [
+            "v_max of listener_i in [35, 42) ms = -68.059 +/- 0.05",
+            -68.05874633789062,
+            true
+          ],
+          [
+            "trace_min of listener_i.v in [28.75, 60) ms = -68.284 +/- 0.05",
+            -68.28376007080078,
+            true
+          ]
+        ],
+        "id": "epsp_ipsp",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "dale",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_learning_sign",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of listener_e in [28.75, 60) ms",
+            -57.33924102783203
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control sender_to_e.weight in [0, 5]",
+            0.0,
+            true
+          ],
+          [
+            "set sender_to_e.weight = 0 +/- 0.01",
+            0.0,
+            true
+          ],
+          [
+            "v_max of listener_e in [0, 60) ms = -65 +/- 0.01",
+            -65.0,
+            true
+          ]
+        ],
+        "id": "weaker_not_negative",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "ltp_ltd_preview",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "ann_vs_brain",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_03_speed_limits": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "slow_parts",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_ceiling",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of cell_a in [200, 1000) ms",
+            455.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of cell_a in [200, 1000) ms = 455 +/- 3",
+            455.0,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms < 500",
+            455.0,
+            true
+          ]
+        ],
+        "id": "ceiling",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_a.t_ref in [0.5, 10]",
+            5.0,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms in [180, 200]",
+            192.5,
+            true
+          ]
+        ],
+        "id": "move_ceiling",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_reading_time",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of single in [0, 20) ms",
+            1.0
+          ],
+          [
+            "mean_rate of single in [0, 20) ms",
+            50.0
+          ],
+          [
+            "mean_rate of crowd in [0, 20) ms",
+            58.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of crowd in [0, 20) ms in [36, 64]",
+            58.0,
+            true
+          ],
+          [
+            "mean_rate of single in [0, 1000) ms in [35, 65]",
+            51.0,
+            true
+          ]
+        ],
+        "id": "crowd_reads_fast",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "threshold_unit",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "hundred_steps",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_04_cortex_map": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "sheets",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "areas",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "layers",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "pyramidal",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_feedforward",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of v1 in [0, 1000) ms",
+            11.3
+          ],
+          [
+            "first_spike_time of v2 in [0, 1000) ms",
+            18.8
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of v1 in [200, 1000) ms in [48.75, 56.1]",
+            51.8,
+            true
+          ],
+          [
+            "first_spike_time of v2 in [0, 1000) ms in [13.8, 23.3]",
+            18.8,
+            true
+          ],
+          [
+            "(first_spike_time of v2 in [0, 1000) ms) - (first_spike_time of v1 in [0, 1000) ms) in [4, 8]",
+            7.5,
+            true
+          ]
+        ],
+        "id": "two_areas",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "networks",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "binding",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_05_columns_maps": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "columns",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "minicolumns",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_no_brakes",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of exc in [200, 1000) ms",
+            143.296875
+          ],
+          [
+            "isi_cv of exc in [200, 1000) ms",
+            0.055121561650662725
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup inh.v_th = -50",
+            -50.0,
+            true
+          ],
+          [
+            "mean_rate of exc in [200, 1000) ms in [6, 14]",
+            9.73125,
+            true
+          ],
+          [
+            "mean_rate of inh in [200, 1000) ms in [6, 14]",
+            10.1125,
+            true
+          ],
+          [
+            "isi_cv of exc in [200, 1000) ms in [0.45, 0.8]",
+            0.6178081763434153,
+            true
+          ]
+        ],
+        "id": "balanced",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup inh.v_th = 20",
+            20.0,
+            true
+          ],
+          [
+            "spike_count of inh in [0, 1000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "mean_rate of exc in [200, 1000) ms >= 100",
+            143.296875,
+            true
+          ],
+          [
+            "isi_cv of exc in [200, 1000) ms <= 0.15",
+            0.055121561650662725,
+            true
+          ]
+        ],
+        "id": "no_brakes",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "maps",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "center_surround",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_rf",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "why_columns",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_06_population_code": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "slow_but_many",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_snapshot",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of pop in [500, 501) ms",
+            21.0
+          ],
+          [
+            "mean_rate of pop in [500, 501) ms",
+            210.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of pop in [500, 501) ms in [120, 300]",
+            210.0,
+            true
+          ],
+          [
+            "mean_rate of pop in [0, 1000) ms in [190, 205]",
+            198.54,
+            true
+          ]
+        ],
+        "id": "snapshot_rate",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "adrian",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_curve",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of adrian_1000 in [200, 1000) ms",
+            135.0
+          ],
+          [
+            "mean_rate of adrian_5000 in [200, 1000) ms",
+            322.5
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "spike_count of adrian_150 in [0, 1000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "mean_rate of adrian_250 in [200, 1000) ms = 28.75 +/- 1.5",
+            28.75,
+            true
+          ],
+          [
+            "mean_rate of adrian_400 in [200, 1000) ms = 57.5 +/- 1.5",
+            57.5,
+            true
+          ],
+          [
+            "mean_rate of adrian_1000 in [200, 1000) ms = 135 +/- 2",
+            135.0,
+            true
+          ],
+          [
+            "mean_rate of adrian_5000 in [200, 1000) ms = 322.5 +/- 3",
+            322.5,
+            true
+          ]
+        ],
+        "id": "adrian_curve",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "codes",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "sigmoid",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t01_07_learning_memory": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "hebb",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_who_learns",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of student_a in [2500, 2550) ms",
+            2541.3
+          ],
+          [
+            "first_spike_time of student_b in [2500, 2550) ms",
+            2545.9
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup teacher.i_e = 212.5",
+            212.5,
+            true
+          ],
+          [
+            "first_spike_time of teacher in [2500, 2550) ms = 2542.9 +/- 0.05",
+            2542.9,
+            true
+          ],
+          [
+            "first_spike_time of student_a in [2500, 2550) ms = 2541.3 +/- 0.3",
+            2541.3,
+            true
+          ],
+          [
+            "first_spike_time of student_b in [2500, 2550) ms = 2545.9 +/- 0.3",
+            2545.9,
+            true
+          ],
+          [
+            "spike_count of student_a in [2500, 3000) ms >= 15",
+            20.0,
+            true
+          ],
+          [
+            "spike_count of student_b in [2500, 3000) ms = 10 +/- 0",
+            10.0,
+            true
+          ]
+        ],
+        "id": "learned",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control teacher.i_e in [0, 400]",
+            0.0,
+            true
+          ],
+          [
+            "set teacher.i_e = 0 +/- 0.01",
+            0.0,
+            true
+          ],
+          [
+            "spike_count of teacher in [0, 3000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "spike_count of early in [0, 3000) ms = 600 +/- 0",
+            600.0,
+            true
+          ],
+          [
+            "spike_count of student_a in [0, 3000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "spike_count of student_b in [0, 3000) ms <= 0",
+            0.0,
+            true
+          ]
+        ],
+        "id": "no_teacher",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "ltp_history",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "associative_memory",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_memory",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "model_neuron",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "use_vs_cause",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_01_charge_ohm": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "charge_current",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "ohm",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_ohm",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_ohm",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell_a in [200, 300) ms",
+            -57.000003814697266
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup cell_a.i_e = 100",
+            100.0,
+            true
+          ],
+          [
+            "v_max of cell_a in [200, 300) ms = -57 +/- 0.05",
+            -57.000003814697266,
+            true
+          ]
+        ],
+        "id": "ohm_check",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_parallel",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell_a in [200, 300) ms",
+            -57.000003814697266
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_b.c_m in [100, 1000]",
+            500.0,
+            true
+          ],
+          [
+            "control cell_b.i_e in [0, 500]",
+            100.0,
+            true
+          ],
+          [
+            "set cell_b.c_m = 500 +/- 1",
+            500.0,
+            true
+          ],
+          [
+            "set cell_b.i_e = 100 +/- 0.5",
+            100.0,
+            true
+          ],
+          [
+            "v_max of cell_b in [200, 300) ms = -61 +/- 0.05",
+            -61.0,
+            true
+          ]
+        ],
+        "id": "double_area",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup cell_b.i_e = 100",
+            100.0,
+            true
+          ],
+          [
+            "control cell_b.c_m in [50, 1000]",
+            125.0,
+            true
+          ],
+          [
+            "v_max of cell_b in [200, 300) ms in [-49.1, -48.9]",
+            -49.000003814697266,
+            true
+          ]
+        ],
+        "id": "half_area",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "area_conductance",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_02_membrane_capacitor": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "plates",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "q_cv",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_slope",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell_a in [0, 2.05) ms",
+            -63.00996780395508
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of cell_a in [0, 2.05) ms = -63.01 +/- 0.02",
+            -63.00996780395508,
+            true
+          ],
+          [
+            "v_max of cell_a in [0, 10.05) ms = -55.246 +/- 0.02",
+            -55.24588394165039,
+            true
+          ]
+        ],
+        "id": "slope_check",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_b.c_m in [100, 1000]",
+            500.0,
+            true
+          ],
+          [
+            "set cell_b.c_m = 500 +/- 1",
+            500.0,
+            true
+          ],
+          [
+            "v_max of cell_b in [0, 2.05) ms = -64.005 +/- 0.02",
+            -64.0049819946289,
+            true
+          ]
+        ],
+        "id": "bigger_c",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "rest",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "why_slow",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_03_rc_discharge": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "kirchhoff",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_one_tau",
+        "kind": "prediction",
+        "observed": [
+          [
+            "trace_at of rc.v at 3.6 ms",
+            3.6787943840026855
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of rc in [0, 20) ms in [9.9, 10]",
+            9.972260475158691,
+            true
+          ],
+          [
+            "trace_at of rc.v at 3.6 ms = 3.679 +/- 0.01",
+            3.6787943840026855,
+            true
+          ],
+          [
+            "trace_at of rc.v at 18 ms = 0.067 +/- 0.005",
+            0.06737946718931198,
+            true
+          ]
+        ],
+        "id": "decay",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control rc.R in [0.0003, 0.005]",
+            0.0024,
+            true
+          ],
+          [
+            "set rc.R = 0.0024 +/- 0.00005",
+            0.0024,
+            true
+          ],
+          [
+            "trace_at of rc.v at 3.6 ms = 6.065 +/- 0.01",
+            6.065306663513184,
+            true
+          ]
+        ],
+        "id": "double_r",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup rc.R = 0.08",
+            0.08,
+            true
+          ],
+          [
+            "control rc.C in [10, 1000]",
+            250.0,
+            true
+          ],
+          [
+            "trace_at of rc.v at 20 ms in [3.6, 3.76]",
+            3.6787943840026855,
+            true
+          ]
+        ],
+        "id": "match_tau",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control rc.V0 in [-20, 20]",
+            -10.0,
+            true
+          ],
+          [
+            "set rc.V0 = -10 +/- 0.1",
+            -10.0,
+            true
+          ],
+          [
+            "trace_at of rc.v at 3.6 ms = -3.679 +/- 0.01",
+            -3.6787943840026855,
+            true
+          ]
+        ],
+        "id": "negative_start",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "erratum",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "fraction",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_04_rc_battery": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "battery",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_63",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell_a in [0, 3.65) ms",
+            -58.678794860839844
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of cell_a in [0, 3.65) ms = -58.679 +/- 0.02",
+            -58.678794860839844,
+            true
+          ],
+          [
+            "v_max of cell_a in [0, 18.05) ms = -55.067 +/- 0.02",
+            -55.067378997802734,
+            true
+          ]
+        ],
+        "id": "charge_curve",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_b.i_e in [0, 300]",
+            125.0,
+            true
+          ],
+          [
+            "v_max of cell_b in [0, 20.05) ms = -58.679 +/- 0.05",
+            -58.678794860839844,
+            true
+          ],
+          [
+            "v_max of cell_b in [0, 3.65) ms < -63",
+            -63.35270309448242,
+            true
+          ]
+        ],
+        "id": "same_end_slower",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "shift_only",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_above",
+        "kind": "prediction",
+        "observed": [
+          [
+            "trace_at of rc.v at 3.6 ms",
+            13.678794860839844
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of rc in [0, 20) ms in [19.7, 20]",
+            19.726045608520508,
+            true
+          ],
+          [
+            "trace_at of rc.v at 3.6 ms = 13.679 +/- 0.01",
+            13.678794860839844,
+            true
+          ],
+          [
+            "trace_at of rc.v at 18 ms = 10.067 +/- 0.005",
+            10.067378997802734,
+            true
+          ]
+        ],
+        "id": "start_above",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "two_roles",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_05_if_neuron": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "if_circuit",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "if_equation",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_fire_150",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of cell_a in [0, 1000) ms",
+            0.0
+          ],
+          [
+            "v_max of cell_a in [500, 1000) ms",
+            -53.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup cell_a.i_e = 150",
+            150.0,
+            true
+          ],
+          [
+            "spike_count of cell_a in [0, 1000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "v_max of cell_a in [500, 1000) ms = -53 +/- 0.05",
+            -53.0,
+            true
+          ]
+        ],
+        "id": "saturation",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_rheobase",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of cell_a in [0, 1000) ms",
+            0.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_a.i_e in [0, 500]",
+            175.0,
+            true
+          ],
+          [
+            "control cell_b.i_e in [0, 500]",
+            200.0,
+            true
+          ],
+          [
+            "set cell_a.i_e = 175 +/- 0.5",
+            175.0,
+            true
+          ],
+          [
+            "set cell_b.i_e = 200 +/- 0.5",
+            200.0,
+            true
+          ],
+          [
+            "spike_count of cell_a in [0, 1000) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "v_max of cell_a in [500, 1000) ms = -51 +/- 0.05",
+            -51.0,
+            true
+          ],
+          [
+            "first_spike_time of cell_b in [0, 1000) ms = 55.5 +/- 0.3",
+            55.5,
+            true
+          ]
+        ],
+        "id": "around_rheobase",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "sign_convention",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "integrator",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_06_reset_refractory": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "reset",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_first",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of cell_a in [0, 1000) ms",
+            4.2
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "first_spike_time of cell_a in [0, 1000) ms = 4.2 +/- 0.15",
+            4.2,
+            true
+          ],
+          [
+            "v_max of cell_a in [4.25, 6.15) ms = -70 +/- 0.01",
+            -70.0,
+            true
+          ]
+        ],
+        "id": "clamp",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_tref0",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of cell_a in [200, 1000) ms",
+            135.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_a.t_ref in [0, 10]",
+            5.0,
+            true
+          ],
+          [
+            "set cell_a.t_ref = 5 +/- 0.01",
+            5.0,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms = 96.25 +/- 2",
+            96.25,
+            true
+          ]
+        ],
+        "id": "tref_sweep",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "two_ways",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_refractory",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "which_method",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_07_isi_fi": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "derive",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_tau",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of cell_a in [0, 1000) ms",
+            20.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_a.v_th in [-60, -40]",
+            -52.36,
+            true
+          ],
+          [
+            "set cell_a.v_th = -52.36 +/- 0.02",
+            -52.36,
+            true
+          ],
+          [
+            "first_spike_time of cell_a in [0, 1000) ms = 20.1 +/- 0.3",
+            20.0,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms in [48, 51]",
+            50.0,
+            true
+          ]
+        ],
+        "id": "isi_tau",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control cell_a.v_th in [-60, -40]",
+            -47.71,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms in [24, 26]",
+            25.0,
+            true
+          ]
+        ],
+        "id": "isi_2tau",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "setup cell_a.v_th = -52.36",
+            -52.36,
+            true
+          ],
+          [
+            "control cell_a.t_ref in [0, 5]",
+            2.0,
+            true
+          ],
+          [
+            "set cell_a.t_ref = 2 +/- 0.01",
+            2.0,
+            true
+          ],
+          [
+            "mean_rate of cell_a in [200, 1000) ms in [44, 46.3]",
+            45.0,
+            true
+          ]
+        ],
+        "id": "add_tref",
+        "kind": "manipulation",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_fi_shape",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of f5000 in [200, 1000) ms",
+            908.75
+          ],
+          [
+            "mean_rate of g5000 in [200, 1000) ms",
+            322.5
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of f300 in [200, 1000) ms = 42.5 +/- 1.5",
+            42.5,
+            true
+          ],
+          [
+            "mean_rate of f1000 in [200, 1000) ms = 185 +/- 2",
+            185.0,
+            true
+          ],
+          [
+            "mean_rate of f5000 in [200, 1000) ms = 908.75 +/- 5",
+            908.75,
+            true
+          ],
+          [
+            "mean_rate of g300 in [200, 1000) ms = 38.75 +/- 1.5",
+            38.75,
+            true
+          ],
+          [
+            "mean_rate of g1000 in [200, 1000) ms = 135 +/- 2",
+            135.0,
+            true
+          ],
+          [
+            "mean_rate of g5000 in [200, 1000) ms = 322.5 +/- 3",
+            322.5,
+            true
+          ]
+        ],
+        "id": "fi_two_curves",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "sweep: 10 points recorded with the right parameters",
+            null,
+            true
+          ],
+          [
+            "first x where the curve exceeds 0 = 200 +/- 0",
+            200.0,
+            true
+          ],
+          [
+            "violations of increasing order <= 0",
+            0.0,
+            true
+          ],
+          [
+            "curve at x = 5000 = 322.5 +/- 3",
+            322.5,
+            true
+          ]
+        ],
+        "id": "fi_sweep",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": {
+          "x": [
+            150.0,
+            175.0,
+            200.0,
+            250.0,
+            300.0,
+            400.0,
+            600.0,
+            1000.0,
+            2000.0,
+            5000.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            16.25,
+            28.75,
+            38.75,
+            57.5,
+            87.5,
+            135.0,
+            216.25,
+            322.5
+          ]
+        }
+      },
+      {
+        "conditions": [],
+        "id": "fig27_note",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "irregular",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "invert",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_08_euler_methods": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "why_numeric",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "forward_euler",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_euler",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "exp_euler",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_who_early",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of fe in [0, 5000) ms",
+            2280.0
+          ],
+          [
+            "first_spike_time of ee in [0, 5000) ms",
+            2320.0
+          ],
+          [
+            "first_spike_time of exact in [0, 5000) ms",
+            2320.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "first_spike_time of exact in [0, 5000) ms = 2320 +/- 0.5",
+            2320.0,
+            true
+          ],
+          [
+            "first_spike_time of ee in [0, 5000) ms = 2320 +/- 0.5",
+            2320.0,
+            true
+          ],
+          [
+            "first_spike_time of fe in [0, 5000) ms = 2280 +/- 0.5",
+            2280.0,
+            true
+          ],
+          [
+            "(trace_at of ee.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0 +/- 0.001",
+            0.0,
+            true
+          ],
+          [
+            "(trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 3.66 +/- 0.05",
+            3.70977783203125,
+            true
+          ]
+        ],
+        "id": "spike_times",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_smaller",
+        "kind": "prediction",
+        "observed": [
+          [
+            "first_spike_time of fe in [0, 5000) ms",
+            2302.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "dt_ms = 2",
+            2.0,
+            true
+          ],
+          [
+            "first_spike_time of exact in [0, 5000) ms = 2304 +/- 0.5",
+            2304.0,
+            true
+          ],
+          [
+            "first_spike_time of fe in [0, 5000) ms = 2302 +/- 0.5",
+            2302.0,
+            true
+          ],
+          [
+            "(trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0.368 +/- 0.01",
+            0.36822509765625,
+            true
+          ]
+        ],
+        "id": "smaller_step",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "real_units_step",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "when_fe",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_09_units_limits": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "units",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_tau56",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell in [0, 56.05) ms",
+            -42.87578201293945
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_vinf",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell in [300, 400) ms",
+            -30.0277156829834
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of cell in [0, 56.05) ms = -42.876 +/- 0.02",
+            -42.87578201293945,
+            true
+          ],
+          [
+            "v_max of cell in [300, 400) ms = -30.03 +/- 0.05",
+            -30.0277156829834,
+            true
+          ]
+        ],
+        "id": "real_units",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "too_simple",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_patterns",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of rs in [0, 300) ms",
+            8.0
+          ],
+          [
+            "spike_count of ib in [0, 300) ms",
+            11.0
+          ],
+          [
+            "spike_count of ch in [0, 300) ms",
+            26.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "spike_count of rs in [0, 300) ms = 8 +/- 0",
+            8.0,
+            true
+          ],
+          [
+            "spike_count of ib in [0, 300) ms = 11 +/- 0",
+            11.0,
+            true
+          ],
+          [
+            "spike_count of ch in [0, 300) ms = 26 +/- 0",
+            26.0,
+            true
+          ],
+          [
+            "(spike_count of ch in [0, 300) ms) - (spike_count of rs in [0, 300) ms) > 0",
+            18.0,
+            true
+          ]
+        ],
+        "id": "teaser_patterns",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "cost",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "choose_model",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_10_izhikevich_model": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "two_variables",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "reset_rule",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_rs",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of rs in [0, 300) ms",
+            3.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "spike_count of rs in [0, 300) ms = 3 +/- 0",
+            3.0,
+            true
+          ],
+          [
+            "spike_count of rs in [0, 30) ms <= 0",
+            0.0,
+            true
+          ],
+          [
+            "spike_time of rs in [0, 300) ms = 94.2 +/- 2",
+            94.2,
+            true
+          ],
+          [
+            "spike_time of rs in [0, 300) ms = 194.1 +/- 2",
+            194.1,
+            true
+          ],
+          [
+            "spike_time of rs in [0, 300) ms = 294.7 +/- 2",
+            294.7,
+            true
+          ]
+        ],
+        "id": "rs",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_ib",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of ib in [0, 300) ms",
+            5.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "spike_count of ib in [0, 300) ms = 5 +/- 1",
+            5.0,
+            true
+          ],
+          [
+            "spike_time of ib in [0, 300) ms = 48.5 +/- 2",
+            48.5,
+            true
+          ],
+          [
+            "spike_time of ib in [0, 300) ms = 62.2 +/- 2",
+            62.2,
+            true
+          ],
+          [
+            "spike_time of ib in [0, 300) ms = 90.3 +/- 2",
+            90.3,
+            true
+          ]
+        ],
+        "id": "ib",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "spike_count of ch in [0, 300) ms in [26, 30]",
+            28.0,
+            true
+          ]
+        ],
+        "id": "ch",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "control burster.c in [-80, -40]",
+            -56.0,
+            true
+          ],
+          [
+            "control burster.d in [0, 300]",
+            130.0,
+            true
+          ],
+          [
+            "(spike_time of burster in [0, 300) ms) - (spike_time of burster in [0, 300) ms) < 15",
+            13.700000000000003,
+            true
+          ],
+          [
+            "isi_mean of burster in [100, 300) ms > 25",
+            73.39999999999998,
+            true
+          ]
+        ],
+        "id": "make_burster",
+        "kind": "challenge",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "no_refractory",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "parameters_meaning",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_11_izh_program_stepsize": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "program",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "padding",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "two_orders",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_dt1",
+        "kind": "prediction",
+        "observed": [
+          [
+            "spike_count of rs70 in [0, 1000) ms",
+            6.0
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "dt_ms = 0.01",
+            0.01,
+            true
+          ],
+          [
+            "spike_count of rs70 in [0, 1000) ms = 6 +/- 0",
+            6.0,
+            true
+          ],
+          [
+            "spike_count of rs70_gs in [0, 1000) ms = 6 +/- 0",
+            6.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 200.05 +/- 0.02",
+            200.05,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 347.85 +/- 0.02",
+            347.85,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 495.7 +/- 0.02",
+            495.7,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 643.55 +/- 0.02",
+            643.5500000000001,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 791.4 +/- 0.02",
+            791.4,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 939.26 +/- 0.02",
+            939.26,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 200.04 +/- 0.02",
+            200.04,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 347.8 +/- 0.02",
+            347.8,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 495.63 +/- 0.02",
+            495.63,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 643.46 +/- 0.02",
+            643.46,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 791.28 +/- 0.02",
+            791.28,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 939.12 +/- 0.02",
+            939.12,
+            true
+          ]
+        ],
+        "id": "fine_step",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "dt_ms = 1",
+            1.0,
+            true
+          ],
+          [
+            "spike_count of rs70 in [0, 1000) ms = 6 +/- 0",
+            6.0,
+            true
+          ],
+          [
+            "spike_count of rs70_gs in [0, 1000) ms = 6 +/- 0",
+            6.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 203 +/- 0.5",
+            203.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 350 +/- 0.5",
+            350.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 499 +/- 0.5",
+            499.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 649 +/- 0.5",
+            649.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 796 +/- 0.5",
+            796.0,
+            true
+          ],
+          [
+            "spike_time of rs70 in [0, 1000) ms = 943 +/- 0.5",
+            943.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 202 +/- 0.5",
+            202.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 344 +/- 0.5",
+            344.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 490 +/- 0.5",
+            490.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 631 +/- 0.5",
+            631.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 775 +/- 0.5",
+            775.0,
+            true
+          ],
+          [
+            "spike_time of rs70_gs in [0, 1000) ms = 919 +/- 0.5",
+            919.0,
+            true
+          ]
+        ],
+        "id": "coarse_step",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "hybrid",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "instability",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "trust",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_12_poisson_trains": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "point_process",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "algorithm",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_coin",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_cv",
+        "kind": "prediction",
+        "observed": [
+          [
+            "mean_rate of trials in [0, 10000) ms",
+            25.185
+          ],
+          [
+            "isi_cv of trials in [0, 10000) ms",
+            0.9929976202410126
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "mean_rate of trials in [0, 10000) ms in [23.6, 26.2]",
+            25.185,
+            true
+          ],
+          [
+            "isi_cv of trials in [0, 10000) ms in [0.94, 1.04]",
+            0.9929976202410126,
+            true
+          ]
+        ],
+        "id": "poisson_stats",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "in_vivo",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "refractory_poisson",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "inhomogeneous",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "why_poisson",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  },
+  "t02_13_linear_ode": {
+    "passed": true,
+    "steps": [
+      {
+        "conditions": [],
+        "id": "simple_form",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "solution",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "explore_linear",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "predict_ab",
+        "kind": "prediction",
+        "observed": [
+          [
+            "v_max of cell_a in [0, 20) ms",
+            -52.39447021484375
+          ]
+        ],
+        "sweep": null
+      },
+      {
+        "conditions": [
+          [
+            "v_max of cell_a in [0, 10.05) ms = -57.131 +/- 0.02",
+            -57.130611419677734,
+            true
+          ],
+          [
+            "v_max of cell_a in [0, 20.05) ms = -52.358 +/- 0.02",
+            -52.35758972167969,
+            true
+          ]
+        ],
+        "id": "formula_check",
+        "kind": "checkpoint",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "further_reading",
+        "kind": "narrative",
+        "observed": [],
+        "sweep": null
+      },
+      {
+        "conditions": [],
+        "id": "positive_a",
+        "kind": "reflection",
+        "observed": [],
+        "sweep": null
+      }
+    ]
+  }
+}

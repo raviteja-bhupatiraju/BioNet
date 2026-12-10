@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig5_7",
+  "kind": "sequence",
+  "title": "Forward Euler on a rod",
+  "book": {
+    "pages": [
+      163,
+      164
+    ],
+    "figures": [
+      "5.7"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_05_fe_heat",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Choose the grid: points in space and a time step.",
+    "Set the starting value at every point.",
+    "Fix the values at the two ends.",
+    "Each step: for every inside point, look at its two neighbours.",
+    "New value = old value + eta times (left - 2 middle + right).",
+    "Go on to the next time step."
+  ],
+  "explain": "If eta is above one half, the values start to jump around and explode."
+}

@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "drive": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        320.0
+      ]
+    },
+    "post_direct": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        320.0
+      ]
+    },
+    "post_trace": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        120.0
+      ]
+    },
+    "pre": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        120.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

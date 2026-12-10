@@ -1,0 +1,82 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_exc": {
+      "kind": {
+        "target": {
+          "node": "exc",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: excitatory"
+    },
+    "vprobe_exc": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2
+        ],
+        "state": "v",
+        "target": "exc",
+        "type": "state_probe"
+      },
+      "label": "Voltage probe: excitatory"
+    }
+  },
+  "meta": {
+    "description": "",
+    "title": "LIF population driven by Poisson input"
+  },
+  "populations": {
+    "exc": {
+      "component": "test.lif",
+      "label": "Excitatory",
+      "params": {
+        "tau_m": 15.0
+      },
+      "size": 100
+    },
+    "poisson_in": {
+      "component": "test.poisson",
+      "label": "Poisson input",
+      "params": {
+        "rate": 0.02
+      },
+      "size": 50
+    }
+  },
+  "projections": {
+    "in_to_exc": {
+      "conn": {
+        "p": 0.1,
+        "type": "fixed_prob"
+      },
+      "delay_ms": 1.5,
+      "label": "Input to excitatory",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "poisson_in",
+        "port": "spikes"
+      },
+      "synapse": "test.exp_syn",
+      "weight": 50.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 42
+  }
+}

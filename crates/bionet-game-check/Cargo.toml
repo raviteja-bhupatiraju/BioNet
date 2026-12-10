@@ -1,0 +1,21 @@
+[package]
+name = "bionet-game-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Test-only crate of lane L-game-content: validates the game data (game/**), plays boss and lab lessons on bionet-ref or the Julia engine, and checks the scripted persona playthrough"
+autotests = false
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-lesson = { path = "../bionet-lesson" }
+bionet-ref = { path = "../bionet-ref" }
+bionet-host = { path = "../bionet-host" }
+bionet-tutorial-check = { path = "../bionet-tutorial-check" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

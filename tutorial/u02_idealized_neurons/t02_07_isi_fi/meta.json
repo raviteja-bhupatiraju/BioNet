@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_07_isi_fi",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_06_reset_refractory"
+  ],
+  "requires": [],
+  "labs": [
+    "10_book_ch2"
+  ],
+  "steps": {
+    "derive": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "isi-formula",
+      "widgets": [
+        "w_isi"
+      ]
+    },
+    "predict_tau": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "isi-tau"
+    },
+    "isi_tau": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "isi-tau",
+      "figures": [
+        "2.8"
+      ]
+    },
+    "isi_2tau": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "isi-tau",
+      "figures": [
+        "2.8"
+      ]
+    },
+    "add_tref": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "f-i"
+    },
+    "predict_fi_shape": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "f-i",
+      "figures": [
+        "2.7"
+      ]
+    },
+    "fi_two_curves": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "f-i",
+      "figures": [
+        "2.7"
+      ]
+    },
+    "fi_sweep": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "f-i",
+      "requires": [
+        "feature:sweep",
+        "instrument:sweep_curve"
+      ],
+      "note": "In-lesson sweep; hidden until the app runs sweeps and draws the curve.",
+      "figures": [
+        "2.7"
+      ]
+    },
+    "fig27_note": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "fig-2-7",
+      "figures": [
+        "2.7"
+      ]
+    },
+    "irregular": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "irregular"
+    },
+    "invert": {
+      "plan": [
+        "S9"
+      ],
+      "reader_anchor": "f-i"
+    }
+  },
+  "pins": [
+    {
+      "step": "isi_tau",
+      "condition": "first_spike_time of cell_a in [0, 1000) ms = 20.1 +/- 0.3",
+      "value": 20.0
+    },
+    {
+      "step": "isi_tau",
+      "condition": "mean_rate of cell_a in [200, 1000) ms in [48, 51]",
+      "value": 50.0
+    },
+    {
+      "step": "isi_2tau",
+      "condition": "mean_rate of cell_a in [200, 1000) ms in [24, 26]",
+      "value": 25.0
+    },
+    {
+      "step": "add_tref",
+      "condition": "mean_rate of cell_a in [200, 1000) ms in [44, 46.3]",
+      "value": 45.0
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of f300 in [200, 1000) ms = 42.5 +/- 1.5",
+      "value": 42.5
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of f1000 in [200, 1000) ms = 185 +/- 2",
+      "value": 185.0
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of f5000 in [200, 1000) ms = 908.75 +/- 5",
+      "value": 908.75
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of g300 in [200, 1000) ms = 38.75 +/- 1.5",
+      "value": 38.75
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of g1000 in [200, 1000) ms = 135 +/- 2",
+      "value": 135.0
+    },
+    {
+      "step": "fi_two_curves",
+      "condition": "mean_rate of g5000 in [200, 1000) ms = 322.5 +/- 3",
+      "value": 322.5
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "first x where the curve exceeds 0 = 200 +/- 0",
+      "value": 200.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "violations of increasing order <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "curve at x = 5000 = 322.5 +/- 3",
+      "value": 322.5
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_walker",
+  "title": "Walker",
+  "version": "0.1.0",
+  "summary": "Build challenge: from an empty bench, build two neurons that take turns.",
+  "misconception": {
+    "statement": "A rhythm needs a clock.",
+    "why_plausible": "Clocks tick.",
+    "correct_view": "Mutual inhibition between adapting neurons makes alternating bursts.",
+    "how_attacked": "The learner builds the half-centre circuit from scratch."
+  },
+  "learning_goals": ["Design a two-neuron rhythm from scratch."],
+  "components": ["bionet.adaptive_lif", "bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Marder E, Bucher D (2001) Central pattern generators and the control of rhythmic movements. Curr Biol 11:R986-R996."
+  ],
+  "network": {"dt_ms": 0.1, "seed": 1, "pops": [], "projs": []},
+  "record": {"duration_ms": 4000.0, "probes": []},
+  "layout": {},
+  "instruments": [],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Walker",
+      "body": {
+        "type": "challenge",
+        "goal": "Build two neurons that take turns, left, right, left, right, like legs walking. Start from an empty bench.",
+        "conditions": [],
+        "hints": [
+          "You need two Tiring neurons, with pushes of about 300 and 270.",
+          "Link each one to the other with an Inhibit link.",
+          "Give one of them a slightly smaller push, so one of them starts first."
+        ],
+        "explanation": "Each one holds the other down until it gets tired. Then the other takes over. The rhythm comes from the pair."
+      },
+      "free_build": {"allow": ["bionet.adaptive_lif", "bionet.lif", "bionet.exp_cond"], "max_pops": 6},
+      "run_ms": 4000.0,
+      "extra_conditions": [
+        {
+          "kind": "count_pops",
+          "component": "bionet.adaptive_lif",
+          "test": {"op": "ge", "value": 2.0},
+          "say": "There are at least two Tiring neurons"
+        },
+        {
+          "kind": "has_proj",
+          "pre": {"component": "bionet.adaptive_lif"},
+          "post": {"component": "bionet.adaptive_lif"},
+          "sign": "inh",
+          "say": "A Tiring neuron inhibits another"
+        },
+        {
+          "kind": "behaviour",
+          "behaviour": "take_turns",
+          "neurons": ["bionet.adaptive_lif"],
+          "say": "The neurons swap turns: one fires a burst while the other rests."
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "Find a burst from the left neuron followed by a burst from the right. When did they swap, and why?",
+        "model_answer": "Look for a group of spikes on the left row, then one on the right. While one fires it inhibits the other, but it gets tired. When it slows down, the other escapes and takes over."
+      }
+    }
+  ],
+  "remember": "Brakes plus tiredness make a rhythm.",
+  "recap": ["You designed a two-neuron rhythm from scratch."],
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "left",
+        "size": 1,
+        "component": "bionet.adaptive_lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0],
+          ["tau_a", 500.0],
+          ["b_a", 20.0]
+        ]
+      },
+      {
+        "id": "right",
+        "size": 1,
+        "component": "bionet.adaptive_lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 270.0],
+          ["tau_a", 500.0],
+          ["b_a", 20.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "left_to_right",
+        "pre": "left",
+        "post": "right",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 50.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "right_to_left",
+        "pre": "right",
+        "post": "left",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 50.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  }
+}

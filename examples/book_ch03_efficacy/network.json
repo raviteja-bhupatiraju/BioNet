@@ -1,0 +1,228 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_e_many": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "e_many",
+        "type": "state_probe"
+      },
+      "label": "Probe: N 20, s 0.5, K 1 pA (E = 10 pA)"
+    },
+    "probe_e_reliable": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "e_reliable",
+        "type": "state_probe"
+      },
+      "label": "Probe: N 2, s 1, K 5 pA (E = 10 pA)"
+    },
+    "probe_e_strong": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "e_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: N 10, s 0.5, K 5 pA (E = 25 pA)"
+    },
+    "probe_e_unreliable": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "e_unreliable",
+        "type": "state_probe"
+      },
+      "label": "Probe: N 10, s 0.2, K 5 pA (E = 10 pA)"
+    },
+    "raster_pre": {
+      "kind": {
+        "target": {
+          "node": "pre",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: presynaptic spikes"
+    }
+  },
+  "meta": {
+    "description": "Four synapses with different numbers of sites, release probabilities and quantal sizes: the mean response is always N s K.",
+    "title": "Synaptic efficacy E = N s K"
+  },
+  "populations": {
+    "e_many": {
+      "component": "bionet.perfect_if",
+      "label": "Charge counter: N 20, s 0.5, K 1 pA (E = 10 pA)",
+      "params": {
+        "c_m": 10000.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -90.0,
+        "v_reset": 0.0,
+        "v_th": 20.0
+      },
+      "size": 1
+    },
+    "e_reliable": {
+      "component": "bionet.perfect_if",
+      "label": "Charge counter: N 2, s 1, K 5 pA (E = 10 pA)",
+      "params": {
+        "c_m": 10000.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -90.0,
+        "v_reset": 0.0,
+        "v_th": 20.0
+      },
+      "size": 1
+    },
+    "e_strong": {
+      "component": "bionet.perfect_if",
+      "label": "Charge counter: N 10, s 0.5, K 5 pA (E = 25 pA)",
+      "params": {
+        "c_m": 10000.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -90.0,
+        "v_reset": 0.0,
+        "v_th": 20.0
+      },
+      "size": 1
+    },
+    "e_unreliable": {
+      "component": "bionet.perfect_if",
+      "label": "Charge counter: N 10, s 0.2, K 5 pA (E = 10 pA)",
+      "params": {
+        "c_m": 10000.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -90.0,
+        "v_reset": 0.0,
+        "v_th": 20.0
+      },
+      "size": 1
+    },
+    "pre": {
+      "component": "bionet.poisson",
+      "label": "100 presynaptic neurons, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 100
+    }
+  },
+  "projections": {
+    "syn_e_many": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "N 20, s 0.5, K 1 pA (E = 10 pA)",
+      "params": {
+        "n_sites": 20.0,
+        "p_rel": 0.5,
+        "seed": 3.0,
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "e_many",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 1.0
+    },
+    "syn_e_reliable": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "N 2, s 1, K 5 pA (E = 10 pA)",
+      "params": {
+        "n_sites": 2.0,
+        "p_rel": 1.0,
+        "seed": 2.0,
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "e_reliable",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 5.0
+    },
+    "syn_e_strong": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "N 10, s 0.5, K 5 pA (E = 25 pA)",
+      "params": {
+        "n_sites": 10.0,
+        "p_rel": 0.5,
+        "seed": 4.0,
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "e_strong",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 5.0
+    },
+    "syn_e_unreliable": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "N 10, s 0.2, K 5 pA (E = 10 pA)",
+      "params": {
+        "n_sites": 10.0,
+        "p_rel": 0.2,
+        "seed": 1.0,
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "e_unreliable",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 5.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 10000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

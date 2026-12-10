@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.02_synapses",
+  "title": "Synapses: little nudges up and down",
+  "version": "0.1.0",
+  "summary": "Neurons talk through synapses. You will watch one spike arrive at a listening neuron and measure how small its nudge is. Then you will find out how many spikes it takes to make the listener fire. Last, you will see how an inhibitory synapse pulls the voltage down instead of up.",
+  "misconception": {
+    "statement": "One spike from a neighbour is enough to make a neuron fire.",
+    "why_plausible": "In pictures of the brain, a signal seems to hop from neuron to neuron like a ball passed from hand to hand. Wires in a computer also pass every signal on in full. So it feels natural that one incoming spike makes the next neuron spike too.",
+    "correct_view": "One spike through one synapse nudges the listener's voltage by less than 1 mV, while the threshold is about 15 mV away. A neuron fires only when many nudges arrive close together. Inhibitory synapses use the same machinery but pull the voltage towards their own reversal potential (here -80 mV), so their effect depends on where the voltage is. Honest caveat: a few real synapses are giants (for example the climbing fibre in the cerebellum or the calyx of Held), and real synapses vary in size and are unreliable; BioNet's synapse is one simple, reliable, average-sized kind.",
+    "how_attacked": "In predict_one the learner guesses what one spike does; one_spike shows a bump of 0.8 mV and no spike. crowd shows that about 25 spikes arriving together are needed. block and battery show that inhibition pulls towards -80 mV and does nothing to a cell already sitting at -80 mV."
+  },
+  "learning_goals": [
+    "Describe a synapse as a little gate: a spike opens it briefly and charge flows in or out.",
+    "Measure the size of one excitatory nudge (about 0.8 mV) and explain why one spike cannot make the listener fire.",
+    "Explain that many nudges must arrive close together to reach threshold.",
+    "Explain that excitatory and inhibitory synapses differ by their reversal potential (0 mV versus -80 mV), not by a negative weight.",
+    "Show that an inhibitory synapse does nothing to a cell resting at its reversal potential, and pulls harder when the cell is excited.",
+    "Explain that inhibition must arrive in time to stop a spike."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Katz B, Miledi R (1965) The measurement of synaptic delay, and the time course of acetylcholine release at the neuromuscular junction. Proc R Soc Lond B 161:483-495. (verify)",
+    "Destexhe A, Mainen ZF, Sejnowski TJ (1994) Synthesis of models for excitable membranes, synaptic transmission and neuromodulation using a common kinetic formalism. J Comput Neurosci 1:195-230.",
+    "Markram H, Lubke J, Frotscher M, Roth A, Sakmann B (1997) Physiology and anatomy of synaptic connections between thick tufted pyramidal neurones in the developing rat neocortex. J Physiol 500:409-440.",
+    "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 3.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "crowd",
+        "size": 25,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "blocker",
+        "size": 25,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "listener",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sender_to_listener",
+        "pre": "sender",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "crowd_to_listener",
+        "pre": "crowd",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "blocker_to_listener",
+        "pre": "blocker",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "listener",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Neurons talk through synapses",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          },
+          {
+            "pop": "listener",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "So far you have pushed neurons with a steady current. Real neurons are pushed by other neurons.\n\nThe place where two neurons meet is called a synapse. Think of it as a tiny gate. When the sender fires a spike, the gate opens for a moment. Charge flows into the listener, and then the gate slowly closes again (in about 5 ms).\n\nHere the sender gets a steady push of 250 pA, so it fires its first spike at 27.8 ms. The spike needs 1 ms to travel to the listener. All of this happens in 60 ms of simulated time.\n\nThe gate has a strength, called its weight. Here it is 1 nS (nanosiemens, a unit for how easily charge flows). That is a typical size for a synapse in the cortex."
+      }
+    },
+    {
+      "id": "predict_one",
+      "title": "Guess first: what does one spike do?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          },
+          {
+            "pop": "listener",
+            "name": "v_th"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "The listener rests at -65 mV. Its threshold is -50 mV. The sender fires one spike. What happens to the listener?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It fires a spike right away",
+            "Its voltage rises a tiny bit (less than 1 mV) and falls back",
+            "Its voltage jumps up about 15 mV, right to the threshold",
+            "Nothing at all happens"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "listener",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "listener",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "One spike gives only a small bump. The listener's voltage rises by about 0.8 mV, to -64.2 mV, and then sinks back to rest. The threshold is still more than 14 mV away. This bump is called a postsynaptic potential, or PSP for short."
+      }
+    },
+    {
+      "id": "one_spike",
+      "title": "Watch: one small bump",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          },
+          {
+            "pop": "listener",
+            "name": "v_th"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.18,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "sender",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 27.8,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The listener's bump does not have the expected size. Check that the sender's push is 250 pA, that the crowd and the blocker are silent (0 pA), and that the listener has its normal settings. If they are right, please report it.",
+        "explanation": "Look at the voltage line. Nothing happens until 28.8 ms: the spike left the sender at 27.8 ms and needed 1 ms to arrive. Then the voltage climbs to -64.18 mV, a bump of 0.82 mV, and the top comes about 9 ms after the spike arrived. Then it slowly sinks back to -65 mV. One spike is a nudge, not a shove."
+      }
+    },
+    {
+      "id": "predict_crowd",
+      "title": "Guess first: how many spikes at once?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "listener",
+            "name": "v_th"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "One spike lifts the listener by about 0.8 mV. The threshold is 15 mV above rest. About how many spikes must arrive at the same moment to make the listener fire?",
+        "answer": {
+          "kind": "numeric",
+          "value": 20.0,
+          "tol": 3.0,
+          "unit": "spikes"
+        },
+        "explanation": "Simple arithmetic says 15 / 0.8, which is about 19 spikes. The real number is a bit higher, between 21 and 25. Why? As the voltage climbs towards the gate's battery (0 mV), each extra nudge gets a little smaller. You will test this next."
+      }
+    },
+    {
+      "id": "crowd",
+      "title": "Try it: let a crowd fire together",
+      "controls": {
+        "visible": [
+          {
+            "pop": "crowd",
+            "name": "i_e"
+          },
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "crowd",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 500.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "The crowd is 25 neurons, each with a 1 nS synapse onto the listener. Give the crowd the same push as the sender: set the crowd's i_e to 250 pA. Then all 26 neurons fire together at 27.8 ms. Run.",
+        "expect_params": [
+          {
+            "pop": "crowd",
+            "name": "i_e",
+            "value": 250.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 32.9,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "crowd",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 25.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "Now it works! 26 bumps arrive at the same moment and add up. The listener climbs to threshold and fires at 32.9 ms, about 4 ms after the spikes arrived. With only 20 neurons in the crowd it would get within 0.2 mV of the threshold and give up. A neuron fires when many nudges come close together in time."
+      },
+      "solution": [
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ]
+    },
+    {
+      "id": "inhibition",
+      "title": "A gate that pulls down",
+      "controls": {
+        "visible": [
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          },
+          {
+            "pop": "listener",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Every gate has a battery behind it. Its voltage is called the reversal potential, e_rev. When the gate opens, it pulls the listener's voltage towards that battery.\n\nThe sender and the crowd use gates with e_rev = 0 mV. The listener sits far below that, at -65 mV, so these gates pull the voltage up. We call them excitatory.\n\nNow meet the blocker: 25 more neurons. Their gates are exactly the same kind, with the same weight of 1 nS, but their battery sits at -80 mV. That is below the listener's voltage, so these gates pull it down. We call them inhibitory.\n\nNotice: the weight is never negative. Inhibition does not come from a minus sign. It comes from where the battery sits."
+      }
+    },
+    {
+      "id": "predict_block",
+      "title": "Guess first: what does the blocker do?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Only the blocker fires now: all 25 blocker neurons at 27.8 ms. The listener rests at -65 mV. What happens to its voltage?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It goes up a little, like before",
+            "It dips down by a few millivolts, then comes back",
+            "It fires a spike",
+            "Nothing happens"
+          ],
+          "correct": 1
+        },
+        "explanation": "The blocker's gates pull the voltage towards -80 mV. The listener dips by about 4 mV, to near -69 mV, and then slowly recovers. The dip is not as big as you might expect from 25 synapses, because -65 mV is already quite close to the battery at -80 mV."
+      }
+    },
+    {
+      "id": "block",
+      "title": "Watch: the voltage dips",
+      "controls": {
+        "visible": [
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "lt",
+              "value": -65.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 35.0,
+                "t_end_ms": 42.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -68.68,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The listener did not dip as expected. Check that only the blocker gets a push (250 pA) and that the listener rests at -65 mV. If so, please report it.",
+        "explanation": "After the blocker's spikes arrive, the voltage never comes back above -65 mV during the run. Around 35 to 42 ms it sits near -68.7 mV, almost 4 mV below rest. That is an inhibitory postsynaptic potential (IPSP)."
+      }
+    },
+    {
+      "id": "tug_of_war",
+      "title": "Watch: a tug of war",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          },
+          {
+            "pop": "crowd",
+            "name": "i_e"
+          },
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -53.36,
+              "tol": 0.02
+            }
+          }
+        ],
+        "on_fail": "The listener fired, or its highest voltage is not where it should be. Check that the sender, the crowd and the blocker all get 250 pA. If so, please report it.",
+        "explanation": "Now the sender, the crowd and the blocker all fire at the same moment. The crowd alone made the listener fire. With the blocker pulling the other way, the listener only climbs to -53.4 mV and stays silent. The listener adds up all its ups and downs, and only the total counts."
+      }
+    },
+    {
+      "id": "predict_battery",
+      "title": "Guess first: a listener at -80 mV",
+      "controls": {
+        "visible": [
+          {
+            "pop": "listener",
+            "name": "v_rest"
+          },
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Imagine the listener rests at -80 mV, exactly at the blocker's battery. The blocker fires. What happens to the listener's voltage?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It dips even deeper than before",
+            "Nothing: it stays at -80 mV",
+            "It goes up"
+          ],
+          "correct": 1
+        },
+        "explanation": "The gate pulls the voltage towards -80 mV. If the voltage is already there, there is nothing to pull. The gates open, but no charge flows. You will check this next."
+      }
+    },
+    {
+      "id": "battery",
+      "title": "Try it: rest at the battery",
+      "controls": {
+        "visible": [
+          {
+            "pop": "listener",
+            "name": "v_rest"
+          },
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "listener",
+            "name": "v_rest",
+            "min": -80.0,
+            "max": -55.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the listener's resting voltage v_rest to -80 mV. Only the blocker fires. Run and watch the voltage line.",
+        "expect_params": [
+          {
+            "pop": "listener",
+            "name": "v_rest",
+            "value": -80.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -80.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "blocker",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 25.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "A flat line! All 25 blocker spikes arrived, all the gates opened, and the voltage did not move at all. So inhibition is not 'minus one'. It is a pull towards -80 mV. How hard it pulls depends on how far away the voltage is."
+      },
+      "solution": [
+        {
+          "pop": "listener",
+          "name": "v_rest",
+          "value": -80.0
+        }
+      ]
+    },
+    {
+      "id": "excited",
+      "title": "Try it: an excited listener",
+      "controls": {
+        "visible": [
+          {
+            "pop": "listener",
+            "name": "v_rest"
+          },
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "listener",
+            "name": "v_rest",
+            "min": -80.0,
+            "max": -55.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Now set the listener's resting voltage to -55 mV, so it sits just 5 mV below its threshold. Run again and compare the dip with the one in 'Watch: the voltage dips'.",
+        "expect_params": [
+          {
+            "pop": "listener",
+            "name": "v_rest",
+            "value": -55.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 35.0,
+                "t_end_ms": 42.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -61.13,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "explanation": "The same blocker spikes now push the listener down by about 6 mV (to near -61.1 mV), instead of 4 mV at -65 mV and 0 mV at -80 mV. The further the voltage is from -80 mV, the harder the pull. So inhibition is strongest exactly when a neuron is close to firing. That is when it matters most."
+      },
+      "solution": [
+        {
+          "pop": "listener",
+          "name": "v_rest",
+          "value": -55.0
+        }
+      ]
+    },
+    {
+      "id": "goalkeeper",
+      "title": "Challenge: stop the spike in time",
+      "controls": {
+        "visible": [
+          {
+            "pop": "blocker",
+            "name": "i_e"
+          },
+          {
+            "pop": "crowd",
+            "name": "i_e"
+          },
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "blocker",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 1000.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 200.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "The sender and the crowd fire together at 27.8 ms and would make the listener fire. The blocker starts with a push of 200 pA. Change only the blocker's push so that the listener stays silent for the whole 60 ms.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "hints": [
+          "Run it first with 200 pA. The listener fires at 32.9 ms, but the blocker fires only at 55.5 ms. Its spikes come far too late.",
+          "A stronger push makes a neuron reach its threshold sooner.",
+          "The blocker's spikes must arrive before the listener gets to threshold. Try 250 pA: then the blocker fires together with the crowd."
+        ],
+        "explanation": "Any push from about 240 pA upwards works. At 240 pA the blocker fires at 30.4 ms, its spikes arrive at 31.4 ms and catch the listener just before threshold. At 230 pA it fires at 32.6 ms and arrives too late: the listener has already fired. Inhibition is like a goalkeeper. Being strong is not enough. It must be there in time."
+      },
+      "solution": [
+        {
+          "pop": "blocker",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'When one neuron fires, the next one fires too, and inhibitory synapses are just negative ones.' Use what you measured to explain what really happens.",
+        "model_answer": "One spike through one synapse only nudged the listener by about 0.8 mV, and the threshold was 15 mV away. It took about 25 spikes arriving together to make the listener fire. Inhibitory synapses are the same kind of gate with a positive weight; they differ only in their battery, -80 mV instead of 0 mV. They pull the voltage towards -80 mV: about 4 mV down from rest, about 6 mV down from -55 mV, and not at all when the cell already sits at -80 mV. And inhibition has to arrive in time to stop a spike."
+      }
+    }
+  ],
+  "recap": [
+    "A synapse is a tiny gate. A spike opens it for a moment and the listener's voltage gets a small bump.",
+    "One spike lifts the listener by less than 1 mV. About 25 spikes must arrive together to make it fire.",
+    "Excitatory and inhibitory synapses are the same kind of gate. Only their battery differs: 0 mV pulls up, -80 mV pulls down.",
+    "Inhibition pulls harder when the neuron is excited, and not at all when it already sits at -80 mV.",
+    "Inhibition must arrive in time to stop a spike."
+  ],
+  "quiz": [
+    {
+      "question": "One spike arrives at a neuron resting at -65 mV (threshold -50 mV). What usually happens?",
+      "options": [
+        "The neuron fires",
+        "Its voltage rises by less than 1 mV",
+        "Its voltage drops to -80 mV"
+      ],
+      "correct": 1,
+      "why": "One synapse gives only a small nudge. Many nudges must add up to reach the threshold."
+    },
+    {
+      "question": "What makes a synapse inhibitory in BioNet?",
+      "options": [
+        "A negative weight",
+        "Its battery (reversal potential) sits below the neuron's voltage, here -80 mV",
+        "It fires more slowly"
+      ],
+      "correct": 1,
+      "why": "Weights are never negative. An inhibitory gate pulls the voltage towards its battery at -80 mV, which is below the neuron's voltage."
+    },
+    {
+      "question": "A neuron rests at -80 mV and an inhibitory synapse with battery -80 mV opens. What happens?",
+      "options": [
+        "The voltage drops further",
+        "Nothing: there is nothing to pull",
+        "The neuron fires"
+      ],
+      "correct": 1,
+      "why": "The gate pulls towards -80 mV. If the voltage is already there, no charge flows."
+    }
+  ],
+  "layout": {
+    "sender": [
+      40.0,
+      -120.0
+    ],
+    "crowd": [
+      40.0,
+      0.0
+    ],
+    "blocker": [
+      40.0,
+      120.0
+    ],
+    "listener": [
+      300.0,
+      0.0
+    ]
+  }
+}

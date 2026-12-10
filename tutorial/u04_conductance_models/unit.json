@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": 4,
+  "title": "Conductance Models (Hodgkin-Huxley)",
+  "chapter_title": "Chapter 4: Conductance Models of Spiking Neurons",
+  "pages": [
+    119,
+    143
+  ],
+  "summary": "Build the action potential from ion channels. You compute the membrane's batteries with the Nernst equation, read the Hodgkin-Huxley equations as a circuit, simulate them step by step and find that firing starts abruptly.",
+  "lessons": [
+    "t04_01_patch_model",
+    "t04_02_resting_nernst",
+    "t04_03_ap_story",
+    "t04_04_hh_circuit",
+    "t04_05_gating_curves",
+    "t04_06_hh_numerics",
+    "t04_07_fi_type2",
+    "t04_08_hh_review"
+  ],
+  "recap": [
+    "Concentration gradients make batteries: the Nernst potentials.",
+    "Sodium feedback makes the upstroke; inactivation and potassium end the spike.",
+    "Gates relax toward x∞ with time constant τ_x; m is fast, h and n are slow.",
+    "The Hodgkin-Huxley patch is type II: steady firing starts at about 52 Hz."
+  ],
+  "goals": [
+    "Compute Nernst potentials and explain the resting potential.",
+    "Read and simulate the Hodgkin-Huxley equations.",
+    "Measure rheobase and the type II onset of firing.",
+    "Choose between integrate-and-fire, Izhikevich and Hodgkin-Huxley for a task."
+  ]
+}

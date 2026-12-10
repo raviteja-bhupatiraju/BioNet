@@ -1,0 +1,288 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.12",
+      "5.13",
+      "5.20"
+    ],
+    "items": [
+      "5.11",
+      "5.12"
+    ],
+    "overlay": "book/reference/out/fig5_12.csv",
+    "pages": [
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      189,
+      190,
+      191
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.31,
+        "duration_ms": 150.04,
+        "label": "Crank-Nicolson, dt 0.31 ms"
+      },
+      {
+        "dt_ms": 0.0062,
+        "duration_ms": 150.0028,
+        "label": "forward Euler, dt 0.0062 ms",
+        "params": [
+          {
+            "name": "theta",
+            "node": "both",
+            "value": 0.0
+          },
+          {
+            "name": "theta",
+            "node": "input1",
+            "value": 0.0
+          },
+          {
+            "name": "theta",
+            "node": "input2",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "dt_ms": 0.00625,
+        "duration_ms": 151.2125,
+        "label": "forward Euler, dt 0.00625 ms (unstable)",
+        "params": [
+          {
+            "name": "theta",
+            "node": "both",
+            "value": 0.0
+          },
+          {
+            "name": "theta",
+            "node": "input1",
+            "value": 0.0
+          },
+          {
+            "name": "theta",
+            "node": "input2",
+            "value": 0.0
+          }
+        ]
+      }
+    ],
+    "tables": [
+      "5.2"
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 2.925498119,
+      "metric": "probe_at",
+      "note": "oracle: input1, x = 0 at 150 ms",
+      "probe": "input1.v[200]",
+      "t_ms": 150.04,
+      "tol": 0.00003125498119
+    },
+    {
+      "approx": 7.953694154,
+      "metric": "probe_at",
+      "note": "oracle: input1, x = -1 mm at 150 ms",
+      "probe": "input1.v[160]",
+      "t_ms": 150.04,
+      "tol": 0.00008153694154
+    },
+    {
+      "approx": 2.925498119,
+      "metric": "probe_at",
+      "note": "oracle: input2, x = 0 at 150 ms",
+      "probe": "input2.v[200]",
+      "t_ms": 150.04,
+      "tol": 0.00003125498119
+    },
+    {
+      "approx": 1.075545747,
+      "metric": "probe_at",
+      "note": "oracle: input2, x = -1 mm at 150 ms",
+      "probe": "input2.v[160]",
+      "t_ms": 150.04,
+      "tol": 0.00001275545747
+    },
+    {
+      "approx": 5.850996239,
+      "metric": "probe_at",
+      "note": "oracle: both, x = 0 at 150 ms",
+      "probe": "both.v[200]",
+      "t_ms": 150.04,
+      "tol": 0.00006050996239
+    },
+    {
+      "approx": 9.029239901,
+      "metric": "probe_at",
+      "note": "oracle: both, x = -1 mm at 150 ms",
+      "probe": "both.v[160]",
+      "t_ms": 150.04,
+      "tol": 0.00009229239901
+    },
+    {
+      "approx": 3.737019686,
+      "metric": "probe_at",
+      "note": "oracle: x = 0 at about one time constant (20 ms)",
+      "probe": "both.v[200]",
+      "t_ms": 20.15,
+      "tol": 0.00003937019686
+    },
+    {
+      "approx": 5.86,
+      "metric": "probe_at",
+      "note": "book Fig 5.13a: about 5.86 mV at x = 0",
+      "probe": "both.v[200]",
+      "t_ms": 150.04,
+      "tol": 0.06
+    },
+    {
+      "approx": 9.03,
+      "metric": "probe_at",
+      "note": "book Fig 5.13b: about 9.03 mV at x = -1 mm",
+      "probe": "both.v[160]",
+      "t_ms": 150.04,
+      "tol": 0.09
+    },
+    {
+      "approx": 2.92549751,
+      "metric": "probe_at",
+      "note": "oracle: input1, x = 0 at 150 ms",
+      "probe": "input1.v[200]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.0000312549751
+    },
+    {
+      "approx": 7.953693558,
+      "metric": "probe_at",
+      "note": "oracle: input1, x = -1 mm at 150 ms",
+      "probe": "input1.v[160]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.00008153693558
+    },
+    {
+      "approx": 2.92549751,
+      "metric": "probe_at",
+      "note": "oracle: input2, x = 0 at 150 ms",
+      "probe": "input2.v[200]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.0000312549751
+    },
+    {
+      "approx": 1.075545184,
+      "metric": "probe_at",
+      "note": "oracle: input2, x = -1 mm at 150 ms",
+      "probe": "input2.v[160]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.00001275545184
+    },
+    {
+      "approx": 5.850995021,
+      "metric": "probe_at",
+      "note": "oracle: both, x = 0 at 150 ms",
+      "probe": "both.v[200]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.00006050995021
+    },
+    {
+      "approx": 9.029238742,
+      "metric": "probe_at",
+      "note": "oracle: both, x = -1 mm at 150 ms",
+      "probe": "both.v[160]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.00009229238742
+    },
+    {
+      "approx": 3.718387416,
+      "metric": "probe_at",
+      "note": "oracle: x = 0 at about one time constant (20 ms)",
+      "probe": "both.v[200]",
+      "run": 1,
+      "t_ms": 20.0012,
+      "tol": 0.00003918387416
+    },
+    {
+      "approx": 5.86,
+      "metric": "probe_at",
+      "note": "book Fig 5.13a: about 5.86 mV at x = 0",
+      "probe": "both.v[200]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.06
+    },
+    {
+      "approx": 9.03,
+      "metric": "probe_at",
+      "note": "book Fig 5.13b: about 9.03 mV at x = -1 mm",
+      "probe": "both.v[160]",
+      "run": 1,
+      "t_ms": 150.0028,
+      "tol": 0.09
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "both.v[200]",
+        "t_ms": 151.2125
+      },
+      "approx": -1.7261,
+      "b": {
+        "metric": "probe_at",
+        "probe": "both.v[201]",
+        "t_ms": 151.2125
+      },
+      "metric": "difference",
+      "note": "FE at dt 0.00625: neighbouring compartments split apart (oracle)",
+      "run": 2,
+      "tol": 0.01726098911
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 150.04,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "both"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "input1"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "input2"
+      }
+    ]
+  },
+  "one_line": "Crank-Nicolson reaches the same steady state in 484 steps that forward Euler needs 24,194 for, and forward Euler breaks at 0.00625 ms.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "numerics"
+  ],
+  "title": "Two constant inputs, solved three ways",
+  "try_this": [
+    "Compute the forward-Euler stability number 4 delta + phi gm of book eq. 5.79 for dt = 0.0062 and 0.00625 ms (delta = phi a/(2 rL dx2)).",
+    "Run 0 again with theta = 1. Backward Euler reaches the same steady state; compare the values at 20 ms.",
+    "Watch how fast the middle charges compared with the membrane time constant tau = rm cm = 20 ms."
+  ],
+  "what_to_watch": "The book's numerical version of the two-source problem (Figs 5.12, 5.13, 5.20): a 10 mm dendrite clamped at both ends, 100 pA at -1 and +1 mm. Run 0 is Crank-Nicolson at dt = 0.31 ms. Run 1 is forward Euler at 0.0062 ms, 50 times smaller. Both end at 5.86 mV in the middle and 9.03 mV under the inputs after 150 ms. Run 2, forward Euler at 0.00625 ms, slowly grows a zig-zag."
+}

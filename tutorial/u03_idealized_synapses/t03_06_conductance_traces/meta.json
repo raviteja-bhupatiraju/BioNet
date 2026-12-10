@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_06_conductance_traces",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_05_temporal_summation",
+    "t02_08_euler_methods"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "trace_idea": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "trace",
+      "widgets": [
+        "w_trace"
+      ],
+      "note": "erratum: p. 89 refers to 'formula 3.17' for the spike-time memory; the direct sum is formula 3.11 | display_requires: [\"instrument:difference\"]"
+    },
+    "predict_equal": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "three_methods": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "three-methods",
+      "figures": [
+        "3.5"
+      ]
+    },
+    "fine_step": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "three-methods"
+    },
+    "efficiency": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "efficiency"
+    },
+    "alpha_trace": {
+      "plan": [
+        "S6"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "fine_step",
+      "condition": "spike_count of train in [0, 2000) ms",
+      "value": 62.0,
+      "tol": 0.062
+    },
+    {
+      "step": "fine_step",
+      "condition": "(trace_mean of trace_fe.g_e_obs in [0, 2000) ms) / (trace_mean of trace_ee.g_e_obs in [0, 2000) ms)",
+      "value": 0.975424,
+      "tol": 0.001
+    },
+    {
+      "step": "fine_step",
+      "condition": "(trace_mean of direct.g_e_obs in [0, 2000) ms) - (trace_mean of trace_ee.g_e_obs in [0, 2000) ms)",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "three_methods",
+      "condition": "spike_count of train in [0, 2000) ms",
+      "value": 51.0,
+      "tol": 0.051
+    },
+    {
+      "step": "three_methods",
+      "condition": "(trace_mean of direct.g_e_obs in [0, 2000) ms) - (trace_mean of trace_ee.g_e_obs in [0, 2000) ms)",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "three_methods",
+      "condition": "(trace_max of direct.g_e_obs in [0, 2000) ms) - (trace_max of trace_ee.g_e_obs in [0, 2000) ms)",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "three_methods",
+      "condition": "(trace_mean of trace_fe.g_e_obs in [0, 2000) ms) / (trace_mean of trace_ee.g_e_obs in [0, 2000) ms)",
+      "value": 0.786939,
+      "tol": 0.001
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_10_whole_neuron",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_08_branched_example",
+    "t06_06_myelinated_axon"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "assemble": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "assemble"
+    },
+    "predict_location": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "location"
+    },
+    "near_fires": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "location"
+    },
+    "far_input": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "location"
+    },
+    "boss_tip": {
+      "reader_anchor": "location",
+      "note": "Bonus lab (user mandate)."
+    },
+    "delta_v": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "delta-v"
+    },
+    "next": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "next"
+    },
+    "dendrites_compute": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "next"
+    }
+  },
+  "pins": [
+    {
+      "step": "near_fires",
+      "condition": "crossing_time of neuron[130].v in [0, 15) ms",
+      "value": 7.828200252772597,
+      "tol": 0.0015656400505545196
+    },
+    {
+      "step": "near_fires",
+      "condition": "trace_max of neuron[0].v in [0, 15) ms",
+      "value": 27.9625186920166,
+      "tol": 0.005592503738403321
+    },
+    {
+      "step": "far_input",
+      "condition": "trace_max of neuron[0].v in [0, 15) ms",
+      "value": -59.9149284362793,
+      "tol": 0.01198298568725586
+    }
+  ]
+}

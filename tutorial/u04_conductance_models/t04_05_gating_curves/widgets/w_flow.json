@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_flow",
+  "title": "Equation flow",
+  "caption": "Voltage sets the rates, the rates set the gates, the gates set the conductances, and those set the voltage.",
+  "svg": "assets/hh_flow.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 4.7 (p. 136)",
+  "hotspots": [
+    {
+      "svg_id": "node_v",
+      "label": "The voltage V (a differential equation)"
+    },
+    {
+      "svg_id": "node_rates",
+      "label": "Rates alpha and beta"
+    },
+    {
+      "svg_id": "node_inf_tau",
+      "label": "Steady states and time constants (eq. 4.24)"
+    },
+    {
+      "svg_id": "node_gates",
+      "label": "Gates m, h, n (differential equations)",
+      "glossary": "gating variable"
+    },
+    {
+      "svg_id": "node_g",
+      "label": "Conductances G_Na and G_K"
+    },
+    {
+      "svg_id": "node_sigma",
+      "label": "Total conductance and current, sigma1 and sigma2"
+    },
+    {
+      "svg_id": "node_vinf",
+      "label": "Where V is heading and how fast"
+    },
+    {
+      "svg_id": "node_input",
+      "label": "The injected current (time-varying input)"
+    }
+  ]
+}

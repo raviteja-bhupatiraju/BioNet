@@ -1,0 +1,159 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "7.3",
+      "7.4"
+    ],
+    "items": [
+      "7.5"
+    ],
+    "pages": [
+      259,
+      260,
+      261,
+      262
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 11.23,
+      "metric": "isi_mean",
+      "neuron": 0,
+      "pop": "cycle_a",
+      "tol": 0.05,
+      "window_ms": [
+        5,
+        60
+      ]
+    },
+    {
+      "between": [
+        4,
+        6
+      ],
+      "metric": "spike_count",
+      "pop": "cycle_a",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "approx": 11.23,
+      "metric": "isi_mean",
+      "neuron": 0,
+      "pop": "cycle_b",
+      "tol": 0.05,
+      "window_ms": [
+        5,
+        60
+      ]
+    },
+    {
+      "between": [
+        4,
+        6
+      ],
+      "metric": "spike_count",
+      "pop": "cycle_b",
+      "window_ms": [
+        0,
+        60
+      ]
+    },
+    {
+      "approx": 1.19941,
+      "metric": "probe_at",
+      "probe": "rest_a.x1",
+      "t_ms": 60.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -0.62426,
+      "metric": "probe_at",
+      "probe": "rest_a.x2",
+      "t_ms": 60.0,
+      "tol": 0.005
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "rest_a",
+      "window_ms": [
+        2,
+        60
+      ]
+    },
+    {
+      "approx": 1.19941,
+      "metric": "probe_at",
+      "probe": "rest_b.x1",
+      "t_ms": 60.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -0.62426,
+      "metric": "probe_at",
+      "probe": "rest_b.x2",
+      "t_ms": 60.0,
+      "tol": 0.005
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "rest_b",
+      "window_ms": [
+        2,
+        60
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 60.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 6,
+        "count_min": 4,
+        "pop": "cycle_a"
+      },
+      {
+        "count_max": 7,
+        "count_min": 4,
+        "pop": "cycle_b"
+      },
+      {
+        "count_max": 2,
+        "count_min": 0,
+        "pop": "rest_a"
+      },
+      {
+        "count_max": 2,
+        "count_min": 0,
+        "pop": "rest_b"
+      }
+    ]
+  },
+  "one_line": "With input I = -0.4 the FitzHugh-Nagumo neuron oscillates for ever; with I = 0 it settles at rest near (1.2, -0.62).",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics",
+    "single_neuron"
+  ],
+  "title": "FitzHugh-Nagumo: firing or resting",
+  "try_this": [
+    "Change I of the resting cells from 0 to -0.3 and then to -0.4: when does the rest state stop being stable?",
+    "Set I of the oscillating cells to -0.2 and describe how the oscillation dies out.",
+    "Change c from 3 to 1.5 and see how the spike shape and the period change."
+  ],
+  "what_to_watch": "The two cells with I = -0.4 start from different points but end on the same limit cycle with a period of 11.2 ms. The two cells with I = 0 spiral into the same resting point (1.2, -0.62) and then stay there. Only I differs."
+}

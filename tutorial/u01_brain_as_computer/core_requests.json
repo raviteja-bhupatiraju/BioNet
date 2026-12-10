@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "unit": "u01_brain_as_computer",
+  "glossary_add": [
+    {
+      "term": "trigger zone",
+      "aliases": [
+        "axon hillock"
+      ],
+      "short": "The spot where the axon leaves the soma. A spike starts here when the voltage gets high enough.",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "all-or-none",
+      "short": "A spike either happens in full or not at all. Its size does not grow with the input.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "rate code",
+      "aliases": [
+        "frequency code"
+      ],
+      "short": "Information carried by how many spikes a neuron fires per second.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        18,
+        38
+      ],
+      "see": [
+        "firing rate"
+      ]
+    },
+    {
+      "term": "temporal code",
+      "short": "Information carried by the exact timing of spikes, not only their rate.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        18,
+        39
+      ]
+    },
+    {
+      "term": "synaptic cleft",
+      "short": "The gap of about 20 nanometres between two neurons at a chemical synapse.",
+      "unit": "nm",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ],
+      "see": [
+        "synapse"
+      ]
+    },
+    {
+      "term": "EPSP",
+      "aliases": [
+        "excitatory postsynaptic potential"
+      ],
+      "short": "A small rise of the voltage in a cell caused by an excitatory synapse.",
+      "unit": "mV",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ],
+      "see": [
+        "excitatory synapse"
+      ]
+    },
+    {
+      "term": "IPSP",
+      "aliases": [
+        "inhibitory postsynaptic potential"
+      ],
+      "short": "A small drop of the voltage in a cell caused by an inhibitory synapse.",
+      "unit": "mV",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ],
+      "see": [
+        "inhibitory synapse"
+      ]
+    },
+    {
+      "term": "BCM rule",
+      "short": "A learning rule with a sliding threshold: activity above it strengthens a synapse, below it weakens it.",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        17
+      ],
+      "see": [
+        "plasticity"
+      ]
+    },
+    {
+      "term": "McCulloch-Pitts neuron",
+      "aliases": [
+        "threshold unit"
+      ],
+      "short": "A 1943 model neuron that outputs 1 when its weighted input sum passes a threshold, else 0.",
+      "lessons": [
+        "t01_03_speed_limits"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "100-step constraint",
+      "short": "Slow neurons leave time for only about 100 sequential steps in a fast decision, so the brain must work in parallel.",
+      "lessons": [
+        "t01_03_speed_limits"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "topographic map",
+      "short": "An arrangement in which neighbouring neurons respond to neighbouring points of the world.",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        34
+      ]
+    },
+    {
+      "term": "model neuron",
+      "short": "A mathematical description of a real neuron, simplified on purpose.",
+      "lessons": [
+        "t01_07_learning_memory"
+      ],
+      "pages": [
+        40
+      ]
+    },
+    {
+      "term": "membrane",
+      "aliases": [
+        "cell membrane"
+      ],
+      "short": "The thin fatty skin that wraps a cell. It keeps ions apart, so a voltage can build up across it.",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "neuron",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        12
+      ]
+    },
+    {
+      "term": "spike",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        12
+      ]
+    },
+    {
+      "term": "dendrite",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "soma",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "axon",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "synapse",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        14
+      ]
+    },
+    {
+      "term": "neurotransmitter",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ]
+    },
+    {
+      "term": "reversal potential",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ]
+    },
+    {
+      "term": "Dale's law",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ]
+    },
+    {
+      "term": "long-term potentiation",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t01_07_learning_memory"
+      ],
+      "pages": [
+        17,
+        40
+      ]
+    },
+    {
+      "term": "long-term depression",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        17
+      ]
+    },
+    {
+      "term": "refractory period",
+      "lessons": [
+        "t01_03_speed_limits"
+      ],
+      "pages": [
+        17
+      ]
+    },
+    {
+      "term": "firing rate",
+      "lessons": [
+        "t01_03_speed_limits",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        18,
+        38
+      ]
+    },
+    {
+      "term": "neocortex",
+      "lessons": [
+        "t01_04_cortex_map"
+      ],
+      "pages": [
+        18
+      ]
+    },
+    {
+      "term": "pyramidal neuron",
+      "lessons": [
+        "t01_04_cortex_map"
+      ],
+      "pages": [
+        23
+      ]
+    },
+    {
+      "term": "minicolumn",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        29
+      ]
+    },
+    {
+      "term": "receptive field",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        36
+      ]
+    },
+    {
+      "term": "population code",
+      "lessons": [
+        "t01_06_population_code"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "Hebbian learning",
+      "lessons": [
+        "t01_07_learning_memory"
+      ],
+      "pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "term": "spike",
+      "lessons": [
+        "t01_06_population_code"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "minicolumn",
+      "pages": [
+        30,
+        31
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t01_01_computing_element",
+      "tier_note": "Peaks pinned on Julia: first spike about +40 mV, later spikes about +31 mV in both patches.",
+      "tier": "R0j"
+    }
+  ],
+  "notes": "L-tutorial-u12: all 7 unit-1 lessons authored (meta.json maps plan labels). t01_06 gains an opening narrative (no plan label). Figure 1.17 is re-created by t01_06 S5 from model cells; the planned overlay CSV is not needed."
+}

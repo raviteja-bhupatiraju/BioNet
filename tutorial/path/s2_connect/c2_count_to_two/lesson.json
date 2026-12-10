@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c2_count_to_two",
+  "title": "Count to two",
+  "version": "0.1.0",
+  "summary": "Build challenge: a neuron that counts to two by adding up two quick bumps.",
+  "misconception": {
+    "statement": "A neuron answers every spike that reaches it.",
+    "why_plausible": "In the first lessons, one strong link fired the next cell every time.",
+    "correct_view": "A weak link's bump fades over about 20 ms. Two bumps close together add up past the firing line; one alone does not.",
+    "how_attacked": "The learner tunes one link so that one tap is not enough and two quick taps are."
+  },
+  "learning_goals": [
+    "Use bumps that add up over time to count inputs."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "tap",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            25.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 500.0,
+    "probes": [
+      {
+        "pop": "output",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "tap": [
+      0.0,
+      0.0
+    ],
+    "output": [
+      364.0,
+      0.0
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Output's voltage",
+      "traces": [
+        {
+          "pop": "output",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "tap",
+        "output"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Count to two",
+      "body": {
+        "type": "challenge",
+        "goal": "The tap neuron fires twice, at 100 and 120 ms, then once alone at 400 ms. Link it to the output so the output fires after the second quick tap. It must not fire after the first tap or the lone one.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 120.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            },
+            "say": "No answer to the first tap",
+            "hint": "One tap alone fires the output: make the link weaker."
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 120.0,
+                "t_end_ms": 145.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            },
+            "say": "The output answers the second quick tap",
+            "hint": "Two taps do not reach the firing line: make the link a little stronger."
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 400.0,
+                "t_end_ms": 460.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            },
+            "say": "No answer to the lone tap at 400 ms"
+          }
+        ],
+        "hints": [
+          "Link the tap to the output.",
+          "One tap must stay below the firing line, but two taps 20 ms apart must add up past it. Make the link weaker.",
+          "Try a strength of about 18."
+        ],
+        "explanation": "Each tap gives a bump that fades over about 20 ms. One bump is not enough, but a second one on top of the first is. The lone tap at 400 ms is not enough again."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.exp_cond"
+        ],
+        "max_pops": 6
+      },
+      "protocol": [
+        {
+          "at_ms": 100.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 5000.0
+        },
+        {
+          "at_ms": 101.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "at_ms": 120.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 5000.0
+        },
+        {
+          "at_ms": 121.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "at_ms": 400.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 5000.0
+        },
+        {
+          "at_ms": 401.0,
+          "pop": "tap",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "path_exists",
+          "from": "tap",
+          "to": "output",
+          "say": "The tap is linked to the output"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does the output fire after the second tap, but not after the first?",
+        "model_answer": "One tap's bump is too small to reach the firing line, and it fades slowly. The second tap comes before it has faded, so the two bumps add up past the line."
+      }
+    }
+  ],
+  "remember": "Bumps that arrive close together add up: a neuron can count to two.",
+  "recap": [
+    "You built a neuron that answers two quick taps and ignores one."
+  ],
+  "labels": {
+    "tap": {
+      "text": "Tap"
+    },
+    "output": {
+      "text": "Output"
+    }
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "tap",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            25.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "tap_to_output",
+        "pre": "tap",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 18.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  }
+}

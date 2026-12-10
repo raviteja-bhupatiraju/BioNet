@@ -1,0 +1,21 @@
+[package]
+name = "bionet-lessons-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Test-only crate: validates lessons 02-06 and plays them through on bionet-ref"
+autotests = false
+
+[dependencies]
+
+[dev-dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+bionet-lesson = { path = "../bionet-lesson" }
+bionet-ref = { path = "../bionet-ref" }
+serde_json = { workspace = true }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

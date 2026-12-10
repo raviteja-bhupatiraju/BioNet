@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "kind": "diagram",
+ "id": "w_saltatory",
+ "title": "Spread to the next node",
+ "caption": "Node B fires. The voltage spreads passively and decays, but at node C it is still above threshold. Node A behind is refractory.",
+ "svg": "assets/saltatory.svg",
+ "credit": "Original drawing for BioNet, after the idea of Maida Fig. 6.2 (p. 206).",
+ "hotspots": [
+  {
+   "svg_id": "nodeA",
+   "label": "Node A: just fired, refractory",
+   "glossary": "refractory period"
+  },
+  {
+   "svg_id": "nodeB",
+   "label": "Node B: firing now",
+   "glossary": "spike"
+  },
+  {
+   "svg_id": "nodeC",
+   "label": "Node C: reached by passive spread, above threshold",
+   "glossary": "threshold"
+  }
+ ],
+ "animation": {
+  "duration_s": 3.0,
+  "scrub": true,
+  "keyframes": [
+   {
+    "t_s": 0.0,
+    "show": [
+     "nodeB"
+    ],
+    "caption": "Node B fires."
+   },
+   {
+    "t_s": 1.0,
+    "show": [
+     "spread"
+    ],
+    "caption": "The voltage spreads and decays under the myelin."
+   },
+   {
+    "t_s": 2.0,
+    "show": [
+     "nodeC"
+    ],
+    "caption": "Node C crosses threshold and fires in turn."
+   }
+  ]
+ }
+}

@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_01_charge_ohm",
+  "title": "Charge, current, voltage and Ohm's law",
+  "version": "0.1.0",
+  "summary": "Meet the electrical words of neuroscience: charge, current, voltage, resistance and conductance. Then use Ohm's law to predict where a model cell's voltage settles, and change the cell's size.",
+  "misconception": {
+    "statement": "Adding more resistors always means more resistance.",
+    "why_plausible": "In series that is true, and in everyday life 'more obstacles' means 'harder to pass'.",
+    "correct_view": "In parallel, conductances add, so the total resistance falls. A bigger membrane has more channels in parallel and a smaller resistance. Honest caveat: the model cell has one uniform leak; real channels are not all open, and their conductance changes with voltage.",
+    "how_attacked": "predict_parallel and double_area: twice the area gives half the voltage change; half_area gives twice."
+  },
+  "learning_goals": [
+    "Define charge, current, voltage, resistance and conductance.",
+    "Use V = I R and I = G V.",
+    "Add resistances in series and conductances in parallel.",
+    "Explain why membrane conductance grows with area."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.1 and 2.2.1, pp. 41-46.",
+    "Koch C (1999) Biophysics of Computation. Oxford University Press."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            20.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            20.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell_b",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "charge_current",
+      "title": "Charge and current",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Electric charge comes in tiny units, the charge of one proton. Current is how much charge flows past a point each second. One ampere is one coulomb per second. In neurons the moving charges are ions, such as sodium and potassium."
+      }
+    },
+    {
+      "id": "ohm",
+      "title": "Ohm's law",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Push a current I through a resistor R and a voltage V = I x R appears across it. This is Ohm's law. Conductance G = 1/R measures how easily current flows, so I = G x V. In series, resistances add. Side by side, in parallel, conductances add."
+      }
+    },
+    {
+      "id": "explore_ohm",
+      "title": "Play with Ohm's law",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Move the sliders for current and resistance and watch the voltage. Then put a second resistor in series or in parallel. In series the resistances add. In parallel the conductances add, so the total resistance drops."
+      }
+    },
+    {
+      "id": "predict_ohm",
+      "title": "Steady voltage",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 100.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A has a membrane resistance of 80 megaohms. That is 0.08 mV per pA. It rests at -65 mV. We inject a steady 100 pA. Where does the voltage settle, in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": -57.0,
+          "tol": 1.0,
+          "unit": "mV"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 300.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "Ohm's law gives the change from rest. The voltage change is I x R = 100 pA x 0.08 mV/pA = 8 mV. So the cell settles at -65 + 8 = -57 mV."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "ohm_check",
+      "title": "Check Ohm",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 100.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 300.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -57.0,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "With 100 pA the voltage should level off at -57 mV.",
+        "explanation": "Exactly -57 mV. The membrane acts like a resistor once the voltage has stopped changing."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "predict_parallel",
+      "title": "Twice the membrane",
+      "controls": {},
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 100.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell B has twice the membrane area of cell A. So it has twice as many leak channels side by side. It gets the same 100 pA. Will its voltage rise more or less than cell A's?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "More",
+            "Less: half as much",
+            "The same"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 300.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "Channels in parallel add their conductances. Twice the conductance is half the resistance: 4 mV instead of 8 mV.",
+        "option_why": [
+          "A bigger cell can feel like it should react more. But more channels side by side let the current leak out more easily.",
+          "",
+          "Same current does not mean same voltage. Twice the channels give the current twice as many ways out."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "double_area",
+      "title": "Build the bigger cell",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_b",
+            "name": "tau_m"
+          },
+          {
+            "pop": "cell_b",
+            "name": "c_m"
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_b",
+            "name": "c_m",
+            "min": 100.0,
+            "max": 1000.0,
+            "step": 50.0
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 500.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Give cell B twice the capacitance, 500 pF, and a current of 100 pA. Capacitance, in picofarads (pF), is the next lesson's topic. Here just use it as the size knob: doubling the area doubles both the capacitance and the leak.",
+        "expect_params": [
+          {
+            "pop": "cell_b",
+            "name": "c_m",
+            "value": 500.0,
+            "tol": 1.0
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e",
+            "value": 100.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_b",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 300.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -61.0,
+              "tol": 0.05
+            }
+          }
+        ],
+        "explanation": "Cell B settles at -61 mV, only 4 mV above rest. Its resistance is 20 ms / 500 pF = 0.04 mV per pA."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_b",
+          "name": "c_m",
+          "value": 500.0
+        },
+        {
+          "pop": "cell_b",
+          "name": "i_e",
+          "value": 100.0
+        }
+      ]
+    },
+    {
+      "id": "half_area",
+      "title": "A smaller cell",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_b",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_b",
+            "name": "tau_m"
+          },
+          {
+            "pop": "cell_b",
+            "name": "c_m"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_b",
+            "name": "c_m",
+            "min": 50.0,
+            "max": 1000.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_b",
+          "name": "i_e",
+          "value": 100.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Make cell B settle at -49 mV with 100 pA. Change only its membrane size (capacitance).",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_b",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 300.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "between",
+              "lo": -49.1,
+              "hi": -48.9
+            }
+          }
+        ],
+        "hints": [
+          "You need a 16 mV rise, so R = 16/100 = 0.16 mV per pA.",
+          "In this model R = membrane time constant / capacitance, and the time constant stays 20 ms. So capacitance = 20 / 0.16. Set that many pF."
+        ],
+        "explanation": "A capacitance of 125 pF. Half the area means half the conductance and twice the resistance."
+      },
+      "solution": [
+        {
+          "pop": "cell_b",
+          "name": "c_m",
+          "value": 125.0
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "area_conductance",
+      "title": "Why conductance?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Why do neuroscientists prefer conductance to resistance when they describe membranes?",
+        "model_answer": "Conductance grows in step with membrane area and channel number, because channels work in parallel. Resistance falls as one over the area, which is harder to picture."
+      }
+    }
+  ],
+  "recap": [
+    "Current is charge per second; V = I R; G = 1/R.",
+    "Series resistances add; parallel conductances add.",
+    "A bigger membrane has a larger conductance and a smaller resistance."
+  ],
+  "quiz": [
+    {
+      "question": "Two 10 nS conductances in parallel give...",
+      "options": [
+        "5 nS",
+        "20 nS",
+        "100 nS"
+      ],
+      "correct": 1,
+      "why": "Parallel conductances add.",
+      "option_why": [
+        "Halving is the rule for resistors in parallel, not conductances. Side-by-side conductances give the current more paths.",
+        "",
+        "Conductances in parallel do not multiply. Each one adds its own share of paths."
+      ]
+    },
+    {
+      "question": "100 pA through 80 megaohms gives...",
+      "options": [
+        "0.8 mV",
+        "8 mV",
+        "80 mV"
+      ],
+      "correct": 1,
+      "why": "100 pA x 0.08 mV/pA = 8 mV.",
+      "option_why": [
+        "A unit slipped by a factor of ten. 80 megaohms is 0.08 mV per pA.",
+        "",
+        "This multiplies by 80 without the units. 80 megaohms means 0.08 mV for each pA."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ],
+    "cell_b": [
+      0.0,
+      140.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.1",
+      "2.2"
+    ],
+    "pages": [
+      41,
+      46
+    ]
+  }
+}

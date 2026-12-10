@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_03_rc_discharge",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_02_membrane_capacitor"
+  ],
+  "requires": [],
+  "labs": [
+    "10_book_ch2"
+  ],
+  "steps": {
+    "kirchhoff": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "kirchhoff",
+      "widgets": [
+        "w_rc_decay"
+      ]
+    },
+    "predict_one_tau": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "decay"
+    },
+    "decay": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "decay",
+      "figures": [
+        "2.4"
+      ]
+    },
+    "double_r": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "decay"
+    },
+    "match_tau": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "fit"
+    },
+    "negative_start": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "decay"
+    },
+    "erratum": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "erratum"
+    },
+    "fraction": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "decay"
+    }
+  },
+  "pins": [
+    {
+      "step": "decay",
+      "condition": "v_max of rc in [0, 20) ms in [9.9, 10]",
+      "value": 9.97226,
+      "tol": 0.001
+    },
+    {
+      "step": "decay",
+      "condition": "trace_at of rc.v at 3.6 ms = 3.679 +/- 0.01",
+      "value": 3.678794,
+      "tol": 0.001
+    },
+    {
+      "step": "decay",
+      "condition": "trace_at of rc.v at 18 ms = 0.067 +/- 0.005",
+      "value": 0.067379,
+      "tol": 0.001
+    },
+    {
+      "step": "double_r",
+      "condition": "trace_at of rc.v at 3.6 ms = 6.065 +/- 0.01",
+      "value": 6.065307,
+      "tol": 0.001
+    },
+    {
+      "step": "match_tau",
+      "condition": "trace_at of rc.v at 20 ms in [3.6, 3.76]",
+      "value": 3.678794,
+      "tol": 0.001
+    },
+    {
+      "step": "negative_start",
+      "condition": "trace_at of rc.v at 3.6 ms = -3.679 +/- 0.01",
+      "value": -3.678794,
+      "tol": 0.001
+    }
+  ]
+}

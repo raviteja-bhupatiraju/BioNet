@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig6_19",
+  "kind": "sequence",
+  "title": "Passive compartments",
+  "book": {
+    "pages": [
+      238,
+      239
+    ],
+    "figures": [
+      "6.19"
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_03_compartment_equation",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "List the compartments with their lengths and radii.",
+    "Compute each membrane area and capacitance.",
+    "Compute the conductance between each pair of neighbours.",
+    "Build the Crank-Nicolson matrices from them.",
+    "Each step: add the injected current.",
+    "Solve for the new compartment voltages."
+  ],
+  "explain": "With equal compartments this gives the same answer as the cable program."
+}

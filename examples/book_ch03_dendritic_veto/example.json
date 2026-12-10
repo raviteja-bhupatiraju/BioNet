@@ -1,0 +1,130 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.3"
+    ],
+    "pages": [
+      77,
+      78
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "note": "strong excitation at the tip of dendrite 1 fires the soma",
+      "pop": "none",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "note": "inhibition at the soma with a fifth of that peak conductance vetoes the spike",
+      "pop": "soma_inh",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "note": "the same inhibition at the tip of dendrite 2 does not",
+      "pop": "dist_inh",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "lt": -40.0,
+      "metric": "probe_max",
+      "note": "the vetoed soma stays far below threshold",
+      "probe": "soma_inh.v[0]",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "soma_inh.v[30]",
+        "window_ms": [
+          0,
+          40
+        ]
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "soma_inh.v[0]",
+        "window_ms": [
+          0,
+          40
+        ]
+      },
+      "gt": 20.0,
+      "metric": "difference",
+      "note": "the large dendritic PSP is still there: the veto acts at the soma"
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 40.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "dist_inh"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "exc"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "inh"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "none"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "soma_inh"
+      }
+    ]
+  },
+  "one_line": "Weak inhibition at the soma vetoes a spike that strong distal excitation fires; the same inhibition on another dendrite does not.",
+  "schema": 1,
+  "tags": [
+    "inhibition",
+    "compartments",
+    "synapses"
+  ],
+  "title": "Somatic inhibition vetoes dendritic excitation",
+  "try_this": [
+    "Move the inhibitory synapse of soma_inh to the middle of dendrite 1 (site 15), on the path of the excitation.",
+    "Halve the inhibitory weight and find the smallest somatic inhibition that still vetoes the spike.",
+    "Delay the inhibitory spike to 8 ms: can inhibition that arrives after the excitation still veto?"
+  ],
+  "what_to_watch": "All three neurons get the same strong excitation at the tip of dendrite 1. Watch the soma voltage: the neuron without inhibition and the one inhibited on dendrite 2 fire. The weaker inhibition at the soma keeps the third one silent."
+}

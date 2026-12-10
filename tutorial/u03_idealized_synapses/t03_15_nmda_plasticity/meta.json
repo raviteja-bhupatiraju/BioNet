@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_15_nmda_plasticity",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_10_hebb_ltp"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "and_gate": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "nmda",
+      "widgets": [
+        "w_mg_block"
+      ]
+    },
+    "calcium": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_unblock": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "one_vs_many": {
+      "reader_anchor": "nmda",
+      "note": "stand-in kept as the first look: LIF threshold with many coincident inputs; the real NMDA conductance follows in coincidence"
+    },
+    "bpap": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "bpap"
+    },
+    "early_late": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "early-late"
+    },
+    "hebbian_detector": {
+      "plan": [
+        "S7"
+      ]
+    },
+    "coincidence": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "nmda",
+      "note": "gap 3.29 (Gap-B): book.nmda_cond, Jahr-Stevens block (the book gives no formula); the plan's PSP band (>= 3x) is replaced by the conductance ratio B(-30)/B(-65) = 5.98, because the NMDA current ratio is limited to about 2.7 by the shrinking driving force"
+    },
+    "mg_free": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "nmda"
+    },
+    "predict_bpap": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "bpap"
+    },
+    "bpap_dendrite": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "bpap",
+      "note": "gap 3.30 (Gap-B): bionet.cable_hh soma + 600 um dendrite, active vs passive (seg2_gna_scale = seg2_gk_scale = 0)"
+    },
+    "predict_veto": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "veto"
+    },
+    "veto": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "veto",
+      "note": "gap 3.3 (Gap-B, book pp. 77-78, mapped to t03_01 in the plan): site-placed synapses book.alpha_cond_site / book.alpha_cond_inh_site on bionet.cable_hh; coverage.json mapping requested from Gap-A (docs/NEEDS.md)"
+    },
+    "predict_late": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "early-late"
+    },
+    "early_late_lab": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "early-late",
+      "note": "gap 3.31 (Gap-B): book.ltp_early_late, tag-trigger-consolidation rule in compressed time (the book gives no model)"
+    }
+  },
+  "pins": [
+    {
+      "step": "one_vs_many",
+      "condition": "v_max of spine_one in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "one_vs_many",
+      "condition": "spike_count of spine_many in [0, 60) ms",
+      "value": 1.0
+    },
+    {
+      "step": "one_vs_many",
+      "condition": "first_spike_time of spine_many in [0, 60) ms",
+      "value": 32.0
+    },
+    {
+      "step": "coincidence",
+      "condition": "(trace_max of nmda_twin.g_e in [140, 500) ms) / (trace_max of nmda_rest.g_e in [140, 500) ms)",
+      "value": 5.979636,
+      "tol": 0.00598
+    },
+    {
+      "step": "mg_free",
+      "condition": "(trace_max of nmda_rest.g_e in [140, 500) ms) / (trace_max of nmda_rest.g_nmda in [140, 500) ms)",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "bpap_dendrite",
+      "condition": "(trace_max of bpap_active[30].v in [0, 30) ms) - (trace_max of bpap_passive[30].v in [0, 30) ms)",
+      "value": 79.368919,
+      "tol": 0.079369
+    },
+    {
+      "step": "veto",
+      "condition": "trace_max of veto_soma[0].v in [0, 40) ms",
+      "value": -54.969543,
+      "tol": 0.05497
+    },
+    {
+      "step": "veto",
+      "condition": "(trace_max of veto_soma[30].v in [0, 40) ms) - (trace_max of veto_soma[0].v in [0, 40) ms)",
+      "value": 39.344583,
+      "tol": 0.039345
+    },
+    {
+      "step": "early_late_lab",
+      "condition": "(trace_at of weak.w at 710 ms) - (trace_at of weak.w at 400 ms)",
+      "value": 0.397999,
+      "tol": 0.000398
+    },
+    {
+      "step": "early_late_lab",
+      "condition": "(trace_at of weak.w at 4990 ms) - (trace_at of weak.w at 400 ms)",
+      "value": 0.005509,
+      "tol": 6e-06
+    },
+    {
+      "step": "early_late_lab",
+      "condition": "trace_max of strong.p in [0, 5000) ms",
+      "value": 0.983168,
+      "tol": 0.000983
+    },
+    {
+      "step": "early_late_lab",
+      "condition": "(trace_at of strong.w at 4990 ms) - (trace_at of strong.w at 400 ms)",
+      "value": 1.046935,
+      "tol": 0.001047
+    }
+  ]
+}

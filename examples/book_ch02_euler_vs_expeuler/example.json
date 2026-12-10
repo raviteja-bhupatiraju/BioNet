@@ -1,0 +1,101 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.9",
+      "2.10",
+      "2.11"
+    ],
+    "items": [
+      "2.10",
+      "2.11",
+      "2.12"
+    ],
+    "pages": [
+      59,
+      64
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 2320.0,
+      "metric": "first_spike_ms",
+      "pop": "ee",
+      "tol": 20.0
+    },
+    {
+      "approx": 2320.0,
+      "metric": "first_spike_ms",
+      "pop": "exact",
+      "tol": 20.0
+    },
+    {
+      "approx": 2280.0,
+      "metric": "first_spike_ms",
+      "pop": "fe",
+      "tol": 20.0
+    },
+    {
+      "max_abs": 0.001,
+      "metric": "trace_diff",
+      "probes": [
+        "ee.v",
+        "exact.v"
+      ],
+      "window_ms": [
+        0,
+        20000
+      ]
+    },
+    {
+      "between": [
+        1.0,
+        10.0
+      ],
+      "metric": "trace_diff",
+      "probes": [
+        "fe.v",
+        "exact.v"
+      ],
+      "window_ms": [
+        0,
+        2260
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 20000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 9,
+        "count_min": 7,
+        "pop": "ee"
+      },
+      {
+        "count_max": 9,
+        "count_min": 7,
+        "pop": "exact"
+      },
+      {
+        "count_max": 9,
+        "count_min": 7,
+        "pop": "fe"
+      }
+    ]
+  },
+  "one_line": "Three copies of the same integrate-and-fire neuron are stepped by exponential Euler, forward Euler and the exact formula.",
+  "schema": 1,
+  "tags": [
+    "single_neuron",
+    "timing"
+  ],
+  "title": "Forward Euler against exponential Euler",
+  "try_this": [
+    "Subtract the closed-form probe from each of the other two probes. Which difference stays at zero and which does not?",
+    "Lower dt from 20 ms to 2 ms and compare the first spike times of the Euler and exponential-Euler neurons again.",
+    "Raise v_th to 0.99 V in all three neurons. Does forward Euler still fire early, and by how many steps?"
+  ],
+  "what_to_watch": "Compare the three voltage probes. The exponential-Euler neuron and the closed-form neuron lie exactly on top of each other: their difference is zero up to rounding. The forward-Euler neuron runs slightly ahead of them, because each Euler step lands a little short of the curve. It reaches threshold 0.9 at 2.28 s instead of 2.32 s, two steps early, and the gap grows with every spike."
+}

@@ -1,0 +1,13 @@
+{"schema": 1, "id": "practice", "title": "Practice World",
+ "tagline": "Seven small labs to warm up.", "story": "Learn the bench before the book begins.",
+ "color": "accent", "icon": "flask",
+ "nodes": [
+   {"id": "bionet.lesson.00_basics", "kind": "level"},
+   {"id": "bionet.lesson.01_lif", "kind": "level"},
+   {"id": "bionet.lesson.02_synapses", "kind": "level"},
+   {"id": "bionet.lesson.03_noise", "kind": "level"},
+   {"id": "bionet.lesson.04_balance", "kind": "level"},
+   {"id": "bionet.lesson.05_stdp", "kind": "level"},
+   {"id": "mg_seq_fig2_10", "kind": "minigame", "attach_to": "bionet.lesson.01_lif"},
+   {"id": "bionet.lesson.06_wta", "kind": "boss", "stars": {"hint_allowance": 1}}
+ ]}

@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_05_if_neuron",
+  "title": "The integrate-and-fire neuron",
+  "version": "0.1.0",
+  "summary": "Add a threshold switch to the RC circuit and you have the integrate-and-fire neuron. Predict whether a current will ever make it fire, find the rheobase, and test currents just below and above it.",
+  "misconception": {
+    "statement": "Any steady input eventually makes a neuron fire.",
+    "why_plausible": "Inputs add up over time, so it seems that waiting long enough must reach the threshold.",
+    "correct_view": "If E_rest + R I stays below threshold the integrate-and-fire neuron never fires, however long you wait, because the leak balances the input. Honest caveat: real neurons have noise and slow currents, so near the rheobase they can fire now and then.",
+    "how_attacked": "saturation shows a cell parked at -53 mV forever; around_rheobase shows 25 pA deciding between silence and firing."
+  },
+  "learning_goals": [
+    "Extend the RC circuit with an injected current and a threshold switch.",
+    "Write C dV/dt = -(V - E_rest)/R + I.",
+    "Predict whether a current makes the cell fire by comparing V_inf with V_th."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.3 and 2.3.1, pp. 53-56.",
+    "Lapicque L (1907) J Physiol Pathol Gen 9:620-635."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell_b",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "if_circuit",
+      "title": "Add a threshold",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Take the RC circuit and add a current source and a switch. When the voltage reaches a threshold, the switch closes for an instant. The cell 'fires' and the voltage snaps back. That is the integrate-and-fire neuron."
+      }
+    },
+    {
+      "id": "if_equation",
+      "title": "The equation",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Below threshold the cell is an RC circuit with an input current: C dV/dt = -(V - E_rest)/R + I. Its voltage aims at a steady value, V_inf = E_rest + R x I."
+      },
+      "equations": [
+        {
+          "component": "bionet.lif",
+          "ode": 0,
+          "caption": "Below threshold: an RC circuit driven by a current."
+        }
+      ]
+    },
+    {
+      "id": "predict_fire_150",
+      "title": "Will it fire?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 150.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "The threshold is -50 mV. Cell A rests at -65 mV with R = 0.08 mV per pA. We inject 150 pA. Will it ever fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, eventually.",
+            "Never."
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 500.0,
+              "t_end_ms": 1000.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "V_inf = -65 + 150 x 0.08 = -53 mV, below -50 mV. The voltage stops climbing before it reaches threshold.",
+        "option_why": [
+          "A steady push feels like it must win in the end. But the leak grows as the voltage rises, so it levels off first.",
+          ""
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "title": "The saturation voltage",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 150.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 1000.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -53.0,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "At 150 pA cell A should never fire and should level off at -53 mV.",
+        "explanation": "The voltage levels off at -53 mV and stays there. You could wait forever: no spike."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "predict_rheobase",
+      "title": "The smallest current that fires",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "What is the smallest steady current that makes cell A fire, in pA?",
+        "answer": {
+          "kind": "numeric",
+          "value": 187.5,
+          "tol": 10.0,
+          "unit": "pA"
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "Firing needs V_inf to reach V_th, so I = (V_th - E_rest)/R = 15/0.08 = 187.5 pA. This current is the rheobase (eq. 2.30)."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ]
+    },
+    {
+      "id": "around_rheobase",
+      "title": "Just below and just above",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 500.0,
+            "step": 5.0
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 500.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set cell A to 175 pA and cell B to 200 pA, then run.",
+        "expect_params": [
+          {
+            "pop": "cell_a",
+            "name": "i_e",
+            "value": 175.0,
+            "tol": 0.5
+          },
+          {
+            "pop": "cell_b",
+            "name": "i_e",
+            "value": 200.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 1000.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -51.0,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "cell_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 55.5,
+              "tol": 0.3
+            }
+          }
+        ],
+        "explanation": "25 pA decides everything. Cell A levels off at -51 mV. Cell B fires, but only after 55.5 ms. Near the rheobase the last millivolt is slow, so the first spike comes late."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            },
+            {
+              "pop": "cell_b",
+              "state": "v"
+            }
+          ],
+          "title": "Membrane voltage"
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "i_e",
+          "value": 175.0
+        },
+        {
+          "pop": "cell_b",
+          "name": "i_e",
+          "value": 200.0
+        }
+      ]
+    },
+    {
+      "id": "sign_convention",
+      "title": "A sign trap",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Physiologists call inward current negative, even though it makes the voltage rise. Many textbooks follow this habit and write -I in Kirchhoff's sum. In BioNet a positive i_e always pushes the voltage up."
+      }
+    },
+    {
+      "id": "integrator",
+      "title": "Why 'integrate'?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "What does the cell 'integrate', and what does the leak do to it?",
+        "model_answer": "It adds up input current over time, as charge on the membrane. The leak lets charge drain away, so only recent input counts."
+      }
+    }
+  ],
+  "recap": [
+    "Integrate-and-fire = RC circuit + current + threshold switch.",
+    "V_inf = E_rest + R I; the cell fires only if V_inf reaches V_th.",
+    "Rheobase = (V_th - E_rest)/R."
+  ],
+  "quiz": [
+    {
+      "question": "V_th - E_rest = 15 mV and R = 0.1 mV/pA. The rheobase is...",
+      "options": [
+        "15 pA",
+        "150 pA",
+        "1500 pA"
+      ],
+      "correct": 1,
+      "why": "15/0.1 = 150 pA.",
+      "option_why": [
+        "This forgets to divide by R. 15 mV divided by 0.1 mV per pA is ten times more.",
+        "",
+        "This multiplies where it should divide, or slips a factor of ten. Check the units, mV divided by mV per pA."
+      ]
+    },
+    {
+      "question": "Below the rheobase the cell...",
+      "options": [
+        "fires slowly",
+        "never fires",
+        "fires once"
+      ],
+      "correct": 1,
+      "why": "The voltage levels off below threshold.",
+      "option_why": [
+        "Below the rheobase the voltage settles under the threshold. It stays there, so there is no slow firing either.",
+        "",
+        "A single spike would need the voltage to reach threshold at least once. Here it levels off before that."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ],
+    "cell_b": [
+      0.0,
+      140.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.6"
+    ],
+    "pages": [
+      53,
+      56
+    ]
+  }
+}

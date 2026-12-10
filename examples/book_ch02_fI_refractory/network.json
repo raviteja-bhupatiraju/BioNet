@@ -1,0 +1,297 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_plain_06": {
+      "kind": {
+        "target": {
+          "node": "plain_06",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 0.6 A, no refractory period"
+    },
+    "raster_plain_10": {
+      "kind": {
+        "target": {
+          "node": "plain_10",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 1.0 A, no refractory period"
+    },
+    "raster_plain_20": {
+      "kind": {
+        "target": {
+          "node": "plain_20",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 2.0 A, no refractory period"
+    },
+    "raster_plain_30": {
+      "kind": {
+        "target": {
+          "node": "plain_30",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 3.0 A, no refractory period"
+    },
+    "raster_plain_40": {
+      "kind": {
+        "target": {
+          "node": "plain_40",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 4.0 A, no refractory period"
+    },
+    "raster_plain_50": {
+      "kind": {
+        "target": {
+          "node": "plain_50",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 5.0 A, no refractory period"
+    },
+    "raster_refr_06": {
+      "kind": {
+        "target": {
+          "node": "refr_06",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 0.6 A, refractory period 200 ms"
+    },
+    "raster_refr_10": {
+      "kind": {
+        "target": {
+          "node": "refr_10",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 1.0 A, refractory period 200 ms"
+    },
+    "raster_refr_20": {
+      "kind": {
+        "target": {
+          "node": "refr_20",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 2.0 A, refractory period 200 ms"
+    },
+    "raster_refr_30": {
+      "kind": {
+        "target": {
+          "node": "refr_30",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 3.0 A, refractory period 200 ms"
+    },
+    "raster_refr_40": {
+      "kind": {
+        "target": {
+          "node": "refr_40",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 4.0 A, refractory period 200 ms"
+    },
+    "raster_refr_50": {
+      "kind": {
+        "target": {
+          "node": "refr_50",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 5.0 A, refractory period 200 ms"
+    }
+  },
+  "meta": {
+    "description": "Twelve normalized neurons show a rate that grows with the current and saturates once a refractory period is added.",
+    "title": "f-I curve with and without a refractory period"
+  },
+  "populations": {
+    "plain_06": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 0.6 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 600.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "plain_10": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 1.0 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "plain_20": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 2.0 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 2000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "plain_30": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 3.0 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 3000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "plain_40": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 4.0 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 4000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "plain_50": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 5.0 A, no refractory period",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 5000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_06": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 0.6 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 600.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_10": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 1.0 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_20": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 2.0 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 2000.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_30": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 3.0 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 3000.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_40": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 4.0 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 4000.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    },
+    "refr_50": {
+      "component": "book.lif_norm_exact",
+      "label": "I = 5.0 A, refractory period 200 ms",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 5000.0,
+        "t_ref": 200.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 5.0,
+    "seed": 1
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_05_gating_curves",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Steady states and time constants of the gates",
+  "summary": "Turn every gate equation into the RC-like form τ dx/dt = x∞ - x, read the curves of Fig 4.6, and measure steady states with a voltage clamp. The fast m gate and the slow h and n gates make the spike.",
+  "misconception": {
+    "statement": "All gates react equally fast.",
+    "why_plausible": "The three gate equations look identical, with the same first-order form and the same kind of rate functions.",
+    "correct_view": "τ_m is about 0.1-0.5 ms, while τ_h and τ_n are several ms. This difference in speed is what makes the sodium current a transient pulse. Honest caveat: near -40 mV the gap narrows a little, but m stays the fastest.",
+    "how_attacked": "predict_fast_slow observes the three time constants at V' = 20 mV; why_pulse asks the learner to build the pulse from them."
+  },
+  "learning_goals": [
+    "Compute x∞ and τ_x from α and β.",
+    "Read Fig 4.6: m is fast, h and n are slow.",
+    "Explain why fast m and slow h make a pulse of sodium current.",
+    "Trace the feedback loop from voltage to rates, gates, conductances and back."
+  ],
+  "components": [
+    "book.hh_vclamp"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 133-137.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5."
+  ],
+  "network": {
+    "dt_ms": 0.05,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "vp_m15",
+        "size": 1,
+        "component": "book.hh_vclamp",
+        "params": [
+          [
+            "v_cmd",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "vp_0",
+        "size": 1,
+        "component": "book.hh_vclamp",
+        "params": [
+          [
+            "v_cmd",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "vp_20",
+        "size": 1,
+        "component": "book.hh_vclamp",
+        "params": [
+          [
+            "v_cmd",
+            -45.0
+          ]
+        ]
+      },
+      {
+        "id": "vp_40",
+        "size": 1,
+        "component": "book.hh_vclamp",
+        "params": [
+          [
+            "v_cmd",
+            -25.0
+          ]
+        ]
+      },
+      {
+        "id": "vp_65",
+        "size": 1,
+        "component": "book.hh_vclamp",
+        "params": [
+          [
+            "v_cmd",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "vp_m15",
+        "state": "m_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_m15",
+        "state": "h_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_m15",
+        "state": "n_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_0",
+        "state": "m_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_0",
+        "state": "h_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_0",
+        "state": "n_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "m_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "h_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "n_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_40",
+        "state": "m_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_40",
+        "state": "h_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_40",
+        "state": "n_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_65",
+        "state": "m_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_65",
+        "state": "h_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_65",
+        "state": "n_inf",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "tau_m",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "tau_h",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "tau_n",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vp_20",
+        "state": "m",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "steady_form",
+      "title": "Every gate is an RC circuit",
+      "body": {
+        "type": "narrative",
+        "text": "Hold the voltage fixed. Then each gate obeys the same simple law as the RC circuit of Unit 2.\n\nIt relaxes toward a steady value x∞ (read: x infinity, where x ends up if you wait) with a time constant τ_x. Both come from the rates: x∞ = α/(α + β) and τ_x = 1/(α + β). After one τ_x, the gate has covered about 63% of the gap to x∞."
+      }
+    },
+    {
+      "id": "predict_minf_rest",
+      "title": "At rest",
+      "body": {
+        "type": "prediction",
+        "prompt": "At rest (V' = 0) the rates of the m gate are α_m ≈ 0.22 and β_m = 4 per ms. What fraction of m gates is open, α/(α + β)?",
+        "answer": {
+          "kind": "numeric",
+          "value": 0.053,
+          "tol": 0.005,
+          "unit": "fraction open"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "vp_0",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            },
+            "state": "m_inf"
+          }
+        ],
+        "explanation": "0.22/4.22 ≈ 0.053. This is the value the Hodgkin-Huxley component starts from. At rest almost all m gates are closed."
+      }
+    },
+    {
+      "id": "fig46",
+      "title": "Read the curves",
+      "body": {
+        "type": "narrative",
+        "text": "Move along the voltage axis. m∞ rises steeply as the membrane depolarises. h∞ falls. n∞ rises more gently.\n\nAnd τ_m is tiny, below half a millisecond. The m gate follows the voltage almost at once, while h and n take several milliseconds."
+      }
+    },
+    {
+      "id": "predict_fast_slow",
+      "title": "Fastest gate",
+      "body": {
+        "type": "prediction",
+        "prompt": "At V' = 20 mV, which time constant is smallest?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "τ_m",
+            "τ_h",
+            "τ_n"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "vp_20",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            },
+            "state": "tau_m"
+          },
+          {
+            "metric": "v_max",
+            "pop": "vp_20",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            },
+            "state": "tau_h"
+          },
+          {
+            "metric": "v_max",
+            "pop": "vp_20",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            },
+            "state": "tau_n"
+          }
+        ],
+        "explanation": "τ_m is about 0.48 ms there, while τ_h is about 3.4 ms and τ_n about 3.9 ms."
+      }
+    },
+    {
+      "id": "flow",
+      "title": "The feedback loop",
+      "body": {
+        "type": "narrative",
+        "text": "Voltage sets the rates. The rates set the gates. The gates set the conductances.\n\nThe conductances set where the voltage goes and how fast. Then round again: four coupled equations in a nonlinear feedback loop."
+      }
+    },
+    {
+      "id": "vclamp_points",
+      "title": "Measure x∞ by clamping",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_m15",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "m_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.00804,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_0",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "m_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.05293,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_20",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "m_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.36922,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_40",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "m_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.81666,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_65",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "m_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.97416,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_0",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "h_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.59612,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_0",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "n_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.31768,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vp_65",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "h_inf"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.00279,
+              "tol": 0.001
+            }
+          }
+        ],
+        "on_fail": "The five clamped patches need v_cmd = -80, -65, -45, -25 and 0 mV. Reload the lesson to restore them.",
+        "explanation": "Clamped at five voltages, m∞ climbs from 0.008 to 0.97, while h∞ drops from 0.60 at rest to 0.003 at V' = 65 mV. These points lie on the curves of Fig 4.6a."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "vp_20",
+            "state": "m",
+            "t_ms": 50.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.36922,
+            "tol": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "id": "vclamp_sweep",
+      "title": "The whole m∞ curve",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Reload the lesson to restore the clamp.",
+        "explanation": "Sweeping the command voltage traces m∞ point by point: it is the curve of Fig 4.6a."
+      },
+      "sweep": {
+        "pop": "vp_20",
+        "name": "v_cmd",
+        "values": [
+          -80,
+          -65,
+          -55,
+          -45,
+          -35,
+          -25,
+          -15,
+          0,
+          25,
+          40
+        ],
+        "y": {
+          "metric": "trace_at",
+          "pop": "vp_20",
+          "state": "m_inf",
+          "t_ms": 50.0
+        },
+        "label": "m∞ vs V",
+        "conditions": [
+          {
+            "kind": "monotonic",
+            "direction": "increasing",
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "kind": "max_dev",
+            "expect": [
+              [
+                -80.0,
+                0.00804
+              ],
+              [
+                -65.0,
+                0.05293
+              ],
+              [
+                -45.0,
+                0.36922
+              ],
+              [
+                -25.0,
+                0.81666
+              ]
+            ],
+            "test": {
+              "op": "le",
+              "value": 0.001
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve"
+        }
+      ]
+    },
+    {
+      "id": "why_pulse",
+      "title": "Why a pulse, not a step?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Use the time constants to explain why the sodium current turns on and then off by itself.",
+        "model_answer": "m opens within a fraction of a millisecond, while h closes over a few milliseconds. The product m³h first rises, then falls, so the sodium current is a brief pulse."
+      }
+    }
+  ],
+  "recap": [
+    "x∞ = α/(α + β) and τ_x = 1/(α + β).",
+    "m is fast (τ_m below 0.5 ms); h and n take several ms.",
+    "Four coupled equations form one nonlinear feedback loop."
+  ],
+  "quiz": [
+    {
+      "question": "τ_x = ...",
+      "options": [
+        "α + β",
+        "1/(α + β)",
+        "α/β"
+      ],
+      "correct": 1,
+      "why": "The relaxation rate is α + β, so the time constant is its inverse."
+    },
+    {
+      "question": "h∞ at strong depolarisation is...",
+      "options": [
+        "Near 1",
+        "Near 0"
+      ],
+      "correct": 1,
+      "why": "Depolarisation inactivates sodium channels: h∞ falls toward 0."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.7",
+      "4.8"
+    ],
+    "figures": [
+      "4.6",
+      "4.7"
+    ],
+    "pages": [
+      133,
+      134,
+      135,
+      136,
+      137
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "m relaxing at V' = 20 mV",
+      "traces": [
+        {
+          "pop": "vp_20",
+          "state": "m"
+        }
+      ]
+    }
+  ]
+}

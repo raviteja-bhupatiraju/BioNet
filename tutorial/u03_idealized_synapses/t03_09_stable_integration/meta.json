@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_09_stable_integration",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_08_rs_with_synapses",
+    "t02_11_izh_program_stepsize"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "why_unstable": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "unstable",
+      "widgets": [
+        "w_stability_1d"
+      ],
+      "note": "deviation: the spec expected forward Euler to reach nonfinite_state; the generated cell resets instead and fires spurious spikes (L-ch3syn plan section 5) | poisson_bands: same_when_moderate and t_spike use the Poisson inputs: bands hold for seeds 1..20"
+    },
+    "predict_blowup": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "blowup": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "si_formula": {
+      "reader_anchor": "semi-implicit"
+    },
+    "same_when_moderate": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "interpolate": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "interpolation",
+      "widgets": [
+        "w_interp"
+      ],
+      "note": "erratum: p95"
+    },
+    "t_spike": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "interpolation"
+    },
+    "stiff": {
+      "plan": [
+        "S7"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "blowup",
+      "condition": "spike_count of fe_strong in [50, 150) ms",
+      "value": 48.0,
+      "tol": 0.048
+    },
+    {
+      "step": "blowup",
+      "condition": "spike_count of si_strong in [0, 300) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "blowup",
+      "condition": "trace_min of fe_strong.v in [50, 150) ms",
+      "value": -659.751404,
+      "tol": 0.659751
+    },
+    {
+      "step": "blowup",
+      "condition": "trace_min of si_strong.v in [0, 300) ms",
+      "value": -79.733765,
+      "tol": 0.079734
+    },
+    {
+      "step": "blowup",
+      "condition": "trace_max of si_strong.v in [0, 300) ms",
+      "value": -60.0,
+      "tol": 0.06
+    },
+    {
+      "step": "same_when_moderate",
+      "condition": "spike_count of fe_mod in [0, 300) ms",
+      "value": 7.0,
+      "tol": 0.007
+    },
+    {
+      "step": "same_when_moderate",
+      "condition": "(spike_count of fe_mod in [0, 300) ms) - (spike_count of si_mod in [0, 300) ms)",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "same_when_moderate",
+      "condition": "(first_spike_time of fe_mod in [0, 300) ms) - (first_spike_time of si_mod in [0, 300) ms)",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "t_spike",
+      "condition": "first_spike_time of si_mod in [0, 300) ms",
+      "value": 36.0,
+      "tol": 0.036
+    },
+    {
+      "step": "t_spike",
+      "condition": "trace_at of si_mod.t_spike at 36 ms",
+      "value": 35.794388,
+      "tol": 0.035794
+    },
+    {
+      "step": "tame_kick",
+      "condition": "spike_count of fe_strong in [50, 150) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "tame_kick",
+      "condition": "trace_min of fe_strong.v in [50, 150) ms",
+      "value": -77.123131,
+      "tol": 0.077123
+    }
+  ]
+}

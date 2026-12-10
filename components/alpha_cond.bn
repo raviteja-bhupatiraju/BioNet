@@ -1,0 +1,42 @@
+// Alpha-function conductance synapse (book eqs. 3.1-3.3, Fig. 3.3a): G(t) = K t exp(-t/tau_alpha),
+// K = e*w/tau_alpha so that the peak, reached at t = tau_alpha, is w. Out port g_e onto a conductance
+// neuron (book.lif_cond, book.izh2007_cond, ...; port convention docs/plans/l-ch3syn.md 2).
+// Two-state kernel advanced by its exact one-step map in an always-true event rule (idiom I3), so the
+// trace equals the direct sum of eq. 3.11 at every grid point for any dt. Lumped per post neuron.
+component alpha_cond : synapse {
+  id "book.alpha_cond"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_alpha : ms = 0.5 [0.05 .. 200]  live "Time to peak of the conductance, also its decay time constant (AMPA: about 0.5 ms).";
+  param w         : nS = 1   [0 .. 10000]   live "Weight: peak conductance per presynaptic spike, G_peak (set by the link's weight).";
+
+  state x   : nS/ms = (0 nS)/(1 ms) "Hidden drive: jumps by K = e*w/tau_alpha at a spike and decays with tau_alpha.";
+  state g_e : nS    = 0 nS    "Summed alpha conductance onto one postsynaptic neuron.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { x += 2.718281828459045*w/tau_alpha; }
+
+  on when t >= 0 ms { g_e = (g_e + dt*x)*exp(-dt/tau_alpha); x = x*exp(-dt/tau_alpha); }
+
+  doc {
+    one "Each presynaptic spike opens a conductance that rises smoothly to w after tau_alpha and then fades: the alpha function, a common shape for a fast excitatory (AMPA) synapse.";
+    paragraph "When glutamate reaches the postsynaptic membrane, AMPA channels open over a fraction of a millisecond and close again over a few. A common model of the resulting conductance is the alpha function G(t) = K t exp(-t/tau_alpha): zero at the spike, a smooth rise, a single peak at t = tau_alpha, and a decline to about 1 percent of the peak after 7.64 tau_alpha. Choosing K = e w/tau_alpha makes the peak exactly w, so the link's weight is the measured peak conductance (typically about 1 nS). The conductance leaves on the g_e port; the neuron multiplies it by its own driving force (e_e - v), so this synapse is excitatory when the neuron's e_e is above threshold. Trains of spikes add up: with 2 spikes 1 ms apart the second alpha rides on the tail of the first (temporal summation).";
+    derivation "Kernel: G(t) = K t e^{-t/tau}, dG/dt = K e^{-t/tau}(1 - t/tau) = 0 at t = tau, G(tau) = K tau/e = G_peak, so K = e G_peak/tau. With tau = 0.5 ms and K = 1 the peak is 0.5/e = 0.184 at 0.5 ms. Two states reproduce it: dx/dt = -x/tau, dG/dt = x - G/tau with x -> x + K at a spike; for one spike at 0, x = K e^{-t/tau} and G = K t e^{-t/tau}. Exact one-step map (used here; it is exact because G(t + h) = e^{-h/tau}(G(t) + h x(t)) holds for every h): G <- (G + dt x) e^{-dt/tau}, then x <- x e^{-dt/tau}, applied after each step's inputs were read. A spike delivered at step m adds K to x; the neuron reads G = 0 in step m and G(k dt) = K k dt e^{-k dt/tau} in step m + k, exactly the direct sum of one waveform per spike, sampled at the time steps. Superposition holds (linear), so one state pair per postsynaptic neuron serves all its synapses of this link (lumping).";
+    grounding "Established: AMPA-receptor conductances rise in about 0.2 to 0.5 ms and decay in about 1 to 5 ms; the default tau_alpha = 0.5 ms follows a fit quoted by Koch (1999). The alpha function is phenomenological: it describes the time course without modelling transmitter release, diffusion or receptor binding. Abstraction: rise and decay share one time constant (the dual-exponential synapse separates them), release is reliable and identical at every spike, receptors never saturate, and there is no short-term plasticity.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 82-88 (eqs. 3.1-3.3, 3.11; Figs. 3.3 and 3.4).";
+    ref "Rall W (1967) Distinguishing theoretical synaptic potentials computed for different soma-dendritic distributions of synaptic input. J Neurophysiol 30:1138-1168.";
+    ref "Koch C (1999) Biophysics of Computation. Oxford University Press, p. 100.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    elaborates "book.exp_cond_gen";
+    simplifies "book.dual_exp_cond";
+    misconception "K is the peak conductance. The peak is K tau_alpha/e; here the weight w is the peak and K = e w/tau_alpha is derived from it.";
+    misconception "The alpha conductance peaks at the moment the spike arrives. It starts at zero and peaks tau_alpha later, so the postsynaptic voltage responds even later.";
+    misconception "A trace method is an approximation of the direct sum. For the alpha kernel the two-state update used here is exact at every time step, so it equals the sum over remembered spike times.";
+    experiment "Send one spike with w = 0.184 nS and tau_alpha = 0.5 ms into the integrate-and-fire neuron with conductance inputs and record g_e_obs: the peak is 0.184 nS, 0.5 ms after arrival.";
+    experiment "Add a second spike 1 ms later and compare the peak with the analytic sum of two alpha functions.";
+    experiment "Compare with the alpha synapse that sums each recent spike directly (kernel 0) on the same spike train: both give the same conductance.";
+    status "useful abstraction";
+  }
+}

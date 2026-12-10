@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/glossary.schema.json",
+  "title": "tutorial/glossary.json (owner L-tutorial-core; unit lanes add terms through core_requests.json)",
+  "description": "Terms seeded from the book index (terms only); every definition is original BioNet text. Terms and aliases are unique case-insensitively across the file. The reader auto-links the first use of a term or alias per section.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "terms"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "terms": {"type": "array", "items": {"$ref": "#/$defs/term"}}
+  },
+  "$defs": {
+    "term": {
+      "type": "object", "additionalProperties": false,
+      "required": ["term", "short"],
+      "properties": {
+        "term": {"type": "string", "minLength": 1, "description": "Lower case unless a proper name (e.g. 'Ohm's law', 'Hodgkin-Huxley model')."},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "short": {"type": "string", "description": "At most 25 words, one or two plain sentences; writing-level lint applies."},
+        "long": {"type": "string", "description": "Optional longer explanation (original text)."},
+        "symbol": {"type": "string", "description": "TeX subset, e.g. '\\tau_m'."},
+        "unit": {"type": "string", "description": "e.g. 'ms', 'mV', 'pA'."},
+        "lessons": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lesson_short_id"}, "description": "Lessons that teach or use the term (manifest ids)."},
+        "pages": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/page"}},
+        "see": {"type": "array", "items": {"type": "string"}, "description": "Related terms (must exist in the glossary)."}
+      }
+    }
+  }
+}

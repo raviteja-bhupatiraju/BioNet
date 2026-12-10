@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_heartbeat",
+  "title": "Heartbeat",
+  "version": "0.1.0",
+  "summary": "Build challenge: a brake that slows a pacemaker without stopping it.",
+  "misconception": {
+    "statement": "Inhibition switches a neuron off.",
+    "why_plausible": "So far the brakes in the path silenced their target.",
+    "correct_view": "A gentle brake slows a neuron that a steady push drives; only a strong one stops it.",
+    "how_attacked": "The learner tunes the vagus brake so the heart slows to half but keeps beating."
+  },
+  "learning_goals": [
+    "Tune a brake to slow a rhythm without stopping it."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Gordan R, Gwathmey JK, Xie LH (2015) Autonomic and endocrine control of cardiovascular function. World J Cardiol 7:204-214."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "heart",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            375.0
+          ]
+        ]
+      },
+      {
+        "id": "vagus",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ],
+          [
+            "t_start",
+            1000.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "heart",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "vagus": [
+      0.0,
+      0.0
+    ],
+    "heart": [
+      364.0,
+      0.0
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "vagus",
+        "heart"
+      ]
+    },
+    {
+      "kind": "trace",
+      "title": "Heart cell's voltage",
+      "traces": [
+        {
+          "pop": "heart",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Heartbeat",
+      "body": {
+        "type": "challenge",
+        "goal": "The heart cell ticks about 50 times a second on its own. At 1000 ms the vagus nerve starts firing. Wire the vagus so the heart then beats 25 times a second or less, but never fewer than 10.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "heart",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 40.0
+            },
+            "say": "Before the vagus, the heart ticks about 50 times a second"
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "heart",
+              "window": {
+                "t_start_ms": 1200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 25.0
+            },
+            "say": "With the vagus on, the heart slows to half or less",
+            "hint": "It does not slow enough: make the Inhibit link stronger."
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "heart",
+              "window": {
+                "t_start_ms": 1200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            },
+            "say": "But it keeps beating, at least 10 times a second",
+            "hint": "The heart almost stops: make the Inhibit link weaker."
+          }
+        ],
+        "hints": [
+          "Link the vagus to the heart with an Inhibit link.",
+          "At its shelf strength the brake almost stops the heart. Make the Inhibit link weaker until the heart slows but keeps beating.",
+          "Try a strength of about 3.5."
+        ],
+        "explanation": "Each vagus spike pulls the heart cell down a little, so its steady push takes longer to reach the firing line. A gentle brake slows it; a strong one would stop it. Your own heart slows this way each time you breathe out."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.exp_cond"
+        ],
+        "max_pops": 6
+      },
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": "vagus",
+          "post": "heart",
+          "sign": "inh",
+          "say": "The vagus inhibits the heart"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how does your vagus link slow the heart without stopping it?",
+        "model_answer": "Each vagus spike inhibits the heart cell a little, so it takes longer to climb back to the firing line. The brake is weak enough that the steady push still wins, only more slowly."
+      }
+    }
+  ],
+  "remember": "A gentle brake slows a neuron; only a strong one stops it.",
+  "recap": [
+    "You slowed a pacemaker with a brake, without stopping it."
+  ],
+  "labels": {
+    "vagus": {
+      "text": "Vagus nerve"
+    },
+    "heart": {
+      "text": "Heart cell"
+    }
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "heart",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            375.0
+          ]
+        ]
+      },
+      {
+        "id": "vagus",
+        "size": 10,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ],
+          [
+            "t_start",
+            1000.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "vagus_to_heart",
+        "pre": "vagus",
+        "post": "heart",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 3.5,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  }
+}

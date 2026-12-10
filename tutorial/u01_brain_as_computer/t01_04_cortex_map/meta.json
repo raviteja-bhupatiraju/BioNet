@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_04_cortex_map",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t01_01_computing_element"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "sheets": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "sheets",
+      "figures": [
+        "1.5",
+        "1.6",
+        "1.8"
+      ]
+    },
+    "areas": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "areas"
+    },
+    "layers": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "layers",
+      "figures": [
+        "1.7"
+      ]
+    },
+    "pyramidal": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "pyramidal",
+      "figures": [
+        "1.7"
+      ]
+    },
+    "predict_feedforward": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "connections",
+      "figures": [
+        "1.9"
+      ]
+    },
+    "two_areas": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "connections",
+      "figures": [
+        "1.9",
+        "1.10"
+      ]
+    },
+    "networks": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "networks",
+      "figures": [
+        "1.10"
+      ]
+    },
+    "binding": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "networks"
+    }
+  },
+  "pins": [
+    {
+      "step": "two_areas",
+      "condition": "mean_rate of v1 in [200, 1000) ms in [48.75, 56.1]",
+      "value": 51.8
+    },
+    {
+      "step": "two_areas",
+      "condition": "first_spike_time of v2 in [0, 1000) ms in [13.8, 23.3]",
+      "value": 18.8
+    },
+    {
+      "step": "two_areas",
+      "condition": "(first_spike_time of v2 in [0, 1000) ms) - (first_spike_time of v1 in [0, 1000) ms) in [4, 8]",
+      "value": 7.5
+    }
+  ]
+}

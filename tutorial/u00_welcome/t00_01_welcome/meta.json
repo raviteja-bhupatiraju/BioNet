@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t00_01_welcome",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [],
+  "requires": [],
+  "labs": ["00_basics"],
+  "steps": {
+    "hello": {"plan": ["S1"], "reader_anchor": "welcome"},
+    "predict_reading": {"plan": ["S5"], "reader_anchor": "book-use", "note": "Moved before the first run: bionet-lesson L322 needs a run after every prediction."},
+    "panels": {"plan": ["S2"], "reader_anchor": "panels"},
+    "predict_firing": {"reader_anchor": "first-run", "widgets": ["w_rate_clock"], "note": "Added prediction so that the first observation is predicted (plan §1.1)."},
+    "first_run": {"plan": ["S3"], "reader_anchor": "first-run", "requires": ["instrument:raster"]},
+    "listen": {"plan": ["S4"], "reader_anchor": "first-run", "requires": ["instrument:trace"]},
+    "goals": {"plan": ["S6"], "reader_anchor": "welcome"}
+  },
+  "pins": [
+    {"step": "first_run", "condition": "mean_rate of cells in [100, 200)", "value": 40.0},
+    {"step": "first_run", "condition": "spike_count of drive in [0, 200)", "value": 200.0},
+    {"step": "predict_firing", "condition": "mean_rate of cells in [100, 200)", "value": 40.0},
+    {"step": "listen", "condition": "v_max of cells[0] in [0, 200)", "value": -50.019394}
+  ]
+}

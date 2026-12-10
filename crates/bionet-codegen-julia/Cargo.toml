@@ -1,0 +1,22 @@
+[package]
+name = "bionet-codegen-julia"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# end-to-end tests of the CONTRACT A1 fixtures (.bn -> IR -> Julia)
+bionet-dsl = { path = "../bionet-dsl" }
+
+[[bin]]
+name = "bionet-codegen-julia"
+path = "src/bin/bionet-codegen-julia.rs"
+
+[[test]]
+name = "all"
+path = "tests/all/main.rs"

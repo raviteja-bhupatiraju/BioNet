@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioNet architecture overview · BioNet</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#23232b;--muted:#63636f;--line:#e4e1d8;--accent:#3b5bdb;--accent-soft:#e8edff;--code:#f3f1ea;--note:#fff8e1;--note-line:#f2c94c;--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#17171d;--panel:#1f1f27;--ink:#e8e8ee;--muted:#a2a2b0;--line:#33333e;--accent:#8ea2ff;--accent-soft:#272a44;--code:#262630;--note:#2d2a1b;--note-line:#a3801f;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:14px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
+.doc{color:var(--muted);font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:flex;gap:40px;width:100%;margin:0;padding:28px 32px 80px;align-items:flex-start}
+.toc{position:sticky;top:76px;flex:0 0 250px;max-height:calc(100vh - 100px);overflow:auto;font-size:.88em;padding-right:6px}
+.toc-h{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:.78em;letter-spacing:.08em;margin-bottom:8px}
+.toc ul{list-style:none;margin:0;padding-left:12px;border-left:1px solid var(--line)}
+.toc>ul{padding-left:0;border:0}
+.toc a{display:block;padding:3px 8px;color:var(--muted);text-decoration:none;border-radius:6px;line-height:1.35}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+main{flex:1 1 auto;min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 44px;box-shadow:var(--shadow)}
+h1,h2,h3,h4{line-height:1.25;margin:1.7em 0 .5em;font-weight:650}
+h1{font-size:2.05em;margin-top:0;letter-spacing:-.01em}
+h2{font-size:1.45em;padding-top:.5em;border-top:1px solid var(--line)}
+h1+h2,h1+p+h2{border-top:0}
+h3{font-size:1.15em}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:2px}
+img{max-width:min(100%,1400px);height:auto;display:block;margin:1em auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+code{background:var(--code);padding:.12em .38em;border-radius:5px;font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto;border:1px solid var(--line);line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1.2em 0;padding:.6em 1.1em;background:var(--note);border-left:4px solid var(--note-line);border-radius:0 10px 10px 0}
+blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:1.2em 0}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;font:.85em ui-monospace,Consolas,monospace}
+footer{color:var(--muted);font-size:.82em;text-align:center;margin-top:22px}
+@media (max-width:900px){.toc{display:none}.wrap{padding:16px 12px 60px}article{padding:22px 18px;border-radius:10px}}
+@media print{.top,.toc,footer{display:none}body{background:#fff;color:#000}article{border:0;box-shadow:none;padding:0}.wrap{display:block;padding:0}}
+hr+h2{border-top:0;padding-top:0}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">BioNet</a><span class="doc">BioNet
+architecture overview</span></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><div class="toc-h">On this page</div>
+<ul>
+<li><a href="#bionet-architecture-overview" id="toc-bionet-architecture-overview">BioNet architecture overview</a>
+<ul>
+<li><a href="#the-big-picture" id="toc-the-big-picture">The big
+picture</a></li>
+<li><a href="#crates" id="toc-crates">Crates</a></li>
+<li><a href="#the-julia-engine" id="toc-the-julia-engine">The Julia
+engine</a></li>
+<li><a href="#components-and-code-generation" id="toc-components-and-code-generation">Components and code
+generation</a></li>
+<li><a href="#determinism-bnss-1" id="toc-determinism-bnss-1">Determinism: BNSS-1</a></li>
+<li><a href="#data-trees" id="toc-data-trees">Data trees</a></li>
+<li><a href="#checkers" id="toc-checkers">Checkers</a></li>
+<li><a href="#building-and-testing" id="toc-building-and-testing">Building and testing</a></li>
+<li><a href="#screenshots-and-the-headless-harness" id="toc-screenshots-and-the-headless-harness">Screenshots and the
+headless harness</a></li>
+<li><a href="#plans-docsplans" id="toc-plans-docsplans">Plans
+(<code>docs/plans/</code>)</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<article>
+<h1 id="bionet-architecture-overview">BioNet architecture overview</h1>
+<p>A short map of the code for developers. The frozen cross-crate
+contract is <code>docs/CONTRACT.md</code>; the detailed design of every
+part is in <a href="../plans/"><code>docs/plans/</code></a> (pointers at
+the end).</p>
+<h2 id="the-big-picture">The big picture</h2>
+<pre><code>                 ┌──────────────────────────── bionet-app (Rust, egui/eframe + wgpu) ───────────────────────────┐
+  components/    │ canvas · palette · inspector · Scope/instruments · lesson runner · course/Reference · game   │
+  *.bn ──DSL──►  │                                                                                              │
+  bionet-dsl     │   EngineClient trait ──┬── FallbackClient ── HostAdapter ── bionet-host ──TCP/JSON lines──┐ │
+  (ComponentIr)  │                        │                                                                  │ │
+                 │                        └── RefClient (bionet-ref, in process: the &quot;built-in engine&quot;)      │ │
+                 └───────────────────────────────────────────────────────────────────────────────────────────┼─┘
+                                                                                                             ▼
+                                         engine-julia (Julia 1.13 process) ◄── bionet-codegen-julia (ComponentIr → Julia)
+                                         CPU backend · optional CUDA extension (BioNetEngineCUDAExt)</code></pre>
+<ul>
+<li><strong>Rust owns</strong> the document model, the DSL, validation,
+the GUI, lessons, the course, the game and all learner data.</li>
+<li><strong>Julia is a backend process.</strong> It receives validated
+<code>ComponentIr</code> and a <code>NetworkSpec</code> over the
+<code>bionet-proto</code> protocol and returns spikes and probe frames.
+Julia never evaluates user text: Julia code is generated only from
+<code>ComponentIr</code>, using a whitelist of operations.</li>
+<li><strong><code>bionet-ref</code></strong> is a pure-Rust reference
+simulator. It is the test oracle and, inside the app, the built-in
+engine.</li>
+</ul>
+<h2 id="crates">Crates</h2>
+<table>
+<thead>
+<tr>
+<th>Crate</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bionet-core</code></td>
+<td>Frozen shared vocabulary: units (ms, mV, pA, nS, pF), port types,
+ids, <code>ComponentIr</code>.</td>
+</tr>
+<tr>
+<td><code>bionet-proto</code></td>
+<td>Versioned engine protocol: JSON-lines
+<code>Command</code>/<code>Event</code> over loopback TCP.</td>
+</tr>
+<tr>
+<td><code>bionet-dsl</code></td>
+<td>The <code>.bn</code> component language: parse, unit-check,
+whitelist-check, lower to <code>ComponentIr</code>; LaTeX/text
+rendering; diagnostics.</td>
+</tr>
+<tr>
+<td><code>bionet-codegen-julia</code></td>
+<td><code>ComponentIr</code> → one Julia module per component. Library
+plus the <code>bionet-codegen-julia</code> CLI the engine calls
+(<code>LOADER_CONTRACT.md</code>).</td>
+</tr>
+<tr>
+<td><code>bionet-host</code></td>
+<td>Spawns and supervises the engine process; typed client, watchdog
+with restart and replay; the headless runner
+<code>bionet-cli</code>.</td>
+</tr>
+<tr>
+<td><code>bionet-ref</code></td>
+<td>Deterministic single-threaded reference simulator for the four
+built-in components (<code>bionet.lif</code>,
+<code>bionet.poisson</code>, <code>bionet.exp_cond</code>,
+<code>bionet.exp_cond_stdp</code>), all in <code>f64</code>, with its
+own <code>bn_exp</code>.</td>
+</tr>
+<tr>
+<td><code>bionet-doc</code></td>
+<td>The document model (populations, projections, groups, instruments),
+canonical JSON, SHA-256 content hash, command log and undo.</td>
+</tr>
+<tr>
+<td><code>bionet-content</code></td>
+<td>The component library (<code>components/*.bn</code>) and example
+networks (<code>examples/&lt;slug&gt;/</code>); content bundles.</td>
+</tr>
+<tr>
+<td><code>bionet-lesson</code></td>
+<td>Lesson file format, structural validation, and the checker that
+grades recorded results and learner answers.</td>
+</tr>
+<tr>
+<td><code>bionet-analysis</code></td>
+<td>Shared analysis: expression evaluator and symbolic derivative with
+codegen semantics, used by the book checker and the app&#39;s instruments
+(nullclines, Jacobians, fits).</td>
+</tr>
+<tr>
+<td><code>bionet-game-data</code></td>
+<td>Game layer without GUI: serde types of <code>game/**</code>,
+campaign resolution, stars, XP, ranks, badges, review deck, streaks,
+discovery detectors, profiles, teacher exports.</td>
+</tr>
+<tr>
+<td><code>bionet-app</code></td>
+<td>The application (feature flags <code>gui</code>, <code>mock</code>,
+<code>julia</code>; all default). Also the headless harness and
+screenshot scenes.</td>
+</tr>
+<tr>
+<td><code>bionet-book-check</code></td>
+<td>Headless verification of book content: runs every book example and
+lesson on the Julia engine and checks the results against reference
+values.</td>
+</tr>
+<tr>
+<td><code>bionet-tutorial-check</code></td>
+<td>Test-only: typed tutorial data, <code>reader.md</code> parser and
+lints, writing-level lint, and lesson runners on <code>bionet-ref</code>
+and on Julia; its suite checks everything under
+<code>tutorial/</code>.</td>
+</tr>
+<tr>
+<td><code>bionet-game-check</code></td>
+<td>Test-only: JSON-schema and structural checks of
+<code>game/**</code>, a reference model of the game rules, and scripted
+persona playthroughs.</td>
+</tr>
+<tr>
+<td><code>bionet-lessons-check</code></td>
+<td>Test-only: the stand-alone lessons in <code>lessons/</code> parse,
+validate and pass with a correct playthrough.</td>
+</tr>
+<tr>
+<td><code>bionet-book-stim-check</code></td>
+<td>Test-only: the stimulus electrode components
+<code>components/stim_*.bn</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The app&#39;s main modules (<code>crates/bionet-app/src/</code>):
+<code>app.rs</code> (state and frame), <code>canvas.rs</code>,
+<code>palette.rs</code>, <code>inspector.rs</code>,
+<code>plots.rs</code> and <code>instruments/</code> (Scope and
+instruments), <code>problems.rs</code>, <code>docs_panel.rs</code>,
+<code>filemenu.rs</code>, <code>settings.rs</code>,
+<code>theme.rs</code>/<code>widgets.rs</code>/<code>icons.rs</code>
+(design tokens and painted icons), <code>lesson/</code> (runner, panel,
+goal HUD, celebration), <code>tutorial/</code> (course map, Reference
+reader, explain cards, figures, glossary, notes, practice versions),
+<code>game/</code> (map, level cards, badges, profile, review,
+mini-games, teacher view),
+<code>hostclient.rs</code>/<code>refclient.rs</code>/<code>mock.rs</code>
+(engines), <code>headless.rs</code>/<code>shot.rs</code> (headless
+harness).</p>
+<h2 id="the-julia-engine">The Julia engine</h2>
+<p><code>engine-julia/</code> is a Julia 1.13 package
+(<code>BioNetEngine</code>), started by <code>bionet-host</code> as
+<code>julia --startup-file=no --project=engine-julia engine-julia/src/main.jl</code>.
+It prints <code>LISTENING &lt;port&gt;</code>, the host connects and
+sends <code>Hello</code>, the engine answers <code>Ready</code>.</p>
+<ul>
+<li><code>server.jl</code>/<code>proto.jl</code>: protocol;
+<code>build.jl</code>/<code>connect.jl</code>: network construction;
+<code>step.jl</code>/<code>bnss.jl</code>: the step loop and the shared
+step semantics; <code>loader.jl</code>: loads generated component
+modules; <code>cable.jl</code>: native cable and compartment intrinsics
+(<code>bionet.cable</code> family); <code>plasticity.jl</code>,
+<code>probes.jl</code>, <code>proj_probes.jl</code>,
+<code>checkpoint.jl</code>, <code>precompile.jl</code>.</li>
+<li>Kernels are allocation-free (tested with
+<code>@allocated == 0</code>).</li>
+<li><strong>GPU extension.</strong> <code>ext/BioNetEngineCUDAExt</code>
+adds a GPU backend when CUDA.jl is loaded from the stacked environment
+<code>engine-julia/gpu</code>. <code>backend.jl</code> chooses the
+backend from <code>BIONET_BACKEND</code>
+(<code>auto</code>/<code>cpu</code>/<code>gpu</code>) and
+<code>BIONET_GPU_MIN_NEURONS</code> (default 180 000). The CPU install
+stays offline and stdlib-only. See <code>docs/plans/gpu.md</code>.</li>
+</ul>
+<h2 id="components-and-code-generation">Components and code
+generation</h2>
+<p>Components are written in the <code>.bn</code> DSL
+(<code>components/*.bn</code>, 63 files): parameters with units and
+ranges (<code>live</code> or <code>recompile</code>), states, ports,
+solver, <code>dynamics { d(v)/dt = … }</code>, events
+(<code>on when v &gt;= v_th { … }</code>), and a mandatory didactic
+<code>doc { … }</code> block that feeds the Component help tab.
+<code>bionet-dsl</code> checks units and the expression whitelist and
+lowers to <code>ComponentIr</code>. The app sends
+<code>LoadComponent(ir)</code>; the engine calls
+<code>bionet-codegen-julia</code> (found via
+<code>BIONET_CODEGEN_JULIA</code>, which the host sets, or
+<code>PATH</code>) and loads the returned module. Recompile-only
+parameter overrides go to codegen; live parameters go into the runtime
+parameter vector.</p>
+<h2 id="determinism-bnss-1">Determinism: BNSS-1</h2>
+<p>The <strong>BioNet Shared Step Semantics, version 1</strong> (BNSS-1,
+<code>docs/plans/refengine.md</code> §3) define exactly how a step works
+for the built-in components: update order, delays, the conductance
+scheme, Poisson sources, STDP, a platform-independent
+<code>bn_exp</code>, and <code>round_ties_away</code>. Randomness is
+counter-based (SplitMix64/Philox keyed by seed, stream and index; one
+stream per population and projection), so results do not depend on
+thread scheduling.</p>
+<p><code>bionet-ref</code> and the Julia engine both implement BNSS-1
+and must agree <strong>bit for bit</strong> on the same platform and
+thread count. Golden values (hashes of whole runs, f-I steps,
+connectivity) were produced by an independent Python prototype and are
+asserted in both test suites. This is what makes the built-in engine a
+faithful fallback and lets lesson checks have exact expected values.</p>
+<h2 id="data-trees">Data trees</h2>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Content</th>
+<th>Format docs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tutorial/</code></td>
+<td>The course: <code>tutorial.json</code> (8 units),
+<code>u00_welcome/</code> … <code>u07_dynamical_systems/</code> with one
+folder per lesson (<code>lesson.json</code>, <code>reader.md</code>,
+optional <code>practice.json</code>, widgets),
+<code>glossary.json</code>, <code>figures.json</code>,
+<code>coverage.json</code>, <code>schema/</code>.</td>
+<td><code>tutorial.md</code> §10, <code>l-lessonfmt.md</code>,
+<code>l-tutorial-core.md</code></td>
+</tr>
+<tr>
+<td><code>game/</code></td>
+<td><code>campaign.json</code>, <code>worlds/*.json</code>,
+<code>bosses/</code>, <code>labs/</code>, <code>minigames/*.json</code>,
+<code>badges.json</code>, <code>ranks.json</code>,
+<code>review/distractors.json</code>, <code>coverage_game.json</code>,
+<code>schema/</code>.</td>
+<td><code>game.md</code> §13</td>
+</tr>
+<tr>
+<td><code>lessons/</code></td>
+<td>The original stand-alone lessons (the app&#39;s <strong>Extra
+labs</strong> menu).</td>
+<td><code>lessons.md</code>, <code>learn.md</code></td>
+</tr>
+<tr>
+<td><code>examples/</code></td>
+<td>85 example networks (<code>network.json</code>,
+<code>example.json</code>, <code>view.json</code>).</td>
+<td><code>content.md</code>, <code>library.md</code></td>
+</tr>
+<tr>
+<td><code>components/</code></td>
+<td>The <code>.bn</code> component library.</td>
+<td><code>dsl.md</code>, <code>library.md</code></td>
+</tr>
+<tr>
+<td><code>book/reference/</code></td>
+<td>Independent reference implementations (Python) of book programs,
+used to produce expected curves and values.</td>
+<td><code>l-harness.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of <code>tutorial/</code>, <code>game/</code>,
+<code>lessons/</code>, <code>examples/</code> and
+<code>components/</code> are embedded in <code>bionet-app</code> at
+build time. Authors can override them at run time with
+<code>BIONET_TUTORIAL_DIR</code>, <code>BIONET_GAME_DIR</code>,
+<code>BIONET_LESSONS_DIR</code> and
+<code>BIONET_COMPONENTS_DIR</code>.</p>
+<p>The companion book <code>tutorial/nnBook2015_main.pdf</code> is the
+source for the curriculum but is never shipped. Reader text is original
+writing with short, page-referenced quotes only.</p>
+<h2 id="checkers">Checkers</h2>
+<table>
+<thead>
+<tr>
+<th>Checker</th>
+<th>What it guarantees</th>
+<th>How to run (on dn1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bionet-book-check</code></td>
+<td>Every book example and book lesson runs on the Julia engine and
+matches its reference values or bands.</td>
+<td><code>cargo build -p bionet-book-check -p bionet-codegen-julia &amp;&amp; target/debug/bionet-book-check --all --report r.json</code>
+from the repo root (<code>BIONET_JULIA</code> set)</td>
+</tr>
+<tr>
+<td><code>bionet-tutorial-check</code></td>
+<td>Every tutorial file parses and validates; coverage is complete;
+reader lints and writing level pass; every lesson passes with its
+reference playthrough on <code>bionet-ref</code> or Julia.</td>
+<td><code>cargo nextest run -p bionet-tutorial-check</code></td>
+</tr>
+<tr>
+<td><code>bionet-game-check</code></td>
+<td>Every <code>game/**</code> file matches its schema; the campaign
+resolves; every book item is playable; the top rank is reachable;
+persona playthroughs behave.</td>
+<td><code>cargo nextest run -p bionet-game-check</code></td>
+</tr>
+<tr>
+<td><code>bionet-lessons-check</code>,
+<code>bionet-book-stim-check</code></td>
+<td>Stand-alone lessons and stimulus components.</td>
+<td><code>cargo nextest run -p &lt;crate&gt;</code></td>
+</tr>
+<tr>
+<td>App tests</td>
+<td>Unit tests, scripted playthroughs (<code>game::playthrough</code>,
+<code>lesson::playthrough</code>), and headless screenshot scenes with
+expected texts.</td>
+<td><code>cargo nextest run -p bionet-app</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="building-and-testing">Building and testing</h2>
+<p>Rust builds and tests run on the build server <strong>dn1</strong>,
+never on the developer laptop (see
+<code>~/.claude/rules/rust-builds.md</code>). The only local build is
+the native Windows shipping build.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dn1-build</span> check                      <span class="co"># rsync to dn1:~/code/&lt;dir&gt; and cargo check --workspace --all-targets</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dn1-build</span> dev                        <span class="co"># debug Linux build -&gt; dist/dn1/linux-dev/</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">dn1-build</span> release                    <span class="co"># quick Windows cross-build (cargo-xwin) -&gt; dist/dn1/windows-release/</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/test-all.sh</span>                  <span class="co"># one batch: check, then clippy + full nextest suite + Julia Pkg.test() concurrently</span></span></code></pre></div>
+<p>Targeted tests over ssh (after <code>dn1-build check</code> has
+synced):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> dn1 <span class="st">&#39;bash -s&#39;</span> <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">source ~/rs-env.sh</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">cd ~/code/BioNet</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">export PATH=$HOME/tools/nextest:$PATH CARGO_TARGET_DIR=~/code/targets/BioNet-test</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">cargo nextest run -p bionet-app game::</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<p>Use one <code>CARGO_TARGET_DIR</code> per lane (check, clippy, test,
+release). Julia engine tests:
+<code>julia --project=engine-julia -e &#39;using Pkg; Pkg.test()&#39;</code>;
+GPU tests via <code>engine-julia/tools/dn1-gpu.sh</code>.</p>
+<p><strong>Windows shipping build</strong> (native, MSVC, on the Windows
+host; long and single-threaded, run only when shipping):</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>scripts\build-release<span class="op">.</span><span class="fu">ps1</span>                 <span class="co"># fat LTO, codegen-units=1 -&gt; target-win\x86_64-pc-windows-msvc\release\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>scripts\build-release<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Fast           <span class="co"># thin LTO for quick local runs (used by run.ps1 -Build)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>scripts\make-installer<span class="op">.</span><span class="fu">ps1</span>                <span class="co"># Inno Setup: bundled installer (needs a Julia 1.13 runtime: -JuliaDir or julia on PATH)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>scripts\make-installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Flavor both   <span class="co"># bundled + slim; -SkipBuild repackages an existing build</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>scripts\make-installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>WithGpu       <span class="co"># bundled installer with the GPU environment (CUDA.jl) pre-instantiated</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>scripts\run<span class="op">.</span><span class="fu">ps1</span>                           <span class="co"># launch a local build (Julia optional: without it the built-in engine runs)</span></span></code></pre></div>
+<p>Installers go to <code>dist\installer\</code>; the definition is
+<code>installer/bionet.iss</code> (stable AppId, version from
+<code>Cargo.toml</code>).</p>
+<h2 id="screenshots-and-the-headless-harness">Screenshots and the
+headless harness</h2>
+<p>The <code>mock</code> feature adds a headless mode that renders
+frames without a window, through egui&#39;s tessellator and a software
+rasterizer:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bionet-app</span> <span class="at">--headless</span> <span class="at">--shot</span> NAME<span class="kw">|</span><span class="ex">all</span> <span class="at">--out-dir</span> DIR [--theme dark<span class="kw">|</span><span class="ex">light</span><span class="kw">|</span><span class="ex">both]</span> <span class="pp">[--</span><span class="ss">contact</span><span class="pp">-</span><span class="ss">sheet</span><span class="pp">]</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">bionet-app</span> <span class="at">--headless</span> <span class="at">--shot</span> game_all <span class="at">--theme</span> both <span class="at">--out-dir</span> DIR      <span class="co"># every game_ scene</span></span></code></pre></div>
+<p>Further scenes are written by tests:
+<code>tutorial::shots::tests::tutorial_scenes</code> and
+<code>instruments::shots::tests::instrument_scenes</code> (output dir
+<code>BIONET_SHOTS_DIR</code>), and
+<code>polish_shots::tests::polish_scenes</code>
+(<code>BIONET_POLISH_SHOTS</code>). Those scenes assert their expected
+texts, so screenshots double as UI tests.</p>
+<p>Refresh the editor walkthrough screenshots and regenerate the offline
+guides with:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">CARGO_BUILD_JOBS</span><span class="op">=</span>2 <span class="ex">cargo</span> run <span class="at">-p</span> bionet-app <span class="at">--example</span> guide_screenshots <span class="at">--offline</span> <span class="at">--</span> docs/guide/img</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-docs.sh</span></code></pre></div>
+<p>The screenshot example renders the application itself and clicks the
+Toolbox and Connect controls. It writes PNGs to <a href="img/"><code>docs/guide/img/</code></a>. The HTML guides embed the
+images so they remain available offline.</p>
+<h2 id="plans-docsplans">Plans (<code>docs/plans/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Plans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td><code>app.md</code>, <code>doc.md</code>, <code>dsl.md</code>,
+<code>codegen.md</code>, <code>host.md</code>,
+<code>julia-engine.md</code>, <code>refengine.md</code>,
+<code>gpu.md</code></td>
+</tr>
+<tr>
+<td>Content and book</td>
+<td><code>library.md</code>, <code>content.md</code>,
+<code>book-gap.md</code>, <code>l-harness.md</code>,
+<code>l-cable.md</code>, <code>l-ch3syn.md</code>,
+<code>l-ch3plast.md</code>, <code>l-ch56.md</code>,
+<code>l-plasticity.md</code>, <code>l-stoch.md</code>,
+<code>l-whitelist.md</code>, <code>l-runplan.md</code>,
+<code>l-host.md</code></td>
+</tr>
+<tr>
+<td>Learning</td>
+<td><code>lessons.md</code>, <code>learn.md</code>,
+<code>l-lessonfmt.md</code>, <code>tutorial.md</code>,
+<code>l-tutorial-core.md</code>, <code>l-tutorial-ui.md</code>,
+<code>l-instruments.md</code></td>
+</tr>
+<tr>
+<td>Game and polish</td>
+<td><code>game.md</code>, <code>ui-polish.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cross-lane requests are tracked in <code>docs/NEEDS.md</code>.</p>
+</article>
+<footer>BioNet documentation. This page is a self-contained file: it works offline and needs no extra software.</footer>
+</main>
+</div>
+</body>
+</html>

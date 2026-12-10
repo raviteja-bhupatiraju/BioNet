@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_graph",
+  "title": "Draw a network",
+  "caption": "Click one dot, then another, to add an arrow. The table shows each neuron's fan-in and fan-out. Row j, column i holds the weight w_ji from i to j.",
+  "svg": "assets/graph.svg",
+  "credit": "Original drawing for BioNet, after the directed-graph idea of Maida section 3.1 (pp. 76-77).",
+  "hotspots": [
+    {
+      "svg_id": "node_j",
+      "label": "J receives three arrows: fan-in 3",
+      "glossary": "synapse"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "a",
+        "label": "A",
+        "x": 80,
+        "y": 60
+      },
+      {
+        "id": "b",
+        "label": "B",
+        "x": 80,
+        "y": 150
+      },
+      {
+        "id": "c",
+        "label": "C",
+        "x": 80,
+        "y": 240
+      },
+      {
+        "id": "j",
+        "label": "J",
+        "x": 300,
+        "y": 150
+      },
+      {
+        "id": "k",
+        "label": "K",
+        "x": 500,
+        "y": 150
+      }
+    ],
+    "edges": [
+      [
+        "a",
+        "j"
+      ],
+      [
+        "b",
+        "j"
+      ],
+      [
+        "c",
+        "j"
+      ],
+      [
+        "j",
+        "k"
+      ]
+    ],
+    "editable": true,
+    "show_matrix": true
+  }
+}

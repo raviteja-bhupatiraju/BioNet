@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p188",
+  "kind": "spot_the_slip",
+  "title": "The clamped end",
+  "book": {
+    "pages": [
+      188
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_13_tridiagonal",
+  "page": 188,
+  "claim": "In the Python listing the last diagonal entry of the matrix is set to -2 eta theta. That row should hold the end fixed.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What belongs on the diagonal of a row that holds the end fixed?",
+    "options": [
+      "-2 eta theta",
+      "1",
+      "0"
+    ],
+    "correct": 1
+  },
+  "correction": "A fixed end needs the row 1 times V = value. So the diagonal entry is 1."
+}

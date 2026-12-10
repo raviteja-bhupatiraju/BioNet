@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_protocol",
+  "title": "A tetanus experiment",
+  "caption": "Test pulses measure the response. A short, strong burst follows. Afterwards the same test pulses give a bigger response for hours.",
+  "svg": "assets/protocol.svg",
+  "credit": "Original drawing for BioNet, after the protocol of Bliss and Lomo (1973) as described by Maida (pp. 97-98). Response sizes are illustrative.",
+  "hotspots": [
+    {
+      "svg_id": "baseline",
+      "label": "Baseline: weak test pulses"
+    },
+    {
+      "svg_id": "tetanus",
+      "label": "Tetanus: 10-20 pulses per second for 10-15 s",
+      "glossary": "long-term potentiation"
+    },
+    {
+      "svg_id": "after",
+      "label": "After: the same pulses give bigger responses"
+    }
+  ]
+}

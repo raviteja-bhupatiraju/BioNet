@@ -1,0 +1,1069 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c4_remember_the_winner",
+  "title": "Remember the winner",
+  "version": "0.1.0",
+  "summary": "Capstone challenge: combine a referee and a memory, so the winner keeps firing after the inputs stop.",
+  "misconception": {
+    "statement": "A circuit can only do one job.",
+    "why_plausible": "Every lesson built one circuit.",
+    "correct_view": "Circuits combine: a referee picks a winner and a loop on each choice remembers it.",
+    "how_attacked": "The referee is given; the learner adds the memory loops and checks that only the winner keeps firing."
+  },
+  "learning_goals": [
+    "Combine two circuits you know into a new one.",
+    "Explain how a referee and a loop work together."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Wang XJ (2002) Probabilistic decision making by slow reverberation in cortical circuits. Neuron 36:955-968."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "input_a",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.012
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      },
+      {
+        "id": "input_b",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      },
+      {
+        "id": "input_c",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.008
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_a_to_referee",
+        "pre": "choice_a",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_a",
+        "pre": "referee",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b_to_referee",
+        "pre": "choice_b",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_b",
+        "pre": "referee",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c_to_referee",
+        "pre": "choice_c",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_c",
+        "pre": "referee",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 1500.0,
+    "probes": [
+      {
+        "pop": "choice_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "input_a": [
+      0.0,
+      0.0
+    ],
+    "input_b": [
+      0.0,
+      196.0
+    ],
+    "input_c": [
+      0.0,
+      392.0
+    ],
+    "choice_a": [
+      336.0,
+      0.0
+    ],
+    "choice_b": [
+      336.0,
+      196.0
+    ],
+    "choice_c": [
+      336.0,
+      392.0
+    ],
+    "referee": [
+      616.0,
+      196.0
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "input_a",
+        "input_b",
+        "input_c",
+        "choice_a",
+        "choice_b",
+        "choice_c",
+        "referee"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Remember the winner",
+      "body": {
+        "type": "challenge",
+        "goal": "The referee already picks a winner while the inputs play (they stop at 500 ms). Make the winner remember: after the inputs stop, A must keep firing at least 10 times a second while B and C stay quiet.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 12.0
+            },
+            "say": "While the inputs play, A wins"
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_a",
+              "window": {
+                "t_start_ms": 700.0,
+                "t_end_ms": 1500.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            },
+            "say": "After the inputs stop, A keeps firing"
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_b",
+              "window": {
+                "t_start_ms": 700.0,
+                "t_end_ms": 1500.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 2.0
+            },
+            "say": "B stays quiet"
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_c",
+              "window": {
+                "t_start_ms": 700.0,
+                "t_end_ms": 1500.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 2.0
+            },
+            "say": "C stays quiet"
+          }
+        ],
+        "hints": [
+          "Remember the memory from 4.3: a group that excites itself keeps firing.",
+          "Drag a link from each choice back onto itself: three loops.",
+          "If A stops when the inputs stop, make each loop a little stronger (try 0.2). The referee holds the winner to a calm rate and keeps B and C down."
+        ],
+        "explanation": "While the inputs play, the referee lets only A win. A's loop keeps A firing after the inputs stop, and the referee, now busy with A alone, holds it to a calm rate and keeps B and C down. Two circuits, one new job."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.exp_cond"
+        ],
+        "max_pops": 10
+      },
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": "choice_a",
+          "post": "choice_a",
+          "sign": "exc",
+          "say": "Choice A excites itself"
+        },
+        {
+          "kind": "has_proj",
+          "pre": "choice_b",
+          "post": "choice_b",
+          "sign": "exc",
+          "say": "Choice B excites itself"
+        },
+        {
+          "kind": "has_proj",
+          "pre": "choice_c",
+          "post": "choice_c",
+          "sign": "exc",
+          "say": "Choice C excites itself"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: which part of your circuit picks the winner, and which part remembers it?",
+        "model_answer": "The referee inhibits every choice, so only the one with the strongest input keeps firing. Its loop then keeps it firing after the input stops, and through the referee it keeps the others quiet."
+      }
+    },
+    {
+      "id": "transfer",
+      "transfer": {},
+      "title": "Test a new memory",
+      "body": {
+        "type": "reflection",
+        "prompt": "A robot turns left after a brief flash. Which recording would show its circuit remembers the flash? Say what to look for both during the flash and after it ends.",
+        "model_answer": "The left group wins while the flash is on. After it ends, that same group keeps firing and the other stays quiet. A winner seen only during the flash shows a choice but gives no evidence of memory."
+      }
+    }
+  ],
+  "remember": "Two circuits you know make a new one: a referee picks, a loop remembers.",
+  "recap": [
+    "You joined a referee and memory loops into one circuit."
+  ],
+  "labels": {
+    "input_a": {
+      "text": "Input A"
+    },
+    "input_b": {
+      "text": "Input B"
+    },
+    "input_c": {
+      "text": "Input C"
+    },
+    "choice_a": {
+      "text": "Choice A"
+    },
+    "choice_b": {
+      "text": "Choice B"
+    },
+    "choice_c": {
+      "text": "Choice C"
+    },
+    "referee": {
+      "text": "Referee"
+    }
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "input_a",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.012
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      },
+      {
+        "id": "input_b",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      },
+      {
+        "id": "input_c",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.008
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            500.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_a_to_referee",
+        "pre": "choice_a",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_a",
+        "pre": "referee",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b_to_referee",
+        "pre": "choice_b",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_b",
+        "pre": "referee",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c_to_referee",
+        "pre": "choice_c",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "referee_to_choice_c",
+        "pre": "referee",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_a_loop",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            80.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b_loop",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            80.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c_loop",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            80.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  }
+}

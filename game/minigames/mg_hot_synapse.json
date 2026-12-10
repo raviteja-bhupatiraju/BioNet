@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "mg_hot_synapse",
+  "kind": "hotspot_hunt",
+  "title": "Inside a synapse",
+  "book": {
+    "pages": [
+      78,
+      79,
+      80
+    ],
+    "figures": [
+      "3.1"
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_02_synaptic_biology",
+  "diagram": "tutorial/u03_idealized_synapses/t03_02_synaptic_biology/widgets/w_synapse_steps.json",
+  "prompts": [
+    {
+      "text": "Find a vesicle that holds transmitter.",
+      "hotspot": "vesicle"
+    },
+    {
+      "text": "Find the gap between the two cells.",
+      "hotspot": "cleft"
+    },
+    {
+      "text": "Find a receptor that opens a channel.",
+      "hotspot": "receptor"
+    },
+    {
+      "text": "Find where calcium rushes in and tells the vesicles to let go.",
+      "hotspot": "ca"
+    }
+  ]
+}

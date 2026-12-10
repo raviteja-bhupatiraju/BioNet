@@ -1,0 +1,944 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.11_book_ch3_synapses",
+  "engine": "julia",
+  "title": "Conductance synapses: inputs that pull the voltage",
+  "version": "0.1.0",
+  "summary": "Build synapses as conductances with their own batteries. Measure an alpha-function conductance, watch two of them add up and discover shunting inhibition. Then see why a large synaptic conductance breaks forward Euler, while a semi-implicit update does not.",
+  "misconception": {
+    "statement": "A synapse injects a fixed current, so an inhibitory synapse always pushes the voltage down.",
+    "why_plausible": "Diagrams draw synapses as arrows that add or subtract, and current-based models really do add a fixed current per spike. It seems natural that inhibition simply means a negative current.",
+    "correct_view": "A synapse opens a conductance in series with a battery, so its current is g (E - v). The same synapse pushes harder far from its battery and not at all on it. An inhibitory synapse whose battery sits at the resting potential moves nothing on its own but still divides excitation (shunting). Honest caveat: the model has one compartment, so the effect of inhibition placed near the soma cannot be shown here.",
+    "how_attacked": "shunt_alone shows an inhibitory synapse that leaves the voltage flat; shunt_epsp shows that the same synapse cuts an EPSP by more than a third; battery shows that moving e_i changes what the synapse does."
+  },
+  "learning_goals": [
+    "Describe the alpha-function conductance and read its peak (w) and time to peak (tau_alpha) from a probe.",
+    "Explain temporal summation: conductance waveforms of nearby spikes add point by point.",
+    "Explain that the synaptic current is g (E - v), so the battery E decides whether a synapse excites, inhibits or shunts.",
+    "Show that a shunting synapse reduces an EPSP without moving the resting voltage.",
+    "Explain why forward Euler fails for g dt/C > 2 and how the semi-implicit update avoids it."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "book.alpha_cond",
+    "book.alpha_cond_inh",
+    "book.lif_cond",
+    "book.izh2007_cond",
+    "book.izh2007_cond_si"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 81-95.",
+    "Koch C (1999) Biophysics of Computation. Oxford University Press, chapter 1.",
+    "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.",
+    "Izhikevich EM (2010) Hybrid spiking models. Phil Trans R Soc A 368:5061-5070."
+  ],
+  "network": {
+    "dt_ms": 1.0,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "src_e",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "src_e2",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "src_i",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "kick",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "e_i",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "fe",
+        "size": 1,
+        "component": "book.izh2007_cond",
+        "params": []
+      },
+      {
+        "id": "si",
+        "size": 1,
+        "component": "book.izh2007_cond_si",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "exc",
+        "pre": "src_e",
+        "post": "cell",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 3.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "exc2",
+        "pre": "src_e2",
+        "post": "cell",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 3.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "shunt",
+        "pre": "src_i",
+        "post": "cell",
+        "synapse": "book.alpha_cond_inh",
+        "conn": "AllToAll",
+        "weight": 40.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            10.0
+          ]
+        ]
+      },
+      {
+        "id": "kick_fe",
+        "pre": "kick",
+        "post": "fe",
+        "synapse": "book.alpha_cond_inh",
+        "conn": "AllToAll",
+        "weight": 2000.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "kick_si",
+        "pre": "kick",
+        "post": "si",
+        "synapse": "book.alpha_cond_inh",
+        "conn": "AllToAll",
+        "weight": 2000.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            20.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {
+        "pop": "cell",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell",
+        "state": "g_i_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fe",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "si",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "A synapse is a conductance with a battery",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "In this lab a synapse is not an arrow that adds current. It is a little branch in the membrane circuit: a conductance g in series with a battery E.\n\nWhen a spike arrives, the conductance opens and closes again. The current through the branch is g times (E - v). So the same synapse pushes hard when the voltage is far from its battery, and not at all when the voltage sits on it.\n\nHere one cell has two such branches. The excitatory one has its battery at 0 mV. The inhibitory one has its battery at -65 mV, exactly the resting potential. Each spike opens an alpha-function conductance."
+      }
+    },
+    {
+      "id": "alpha",
+      "title": "Measure one alpha conductance",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 20.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              },
+              "state": "g_e_obs"
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.0,
+              "tol": 0.03
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -62.075,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The conductance or the voltage bump has the wrong size. Check that only the excitatory spike is on and that the cell has its normal settings. If they are right, please report it.",
+        "explanation": "The spike leaves at 20 ms and arrives 1 ms later. The conductance g_e_obs starts at zero, rises smoothly and peaks at exactly 3 nS, the weight, 2 ms (tau_alpha) after arrival. The voltage peaks a few ms later, 2.9 mV above rest. In the classic formula the peak is K tau_alpha / e; here the weight is the peak itself."
+      }
+    },
+    {
+      "id": "predict_two",
+      "title": "Guess first: two spikes 2 ms apart",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 20.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 22.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "A second identical spike arrives 2 ms after the first, exactly when the first conductance is at its 3 nS peak. What is the highest conductance now?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Still 3 nS",
+            "More than 3 nS but less than 6 nS, about 5.2 nS",
+            "Exactly 6 nS",
+            "Less than 3 nS"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            },
+            "state": "g_e_obs"
+          }
+        ],
+        "explanation": "The two alpha waveforms add point by point (temporal summation). The second one peaks 2 ms after the first peak, when the first has already decayed, so the sum peaks below 6 nS, at about 5.2 nS, 1 ms after the second arrival."
+      }
+    },
+    {
+      "id": "two",
+      "title": "Watch: temporal summation",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 20.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 22.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              },
+              "state": "g_e_obs"
+            },
+            "test": {
+              "op": "approx",
+              "value": 5.207,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -59.35,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The summed conductance is not what the alpha functions predict. Check that the second spike is at 22 ms. If it is, please report it.",
+        "explanation": "The summed peak is lower than twice a single peak because the waveforms add point by point. The voltage bump also grows, but by less than double: the driving force (0 - v) shrinks as the voltage rises."
+      }
+    },
+    {
+      "id": "predict_shunt",
+      "title": "Guess first: inhibition at the resting potential",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 18.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Only the inhibitory synapse fires. Its conductance peaks at 40 nS, more than three times the cell's leak conductance, but its battery is at -65 mV, the resting potential. What does the voltage do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It drops by several mV",
+            "It rises",
+            "Nothing: it stays at -65 mV",
+            "The cell fires"
+          ],
+          "correct": 2
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          }
+        ],
+        "explanation": "The current is g (E - v) = g (-65 - (-65)) = 0. However large the conductance, no current flows while the voltage sits on the battery."
+      }
+    },
+    {
+      "id": "shunt_alone",
+      "title": "Watch: a synapse that moves nothing",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 18.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": -64.99
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              },
+              "state": "g_i_obs"
+            },
+            "test": {
+              "op": "approx",
+              "value": 40.0,
+              "tol": 0.4
+            }
+          }
+        ],
+        "on_fail": "The voltage moved. Check that e_i equals v_rest (-65 mV) and that only the inhibitory spike is on.",
+        "explanation": "The inhibitory conductance opened to 40 nS, yet the voltage stayed flat. This is a shunting synapse. GABA_A synapses, whose chloride battery is close to rest, behave like this."
+      }
+    },
+    {
+      "id": "shunt_epsp",
+      "title": "Watch: the shunt eats the EPSP",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 20.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 18.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -63.093,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "lt",
+              "value": -62.95
+            }
+          }
+        ],
+        "on_fail": "The EPSP is not reduced as expected. Check that the inhibitory spike comes at 18 ms and the excitatory one at 20 ms.",
+        "explanation": "The same excitatory spike now lifts the voltage by much less than the 3 mV it gave alone: more than a third of the EPSP is gone. The open shunt makes the membrane leaky, so the excitatory current drains away. Shunting inhibition divides excitation instead of subtracting from it."
+      }
+    },
+    {
+      "id": "battery",
+      "title": "Move the battery",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 20.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 18.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 10000000.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "e_i"
+          },
+          {
+            "pop": "cell",
+            "name": "v_rest"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell",
+            "name": "e_i",
+            "min": -100.0,
+            "max": -50.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the inhibitory battery e_i to -80 mV, like a GABA_B or potassium synapse, and run again.",
+        "expect_params": [
+          {
+            "pop": "cell",
+            "name": "e_i",
+            "value": -80.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "lt",
+              "value": -64.5
+            }
+          }
+        ],
+        "explanation": "With the battery below rest the same conductance now also pulls the voltage down, so the EPSP hardly gets above rest. The conductance did not change; only its battery did. Whether a synapse excites, inhibits or shunts is decided by E relative to the voltage."
+      },
+      "solution": [
+        {
+          "pop": "cell",
+          "name": "e_i",
+          "value": -80.0
+        }
+      ]
+    },
+    {
+      "id": "stiff",
+      "title": "Watch: forward Euler breaks, semi-implicit holds",
+      "setup": [
+        {
+          "pop": "src_e",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_e2",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "src_i",
+          "name": "t_spike",
+          "value": 10000000.0
+        },
+        {
+          "pop": "kick",
+          "name": "t_spike",
+          "value": 50.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "fe",
+            "name": "e_i"
+          },
+          {
+            "pop": "si",
+            "name": "e_i"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fe",
+              "window": {
+                "t_start_ms": 50.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "si",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "si",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": -59.9
+            }
+          }
+        ],
+        "on_fail": "The two Izhikevich cells did not respond as expected to the 2000 nS inhibitory kick at 50 ms. Please report it.",
+        "explanation": "Both cells receive an inhibitory conductance that peaks at 2000 nS. At a 1 ms step forward Euler multiplies the distance from the battery by 1 - g dt/C = -19 each step: the voltage swings by hundreds of mV and the cell fires a spike every other step. The semi-implicit update divides by 1 + g dt/C instead, so the voltage just moves to -80 mV and stays there."
+      }
+    },
+    {
+      "id": "reflect",
+      "title": "Reflect",
+      "body": {
+        "type": "reflection",
+        "prompt": "A colleague says: 'Inhibition is just negative excitation.' Using what you saw, explain in two or three sentences why that is not true for conductance synapses.",
+        "model_answer": "The current of a conductance synapse is g (E - v), so its effect depends on where the voltage is relative to its battery. A shunting synapse with E at rest injects no current at rest, yet it reduces an EPSP by more than a third because it makes the membrane leaky: it divides excitation rather than subtracting a fixed amount. Only when E is well below the voltage does inhibition also subtract."
+      }
+    }
+  ],
+  "recap": [
+    "An alpha conductance starts at zero and peaks at w after tau_alpha.",
+    "Nearby spikes add their conductances point by point (temporal summation).",
+    "Synaptic current = g (E - v): the battery decides excitation, inhibition or shunting.",
+    "A shunt at the resting potential moves nothing alone but cuts an EPSP by more than a third.",
+    "Large conductances need the semi-implicit update at coarse time steps."
+  ],
+  "quiz": [
+    {
+      "question": "An alpha synapse has tau_alpha = 0.5 ms and K = 1 nS/ms. What is its peak conductance?",
+      "options": [
+        "1 nS",
+        "0.5 nS",
+        "0.184 nS",
+        "2.72 nS"
+      ],
+      "correct": 2,
+      "why": "The peak is K tau_alpha / e = 0.5 / 2.718 = 0.184 nS."
+    },
+    {
+      "question": "Forward Euler at dt = 1 ms on a cell with C = 100 pF becomes unstable above which total synaptic conductance?",
+      "options": [
+        "2 nS",
+        "20 nS",
+        "200 nS",
+        "2000 nS"
+      ],
+      "correct": 2,
+      "why": "The factor 1 - g dt/C drops below -1 when g > 2C/dt = 200 nS."
+    }
+  ],
+  "layout": {
+    "src_e": [
+      100.0,
+      80.0
+    ],
+    "src_e2": [
+      100.0,
+      180.0
+    ],
+    "src_i": [
+      100.0,
+      280.0
+    ],
+    "kick": [
+      100.0,
+      420.0
+    ],
+    "cell": [
+      340.0,
+      180.0
+    ],
+    "fe": [
+      340.0,
+      380.0
+    ],
+    "si": [
+      340.0,
+      470.0
+    ]
+  }
+}

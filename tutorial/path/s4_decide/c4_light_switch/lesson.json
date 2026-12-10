@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c4_light_switch",
+  "title": "Light switch",
+  "version": "0.1.0",
+  "summary": "Build challenge: build a memory that an ON cue switches on and an OFF cue switches off.",
+  "misconception": {
+    "statement": "Activity-based memories fade by themselves.",
+    "why_plausible": "Forgetting feels passive.",
+    "correct_view": "A bistable loop can be set and reset by cues.",
+    "how_attacked": "The learner builds the loop and the eraser."
+  },
+  "learning_goals": ["Build a set-reset memory from scratch."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Goldman-Rakic PS (1995) Cellular basis of working memory. Neuron 14:477-485.",
+    "Hopfield JJ (1982) Neural networks and physical systems with emergent collective computational abilities. PNAS 79:2554-2558."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "on_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {"id": "off_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "memory",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brake",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "on_cue_to_memory",
+        "pre": "on_cue",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_brake",
+        "pre": "memory",
+        "post": "brake",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brake_to_memory",
+        "pre": "brake",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "memory", "state": "v", "neurons": [0]}]},
+  "layout": {"on_cue": [0.0, -140.0], "off_cue": [0.0, 224.0], "memory": [420.0, -56.0], "brake": [700.0, -56.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["on_cue", "off_cue", "memory", "brake"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Light switch",
+      "body": {
+        "type": "challenge",
+        "goal": "ON at 100 ms turns the memory on, and it stays on. OFF at 600 ms turns it off, and it stays off. The memory already has its brake. Wire the rest.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "Before ON, the memory is quiet"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 300.0, "t_end_ms": 600.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "Between ON and OFF, the memory stays on"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 700.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 1.0},
+            "say": "After OFF, it stays off"
+          }
+        ],
+        "hints": [
+          "The memory needs a loop onto itself to stay on: drag from its dot back onto its own input.",
+          "OFF can only excite. Add an eraser group of about 10 neurons: OFF excites it, and it inhibits the memory.",
+          "If the memory does not stay on, make the loop a little stronger (try 0.2). If OFF does not switch it off, make the eraser's Inhibit link stronger."
+        ],
+        "explanation": "A loop holds the on state and the brake keeps it calm; an inhibitory eraser breaks the loop. Two stable states, two cues."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 10},
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0},
+        {"at_ms": 600.0, "pop": "off_cue", "name": "rate", "value": 0.2},
+        {"at_ms": 650.0, "pop": "off_cue", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: what keeps your memory on, and what switches it off?",
+        "model_answer": "A loop from the memory to itself keeps it firing after the ON cue. The OFF cue fires an eraser that inhibits the memory until the loop breaks."
+      }
+    }
+  ],
+  "remember": "A loop holds ON; a brake sets it back to OFF.",
+  "recap": ["You built a memory you can switch on and off."],
+  "labels": {"on_cue": {"text": "ON cue"}, "off_cue": {"text": "OFF cue"}, "memory": {"text": "Memory"}, "brake": {"text": "Brake"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "on_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {"id": "off_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "memory",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brake",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "eraser",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "on_cue_to_memory",
+        "pre": "on_cue",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_memory",
+        "pre": "memory",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 80.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_brake",
+        "pre": "memory",
+        "post": "brake",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brake_to_memory",
+        "pre": "brake",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "off_cue_to_eraser",
+        "pre": "off_cue",
+        "post": "eraser",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "eraser_to_memory",
+        "pre": "eraser",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 6.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  }
+}

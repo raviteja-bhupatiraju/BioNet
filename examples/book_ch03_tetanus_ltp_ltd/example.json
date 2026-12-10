@@ -1,0 +1,227 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.18",
+      "3.19",
+      "1.5",
+      "3.21"
+    ],
+    "pages": [
+      16,
+      97,
+      98,
+      99,
+      108,
+      109
+    ]
+  },
+  "book_checks": [
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "tet.w[0]",
+        "t_ms": 3000.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "tet.w[0]",
+        "t_ms": 900.0
+      },
+      "ge": 1.2,
+      "metric": "ratio",
+      "note": "LTP: one second of 100 Hz tetanus raises the weight by at least 20 percent"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "tet.w[0]",
+        "t_ms": 300000.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "tet.w[0]",
+        "t_ms": 900.0
+      },
+      "ge": 1.2,
+      "metric": "ratio",
+      "note": "the potentiation lasts to the end of the run"
+    },
+    {
+      "ge": 50,
+      "metric": "rate_hz",
+      "note": "the tetanus makes the cell fire fast",
+      "pop": "cell_tet",
+      "window_ms": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "lf.w[0]",
+        "t_ms": 300000.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "lf.w[0]",
+        "t_ms": 1.0
+      },
+      "le": 0.8,
+      "metric": "ratio",
+      "note": "LTD: five minutes at 1 Hz lower the weight by at least 20 percent"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "run.w[0]",
+        "t_ms": 40000.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "run.w[0]",
+        "t_ms": 10000.0
+      },
+      "gt": 0,
+      "metric": "difference",
+      "note": "eq. 3.25 only strengthens"
+    },
+    {
+      "a": {
+        "a": {
+          "metric": "probe_at",
+          "probe": "run.w[0]",
+          "t_ms": 100000.0
+        },
+        "b": {
+          "metric": "probe_at",
+          "probe": "run.w[0]",
+          "t_ms": 70000.0
+        },
+        "metric": "difference"
+      },
+      "b": {
+        "a": {
+          "metric": "probe_at",
+          "probe": "run.w[0]",
+          "t_ms": 40000.0
+        },
+        "b": {
+          "metric": "probe_at",
+          "probe": "run.w[0]",
+          "t_ms": 10000.0
+        },
+        "metric": "difference"
+      },
+      "gt": 1.5,
+      "metric": "ratio",
+      "note": "and the growth accelerates: a stronger synapse makes the cell fire more, which strengthens it faster (runaway)"
+    },
+    {
+      "approx": 10.0,
+      "metric": "probe_at",
+      "note": "until the upper bound: runaway",
+      "probe": "run.w[0]",
+      "t_ms": 300000.0,
+      "tol": 0.001
+    },
+    {
+      "between": [
+        6,
+        14
+      ],
+      "metric": "rate_hz",
+      "note": "BCM settles near its 10 Hz target",
+      "pop": "cell_bcm",
+      "window_ms": [
+        100000,
+        150000
+      ]
+    },
+    {
+      "between": [
+        6,
+        14
+      ],
+      "metric": "rate_hz",
+      "note": "and returns there after the input rate doubles (homeostasis)",
+      "pop": "cell_bcm",
+      "window_ms": [
+        250000,
+        300000.0
+      ]
+    },
+    {
+      "lt": 10.0,
+      "metric": "probe_max",
+      "note": "BCM never reaches the bound",
+      "probe": "bcm_syn.w[0]",
+      "window_ms": [
+        100000,
+        300000.0
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 300000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 100000,
+        "count_min": 80000,
+        "pop": "bg_bcm"
+      },
+      {
+        "count_max": 70000,
+        "count_min": 50000,
+        "pop": "bg_run"
+      },
+      {
+        "count_max": 6000,
+        "count_min": 1000,
+        "pop": "cell_bcm"
+      },
+      {
+        "count_max": 400,
+        "count_min": 0,
+        "pop": "cell_lf"
+      },
+      {
+        "count_max": 300000,
+        "count_min": 1000,
+        "pop": "cell_run"
+      },
+      {
+        "count_max": 1100,
+        "count_min": 50,
+        "pop": "cell_tet"
+      },
+      {
+        "count_max": 3000,
+        "count_min": 2950,
+        "pop": "stim_lf"
+      },
+      {
+        "count_max": 1010,
+        "count_min": 950,
+        "pop": "stim_tet"
+      }
+    ]
+  },
+  "one_line": "A short 100 Hz tetanus strengthens a synapse, minutes at 1 Hz weaken it, and a pure rate rule runs away (book pp. 97-98).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "learning",
+    "memory"
+  ],
+  "title": "LTP by tetanus, LTD by slow stimulation",
+  "try_this": [
+    "Set theta to 0 on lf. Does the 1 Hz protocol still weaken the synapse?",
+    "Shorten the tetanus to 0.2 s (t_stop 1200 on stim_tet). How much potentiation is left?",
+    "Set r_target to 0.02 per ms on bcm_syn and see where the BCM cell settles."
+  ],
+  "what_to_watch": "Four cells, four protocols, five simulated minutes. Probe tet.w jumps up during the one-second 100 Hz tetanus and stays up (LTP). Probe lf.w drifts down while the cell fires at only 1 Hz (LTD). The pure product rule run.w climbs until it hits its bound. The BCM cell keeps its rate near 10 Hz even after its inputs double."
+}

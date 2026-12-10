@@ -1,0 +1,175 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "5.9"
+    ],
+    "overlay": "book/reference/out/fig5_10_cn_dt0p0025.csv",
+    "pages": [
+      159,
+      168,
+      169
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle: killed, step 100, node 0",
+      "probe": "killed.v[0]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.03461164396,
+      "metric": "probe_at",
+      "note": "oracle: killed, step 100, node 10",
+      "probe": "killed.v[10]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle: killed, step 500, node 0",
+      "probe": "killed.v[0]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 1.825986195e-6,
+      "metric": "probe_at",
+      "note": "oracle: killed, step 500, node 10",
+      "probe": "killed.v[10]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1804657185,
+      "metric": "probe_at",
+      "note": "oracle: sealed_ghost, step 100, node 0",
+      "probe": "sealed_ghost.v[0]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.128836902,
+      "metric": "probe_at",
+      "note": "oracle: sealed_ghost, step 100, node 10",
+      "probe": "sealed_ghost.v[10]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01539744365,
+      "metric": "probe_at",
+      "note": "oracle: sealed_ghost, step 500, node 0",
+      "probe": "sealed_ghost.v[0]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01088763682,
+      "metric": "probe_at",
+      "note": "oracle: sealed_ghost, step 500, node 10",
+      "probe": "sealed_ghost.v[10]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1778435939,
+      "metric": "probe_at",
+      "note": "oracle: sealed_natural, step 100, node 0",
+      "probe": "sealed_natural.v[0]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1251294286,
+      "metric": "probe_at",
+      "note": "oracle: sealed_natural, step 100, node 10",
+      "probe": "sealed_natural.v[10]",
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01711907246,
+      "metric": "probe_at",
+      "note": "oracle: sealed_natural, step 500, node 0",
+      "probe": "sealed_natural.v[0]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01187963873,
+      "metric": "probe_at",
+      "note": "oracle: sealed_natural, step 500, node 10",
+      "probe": "sealed_natural.v[10]",
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.0,
+      "metric": "probe_max",
+      "note": "Dirichlet (killed) end stays at 0",
+      "probe": "killed.v[0]"
+    },
+    {
+      "ge": 0.0,
+      "metric": "probe_min",
+      "note": "Dirichlet (killed) end stays at 0",
+      "probe": "killed.v[0]"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "sealed_ghost.v[10]",
+        "t_ms": 0.25
+      },
+      "approx": 3.72236,
+      "b": {
+        "metric": "probe_at",
+        "probe": "killed.v[10]",
+        "t_ms": 0.25
+      },
+      "metric": "ratio",
+      "note": "the sealed rod keeps more charge in its middle (oracle ratio)",
+      "tol": 0.00003922357198
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 1.25,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "killed"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "sealed_ghost"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "sealed_natural"
+      }
+    ]
+  },
+  "one_line": "A clamped end lets voltage leak out; a sealed end lets no current through, so the voltage there levels off instead.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "numerics"
+  ],
+  "title": "Killed ends and sealed ends",
+  "try_this": [
+    "Compare the two sealed variants at step 100. They differ slightly because the end node stands for half a cell in one and a full cell in the other.",
+    "Make both ends sealed (seg2_bc1 = 2). Now no charge can leave: the profile flattens to the mean value 0.25 instead of decaying.",
+    "Which boundary condition fits the tip of a dendrite, and which one an axon cut by the experimenter?"
+  ],
+  "what_to_watch": "Three triangle rods with Crank-Nicolson at dt = 0.0025. The right end is always clamped at 0. On the left, the first rod is clamped too (a killed end, book p. 159), the second is sealed with the ghost point of eq. 5.75, the third sealed by giving the end node a single neighbour, the simpler V0 = V1 idea of eq. 5.74. The sealed rods drain only to the right and keep more voltage."
+}

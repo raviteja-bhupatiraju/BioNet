@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_03_ap_story",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_02_resting_nernst"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "terms": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "terms"
+    },
+    "predict_steps": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "threshold",
+      "figures": [
+        "4.3"
+      ]
+    },
+    "threshold_like": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "threshold",
+      "figures": [
+        "4.3"
+      ]
+    },
+    "feedback": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "feedback"
+    },
+    "predict_gate_order": {
+      "reader_anchor": "gates"
+    },
+    "gate_order": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "gates",
+      "figures": [
+        "4.4"
+      ]
+    },
+    "single_pulse": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "pulse",
+      "note": "graded run needs nothing new; only the Fig 4.4b overlay waits for L-instruments",
+      "figures": [
+        "4.4"
+      ]
+    },
+    "refractory": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "refractory",
+      "widgets": [
+        "w_paired_pulse"
+      ],
+      "note": "paired-pulse widget; the simulated sweeps are paired_pulse (absolute) and fresh_threshold / relative_refractory (relative); example: book_ch04_refractory_pairs"
+    },
+    "temperature": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "temperature"
+    },
+    "predict_gap": {
+      "reader_anchor": "refractory"
+    },
+    "paired_pulse": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "refractory"
+    },
+    "fresh_threshold": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "refractory"
+    },
+    "relative_refractory": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "refractory"
+    },
+    "q10_width": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "temperature",
+      "note": "book.hh_book phi = 3^((18.5 - 6.3)/10) = 3.82 (Q10 = 3, footnote 12); example: book_ch04_temperature"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_steps",
+      "condition": "spike_count of p200 in [0, 100) ms",
+      "value": 0.0
+    },
+    {
+      "step": "predict_steps",
+      "condition": "spike_count of p230 in [0, 100) ms",
+      "value": 1.0
+    },
+    {
+      "step": "predict_steps",
+      "condition": "spike_count of p700 in [0, 100) ms",
+      "value": 6.0
+    },
+    {
+      "step": "threshold_like",
+      "condition": "spike_count of p200 in [0, 100) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "threshold_like",
+      "condition": "v_max of p200 in [30, 100) ms = -63.437 +/- 0.05",
+      "value": -63.436695
+    },
+    {
+      "step": "threshold_like",
+      "condition": "spike_count of p230 in [0, 100) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "threshold_like",
+      "condition": "first_spike_time of p230 in [0, 100) ms = 7.25 +/- 0.3",
+      "value": 7.25
+    },
+    {
+      "step": "threshold_like",
+      "condition": "spike_count of p700 in [0, 100) ms = 6 +/- 0",
+      "value": 6.0
+    },
+    {
+      "step": "gate_order",
+      "condition": "v_max of p700 in [0, 6) ms = 0.99 +/- 0.01",
+      "value": 0.993918
+    },
+    {
+      "step": "gate_order",
+      "condition": "(crossing_time of p700.n in [0, 8) ms) - (crossing_time of p700.m in [0, 8) ms) in [0.2, 0.26]",
+      "value": 0.227754
+    },
+    {
+      "step": "gate_order",
+      "condition": "trace_at of p700.h at 3 ms = 0.2303 +/- 0.005",
+      "value": 0.230295
+    },
+    {
+      "step": "single_pulse",
+      "condition": "spike_count of patch in [0, 25) ms",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "single_pulse",
+      "condition": "v_max of patch in [0, 25) ms",
+      "value": 39.39465,
+      "tol": 0.039395
+    },
+    {
+      "step": "single_pulse",
+      "condition": "trace_min of patch.v in [3, 25) ms",
+      "value": -76.174706,
+      "tol": 0.076175
+    },
+    {
+      "step": "single_pulse",
+      "condition": "(trace_min of patch.v in [3, 25) ms) - (trace_at of patch.v at 0.4 ms)",
+      "value": -11.175385,
+      "tol": 0.011175
+    },
+    {
+      "step": "q10_width",
+      "condition": "v_max of cold in [0, 10) ms",
+      "value": 39.417858,
+      "tol": 0.039418
+    },
+    {
+      "step": "q10_width",
+      "condition": "v_max of warm in [0, 10) ms",
+      "value": 27.695236,
+      "tol": 0.027695
+    },
+    {
+      "step": "q10_width",
+      "condition": "trace_at of cold.v at 2.5 ms",
+      "value": 36.027996,
+      "tol": 0.036028
+    },
+    {
+      "step": "q10_width",
+      "condition": "trace_at of warm.v at 2.5 ms",
+      "value": -75.444649,
+      "tol": 0.075445
+    },
+    {
+      "step": "q10_width",
+      "condition": "(crossing_time of cold[0].v in [0, 10) ms) - (crossing_time of warm[0].v in [0, 10) ms)",
+      "value": 0.687676,
+      "tol": 0.001
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "curve at x = 2",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "curve at x = 20",
+      "value": 2.0,
+      "tol": 0.002
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "x where the curve first reaches 2",
+      "value": 14.0,
+      "tol": 0.014
+    },
+    {
+      "step": "fresh_threshold",
+      "condition": "x where the curve first reaches 1",
+      "value": 11.6,
+      "tol": 0.0116
+    },
+    {
+      "step": "relative_refractory",
+      "condition": "x where the curve first reaches 2",
+      "value": 11.7,
+      "tol": 0.0117
+    }
+  ]
+}

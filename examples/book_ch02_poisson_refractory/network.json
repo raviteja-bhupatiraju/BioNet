@@ -1,0 +1,72 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_trials_isi": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "isi",
+        "target": "trials",
+        "type": "state_probe"
+      },
+      "label": "Probe: last interval of trial 0"
+    },
+    "raster_stats": {
+      "kind": {
+        "target": {
+          "node": "stats",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 100 neurons"
+    },
+    "raster_trials": {
+      "kind": {
+        "target": {
+          "node": "trials",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: six trials (Fig. 2.15)"
+    }
+  },
+  "meta": {
+    "description": "Six irregular 30 Hz spike trains that are never closer than 2 ms, like Fig. 2.15, plus 100 neurons that check the statistics.",
+    "title": "Poisson spike trains with a refractory period"
+  },
+  "populations": {
+    "stats": {
+      "component": "book.poisson_ref",
+      "label": "100 neurons, 30 Hz, 2 ms dead time",
+      "params": {
+        "rate": 0.03,
+        "seed": 2.0,
+        "t_ref": 2.0
+      },
+      "size": 100
+    },
+    "trials": {
+      "component": "book.poisson_ref",
+      "label": "Six trials, 30 Hz, 2 ms dead time",
+      "params": {
+        "rate": 0.03,
+        "seed": 3.0,
+        "t_ref": 2.0
+      },
+      "size": 6
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 10000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

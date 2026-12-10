@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_03_compartment_equation",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_02_compartment_length",
+    "t05_11_alpha_input"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "centres": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "centres",
+      "widgets": [
+        "w_compartment_grid"
+      ],
+      "figures": [
+        "6.4"
+      ]
+    },
+    "predict_g": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "coupling",
+      "widgets": [
+        "w_coupling"
+      ]
+    },
+    "asymmetry": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "coupling",
+      "widgets": [
+        "w_coupling"
+      ],
+      "figures": [
+        "6.5"
+      ]
+    },
+    "predict_same": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "same"
+    },
+    "equals_grid": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "same",
+      "figures": [
+        "5.14",
+        "6.19"
+      ]
+    },
+    "units_note": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "same"
+    },
+    "predict_thin": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "junction"
+    },
+    "thick_thin": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "junction",
+      "note": "Added lab (user mandate): unequal compartments (book section 6.12.1)."
+    },
+    "soma_dendrite": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "junction"
+    }
+  },
+  "pins": [
+    {
+      "step": "equals_grid",
+      "condition": "trace_max of grid[120].v in [0, 9.9) ms",
+      "value": 8.934379577636719,
+      "tol": 0.0017868759155273439
+    },
+    {
+      "step": "thick_thin",
+      "condition": "trace_at of junction[399].v at 300 ms",
+      "value": 11.663398742675781,
+      "tol": 0.0023326797485351564
+    },
+    {
+      "step": "thick_thin",
+      "condition": "(trace_at of junction[359].v at 300 ms) / (trace_at of junction[399].v at 300 ms)",
+      "value": 0.36788885654572867,
+      "tol": 7.357777130914573e-05
+    },
+    {
+      "step": "thick_thin",
+      "condition": "(trace_at of junction[471].v at 300 ms) / (trace_at of junction[400].v at 300 ms)",
+      "value": 0.36638020806193256,
+      "tol": 7.327604161238652e-05
+    },
+    {
+      "step": "thick_thin",
+      "condition": "(trace_at of junction[399].v at 300 ms) - (trace_at of junction[400].v at 300 ms)",
+      "value": 0.1334247589111328,
+      "tol": 2.6684951782226564e-05
+    }
+  ]
+}

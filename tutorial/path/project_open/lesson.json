@@ -1,0 +1,1518 @@
+{
+  "schema": 1,
+  "id": "bionet.path.project_open",
+  "title": "Your own network",
+  "version": "0.1.0",
+  "summary": "Open project: design, build, test and explain a circuit of your own.",
+  "misconception": {
+    "statement": "Understanding brains means remembering facts about them.",
+    "why_plausible": "School tests often ask for facts.",
+    "correct_view": "Understanding shows in designing a circuit for a job, predicting what a change will do, and explaining why.",
+    "how_attacked": "The learner states a job, builds a circuit that runs, explains it with course words and tests a prediction."
+  },
+  "learning_goals": [
+    "Design a circuit for a job of your choice.",
+    "Explain how it works with the right words.",
+    "Test a prediction about it."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.adaptive_lif",
+    "bionet.poisson",
+    "bionet.regular_input",
+    "bionet.single_spike",
+    "bionet.exp_cond",
+    "bionet.exp_cond_stdp"
+  ],
+  "references": [
+    "Braitenberg V (1984) Vehicles: Experiments in Synthetic Psychology. MIT Press."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": []
+  },
+  "layout": {},
+  "instruments": [],
+  "steps": [
+    {
+      "id": "brief",
+      "title": "Your own network",
+      "body": {
+        "type": "narrative",
+        "text": "Design a small brain circuit that does one job you can say in one sentence. Build it, test it, and explain it.\n\nIn Plan it you choose a job and decide how to tell if it works."
+      }
+    },
+    {
+      "id": "does",
+      "title": "My circuit does",
+      "body": {
+        "type": "reflection",
+        "prompt": "Write one sentence: what job does your circuit do?",
+        "model_answer": "For example: my creature turns toward the brighter light."
+      }
+    },
+    {
+      "id": "plan",
+      "title": "Plan it",
+      "body": {
+        "type": "reflection",
+        "prompt": "List your groups and links. Pick an input to try. What output should you see? What result would tell you to change your design?",
+        "model_answer": "For example: two light sensors (Random spikes) and two motor neurons (one Neuron each). Left sensor to right motor, Excite; right sensor to left motor, Excite; the motors inhibit each other. Test: brighten the left light. The right motor should fire faster than the left. A tie or a slower right motor means I should revise."
+      },
+      "choose": {
+        "prompt": "Pick a job with a built-in test, or write your own test below.",
+        "for_step": "build_it",
+        "options": [
+          {
+            "label": "Two neurons take turns",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "take_turns",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "Two of your neurons take turns: one fires a group of spikes while the other rests, then they swap"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "left",
+                  "size": 1,
+                  "component": "bionet.adaptive_lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      300.0
+                    ],
+                    [
+                      "tau_a",
+                      500.0
+                    ],
+                    [
+                      "b_a",
+                      20.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "right",
+                  "size": 1,
+                  "component": "bionet.adaptive_lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      270.0
+                    ],
+                    [
+                      "tau_a",
+                      500.0
+                    ],
+                    [
+                      "b_a",
+                      20.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "left_brakes_right",
+                  "pre": "left",
+                  "post": "right",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 50.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      10.0
+                    ],
+                    [
+                      "e_rev",
+                      -80.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "right_brakes_left",
+                  "pre": "right",
+                  "post": "left",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 50.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      10.0
+                    ],
+                    [
+                      "e_rev",
+                      -80.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "left": [
+                0.0,
+                0.0
+              ],
+              "right": [
+                300.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "Fires only when two inputs arrive together",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "coincidence",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "A neuron fires when two inputs arrive together, and stays quiet for one input alone"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "button_a",
+                  "size": 1,
+                  "component": "bionet.single_spike",
+                  "params": [
+                    [
+                      "t_spike",
+                      100.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "button_b",
+                  "size": 1,
+                  "component": "bionet.single_spike",
+                  "params": [
+                    [
+                      "t_spike",
+                      100.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "late_button",
+                  "size": 1,
+                  "component": "bionet.single_spike",
+                  "params": [
+                    [
+                      "t_spike",
+                      600.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "bell",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "button_a_to_bell",
+                  "pre": "button_a",
+                  "post": "bell",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 15.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "button_b_to_bell",
+                  "pre": "button_b",
+                  "post": "bell",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 15.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "late_button_to_bell",
+                  "pre": "late_button",
+                  "post": "bell",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 15.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "button_a": [
+                0.0,
+                -120.0
+              ],
+              "button_b": [
+                0.0,
+                0.0
+              ],
+              "late_button": [
+                0.0,
+                120.0
+              ],
+              "bell": [
+                300.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "Keeps a rhythm with no beat coming in",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "rhythm",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "A neuron keeps an even rhythm, and no Steady beat gives it the rhythm"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "pacemaker",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      300.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "follower",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "pacemaker_to_follower",
+                  "pre": "pacemaker",
+                  "post": "follower",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 25.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "pacemaker": [
+                0.0,
+                0.0
+              ],
+              "follower": [
+                300.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "Remembers a short cue",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "memory",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "After a short cue (starting after 200 ms), a neuron keeps firing to the end"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "cue",
+                  "size": 1,
+                  "component": "bionet.single_spike",
+                  "params": [
+                    [
+                      "t_spike",
+                      500.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "memory_a",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "memory_b",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "cue_to_memory_a",
+                  "pre": "cue",
+                  "post": "memory_a",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 40.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "memory_a_to_memory_b",
+                  "pre": "memory_a",
+                  "post": "memory_b",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 40.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "memory_b_to_memory_a",
+                  "pre": "memory_b",
+                  "post": "memory_a",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 40.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "cue": [
+                0.0,
+                0.0
+              ],
+              "memory_a": [
+                300.0,
+                0.0
+              ],
+              "memory_b": [
+                600.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "A chain passes a wave along",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "wave",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "Three linked neurons fire one after another, and only the first one is pushed"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "first",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      400.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "second",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "third",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "first_to_second",
+                  "pre": "first",
+                  "post": "second",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 25.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "second_to_third",
+                  "pre": "second",
+                  "post": "third",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 25.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "first": [
+                0.0,
+                0.0
+              ],
+              "second": [
+                300.0,
+                0.0
+              ],
+              "third": [
+                600.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "A brake silences a group",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "brake",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "A group fires until its brake starts, then goes quiet while the brake fires"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "brake_start",
+                  "size": 1,
+                  "component": "bionet.regular_input",
+                  "params": [
+                    [
+                      "rate",
+                      0.05
+                    ],
+                    [
+                      "phase0",
+                      0.0
+                    ],
+                    [
+                      "t_start",
+                      1000.0
+                    ],
+                    [
+                      "t_stop",
+                      10000000.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "brake",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "group",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      300.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "brake_start_to_brake",
+                  "pre": "brake_start",
+                  "post": "brake",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 30.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "brake_brakes_group",
+                  "pre": "brake",
+                  "post": "group",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 50.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      10.0
+                    ],
+                    [
+                      "e_rev",
+                      -80.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "brake_start": [
+                0.0,
+                0.0
+              ],
+              "brake": [
+                300.0,
+                0.0
+              ],
+              "group": [
+                600.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "Learns a pairing",
+            "checks": [
+              {
+                "kind": "behaviour",
+                "behaviour": "learn",
+                "neurons": [
+                  "bionet.lif",
+                  "bionet.adaptive_lif"
+                ],
+                "say": "Through a Learn link, an input that did nothing at the start makes a neuron fire at the end"
+              }
+            ],
+            "solution": {
+              "dt_ms": 0.1,
+              "seed": 1,
+              "pops": [
+                {
+                  "id": "bell",
+                  "size": 10,
+                  "component": "bionet.regular_input",
+                  "params": [
+                    [
+                      "rate",
+                      0.01
+                    ],
+                    [
+                      "phase0",
+                      0.5
+                    ],
+                    [
+                      "t_start",
+                      0.0
+                    ],
+                    [
+                      "t_stop",
+                      10000000.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "food",
+                  "size": 1,
+                  "component": "bionet.regular_input",
+                  "params": [
+                    [
+                      "rate",
+                      0.01
+                    ],
+                    [
+                      "phase0",
+                      0.45
+                    ],
+                    [
+                      "t_start",
+                      1000.0
+                    ],
+                    [
+                      "t_stop",
+                      3000.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "drool",
+                  "size": 1,
+                  "component": "bionet.lif",
+                  "params": [
+                    [
+                      "tau_m",
+                      20.0
+                    ],
+                    [
+                      "c_m",
+                      250.0
+                    ],
+                    [
+                      "v_rest",
+                      -65.0
+                    ],
+                    [
+                      "v_reset",
+                      -70.0
+                    ],
+                    [
+                      "v_th",
+                      -50.0
+                    ],
+                    [
+                      "t_ref",
+                      2.0
+                    ],
+                    [
+                      "i_e",
+                      0.0
+                    ]
+                  ]
+                }
+              ],
+              "projs": [
+                {
+                  "id": "food_to_drool",
+                  "pre": "food",
+                  "post": "drool",
+                  "synapse": "bionet.exp_cond",
+                  "conn": "AllToAll",
+                  "weight": 25.0,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "id": "bell_to_drool",
+                  "pre": "bell",
+                  "post": "drool",
+                  "synapse": "bionet.exp_cond_stdp",
+                  "conn": "AllToAll",
+                  "weight": 0.3,
+                  "delay_ms": 1.5,
+                  "params": [
+                    [
+                      "tau_syn",
+                      5.0
+                    ],
+                    [
+                      "e_rev",
+                      0.0
+                    ],
+                    [
+                      "tau_plus",
+                      20.0
+                    ],
+                    [
+                      "tau_minus",
+                      20.0
+                    ],
+                    [
+                      "a_plus",
+                      0.2
+                    ],
+                    [
+                      "a_minus",
+                      0.24
+                    ],
+                    [
+                      "w_min",
+                      0.0
+                    ],
+                    [
+                      "w_max",
+                      4.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "bell": [
+                0.0,
+                -120.0
+              ],
+              "food": [
+                0.0,
+                120.0
+              ],
+              "drool": [
+                300.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "Something else (I check it against my plan)",
+            "checks": [
+              {
+                "kind": "path_exists",
+                "from": {
+                  "component": [
+                    "bionet.lif",
+                    "bionet.adaptive_lif"
+                  ]
+                },
+                "to": {
+                  "component": [
+                    "bionet.lif",
+                    "bionet.adaptive_lif"
+                  ]
+                },
+                "min_len": 1,
+                "say": "Two neurons are linked (Neuron or Tiring neuron)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_it",
+      "title": "Build and test it",
+      "body": {
+        "type": "challenge",
+        "goal": "Build your circuit and press Run for four seconds. Compare the output with your plan. For a custom job, you judge whether the output matches.",
+        "conditions": [],
+        "hints": [
+          "Start from a circuit you know: a pair that takes turns, a doorbell, a chain, a memory (a loop of 20 neurons with a brake group), a brake, a learning link.",
+          "Build the smallest version first, run it, then add parts. Read the line under the goal: it says what is missing.",
+          "Timed parts help a test: a One spike fires at a time you choose, and a Steady beat can start and stop.",
+          "Stuck? The Explore tab has example networks to remix."
+        ],
+        "explanation": "The built-in checks passed. Compare what happened with the output you planned."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.adaptive_lif",
+          "bionet.poisson",
+          "bionet.regular_input",
+          "bionet.single_spike",
+          "bionet.exp_cond",
+          "bionet.exp_cond_stdp"
+        ],
+        "max_pops": 20
+      },
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": {
+            "component": [
+              "bionet.lif",
+              "bionet.adaptive_lif",
+              "bionet.poisson",
+              "bionet.regular_input",
+              "bionet.single_spike"
+            ]
+          },
+          "post": {
+            "component": [
+              "bionet.lif",
+              "bionet.adaptive_lif"
+            ]
+          },
+          "say": "A part is linked to one of your neurons"
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_count",
+            "pop_any": {
+              "component": [
+                "bionet.lif",
+                "bionet.adaptive_lif"
+              ]
+            },
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 1.0
+          },
+          "say": "One of your neurons fires"
+        }
+      ],
+      "run_ms": 4000.0
+    },
+    {
+      "id": "how",
+      "title": "How it works",
+      "body": {
+        "type": "reflection",
+        "prompt": "Did the output match your plan? Give one observation from your run, then explain how the circuit produced it. Use at least three of these words: spike, firing line, link, excite, inhibit, rhythm, memory, learning.",
+        "model_answer": "For example: each light sensor excites the motor on the other side, so the brighter side's motor fires less and the creature turns toward the light. The two motors inhibit each other, so one wins and the turn is clear."
+      }
+    },
+    {
+      "id": "test",
+      "title": "Test a prediction",
+      "run_ms": 4000.0,
+      "body": {
+        "type": "reflection",
+        "prompt": "Change one thing and predict first. Write: I predict that if I change X, then Y will happen, because Z. Run the experiment, note the number before (the line under Run), make the change, run again and note the number after.",
+        "model_answer": "For example: I predict that if I make the left light brighter, the right motor fires more, because the left sensor excites it. Before: 12 spikes a second. After: 31, and the left motor went quiet."
+      }
+    },
+    {
+      "id": "next",
+      "title": "What next",
+      "body": {
+        "type": "reflection",
+        "prompt": "What surprised you? What would you add next?",
+        "model_answer": "For example: I was surprised that without the brake both motors fired. Next I would add a memory so it remembers where the light was."
+      }
+    }
+  ],
+  "remember": "A good circuit does one job you can describe, test with a prediction, and explain.",
+  "recap": [
+    "You can design, build and test your own brain circuits."
+  ],
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "light_left",
+        "size": 20,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.03
+          ]
+        ]
+      },
+      {
+        "id": "light_right",
+        "size": 20,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ]
+        ]
+      },
+      {
+        "id": "motor_left",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "motor_right",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "left_eye_to_right_motor",
+        "pre": "light_left",
+        "post": "motor_right",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "right_eye_to_left_motor",
+        "pre": "light_right",
+        "post": "motor_left",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "right_motor_brakes_left",
+        "pre": "motor_right",
+        "post": "motor_left",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 50.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "left_motor_brakes_right",
+        "pre": "motor_left",
+        "post": "motor_right",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 50.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  }
+}

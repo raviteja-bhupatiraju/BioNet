@@ -1,0 +1,65 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 1150,
+        "count_min": 850,
+        "exact": 945,
+        "pop": "background"
+      },
+      {
+        "count_max": 210,
+        "count_min": 190,
+        "exact": 200,
+        "pop": "group_1"
+      },
+      {
+        "count_max": 210,
+        "count_min": 190,
+        "exact": 200,
+        "pop": "group_2"
+      },
+      {
+        "count_max": 210,
+        "count_min": 190,
+        "exact": 200,
+        "pop": "group_3"
+      },
+      {
+        "count_max": 210,
+        "count_min": 190,
+        "exact": 200,
+        "pop": "group_4"
+      },
+      {
+        "count_max": 210,
+        "count_min": 190,
+        "exact": 200,
+        "pop": "group_5"
+      },
+      {
+        "count_max": 200,
+        "count_min": 200,
+        "exact": 200,
+        "pop": "pacemaker"
+      }
+    ]
+  },
+  "one_line": "A volley of synchronous spikes jumps from group to group down a chain, like a wave in a stadium.",
+  "schema": 1,
+  "tags": [
+    "network",
+    "timing",
+    "coding"
+  ],
+  "title": "Synfire chain: a wave of synchronous spikes",
+  "try_this": [
+    "Lower the weight of the chain links from 1.0 to 0.5 nS. Does the wave still reach group 5?",
+    "Raise the background weight to 3 nS. Do extra spikes appear between the waves?",
+    "Delete the link from group 2 to group 3. Which groups stop firing?"
+  ],
+  "what_to_watch": "Twenty pacemaker neurons fire together about 10 times per second. Each volley makes group 1 fire together, then group 2, and so on down to group 5, each group about 6 ms after the one before. Background noise makes the voltages jitter, but the volley travels intact: every neuron in every group fires exactly 10 times. Look at the rasters side by side to see the wave."
+}

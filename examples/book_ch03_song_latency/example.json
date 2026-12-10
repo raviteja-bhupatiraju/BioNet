@@ -1,0 +1,187 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.26"
+    ],
+    "pages": [
+      107
+    ]
+  },
+  "book_checks": [
+    {
+      "a": {
+        "a": {
+          "metric": "first_spike_ms",
+          "pop": "post",
+          "window_ms": [
+            49849.0,
+            50000.0
+          ]
+        },
+        "b": {
+          "metric": "first_spike_ms",
+          "pop": "lat0",
+          "window_ms": [
+            49849.0,
+            50000.0
+          ]
+        },
+        "metric": "difference"
+      },
+      "b": {
+        "a": {
+          "metric": "first_spike_ms",
+          "pop": "post",
+          "window_ms": [
+            99.0,
+            349.0
+          ]
+        },
+        "b": {
+          "metric": "first_spike_ms",
+          "pop": "lat0",
+          "window_ms": [
+            99.0,
+            349.0
+          ]
+        },
+        "metric": "difference"
+      },
+      "le": 0.7,
+      "metric": "ratio",
+      "note": "latency reduction: the first spike after the volley onset comes at least 30 percent earlier after 200 volleys"
+    },
+    {
+      "ge": 1,
+      "metric": "spike_count",
+      "note": "the neuron answers the first volley",
+      "pop": "post",
+      "window_ms": [
+        99.0,
+        349.0
+      ]
+    },
+    {
+      "a": {
+        "metric": "first_spike_ms",
+        "pop": "post",
+        "window_ms": [
+          99.0,
+          349.0
+        ]
+      },
+      "approx": 15.8,
+      "b": {
+        "metric": "first_spike_ms",
+        "pop": "lat0",
+        "window_ms": [
+          99.0,
+          349.0
+        ]
+      },
+      "metric": "difference",
+      "note": "first answer 15.8 ms after the earliest input group (deterministic: regular inputs)",
+      "tol": 0.2
+    },
+    {
+      "a": {
+        "metric": "first_spike_ms",
+        "pop": "post",
+        "window_ms": [
+          49849.0,
+          50000.0
+        ]
+      },
+      "approx": 9.1,
+      "b": {
+        "metric": "first_spike_ms",
+        "pop": "lat0",
+        "window_ms": [
+          49849.0,
+          50000.0
+        ]
+      },
+      "metric": "difference",
+      "note": "after 200 volleys the answer comes 9.1 ms after the earliest group",
+      "tol": 0.2
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 50000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat0"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat1"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat2"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat3"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat4"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat5"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat6"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat7"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat8"
+      },
+      {
+        "count_max": 4020,
+        "count_min": 3980,
+        "pop": "lat9"
+      },
+      {
+        "count_max": 800,
+        "count_min": 100,
+        "pop": "post"
+      }
+    ]
+  },
+  "one_line": "Repeated input volleys teach a neuron to fire earlier: STDP favours the inputs that arrive first (book p. 107).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "timing",
+    "learning",
+    "coding"
+  ],
+  "title": "Song et al.: learning to fire early",
+  "try_this": [
+    "Set a_minus to twice a_plus on every projection. Does the latency still shrink?",
+    "Reverse the order: give lat0 the latest phase. Which group wins now?",
+    "Lower w_max to 0.2 on every projection. How early can the neuron fire then?"
+  ],
+  "what_to_watch": "Every 250 ms a volley sweeps over ten input groups, the first at the volley onset and the last 27 ms later. At first the neuron fires near the end of the volley. Inputs before its spike grow and inputs after it shrink, so the spike moves earlier, volley by volley."
+}

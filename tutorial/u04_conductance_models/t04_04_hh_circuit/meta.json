@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_04_hh_circuit",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_03_ap_story"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "five_branches": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "circuit",
+      "widgets": [
+        "w_circuit",
+        "w_hh_circuit"
+      ],
+      "figures": [
+        "4.5"
+      ]
+    },
+    "per_area": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "per-area",
+      "widgets": [
+        "w_units"
+      ]
+    },
+    "gates": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "gates",
+      "widgets": [
+        "w_gate"
+      ]
+    },
+    "predict_no_na": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "experiments"
+    },
+    "no_na": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "experiments"
+    },
+    "predict_k_change": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "experiments"
+    },
+    "k_effects": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "experiments"
+    },
+    "fitted": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "fitted"
+    },
+    "q10": {
+      "plan": [
+        "S9"
+      ],
+      "reader_anchor": "q10"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_no_na",
+      "condition": "spike_count of no_na in [0, 300) ms",
+      "value": 0.0
+    },
+    {
+      "step": "no_na",
+      "condition": "spike_count of no_na in [0, 300) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "no_na",
+      "condition": "v_max of no_na in [0, 300) ms = -56.93 +/- 0.1",
+      "value": -56.92572
+    },
+    {
+      "step": "predict_k_change",
+      "condition": "spike_count of half_k in [0, 300) ms",
+      "value": 24.0
+    },
+    {
+      "step": "predict_k_change",
+      "condition": "spike_count of double_k in [0, 300) ms",
+      "value": 0.0
+    },
+    {
+      "step": "k_effects",
+      "condition": "spike_count of normal in [0, 300) ms = 18 +/- 0",
+      "value": 18.0
+    },
+    {
+      "step": "k_effects",
+      "condition": "spike_count of half_k in [0, 300) ms = 24 +/- 0",
+      "value": 24.0
+    },
+    {
+      "step": "k_effects",
+      "condition": "v_max of half_k in [0, 300) ms = 44.51 +/- 0.1",
+      "value": 44.509491
+    },
+    {
+      "step": "k_effects",
+      "condition": "spike_count of double_k in [0, 300) ms = 0 +/- 0",
+      "value": 0.0
+    }
+  ]
+}

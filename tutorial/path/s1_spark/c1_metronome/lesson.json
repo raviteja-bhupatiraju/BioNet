@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c1_metronome",
+  "title": "Metronome",
+  "version": "0.1.0",
+  "summary": "Build challenge: place a neuron and tune it to tick 45 to 55 times a second.",
+  "misconception": {
+    "statement": "The firing rate goes up in step with the push: double the push, double the rate.",
+    "why_plausible": "Many everyday controls are linear, like a volume knob.",
+    "correct_view": "The rate rises steeply just above the threshold push and more slowly later, with a ceiling. Timing near the threshold push is very sensitive.",
+    "how_attacked": "The learner tunes a neuron they placed themselves against a measured goal."
+  },
+  "learning_goals": ["Place a neuron and set its rate on purpose."],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "metronome",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1200.0, "probes": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+  "layout": {"metronome": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "trace", "title": "Voltage", "traces": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+    {"kind": "raster", "title": "Spikes", "pops": ["metronome"]}
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Metronome",
+      "body": {
+        "type": "challenge",
+        "goal": "Drop a Neuron on the bench. Set its push so it ticks 45 to 55 times a second, like a fast metronome.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "metronome", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+            "test": {"op": "between", "lo": 45.0, "hi": 55.0},
+            "say": "Your neuron ticks 45 to 55 times a second"
+          }
+        ],
+        "hints": [
+          "At a push of 300 a neuron fired about 39 times a second. Go up.",
+          "The passing pushes lie between about 355 and 395.",
+          "Try 375."
+        ],
+        "explanation": "Between about 355 and 395 it ticks 45 to 55 times a second."
+      },
+      "build": [{"pop": "metronome"}],
+      "controls": {
+        "visible": [{"pop": "metronome", "name": "i_e"}],
+        "changeable": [{"pop": "metronome", "name": "i_e", "min": 0.0, "max": 500.0, "step": 0.5}]
+      },
+      "solution": [{"pop": "metronome", "name": "i_e", "value": 375.0}]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how did you find the right push?",
+        "model_answer": "I started from 300, which gave 39 ticks a second, and pushed harder. More push fills the neuron faster, so it fires more often."
+      }
+    },
+    {
+      "id": "transfer",
+      "title": "Read two recordings",
+      "transfer": {"voltage_pair": [
+        {"label": "A (solid)", "samples": [[0.1,-64.904],[3,-62.326],[6,-60.024],[9,-58.042],[12,-56.337],[15,-54.869],[18,-53.606],[21,-52.519],[24,-51.583],[27,-50.777],[30,-50.084],[30.3,-50.02],[30.4,-70],[33,-69.285],[36,-66.014],[39,-63.198],[42,-60.775],[45,-58.689],[48,-56.893],[51,-55.348],[54,-54.018],[57,-52.873],[60,-51.888],[63,-51.04],[66,-50.31],[67.4,-50.005],[67.5,-70],[69,-70],[72,-67.156],[75,-64.182],[78,-61.621],[81,-59.417],[84,-57.521],[87,-55.888],[90,-54.483],[93,-53.273],[96,-52.232],[99,-51.336],[102,-50.565],[104.5,-50.005],[104.6,-70],[105,-70],[108,-68.364],[111,-65.221],[114,-62.516],[117,-60.187],[120,-58.183]]},
+        {"label": "B (dashed)", "samples": [[0.1,-64.856],[3,-60.988],[6,-57.536],[9,-54.564],[12,-52.006],[14.7,-50.01],[14.8,-70],[15,-70],[18,-68.032],[21,-63.598],[24,-59.781],[27,-56.497],[30,-53.67],[33,-51.236],[34.7,-50.011],[34.8,-70],[36,-70],[39,-66.479],[42,-62.262],[45,-58.631],[48,-55.507],[51,-52.818],[54,-50.503],[54.7,-50.011],[54.8,-70],[57,-69.664],[60,-65.002],[63,-60.991],[66,-57.537],[69,-54.565],[72,-52.007],[74.7,-50.011],[74.8,-70],[75,-70],[78,-68.032],[81,-63.598],[84,-59.781],[87,-56.497],[90,-53.67],[93,-51.236],[94.7,-50.011],[94.8,-70],[96,-70],[99,-66.479],[102,-62.262],[105,-58.631],[108,-55.507],[111,-52.818],[114,-50.503],[114.7,-50.011],[114.8,-70],[117,-69.664],[120,-65.002]]}
+      ]},
+      "body": {
+        "type": "reflection",
+        "prompt": "These two neurons are alike. Only their steady pushes differ. Which got the stronger push? Use the spacing of the drops in voltage as evidence.",
+        "model_answer": "B got 360 pA. A got 240 pA. B reaches the firing line more often, so less time passes between its drops."
+      }
+    }
+  ],
+  "remember": "The push sets how often a neuron fires.",
+  "recap": ["You set how often a neuron fires, on purpose."],
+  "labels": {"metronome": {"text": "Your neuron"}, "metronome.i_e": {"text": "Push", "unit": "pA"}}
+}

@@ -1,0 +1,66 @@
+// NMDA receptor conductance with a voltage-dependent magnesium block (book pp. 109-111). The book names the
+// mechanism but gives no formula; the block is the Jahr-Stevens (1990) fit B(V) = 1/(1 + mg/3.57 exp(-0.062 V)).
+// Kind plasticity: one instance per synapse (CONTRACT A4), because the block reads the postsynaptic voltage
+// through the In port v (bound by name to the post state v, docs/plans/l-plasticity.md 1 and 3.3); lumped
+// synapses (kind synapse) may not read post states (julia-engine D11). The weight w is constant here (no
+// learning); it is the peak conductance of the glutamate-bound channels for one spike, before the block.
+// Out port g_e onto a conductance neuron (book.lif_cond): the neuron supplies the driving force (e_e - v),
+// and the NMDA reversal potential (about 0 mV) equals the AMPA one, so e_e = 0 mV serves both.
+component nmda_cond : plasticity {
+  id "book.nmda_cond"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS = 1    [0 .. 10000]  live "Peak conductance of the glutamate-bound channels after one spike, with the block removed (set by the link's weight).";
+  param tau_rise  : ms = 2    [0.1 .. 100]  live "Rise time constant of the NMDA conductance (must be smaller than tau_decay).";
+  param tau_decay : ms = 100  [1 .. 2000]   live "Decay time constant of the NMDA conductance (slow: tens to hundreds of ms).";
+  param mg        : 1  = 1    [0 .. 10]     live "Extracellular magnesium concentration in mM, as a plain number (0 removes the block).";
+  param k_mg      : 1  = 3.57 [0.01 .. 100] live "Magnesium concentration in mM at which half the channels are blocked at 0 mV (Jahr and Stevens: 3.57).";
+  param slope     : 1  = 0.062 [0 .. 1]     live "Steepness of the block in 1/mV, as a plain number (Jahr and Stevens: 0.062).";
+
+  state w       : nS = w0   "Weight: peak conductance of one spike before the block (constant; the kind requires a per-synapse weight).";
+  state a       : nS = 0 nS "Slow component: jumps by w*N at a spike and decays with tau_decay.";
+  state b       : nS = 0 nS "Fast component: jumps by w*N at a spike and decays with tau_rise.";
+  state g_nmda  : nS = 0 nS "Conductance of the glutamate-bound channels, a - b, before the magnesium block.";
+  state unblock : 1  = 0    "Fraction of the bound channels free of magnesium, B(V), at the postsynaptic voltage of the step start.";
+  state g_e     : nS = 0 nS "Conductance that passes current: g_nmda*unblock, sent to the neuron's g_e port.";
+
+  port in  v   : Voltage;
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(a)/dt = -a/tau_decay;
+    d(b)/dt = -b/tau_rise;
+  }
+
+  on pre {
+    a += w/(exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/max(tau_decay, 1.001*tau_rise)) - exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/tau_rise));
+    b += w/(exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/max(tau_decay, 1.001*tau_rise)) - exp(-(tau_rise*max(tau_decay, 1.001*tau_rise)/(max(tau_decay, 1.001*tau_rise) - tau_rise)*ln(max(tau_decay, 1.001*tau_rise)/tau_rise))/tau_rise));
+  }
+
+  on when t >= 0 ms {
+    g_nmda = a - b;
+    unblock = 1/(1 + mg/k_mg*exp(-slope*v/(1 mV)));
+    g_e = g_nmda*unblock;
+  }
+
+  doc {
+    one "A slow glutamate synapse whose channels are plugged by magnesium at rest and open only when the postsynaptic membrane is already depolarised: the NMDA receptor, a detector of input and output arriving together.";
+    paragraph "Glutamate opens two kinds of channel at the same synapse. AMPA channels (the alpha conductance synapse) open whenever glutamate binds. NMDA channels bind glutamate too, and stay bound for a long time (here a rise of 2 ms and a decay of 100 ms), but at rest a magnesium ion sits in the pore. The ion is pushed out only when the inside of the cell is less negative, so the fraction of open pores, B(V), grows steeply with the voltage: about 6 percent at -65 mV, 36 percent at -30 mV and close to 100 percent at large depolarisations. The conductance that passes current is g_nmda*B(V). The channel therefore needs two things at once: glutamate (the presynaptic cell fired) and depolarisation (the postsynaptic cell is active). Because the open channel also admits calcium, this AND gate is the trigger for long-term plasticity. Set mg to 0 to model a magnesium-free bath: the block disappears and the NMDA synapse behaves like a slow AMPA synapse.";
+    derivation "Binding: dual exponential, G(t) = w N (exp(-t/tau_decay) - exp(-t/tau_rise)) with N chosen so that the single-spike peak is w; the peak time is t_p = tau_rise tau_decay/(tau_decay - tau_rise) ln(tau_decay/tau_rise) = 7.97 ms for 2 and 100 ms. Two exact decays a and b carry it (exact_linear), g_nmda = a - b. Block (Jahr and Stevens 1990): B(V) = 1/(1 + [Mg]/3.57 exp(-0.062 V)) with [Mg] in mM and V in mV. At 1 mM: B(-65) = 1/(1 + 15.78) = 0.0596, B(-30) = 1/(1 + 1.80) = 0.357, B(0) = 0.781, so a twin held at -30 mV passes 6 times more NMDA conductance than a cell at rest. The current is I = g_nmda B(V) (e_e - V); with e_e = 0 its size, proportional to -V B(V), peaks near -28 mV and is only 2.7 times larger there than at -65 mV, because the driving force shrinks as the block lifts. Timing (l-plasticity 3.3): the In port v holds the postsynaptic voltage at the start of each step, so B lags the voltage by one step dt (0.1 ms against a 100 ms decay).";
+    grounding "Established: NMDA receptors are glutamate-gated cation channels permeable to calcium and blocked by extracellular magnesium in a voltage-dependent way (Nowak et al. 1984; Mayer et al. 1984); the Jahr-Stevens fit is widely used in models. Their kinetics are slower than AMPA kinetics, with decays of tens to hundreds of ms depending on the subunits. Abstraction: the block is instantaneous and memoryless, unbinding of glutamate is a fixed dual exponential, receptors never desensitise or saturate, the calcium current is not modelled separately, and the reversal potential is shared with AMPA through the neuron's e_e.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 109-111 (the NMDA channel and synaptic plasticity).";
+    ref "Jahr CE, Stevens CF (1990) Voltage dependence of NMDA-activated macroscopic conductances predicted by single-channel kinetics. J Neurosci 10:3178-3182.";
+    ref "Nowak L, Bregestovski P, Ascher P, Herbet A, Prochiantz A (1984) Magnesium gates glutamate-activated channels in mouse central neurones. Nature 307:462-465.";
+    ref "Mayer ML, Westbrook GL, Guthrie PB (1984) Voltage-dependent block by Mg2+ of NMDA responses in spinal cord neurones. Nature 309:261-263.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    elaborates "book.dual_exp_cond";
+    misconception "NMDA receptors open whenever glutamate arrives. Glutamate binds, but at rest the magnesium block keeps almost all pores shut; current flows only if the membrane is depolarised at the same time.";
+    misconception "The block is all or none. B(V) is graded: about 6 percent of the bound channels conduct even at rest, and the fraction rises smoothly with depolarisation.";
+    misconception "More block relief always means more NMDA current. Near 0 mV the driving force vanishes, so the current is largest around -30 mV, not at the most depolarised voltage.";
+    experiment "Give one glutamate spike to an integrate-and-fire neuron with conductance inputs at rest and to a twin held at -30 mV by i_e, and compare the recorded g_e of the two NMDA synapses: about 6 times larger in the twin, while g_nmda is the same in both.";
+    experiment "Set mg to 0 on the synapse of the resting cell and repeat: its g_e now equals g_nmda.";
+    experiment "Combine one AMPA synapse (the alpha conductance synapse) and one NMDA synapse from the same source and find how many coincident inputs it takes before the slow NMDA component dominates the PSP.";
+    status "useful abstraction";
+  }
+}

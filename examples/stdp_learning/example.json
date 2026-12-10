@@ -1,0 +1,60 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 5000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 250,
+        "count_min": 60,
+        "exact": 123,
+        "pop": "learner"
+      },
+      {
+        "count_max": 2750,
+        "count_min": 2250,
+        "exact": 2432,
+        "pop": "random"
+      },
+      {
+        "count_max": 72,
+        "count_min": 30,
+        "exact": 51,
+        "pop": "teacher"
+      },
+      {
+        "count_max": 3600,
+        "count_min": 1500,
+        "exact": 2500,
+        "pop": "together"
+      }
+    ],
+    "weights": [
+      {
+        "mean_max": 0.999,
+        "mean_min": 0.8,
+        "proj": "random_to_learner"
+      },
+      {
+        "mean_max": 5.0,
+        "mean_min": 1.5,
+        "proj": "together_to_learner"
+      }
+    ]
+  },
+  "one_line": "Synapses that help a neuron fire grow stronger, random ones weaken, and the neuron learns which inputs belong together.",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "learning",
+    "timing",
+    "synapses"
+  ],
+  "title": "Learning from timing (STDP)",
+  "try_this": [
+    "Make the Forgetting speed equal to the Learning speed (0.01) on both plastic projections. Do the random synapses still shrink?",
+    "Run for 20 seconds instead of 5 by changing the duration. Where do the together weights end up?",
+    "Lower the teacher rate to 0.002 per ms. How much do the together weights grow in 5 seconds now?"
+  ],
+  "what_to_watch": "Fifty inputs fire together, each time the teacher fires; fifty others fire at random. All start with the same weight of 1 nS onto the learning neuron. Over 5 seconds the together synapses grow to about 1.8 nS, because their spikes come just before the learner's spikes. The random synapses shrink a little, to about 0.97 nS."
+}

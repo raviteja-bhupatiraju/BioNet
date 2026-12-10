@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p123",
+  "kind": "spot_the_slip",
+  "title": "The charge of one ion",
+  "book": {
+    "pages": [
+      123
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_02_resting_nernst",
+  "page": 123,
+  "claim": "The textbook links valence 1 to a charge of 6.2 x 10^-19 coulomb.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What is the charge of one ion with valence 1?",
+    "options": [
+      "6.2 x 10^-19 C",
+      "1.6 x 10^-19 C",
+      "1.6 x 10^-9 C"
+    ],
+    "correct": 1
+  },
+  "correction": "One elementary charge is 1.6 x 10^-19 coulomb."
+}

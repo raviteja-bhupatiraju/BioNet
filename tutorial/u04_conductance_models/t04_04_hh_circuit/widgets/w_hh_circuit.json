@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_hh_circuit",
+  "title": "Parts of the squid membrane circuit",
+  "caption": "Five branches side by side. Hover a part to see what it stands for.",
+  "svg": "assets/hh_circuit_parts.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 4.5 (p. 128)",
+  "hotspots": [
+    {"svg_id": "c_m", "label": "The membrane capacitor C: the thin membrane stores charge", "glossary": "capacitance"},
+    {"svg_id": "g_na", "label": "The sodium conductance: a variable resistor that changes with voltage and time", "glossary": "conductance"},
+    {"svg_id": "e_na", "label": "The sodium battery E Na, about 50 mV: the voltage where sodium current stops", "glossary": "reversal potential"},
+    {"svg_id": "g_k", "label": "The potassium conductance: a variable resistor, slower than sodium", "glossary": "conductance"},
+    {"svg_id": "e_k", "label": "The potassium battery E K, about -77 mV", "glossary": "reversal potential"},
+    {"svg_id": "g_l", "label": "The leak conductance: a fixed resistor"},
+    {"svg_id": "e_l", "label": "The leak battery E L, about -54 mV"},
+    {"svg_id": "i_e", "label": "The injected current I from an electrode"}
+  ]
+}

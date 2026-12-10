@@ -1,0 +1,2117 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_15_nmda_plasticity",
+  "title": "NMDA receptors: the coincidence detector",
+  "version": "0.1.0",
+  "summary": "The NMDA channel needs glutamate and a depolarised membrane at the same time. You will open it with coincident input, send a spike back into a dendrite, veto excitation with well-placed inhibition, and watch early LTP fade while late LTP stays.",
+  "misconception": {
+    "statement": "NMDA receptors open whenever glutamate arrives.",
+    "why_plausible": "They are glutamate receptors, and AMPA receptors do open whenever glutamate binds.",
+    "correct_view": "NMDA channels also need a depolarised membrane to expel the magnesium block; they detect coincident pre- and postsynaptic activity. Honest caveat: the block is graded, not all-or-none; a little current flows even near rest (see the B(V) widget).",
+    "how_attacked": "predict_unblock asks whether one input is enough; one_vs_many shows one input reaching only -64.2 mV while coincident input fires the cell; coincidence and mg_free measure the magnesium block of a real NMDA conductance."
+  },
+  "learning_goals": [
+    "Explain the NMDA AND gate: glutamate plus depolarisation, measured with a magnesium-blocked conductance.",
+    "Trace the chain AMPA depolarisation, magnesium unblock, calcium, plasticity.",
+    "Show that a back-propagating action potential needs an active dendrite.",
+    "Explain why inhibition on the cell body vetoes excitation from the dendrites.",
+    "Distinguish induction from expression, and early from late LTP."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond",
+    "bionet.single_spike",
+    "bionet.regular_input",
+    "book.lif_cond",
+    "book.alpha_cond",
+    "book.nmda_cond",
+    "bionet.cable_hh",
+    "book.alpha_cond_site",
+    "book.alpha_cond_inh_site",
+    "book.ltp_early_late"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Jahr CE, Stevens CF (1990) Voltage dependence of NMDA-activated macroscopic conductances predicted by single-channel kinetics. J Neurosci 10:3178-3182.",
+    "Stuart GJ, Sakmann B (1994) Active propagation of somatic action potentials into neocortical pyramidal cell dendrites. Nature 367:69-72.",
+    "Koch C, Poggio T, Torre V (1983) Nonlinear interactions in a dendritic tree: localization, timing, and role in information processing. Proc Natl Acad Sci USA 80:2799-2802.",
+    "Frey U, Morris RGM (1997) Synaptic tagging and long-term potentiation. Nature 385:533-536.",
+    "Clopath C, Ziegler L, Vasilaki E, Busing L, Gerstner W (2008) Tag-trigger-consolidation: a model of early and late long-term-potentiation and depression. PLoS Comput Biol 4:e1000248."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "crowd",
+        "size": 30,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "single",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "spine_one",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "spine_many",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "glu",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            150.0
+          ]
+        ]
+      },
+      {
+        "id": "rest",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "v_th",
+            50.0
+          ]
+        ]
+      },
+      {
+        "id": "twin",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "v_th",
+            50.0
+          ],
+          [
+            "i_e",
+            437.5
+          ]
+        ]
+      },
+      {
+        "id": "bpap_active",
+        "size": 31,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "nseg",
+            2.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "spike_comp",
+            0.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            600.0
+          ],
+          [
+            "seg2_ncomp",
+            30.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            0.0
+          ],
+          [
+            "inj1_kind",
+            3.0
+          ],
+          [
+            "inj1_amp",
+            2000.0
+          ],
+          [
+            "inj1_t0",
+            5.0
+          ],
+          [
+            "inj1_tau",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "bpap_passive",
+        "size": 31,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "nseg",
+            2.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "spike_comp",
+            0.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            600.0
+          ],
+          [
+            "seg2_ncomp",
+            30.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            0.0
+          ],
+          [
+            "inj1_kind",
+            3.0
+          ],
+          [
+            "inj1_amp",
+            2000.0
+          ],
+          [
+            "inj1_t0",
+            5.0
+          ],
+          [
+            "inj1_tau",
+            1.0
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "exc",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            5.0
+          ]
+        ]
+      },
+      {
+        "id": "inh",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            4.0
+          ]
+        ]
+      },
+      {
+        "id": "veto_none",
+        "size": 61,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "nseg",
+            3.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "spike_comp",
+            0.0
+          ],
+          [
+            "e_i",
+            -70.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            600.0
+          ],
+          [
+            "seg2_ncomp",
+            30.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ],
+          [
+            "seg3_parent",
+            1.0
+          ],
+          [
+            "seg3_attach",
+            0.0
+          ],
+          [
+            "seg3_len_um",
+            600.0
+          ],
+          [
+            "seg3_ncomp",
+            30.0
+          ],
+          [
+            "seg3_radius_um",
+            1.0
+          ],
+          [
+            "seg3_gna_scale",
+            0.0
+          ],
+          [
+            "seg3_gk_scale",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "veto_soma",
+        "size": 61,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "nseg",
+            3.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "spike_comp",
+            0.0
+          ],
+          [
+            "e_i",
+            -70.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            600.0
+          ],
+          [
+            "seg2_ncomp",
+            30.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ],
+          [
+            "seg3_parent",
+            1.0
+          ],
+          [
+            "seg3_attach",
+            0.0
+          ],
+          [
+            "seg3_len_um",
+            600.0
+          ],
+          [
+            "seg3_ncomp",
+            30.0
+          ],
+          [
+            "seg3_radius_um",
+            1.0
+          ],
+          [
+            "seg3_gna_scale",
+            0.0
+          ],
+          [
+            "seg3_gk_scale",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "veto_dist",
+        "size": 61,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "nseg",
+            3.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "spike_comp",
+            0.0
+          ],
+          [
+            "e_i",
+            -70.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            600.0
+          ],
+          [
+            "seg2_ncomp",
+            30.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ],
+          [
+            "seg3_parent",
+            1.0
+          ],
+          [
+            "seg3_attach",
+            0.0
+          ],
+          [
+            "seg3_len_um",
+            600.0
+          ],
+          [
+            "seg3_ncomp",
+            30.0
+          ],
+          [
+            "seg3_radius_um",
+            1.0
+          ],
+          [
+            "seg3_gna_scale",
+            0.0
+          ],
+          [
+            "seg3_gk_scale",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "weak_path",
+        "size": 20,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.1
+          ],
+          [
+            "t_start",
+            500.0
+          ],
+          [
+            "t_stop",
+            700.0
+          ]
+        ]
+      },
+      {
+        "id": "strong_path",
+        "size": 20,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.1
+          ],
+          [
+            "t_start",
+            500.0
+          ],
+          [
+            "t_stop",
+            1500.0
+          ]
+        ]
+      },
+      {
+        "id": "weak_cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "strong_cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "one_input",
+        "pre": "single",
+        "post": "spine_one",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "many_inputs",
+        "pre": "crowd",
+        "post": "spine_many",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "ampa_rest",
+        "pre": "glu",
+        "post": "rest",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.5,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "ampa_twin",
+        "pre": "glu",
+        "post": "twin",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 0.5,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "nmda_rest",
+        "pre": "glu",
+        "post": "rest",
+        "synapse": "book.nmda_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 0.1,
+        "params": []
+      },
+      {
+        "id": "nmda_twin",
+        "pre": "glu",
+        "post": "twin",
+        "synapse": "book.nmda_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 0.1,
+        "params": []
+      },
+      {
+        "id": "e_veto_none",
+        "pre": "exc",
+        "post": "veto_none",
+        "synapse": "book.alpha_cond_site",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            1.0
+          ],
+          [
+            "site",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "e_veto_soma",
+        "pre": "exc",
+        "post": "veto_soma",
+        "synapse": "book.alpha_cond_site",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            1.0
+          ],
+          [
+            "site",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "e_veto_dist",
+        "pre": "exc",
+        "post": "veto_dist",
+        "synapse": "book.alpha_cond_site",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            1.0
+          ],
+          [
+            "site",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "i_soma",
+        "pre": "inh",
+        "post": "veto_soma",
+        "synapse": "book.alpha_cond_inh_site",
+        "conn": "AllToAll",
+        "weight": 6.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            5.0
+          ],
+          [
+            "site",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "i_dist",
+        "pre": "inh",
+        "post": "veto_dist",
+        "synapse": "book.alpha_cond_inh_site",
+        "conn": "AllToAll",
+        "weight": 6.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "tau_alpha",
+            5.0
+          ],
+          [
+            "site",
+            60.0
+          ]
+        ]
+      },
+      {
+        "id": "weak",
+        "pre": "weak_path",
+        "post": "weak_cell",
+        "synapse": "book.ltp_early_late",
+        "conn": "AllToAll",
+        "weight": 3.0,
+        "delay_ms": 0.1,
+        "params": []
+      },
+      {
+        "id": "strong",
+        "pre": "strong_path",
+        "post": "strong_cell",
+        "synapse": "book.ltp_early_late",
+        "conn": "AllToAll",
+        "weight": 3.0,
+        "delay_ms": 0.1,
+        "params": []
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "spine_one",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "spine_many",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rest",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "twin",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "bpap_active",
+        "state": "v",
+        "neurons": [
+          0,
+          10,
+          20,
+          30
+        ]
+      },
+      {
+        "pop": "bpap_passive",
+        "state": "v",
+        "neurons": [
+          0,
+          10,
+          20,
+          30
+        ]
+      },
+      {
+        "pop": "veto_none",
+        "state": "v",
+        "neurons": [
+          0,
+          30
+        ]
+      },
+      {
+        "pop": "veto_soma",
+        "state": "v",
+        "neurons": [
+          0,
+          30
+        ]
+      },
+      {
+        "pop": "veto_dist",
+        "state": "v",
+        "neurons": [
+          0,
+          30
+        ]
+      }
+    ],
+    "proj_probes": [
+      {
+        "proj": "nmda_rest",
+        "state": "g_e",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "nmda_twin",
+        "state": "g_e",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "nmda_rest",
+        "state": "g_nmda",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "nmda_twin",
+        "state": "g_nmda",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "weak",
+        "state": "w",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "strong",
+        "state": "w",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "strong",
+        "state": "l",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "strong",
+        "state": "p",
+        "synapses": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "and_gate",
+      "title": "Two keys for one lock",
+      "body": {
+        "type": "narrative",
+        "text": "Glutamate opens two kinds of channel. The AMPA channel opens whenever glutamate binds. The NMDA channel needs glutamate too, but at rest a magnesium ion plugs its pore.\n\nOnly when the membrane is already depolarised (raised well above rest) is the magnesium pushed out. So the NMDA channel needs two things at once: glutamate and a depolarised membrane. It works like an AND gate."
+      }
+    },
+    {
+      "id": "calcium",
+      "title": "Calcium is the signal",
+      "body": {
+        "type": "narrative",
+        "text": "An open NMDA channel lets calcium in, as well as sodium and potassium. Calcium is a messenger inside the cell. At the synapse it starts the chemical chain that changes the synapse's strength."
+      }
+    },
+    {
+      "id": "predict_unblock",
+      "title": "Guess first: can one input unblock NMDA?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Unblocking starts to matter well above rest, around -40 mV and higher. One AMPA input arrives at a cell resting at -65 mV. Is that enough to unblock the NMDA channels?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, easily",
+            "No, one input is far too small",
+            "Only if the input is inhibitory"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "One input lifts the voltage by less than 1 mV. At that voltage almost every NMDA pore is still plugged."
+      }
+    },
+    {
+      "id": "one_vs_many",
+      "title": "Watch: one input, then many together",
+      "setup": [
+        {
+          "pop": "single",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "spine_one",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "spine_many",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "spine_many",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 32.0,
+              "tol": 0.3
+            }
+          }
+        ],
+        "on_fail": "One input should give a 0.8 mV bump; thirty together should fire the cell. If not, please report it.",
+        "explanation": "One input reaches only -64.2 mV, where the magnesium block stays in place. Thirty inputs together fire the cell. During a spike the voltage sweeps far above -40 mV, and the spike also travels back into the dendrites. That is the moment NMDA channels with glutamate bound can open. They detect when input and output coincide."
+      }
+    },
+    {
+      "id": "coincidence",
+      "title": "Watch: the AND gate in action",
+      "run_ms": 500.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "glu",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The twin at -30 mV should pass about 6 times more NMDA conductance than the cell at rest. If not, please report it.",
+        "explanation": "Now the synapse has a real NMDA channel. One glutamate spike reaches a cell at rest and a twin held at -30 mV by a steady current. Glutamate binds the same channels in both: g_nmda peaks at 1 nS. But at -65 mV magnesium blocks 94 percent of them, so only 0.06 nS conducts. At -30 mV only 64 percent are blocked: about 6 times more conducts. Glutamate alone is not enough; the cell must already be depolarised."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_max",
+            "proj": "nmda_twin",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "den": {
+            "metric": "trace_max",
+            "proj": "nmda_rest",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 5.5,
+            "hi": 6.1
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_max",
+            "proj": "nmda_twin",
+            "state": "g_nmda",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "den": {
+            "metric": "trace_max",
+            "proj": "nmda_rest",
+            "state": "g_nmda",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 1e-06
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "nmda_rest",
+              "state": "g_e"
+            },
+            {
+              "proj": "nmda_twin",
+              "state": "g_e"
+            },
+            {
+              "proj": "nmda_rest",
+              "state": "g_nmda"
+            }
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rest",
+              "state": "v"
+            },
+            {
+              "pop": "twin",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.29"
+        ],
+        "pages": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "id": "mg_free",
+      "title": "Try it: wash out the magnesium",
+      "run_ms": 500.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the magnesium concentration mg of the resting cell's NMDA synapse (nmda_rest) to 0. Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "glu",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 500.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "Without magnesium nothing plugs the pore. Now all of the bound conductance passes current, even at rest. Experimenters use magnesium-free solutions in exactly this way to reveal NMDA currents."
+      },
+      "expect_proj": [
+        {
+          "proj": "nmda_rest",
+          "name": "mg",
+          "value": 0.0,
+          "tol": 1e-09
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "nmda_rest",
+          "name": "mg",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "nmda_rest",
+            "name": "mg"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "nmda_rest",
+            "name": "mg",
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_max",
+            "proj": "nmda_rest",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "den": {
+            "metric": "trace_max",
+            "proj": "nmda_rest",
+            "state": "g_nmda",
+            "window": {
+              "t_start_ms": 140.0,
+              "t_end_ms": 500.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 1e-06
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "nmda_rest",
+              "state": "g_e"
+            },
+            {
+              "proj": "nmda_twin",
+              "state": "g_e"
+            },
+            {
+              "proj": "nmda_rest",
+              "state": "g_nmda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bpap",
+      "title": "A message back up the dendrite",
+      "body": {
+        "type": "narrative",
+        "text": "When a cell fires, the spike also travels backwards from the cell body into the dendrites. This back-propagating action potential tells each synapse 'we fired'. The next runs use ready-made neurons with real dendrites, built from several connected pieces; unit 6 shows how to build them. It depolarises the dendrite and helps unblock the NMDA channels of synapses that were just active."
+      }
+    },
+    {
+      "id": "predict_bpap",
+      "title": "Guess first: does the spike go backwards?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two neurons fire one spike at the cell body. One has sodium channels in its dendrite (an active dendrite). The other has a passive dendrite: no voltage-gated channels, it only leaks like a cable. In which one does the full spike reach a point 400 micrometres out on the dendrite?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "In both",
+            "Only with sodium channels in the dendrite",
+            "In neither"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "A passive cable only spreads the voltage and it fades with distance. Sodium channels rebuild the spike as it travels, just as in an axon."
+      }
+    },
+    {
+      "id": "bpap_dendrite",
+      "title": "Watch: the spike travels back",
+      "run_ms": 30.0,
+      "dt_ms": 0.025,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "bpap_active",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "bpap_passive",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Both cell bodies should fire once, and only the active dendrite should carry the spike to its tip. If not, please report it.",
+        "explanation": "Both cell bodies fire one spike. In the active dendrite the spike travels back to the tip, 600 micrometres away, at about 0.6 mm per ms and still overshoots 0 mV. In the passive dendrite only a slow bump arrives, far below 0 mV. A dendrite that carries the back-propagating spike tells all its synapses that the cell fired, and the depolarisation removes the magnesium block of their NMDA channels."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "bpap_active",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            },
+            "neurons": [
+              20
+            ],
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "bpap_active",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            },
+            "neurons": [
+              30
+            ],
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "bpap_passive",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            },
+            "neurons": [
+              20
+            ],
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "bpap_active",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            },
+            "neurons": [
+              30
+            ]
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "bpap_passive",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 30.0
+            },
+            "neurons": [
+              30
+            ]
+          },
+          "test": {
+            "op": "gt",
+            "value": 50.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "bpap_active",
+              "state": "v"
+            },
+            {
+              "pop": "bpap_passive",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.30"
+        ],
+        "pages": [
+          110
+        ]
+      }
+    },
+    {
+      "id": "predict_veto",
+      "title": "Guess first: where should inhibition sit?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Strong excitation at the tip of one dendrite fires a neuron. You may add one inhibitory synapse, five times weaker than the excitation. Where does it stop the spike?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "On the cell body",
+            "At the tip of another dendrite",
+            "Nowhere: it is too weak"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "All excitation from the tree must pass the cell body to start a spike there. Inhibition on the cell body sits exactly in that path."
+      }
+    },
+    {
+      "id": "veto",
+      "title": "Watch: the veto of somatic inhibition",
+      "run_ms": 40.0,
+      "dt_ms": 0.025,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "veto_none",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "veto_soma",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "veto_dist",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The neuron without inhibition and the one inhibited on the other dendrite should fire; the one inhibited at the soma should not. If not, please report it.",
+        "explanation": "Three copies of a neuron with two passive dendrites get the same excitation, 30 nS at the tip of dendrite 1. The first fires. In the second, 6 nS of inhibition on the cell body stops the spike, although the dendrite still shows its large local PSP. A PSP is a postsynaptic potential, the voltage bump at the input. In the third, the same 6 nS at the tip of dendrite 2 changes nothing. This is strategic placement: a little inhibition at the right place vetoes a lot of excitation."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "veto_soma",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              0
+            ]
+          },
+          "test": {
+            "op": "lt",
+            "value": -40.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "veto_soma",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              30
+            ]
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "veto_soma",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            },
+            "neurons": [
+              0
+            ]
+          },
+          "test": {
+            "op": "gt",
+            "value": 20.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "veto_none",
+              "state": "v"
+            },
+            {
+              "pop": "veto_soma",
+              "state": "v"
+            },
+            {
+              "pop": "veto_dist",
+              "state": "v"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "exc",
+            "inh",
+            "veto_none",
+            "veto_soma",
+            "veto_dist"
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.3"
+        ],
+        "pages": [
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "id": "early_late",
+      "title": "Early and late LTP",
+      "body": {
+        "type": "narrative",
+        "text": "Induction is the trigger: calcium starts the chemical chain. Expression is the lasting change that follows.\n\nEarly LTP happens at once but fades within an hour. Late LTP needs new proteins, made in the cell body on orders from the genes and shipped back to the synapse. That can take days. Mostly the change adds AMPA receptors to the synapse. A typical synapse has about 20 NMDA and 10 to 50 AMPA receptors."
+      }
+    },
+    {
+      "id": "predict_late",
+      "title": "Guess first: which change lasts?",
+      "body": {
+        "type": "prediction",
+        "prompt": "One pathway gets a short burst at 100 spikes per second for 0.2 s, another a long one for 1 s. Both synapses strengthen at once. Which change is still there much later?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both",
+            "Only the one after the long burst",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Early LTP fades by itself. Only a strong enough change calls for new proteins, and only then does a lasting late LTP follow."
+      }
+    },
+    {
+      "id": "early_late_lab",
+      "title": "Watch: early LTP fades, late LTP stays",
+      "run_ms": 5000.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "weak_cell",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 800.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 20.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "strong_cell",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 1600.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 100.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Both weights should rise during their burst; at 5 s only the strong pathway should stay above 3 nS. If not, please report it.",
+        "explanation": "This synapse keeps two layers of change. Each pairing adds early LTP, which fades by itself. The short burst raises the weight by about 0.4 nS, and 4 s later it is gone. The long burst pushes the early change past a threshold. That calls for proteins, and with them the synapse builds a late change of 1 nS that does not fade. Time is compressed here: one second stands for about an hour."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "proj": "weak",
+            "state": "w",
+            "t_ms": 710.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "proj": "weak",
+            "state": "w",
+            "t_ms": 400.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.3,
+            "hi": 0.6
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "proj": "weak",
+            "state": "w",
+            "t_ms": 4990.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "proj": "weak",
+            "state": "w",
+            "t_ms": 400.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.0,
+            "hi": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "proj": "strong",
+            "state": "p",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "proj": "strong",
+            "state": "w",
+            "t_ms": 4990.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "proj": "strong",
+            "state": "w",
+            "t_ms": 400.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.9,
+            "hi": 1.1
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "weak",
+              "state": "w"
+            },
+            {
+              "proj": "strong",
+              "state": "w"
+            },
+            {
+              "proj": "strong",
+              "state": "l"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "weak_cell",
+            "strong_cell"
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.31"
+        ],
+        "pages": [
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "id": "hebbian_detector",
+      "title": "Think about it: why Hebbian?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Explain why the NMDA receptor is called a Hebbian coincidence detector.",
+        "model_answer": "Glutamate signals that the presynaptic cell fired. Depolarisation signals that the postsynaptic cell is active. The channel opens and admits calcium only when both happen together, which is Hebb's condition."
+      }
+    }
+  ],
+  "recap": [
+    "NMDA opens only with glutamate AND depolarisation (magnesium block): 6 times more at -30 mV than at rest.",
+    "Calcium through NMDA channels triggers plasticity.",
+    "The back-propagating spike, carried by an active dendrite, tells synapses that the cell fired.",
+    "Inhibition on the cell body can veto much stronger excitation from the dendrites.",
+    "Early LTP is fast and fades; late LTP needs new proteins and lasts."
+  ],
+  "quiz": [
+    {
+      "question": "At rest the NMDA pore is blocked by...",
+      "options": [
+        "sodium",
+        "magnesium",
+        "calcium"
+      ],
+      "correct": 1,
+      "why": "A magnesium ion plugs the pore."
+    },
+    {
+      "question": "Late LTP needs...",
+      "options": [
+        "new proteins",
+        "only calcium"
+      ],
+      "correct": 0,
+      "why": "Structural change needs protein synthesis."
+    },
+    {
+      "question": "Which signal tells a dendritic synapse that the cell fired?",
+      "options": [
+        "The back-propagating action potential",
+        "GABA"
+      ],
+      "correct": 0,
+      "why": "The spike travels back into the dendrites."
+    },
+    {
+      "question": "Where does a small inhibitory synapse best veto dendritic excitation?",
+      "options": [
+        "On the cell body",
+        "At the tip of another dendrite"
+      ],
+      "correct": 0,
+      "why": "All excitation must pass the cell body, where the spike starts."
+    }
+  ],
+  "layout": {
+    "crowd": [
+      40,
+      80
+    ],
+    "single": [
+      40,
+      -80
+    ],
+    "spine_one": [
+      300,
+      -80
+    ],
+    "spine_many": [
+      300,
+      80
+    ],
+    "glu": [
+      40,
+      240
+    ],
+    "rest": [
+      300,
+      200
+    ],
+    "twin": [
+      300,
+      300
+    ],
+    "bpap_active": [
+      560,
+      -80
+    ],
+    "bpap_passive": [
+      560,
+      40
+    ],
+    "exc": [
+      40,
+      420
+    ],
+    "inh": [
+      40,
+      540
+    ],
+    "veto_none": [
+      300,
+      420
+    ],
+    "veto_soma": [
+      300,
+      500
+    ],
+    "veto_dist": [
+      300,
+      580
+    ],
+    "weak_path": [
+      560,
+      200
+    ],
+    "strong_path": [
+      560,
+      320
+    ],
+    "weak_cell": [
+      800,
+      200
+    ],
+    "strong_cell": [
+      800,
+      320
+    ]
+  },
+  "book": {
+    "items": [
+      "3.3",
+      "3.29",
+      "3.30",
+      "3.31"
+    ],
+    "pages": [
+      77,
+      78,
+      108,
+      109,
+      110,
+      111
+    ]
+  },
+  "engine": "julia"
+}

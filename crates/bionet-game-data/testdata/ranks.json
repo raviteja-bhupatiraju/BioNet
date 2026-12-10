@@ -1,0 +1,12 @@
+{"schema": 1, "ranks": [
+  {"title": "Ion Channel Apprentice", "xp": 0, "text": ""},
+  {"title": "Membrane Tinkerer", "xp": 150, "text": "You can charge a membrane in your sleep."},
+  {"title": "Spike Starter", "xp": 400, "text": "Your cells fire when you want them to."},
+  {"title": "Synapse Wrangler", "xp": 800, "text": "You make messages cross the gap."},
+  {"title": "Plasticity Gardener", "xp": 1400, "text": "Your synapses grow and shrink as they learn."},
+  {"title": "Gate Keeper", "xp": 2200, "text": "Sodium and potassium answer to you."},
+  {"title": "Phase-Plane Navigator", "xp": 3200, "text": "You read a spike as a path in a plane."},
+  {"title": "Compartment Architect", "xp": 4500, "text": "You build neurons piece by piece."},
+  {"title": "Hines Engineer", "xp": 6000, "text": "You solve a whole tree in one sweep."},
+  {"title": "Cable Master", "xp": 8000, "text": "The whole book is your lab."}
+]}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_10_constant_input",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_09_full_cable_solver",
+    "t05_04_superposition"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "fig-512"
+    },
+    "predict_time": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "fig-512"
+    },
+    "steady": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "fig-512",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.12"
+      ]
+    },
+    "time_courses": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fig-513",
+      "requires": [
+        "instrument:space_time"
+      ],
+      "figures": [
+        "5.12",
+        "5.13"
+      ]
+    },
+    "cost": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "cost"
+    },
+    "erratum": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cost"
+    },
+    "remote_slow": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "fig-513"
+    }
+  },
+  "pins": [
+    {
+      "step": "steady",
+      "condition": "trace_at of both[240].v at 150 ms",
+      "value": 9.029236578172252,
+      "tol": 0.0018058473156344506
+    },
+    {
+      "step": "steady",
+      "condition": "trace_at of both[200].v at 150 ms",
+      "value": 5.850992818032542,
+      "tol": 0.0011701985636065084
+    },
+    {
+      "step": "time_courses",
+      "condition": "trace_at of input2[240].v at 150 ms",
+      "value": 7.953692743855138,
+      "tol": 0.0015907385487710277
+    },
+    {
+      "step": "time_courses",
+      "condition": "trace_at of input1[240].v at 150 ms",
+      "value": 1.0755443111542733,
+      "tol": 0.00021510886223085468
+    },
+    {
+      "step": "time_courses",
+      "condition": "(trace_at of both[240].v at 100 ms) / (trace_at of both[240].v at 150 ms)",
+      "value": 0.9977555089510072,
+      "tol": 0.00019955110179020144
+    },
+    {
+      "step": "time_courses",
+      "condition": "(trace_at of input2[240].v at 20 ms) / (trace_at of input2[240].v at 150 ms)",
+      "value": 0.8430530235268802,
+      "tol": 0.00016861060470537605
+    },
+    {
+      "step": "time_courses",
+      "condition": "(trace_at of input1[240].v at 20 ms) / (trace_at of input1[240].v at 150 ms)",
+      "value": 0.37275985921623445,
+      "tol": 7.45519718432469e-05
+    }
+  ]
+}

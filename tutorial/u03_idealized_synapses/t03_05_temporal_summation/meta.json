@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_05_temporal_summation",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_03_alpha_conductance"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "pile_up": {
+      "reader_anchor": "summation",
+      "note": "poisson_bands: train_sum and faster_train depend on the Poisson stream (keyed by seed and pop id): bands hold for seeds 1..20"
+    },
+    "predict_pair": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "pair_sum": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "summation",
+      "figures": [
+        "3.3"
+      ]
+    },
+    "n_rec": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "n-rec",
+      "widgets": [
+        "w_nrec"
+      ]
+    },
+    "train_sum": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "train",
+      "figures": [
+        "3.4"
+      ],
+      "note": "overlay: {\"figure\": \"3.4\", \"note\": \"shape only: different random train\"}"
+    },
+    "refractory_train": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "assumptions": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "assumptions"
+    },
+    "rate_matters": {
+      "plan": [
+        "S7"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "faster_train",
+      "condition": "mean_rate of train in [0, 2000) ms",
+      "value": 61.5,
+      "tol": 0.0615
+    },
+    {
+      "step": "faster_train",
+      "condition": "trace_mean of post_ta.g_e_obs in [10, 2000) ms",
+      "value": 0.241707,
+      "tol": 0.001
+    },
+    {
+      "step": "pair_sum",
+      "condition": "spike_count of post_a in [0, 30) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "pair_sum",
+      "condition": "trace_max of post_a.g_e_obs in [0, 30) ms",
+      "value": 0.265056,
+      "tol": 0.001
+    },
+    {
+      "step": "pair_sum",
+      "condition": "trace_max of post_e.g_e_obs in [0, 30) ms",
+      "value": 1.135335,
+      "tol": 0.001135
+    },
+    {
+      "step": "refractory_train",
+      "condition": "mean_rate of train_ref in [0, 2000) ms",
+      "value": 38.0,
+      "tol": 0.038
+    },
+    {
+      "step": "refractory_train",
+      "condition": "trace_mean of post_ra.g_e_obs in [10, 2000) ms",
+      "value": 0.149828,
+      "tol": 0.001
+    },
+    {
+      "step": "single",
+      "condition": "spike_count of post_a in [0, 30) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "single",
+      "condition": "trace_max of post_a.g_e_obs in [0, 30) ms",
+      "value": 0.18394,
+      "tol": 0.001
+    },
+    {
+      "step": "train_sum",
+      "condition": "spike_count of train in [0, 2000) ms",
+      "value": 65.0,
+      "tol": 0.065
+    },
+    {
+      "step": "train_sum",
+      "condition": "trace_mean of post_ta.g_e_obs in [10, 2000) ms",
+      "value": 0.127093,
+      "tol": 0.001
+    },
+    {
+      "step": "train_sum",
+      "condition": "(trace_mean of post_ta.g_e_obs in [20, 2000) ms) / (trace_mean of post_te.g_e_obs in [20, 2000) ms)",
+      "value": 1.995785,
+      "tol": 0.001996
+    }
+  ]
+}

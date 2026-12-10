@@ -1,0 +1,59 @@
+// Izhikevich (2007) simple model with conductance and current inputs (book eqs. 2.46-2.47 and 3.18):
+// C dv/dt = k(v - v_r)(v - v_t) - u + i_e + i_syn + g_e(e_e - v) + g_i(e_i - v), du/dt = a(b(v - v_r) - u).
+// Defaults: regular spiking (RS) of the book's Table 2.1. Solver euler (forward Euler, both states from
+// step-start values) as in Fig. 3.7, max_dt 1 ms. Port convention docs/plans/l-ch3syn.md 2.
+// Rule order: threshold reset first, then the monitor i_tot (the book's I_tot, after the reset).
+component izh2007_cond : neuron {
+  id "book.izh2007_cond"; version "0.1.0"; rung 4; differentiable none;
+
+  param c_m    : pF   = 100  [1 .. 10000]     live "Membrane capacitance C.";
+  param k      : nS/mV = 0.7 [0.01 .. 10]     live "Gain of the quadratic voltage term k(v - v_r)(v - v_t).";
+  param v_r    : mV   = -60  [-100 .. 0]      live "Resting potential.";
+  param v_t    : mV   = -40  [-100 .. 0]      live "Instantaneous threshold potential (the upper root of the quadratic).";
+  param a      : 1/ms = 0.03 [0.001 .. 1]     live "Recovery rate of u.";
+  param b      : nS   = -2   [-50 .. 50]      live "Sensitivity of u to subthreshold voltage (negative: amplifying, as in the default regular-spiking cell).";
+  param c      : mV   = -50  [-100 .. 0]      live "Reset voltage after a spike.";
+  param d      : pA   = 100  [0 .. 5000]      live "Jump of u at every spike (spike-frequency adaptation).";
+  param v_peak : mV   = 35   [0 .. 100]       live "Spike cutoff: v is reset when it reaches this value.";
+  param i_e    : pA   = 0    [-5000 .. 5000]  live "Constant injected (bias) current.";
+  param e_e    : mV   = 0    [-100 .. 60]     live "Reversal potential of the excitatory conductance g_e.";
+  param e_i    : mV   = -80  [-120 .. 0]      live "Reversal potential of the inhibitory conductance g_i.";
+
+  state v     : mV = v_r  "Membrane potential.";
+  state u     : pA = 0 pA "Recovery current (lumped potassium activation and sodium inactivation).";
+  state i_tot : pA = 0 pA "Total input current i_e + i_syn + g_e(e_e - v) + g_i(e_i - v) of the last step, with v at the step end (recorded for plots).";
+
+  port in  g_e    : Conductance;
+  port in  g_i    : Conductance;
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver euler; max_dt 1 ms;
+
+  dynamics {
+    d(v)/dt = (k*(v - v_r)*(v - v_t) - u + i_e + i_syn + g_e*(e_e - v) + g_i*(e_i - v))/c_m;
+    d(u)/dt = a*(b*(v - v_r) - u);
+  }
+
+  on when v >= v_peak { v = c; u += d; emit spikes; }
+  on when t >= 0 ms { i_tot = i_e + i_syn + g_e*(e_e - v) + g_i*(e_i - v); }
+
+  doc {
+    one "Izhikevich's simple spiking model, set up as a regular-spiking cortical cell that receives conductance synapses and injected current, stepped with forward Euler.";
+    paragraph "Izhikevich's two-variable model has a quadratic voltage equation that produces the upstroke of a spike, a slow recovery current u that pulls the voltage back and adapts the firing, and a reset when v reaches v_peak. Here synapses are added: each conductance input contributes g (E - v), so excitatory synapses on g_e push towards e_e = 0 mV and inhibitory ones on g_i towards e_i. Electrodes and current synapses arrive on i_syn. The defaults are the regular-spiking (RS) neuron, the most common excitatory cell of the neocortex. A good test is a 25 Hz sinusoidal current on top of 115 pA plus three alpha synapses, to show that a few synaptic inputs shift the spike times. The state i_tot shows the total input current (I_tot).";
+    derivation "Equations: C dv/dt = k (v - v_r)(v - v_t) - u + I, du/dt = a (b (v - v_r) - u), I = i_e + i_syn + g_e (e_e - v) + g_i (e_i - v); if v >= v_peak then v <- c, u <- u + d. Units: k (mV)^2 in nS/mV*mV^2 = pA, b (mV) in nS*mV = pA. RS defaults: C = 100 pF, k = 0.7, v_r = -60 mV, v_t = -40 mV, a = 0.03/ms, b = -2 nS, c = -50 mV, d = 100 pA, v_peak = 35 mV. Without synapses the resting state disappears in a saddle-node bifurcation at I = (k (v_t - v_r) + b)^2/(4k) = (14 - 2)^2/2.8 = 51.4 pA for RS. Numerics: forward Euler with both updates from the step-start values, threshold test and reset at the end of the step. With dt = 1 ms forward Euler is accurate enough for spike times within a few ms of the dt = 0.01 ms answer but becomes unstable when the synaptic conductance is large: the factor multiplying v per step is 1 - dt (g_e + g_i)/C, so g_e + g_i above 2C/dt = 200 nS makes it oscillate with growing amplitude. The extra-stable Izhikevich neuron with synapse inputs removes this with a semi-implicit update.";
+    grounding "Established: the model reproduces the firing patterns of many cortical cell classes with parameters fitted to recordings (Izhikevich 2003, 2007); regular-spiking pyramidal cells adapt their rate under constant input. Abstraction: no spike shape above v_peak (the reset is instantaneous), one compartment, phenomenological u, and conductance synapses without voltage dependence. Engineering choice: plain forward Euler at dt = 1 ms, so that the numerical behaviour of this simple method is reproduced.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 2, pp. 64-70 (eqs. 2.46-2.48, Table 2.1) and Chapter 3, pp. 92-95 (eq. 3.18, Figs. 3.6-3.7).";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapter 8.";
+    ref "Izhikevich EM (2003) Simple model of spiking neurons. IEEE Trans Neural Netw 14:1569-1572.";
+    ref "Izhikevich EM (2010) Hybrid spiking models. Phil Trans R Soc A 368:5061-5070.";
+    elaborates "bionet.izhikevich";
+    misconception "A spike in this model is the voltage crossing v_t. v_t is where the quadratic turns regenerative; the spike is counted when v reaches v_peak and is reset.";
+    misconception "Forward Euler is safe if it works without synapses. A large synaptic conductance adds a stiff term -g v/C; beyond g = 2C/dt the update oscillates and produces nonsense spikes.";
+    misconception "Three random synapses on a strongly driven cell do nothing. They shift individual spike times by milliseconds, which matters for timing codes and plasticity.";
+    experiment "Inject 70 pA from 100 ms and compare the spike times at dt = 1 ms and dt = 0.01 ms.";
+    experiment "Drive with the sine-wave current (115 pA DC, 30 pA at 25 Hz) and add three 30 Hz Poisson inputs through the alpha synapse that sums each recent spike directly (w = 1.47 nS, tau 2 ms); compare the spike rasters with and without the synapses.";
+    experiment "Give an inhibitory alpha synapse with a peak of 2000 nS and watch forward Euler fail; repeat with the extra-stable Izhikevich neuron with synapse inputs.";
+    status "useful abstraction";
+  }
+}

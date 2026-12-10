@@ -1,0 +1,419 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.15",
+      "5.16",
+      "5.17",
+      "5.22",
+      "5.23",
+      "5.24",
+      "6.20"
+    ],
+    "items": [
+      "5.14",
+      "5.15",
+      "6.5",
+      "5.16"
+    ],
+    "overlay": "book/reference/out/fig5_16.csv",
+    "pages": [
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      192,
+      193,
+      194,
+      195,
+      240,
+      241
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "duration_ms": 8.0,
+        "label": "Crank-Nicolson, staggered gates (scheme 0)"
+      },
+      {
+        "dt_ms": 0.02,
+        "duration_ms": 8.0,
+        "label": "Crank-Nicolson, book listing order (scheme 1)",
+        "params": [
+          {
+            "name": "scheme",
+            "node": "axon",
+            "value": 1.0
+          }
+        ]
+      },
+      {
+        "dt_ms": 0.02,
+        "duration_ms": 8.0,
+        "label": "backward Euler",
+        "params": [
+          {
+            "name": "theta",
+            "node": "axon",
+            "value": 1.0
+          }
+        ]
+      },
+      {
+        "dt_ms": 0.1,
+        "duration_ms": 8.0,
+        "label": "Crank-Nicolson, dt 0.1 ms"
+      },
+      {
+        "dt_ms": 0.02,
+        "duration_ms": 8.0,
+        "label": "forward Euler, dt 0.02 ms (unstable)",
+        "params": [
+          {
+            "name": "theta",
+            "node": "axon",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "dt_ms": 0.01,
+        "duration_ms": 8.0,
+        "label": "forward Euler, dt 0.01 ms",
+        "params": [
+          {
+            "name": "theta",
+            "node": "axon",
+            "value": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 2.3473,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "oracle (Crank-Nicolson, staggered gates (scheme 0)): AP arrives at 1 mm",
+      "probe": "axon.v[25]",
+      "run": 0,
+      "tol": 0.002
+    },
+    {
+      "approx": 0.472619,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "oracle (Crank-Nicolson, staggered gates (scheme 0)): speed between 0.5 and 1.5 mm",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "run": 0,
+      "tol": 0.002
+    },
+    {
+      "approx": 2.35,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "book Fig 5.16a: about 2.4 ms to reach 1 mm (book: about 1 mm per 2.5 ms)",
+      "probe": "axon.v[25]",
+      "tol": 0.25
+    },
+    {
+      "approx": 0.47,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "constant conduction speed 0.47 mm/ms (book-gap's 0.40 is not what the book algorithm gives)",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "tol": 0.05
+    },
+    {
+      "approx": 0.47,
+      "distance_mm": 0.48,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "same speed between 1 and 1.48 mm: constant velocity",
+      "probes": [
+        "axon.v[25]",
+        "axon.v[37]"
+      ],
+      "tol": 0.05
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 0 fires exactly once: the APs annihilate",
+      "probe": "axon.v[0]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 13 fires exactly once: the APs annihilate",
+      "probe": "axon.v[13]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 25 fires exactly once: the APs annihilate",
+      "probe": "axon.v[25]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 38 fires exactly once: the APs annihilate",
+      "probe": "axon.v[38]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 50 fires exactly once: the APs annihilate",
+      "probe": "axon.v[50]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 63 fires exactly once: the APs annihilate",
+      "probe": "axon.v[63]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 75 fires exactly once: the APs annihilate",
+      "probe": "axon.v[75]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 88 fires exactly once: the APs annihilate",
+      "probe": "axon.v[88]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "compartment 100 fires exactly once: the APs annihilate",
+      "probe": "axon.v[100]"
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "axon.v[50]"
+      },
+      "approx": 4.12364,
+      "b": {
+        "metric": "probe_max",
+        "probe": "axon.v[25]"
+      },
+      "metric": "difference",
+      "note": "collision peak at 2 mm is higher (oracle)",
+      "tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "axon.v[38]"
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "axon.v[13]"
+      },
+      "between": [
+        -2.0,
+        2.0
+      ],
+      "metric": "difference",
+      "note": "the AP keeps its shape: equal peaks at 0.52 and 1.52 mm"
+    },
+    {
+      "le": 0.001,
+      "metric": "trace_diff",
+      "note": "symmetric axon: 1 mm and 3 mm traces agree",
+      "probes": [
+        "axon.v[25]",
+        "axon.v[75]"
+      ]
+    },
+    {
+      "approx": 29.20001227,
+      "metric": "probe_at",
+      "note": "oracle: Fig 5.17a snapshot at 3 ms, 1 mm",
+      "probe": "axon.v[25]",
+      "t_ms": 3.0,
+      "tol": 0.0002
+    },
+    {
+      "approx": 42.05400919,
+      "metric": "probe_at",
+      "note": "oracle: Fig 5.17b snapshot at 4.5 ms, 2 mm",
+      "probe": "axon.v[50]",
+      "t_ms": 4.5,
+      "tol": 0.0002
+    },
+    {
+      "approx": 2.41791,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "oracle (Crank-Nicolson, book listing order (scheme 1)): AP arrives at 1 mm",
+      "probe": "axon.v[25]",
+      "run": 1,
+      "tol": 0.002
+    },
+    {
+      "approx": 0.459417,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "oracle (Crank-Nicolson, book listing order (scheme 1)): speed between 0.5 and 1.5 mm",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "run": 1,
+      "tol": 0.002
+    },
+    {
+      "approx": 2.38287,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "oracle (backward Euler): AP arrives at 1 mm",
+      "probe": "axon.v[25]",
+      "run": 2,
+      "tol": 0.002
+    },
+    {
+      "approx": 0.469403,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "oracle (backward Euler): speed between 0.5 and 1.5 mm",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "run": 2,
+      "tol": 0.002
+    },
+    {
+      "approx": 2.388,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "oracle (Crank-Nicolson, dt 0.1 ms): AP arrives at 1 mm",
+      "probe": "axon.v[25]",
+      "run": 3,
+      "tol": 0.002
+    },
+    {
+      "approx": 0.463287,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "oracle (Crank-Nicolson, dt 0.1 ms): speed between 0.5 and 1.5 mm",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "run": 3,
+      "tol": 0.002
+    },
+    {
+      "code": "nonfinite_state",
+      "metric": "run_error",
+      "note": "forward Euler: 2 delta = phi g = 0.625 per side breaks the stability limit (the run diverges)",
+      "run": 4
+    },
+    {
+      "approx": 2.32734,
+      "level": 0.0,
+      "metric": "crossing_time",
+      "note": "oracle (forward Euler, dt 0.01 ms): AP arrives at 1 mm",
+      "probe": "axon.v[25]",
+      "run": 5,
+      "tol": 0.002
+    },
+    {
+      "approx": 0.474654,
+      "distance_mm": 1.0,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "oracle (forward Euler, dt 0.01 ms): speed between 0.5 and 1.5 mm",
+      "probes": [
+        "axon.v[12]",
+        "axon.v[37]"
+      ],
+      "run": 5,
+      "tol": 0.002
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 8.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 101,
+        "count_min": 101,
+        "pop": "axon"
+      }
+    ]
+  },
+  "one_line": "Action potentials started at both ends of a 4 mm axon travel inward at 0.47 mm/ms and annihilate when they meet.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "biophysics",
+    "ion_channels"
+  ],
+  "title": "Colliding action potentials",
+  "try_this": [
+    "Open the space-time probe as a heat map: parallel straight stripes mean constant speed and shape (Fig 5.16b).",
+    "Compare run 3 (dt = 0.1 ms) with run 0. The book says the larger step still works; check the speed.",
+    "Run 4 uses forward Euler at dt = 0.02 ms and diverges. Halve dt (run 5) and it works again.",
+    "Raise the temperature factor phi to 3: the AP gets faster and narrower."
+  ],
+  "what_to_watch": "A 4 mm squid-type axon of radius 1 um with Hodgkin-Huxley channels in each of 101 compartments (book Figs 5.15 to 5.17). Both ends are kicked at t = 0, so two action potentials run toward the middle at constant speed and shape. They meet at 2 mm, where the peak is a little higher, and vanish: the membrane behind each is refractory. Every compartment fires exactly once."
+}

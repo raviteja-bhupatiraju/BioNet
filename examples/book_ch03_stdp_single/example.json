@@ -1,0 +1,298 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.9"
+    ],
+    "items": [
+      "3.23",
+      "3.24"
+    ],
+    "pages": [
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 1.4715,
+      "metric": "probe_max",
+      "note": "K0 = 2, tau_alpha = 2 ms: first peak K tau_alpha/e = 1.47 (eq. 3.3, Fig. 3.9 middle)",
+      "probe": "trace.g_e[0]",
+      "tol": 0.01,
+      "window_ms": [
+        0,
+        14
+      ]
+    },
+    {
+      "approx": 1.4715,
+      "metric": "probe_max",
+      "note": "the cell sees the same 1.47 nS peak before the teacher arrives (monitor lags one step)",
+      "probe": "post_trace.g_e_obs",
+      "tol": 0.01,
+      "window_ms": [
+        0,
+        14
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 14.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 13.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 14 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 51.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 50.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 51 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 88.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 87.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 88 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 125.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 124.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 125 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 162.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 161.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 162 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 199.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 198.0
+      },
+      "gt": 0.0,
+      "metric": "difference",
+      "note": "LTP at the postsynaptic spike at 199 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 11.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 10.0
+      },
+      "max_abs": 1e-9,
+      "metric": "difference",
+      "note": "no LTD at the first presynaptic spike (no earlier postsynaptic spike)"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 40.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 39.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 39 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 69.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 68.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 68 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 98.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 97.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 97 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 127.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 126.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 126 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 156.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 155.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 155 ms"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 185.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "trace.w[0]",
+        "t_ms": 184.0
+      },
+      "lt": 0.0,
+      "metric": "difference",
+      "note": "LTD at the presynaptic spike at 184 ms"
+    },
+    {
+      "le": 0.00001,
+      "metric": "trace_diff",
+      "note": "direct method (eqs. 3.28-3.29) = trace method (eqs. 3.30-3.37); 1e-9 on Float64 state, frames are Float32",
+      "probes": [
+        "trace.w[0]",
+        "direct.w[0]"
+      ]
+    },
+    {
+      "le": 0.00001,
+      "metric": "trace_diff",
+      "note": "the two conductances agree as well",
+      "probes": [
+        "trace.g_e[0]",
+        "direct.g_e[0]"
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 200.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 6,
+        "count_min": 6,
+        "pop": "drive"
+      },
+      {
+        "count_max": 6,
+        "count_min": 6,
+        "pop": "post_direct"
+      },
+      {
+        "count_max": 6,
+        "count_min": 6,
+        "pop": "post_trace"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "pre"
+      }
+    ]
+  },
+  "one_line": "One synapse learns from a 29 ms presynaptic train and a teacher: K rises at output spikes and falls at input spikes (Fig. 3.9).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "timing",
+    "synapses",
+    "numerics"
+  ],
+  "title": "STDP on one synapse: direct and trace methods",
+  "try_this": [
+    "Set a_ltd to 0 on both plastic projections: K now only rises. Where do the steps happen?",
+    "Change the teacher rate to 0.0345 so that pre and post fire together. What does K do?",
+    "Set k_max to 4 on both projections and watch K stop at the bound."
+  ],
+  "what_to_watch": "The presynaptic train fires every 29 ms, the teacher makes the cell fire every 37 ms. Probe trace.w (K) steps up at every postsynaptic spike and down at every presynaptic spike after the first, as in the bottom panel of Fig. 3.9. The first conductance peak is 1.47 nS, then jumps when K changes in the middle of a waveform. The direct and the trace method give the same K."
+}

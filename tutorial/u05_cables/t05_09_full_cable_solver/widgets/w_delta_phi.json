@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_delta_phi",
+ "title": "The constants of the cable update",
+ "caption": "Change the step and the grid. See eta, delta and phi, and whether forward Euler would survive.",
+ "vars": [
+  {
+   "name": "dtm",
+   "label": "time step",
+   "unit": "ms",
+   "min": 0.001,
+   "max": 1.0,
+   "step": 0.0001,
+   "value": 0.31,
+   "log": true
+  },
+  {
+   "name": "dx_um",
+   "label": "grid spacing",
+   "unit": "um",
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "value": 25
+  },
+  {
+   "name": "a_um",
+   "label": "radius",
+   "unit": "um",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "value": 2
+  },
+  {
+   "name": "rL",
+   "label": "r_L",
+   "unit": "ohm cm",
+   "min": 30,
+   "max": 400,
+   "step": 1,
+   "value": 200
+  }
+ ],
+ "consts": [
+  {
+   "name": "cm",
+   "value": 1.0,
+   "unit": "uF/cm2",
+   "label": "c_m"
+  },
+  {
+   "name": "gm",
+   "value": 0.05,
+   "unit": "mS/cm2",
+   "label": "g_m"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "eta",
+   "label": "eta = dt / dx squared",
+   "unit": "ms/cm2",
+   "expr": "dtm / (dx_um * 1e-4)^2",
+   "digits": 1
+  },
+  {
+   "name": "delta",
+   "label": "delta",
+   "expr": "dtm * a_um * 1e-4 / (2 * rL * cm * (dx_um * 1e-4)^2) * 1e3",
+   "digits": 3
+  },
+  {
+   "name": "phig",
+   "label": "phi g_m",
+   "expr": "dtm / cm * gm",
+   "digits": 4
+  },
+  {
+   "name": "fe_ok",
+   "label": "forward Euler stable (1 = yes)",
+   "expr": "4 * delta + phig <= 2 ? 1 : 0",
+   "digits": 0
+  }
+ ],
+ "questions": [
+  {
+   "id": "limit",
+   "prompt": "Find the largest step (ms) that keeps forward Euler stable on the course's grid.",
+   "answer": {
+    "value": 0.0062,
+    "tol": 0.0002,
+    "unit": "ms"
+   }
+  }
+ ]
+}

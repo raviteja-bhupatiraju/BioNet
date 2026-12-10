@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "id": "bionet.fixture.book_ext",
+  "title": "Format fixture: every L-lessonfmt extension",
+  "version": "0.1.0",
+  "summary": "Test fixture for the optional schema-1 fields of lane L-lessonfmt. Not a real lesson: the components are hand-built IRs in the test suite.",
+  "misconception": {
+    "statement": "Any input above zero makes a neuron fire.",
+    "why_plausible": "Inputs add up, so any push should eventually reach threshold.",
+    "correct_view": "Below the rheobase the membrane settles below threshold.",
+    "how_attacked": "The rheobase sweep shows a sharp onset."
+  },
+  "learning_goals": ["Find the rheobase with a sweep."],
+  "components": ["book.hh", "book.single_spike", "book.stim_step", "book.stdp"],
+  "references": ["Maida AS (2015) Brain Simulation, chapter 4."],
+  "engine": "julia",
+  "book": {"items": ["4.11"], "figures": ["4.10a"], "pages": [140, 141]},
+  "instruments": [{"kind": "raster", "pops": ["cell"]}],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 3,
+    "pops": [
+      {"id": "drive", "size": 1, "component": "book.single_spike", "params": [["t_spike", 1e7]]},
+      {"id": "pre", "size": 4, "component": "book.single_spike", "params": [["t_spike", 1e7]]},
+      {"id": "cell", "size": 2, "component": "book.hh", "params": [["i_e", 0.0], ["phi", 1.0]]}
+    ],
+    "projs": [
+      {"id": "electrode", "pre": "drive", "post": "cell", "synapse": "book.stim_step", "conn": "AllToAll",
+       "weight": 230.0, "delay_ms": 0.1, "params": [["t_on", 1.0], ["gain", 1.0]]},
+      {"id": "plastic", "pre": "pre", "post": "cell", "synapse": "book.stdp", "conn": "AllToAll",
+       "weight": 1.0, "delay_ms": 0.1, "params": [["a_plus", 0.01]]}
+    ]
+  },
+  "record": {
+    "duration_ms": 100.0,
+    "probes": [
+      {"pop": "cell", "state": "v", "neurons": [0, 1]},
+      {"pop": "cell", "state": "m", "neurons": [0]}
+    ],
+    "proj_probes": [{"proj": "plastic", "state": "w", "synapses": [0, 1, 2, 3, 4, 5, 6, 7]}]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "The model",
+      "body": {"type": "narrative", "text": "The membrane equation is shown below."},
+      "equations": [{"component": "book.hh", "ode": 0, "caption": "membrane"}, {"component": "book.hh", "event": 0}],
+      "book": {"items": ["4.5"], "pages": [128]},
+      "instruments": [
+        {"kind": "trace", "title": "Voltage", "traces": [{"pop": "cell", "state": "v"}],
+         "overlays": [{"csv": "book/reference/out/fig4_11.csv", "x_col": "t", "y_col": "v", "label": "book", "figure": "4.11"}]},
+        {"kind": "profile", "pop": "cell", "state": "v", "t_ms": [10.0, 50.0]},
+        {"kind": "space_time", "pop": "cell", "state": "v"}
+      ]
+    },
+    {
+      "id": "predict",
+      "title": "Predict",
+      "body": {"type": "prediction", "prompt": "How many spikes at 2.3 uA/cm2?",
+               "answer": {"kind": "numeric", "value": 1.0, "tol": 0.5, "unit": "spikes"}, "explanation": "One."},
+      "extra_observe": [{"metric": "trace_min", "pop": "cell", "neurons": [0], "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}}],
+      "instruments": [
+        {"kind": "phase", "x": {"pop": "cell", "state": "v", "neuron": 0}, "y": {"pop": "cell", "state": "m", "neuron": 0},
+         "nullclines": true, "fixed_points": true},
+        {"kind": "difference", "a": {"pop": "cell", "state": "v", "neuron": 0}, "b": {"pop": "cell", "state": "v", "neuron": 1}, "abs": true}
+      ]
+    },
+    {
+      "id": "rheobase",
+      "title": "Find the rheobase",
+      "dt_ms": 0.02,
+      "body": {"type": "checkpoint", "conditions": [], "on_fail": "Check the sweep.", "explanation": "The onset is sharp."},
+      "sweep": {
+        "proj": "electrode", "name": "weight",
+        "range": {"from": 200.0, "to": 260.0, "n": 7},
+        "y": {"metric": "spike_count", "pop": "cell", "neurons": [0], "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+        "label": "spikes vs stimulus",
+        "conditions": [
+          {"kind": "crossing_x", "level": 1.0, "test": {"op": "approx", "value": 230.0, "tol": 11.5}},
+          {"kind": "monotonic", "direction": "increasing", "test": {"op": "le", "value": 0.0}},
+          {"kind": "y_at", "x": 260.0, "test": {"op": "ge", "value": 1.0}},
+          {"kind": "max_dev", "expect": [[200.0, 0.0]], "test": {"op": "le", "value": 0.5}},
+          {"kind": "reference_curve", "csv": "book/reference/out/fig4_10.csv", "x_col": "i", "y_col": "spikes", "relative": true,
+           "test": {"op": "le", "value": 0.1}}
+        ]
+      },
+      "instruments": [
+        {"kind": "sweep_curve", "overlays": [{"csv": "book/reference/out/fig4_10.csv", "x_col": "i", "y_col": "spikes", "label": "book"}]},
+        {"kind": "bifurcation", "pop": "cell", "state": "v", "window": {"t_start_ms": 50.0, "t_end_ms": 100.0}}
+      ]
+    },
+    {
+      "id": "learn",
+      "title": "Learn, then test",
+      "controls": {
+        "proj_visible": [{"proj": "plastic", "name": "a_plus"}],
+        "proj_changeable": [{"proj": "plastic", "name": "a_plus", "min": 0.0, "max": 0.1, "step": 0.005}]
+      },
+      "proj_setup": [{"proj": "electrode", "name": "weight", "value": 300.0}],
+      "expect_proj": [{"proj": "plastic", "name": "a_plus", "value": 0.05, "tol": 0.001}],
+      "protocol": [
+        {"at_ms": 50.0, "pop": "cell", "name": "phi", "value": 3.82},
+        {"at_ms": 50.0, "proj": "electrode", "name": "gain", "value": 0.0},
+        {"at_ms": 80.0, "proj": "electrode", "name": "gain", "value": 1.0}
+      ],
+      "body": {"type": "manipulation", "instruction": "Set a_plus to 0.05 and run.", "expect_params": [], "explanation": "Weights grow."},
+      "extra_conditions": [
+        {"kind": "ratio",
+         "num": {"metric": "trace_last", "proj": "plastic", "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+         "den": {"metric": "trace_first", "proj": "plastic", "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+         "test": {"op": "ge", "value": 1.5}},
+        {"kind": "difference",
+         "a": {"metric": "spike_count", "pop": "cell", "window": {"t_start_ms": 80.0, "t_end_ms": 100.0}},
+         "b": {"metric": "spike_count", "pop": "cell", "window": {"t_start_ms": 50.0, "t_end_ms": 80.0}},
+         "test": {"op": "ge", "value": 1.0}},
+        {"kind": "metric",
+         "query": {"metric": "frac_in", "proj": "plastic", "ranges": [[0.0, 0.1], [0.9, 1.0]], "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+         "test": {"op": "ge", "value": 0.7}},
+        {"kind": "metric",
+         "query": {"metric": "crossing_period", "pop": "cell", "neurons": [0], "level": 0.0, "window": {"t_start_ms": 0.0, "t_end_ms": 50.0}},
+         "test": {"op": "between", "lo": 10.0, "hi": 30.0}},
+        {"kind": "reference", "trace": {"pop": "cell", "state": "v", "neuron": 0}, "csv": "book/reference/out/fig4_11.csv",
+         "t_col": "t", "y_col": "v", "window": {"t_start_ms": 0.0, "t_end_ms": 50.0}, "stat": "rms", "test": {"op": "le", "value": 1e-6}}
+      ],
+      "instruments": [
+        {"kind": "histogram", "source": "trace_last", "proj": "plastic", "bins": 20},
+        {"kind": "histogram", "source": "isi", "pop": "cell", "bins": 30, "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+        {"kind": "rate", "pops": ["cell"], "bin_ms": 5.0}
+      ]
+    },
+    {
+      "id": "challenge",
+      "title": "Make it fire",
+      "controls": {
+        "proj_visible": [{"proj": "electrode", "name": "weight"}],
+        "proj_changeable": [{"proj": "electrode", "name": "weight", "min": 0.0, "max": 1000.0, "step": 10.0}]
+      },
+      "proj_solution": [{"proj": "electrode", "name": "weight", "value": 400.0}],
+      "body": {"type": "challenge", "goal": "Make cell 0 fire at least once.", "conditions": [], "explanation": "Above rheobase it fires."},
+      "extra_conditions": [
+        {"kind": "metric", "query": {"metric": "spike_count", "pop": "cell", "neurons": [0], "window": {"t_start_ms": 0.0, "t_end_ms": 100.0}},
+         "test": {"op": "ge", "value": 1.0}}
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Reflect",
+      "body": {"type": "reflection", "prompt": "Why is there a threshold current?", "model_answer": "Leak balances the input below it."}
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_10_izhikevich_model",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_09_units_limits"
+  ],
+  "requires": [],
+  "labs": [
+    "10_book_ch2"
+  ],
+  "steps": {
+    "two_variables": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "model"
+    },
+    "reset_rule": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "reset"
+    },
+    "predict_rs": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "types"
+    },
+    "rs": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "types",
+      "figures": [
+        "2.12"
+      ]
+    },
+    "predict_ib": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "types",
+      "figures": [
+        "2.12"
+      ]
+    },
+    "ib": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "types",
+      "figures": [
+        "2.12"
+      ]
+    },
+    "ch": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "types",
+      "figures": [
+        "2.12",
+        "2.13"
+      ]
+    },
+    "make_burster": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "c-and-d"
+    },
+    "no_refractory": {
+      "plan": [
+        "S9"
+      ],
+      "reader_anchor": "reset"
+    },
+    "parameters_meaning": {
+      "plan": [
+        "S10"
+      ],
+      "reader_anchor": "c-and-d"
+    }
+  },
+  "pins": [
+    {
+      "step": "rs",
+      "condition": "spike_count of rs in [0, 300) ms = 3 +/- 0",
+      "value": 3.0,
+      "tol": 0.001
+    },
+    {
+      "step": "rs",
+      "condition": "spike_count of rs in [0, 30) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "rs",
+      "condition": "spike_time of rs in [0, 300) ms = 94.2 +/- 2",
+      "value": 94.2,
+      "tol": 0.001
+    },
+    {
+      "step": "rs",
+      "condition": "spike_time of rs in [0, 300) ms = 194.1 +/- 2",
+      "value": 194.1,
+      "tol": 0.001
+    },
+    {
+      "step": "rs",
+      "condition": "spike_time of rs in [0, 300) ms = 294.7 +/- 2",
+      "value": 294.7,
+      "tol": 0.001
+    },
+    {
+      "step": "ib",
+      "condition": "spike_count of ib in [0, 300) ms = 5 +/- 1",
+      "value": 5.0,
+      "tol": 0.001
+    },
+    {
+      "step": "ib",
+      "condition": "spike_time of ib in [0, 300) ms = 48.5 +/- 2",
+      "value": 48.5,
+      "tol": 0.001
+    },
+    {
+      "step": "ib",
+      "condition": "spike_time of ib in [0, 300) ms = 62.2 +/- 2",
+      "value": 62.2,
+      "tol": 0.001
+    },
+    {
+      "step": "ib",
+      "condition": "spike_time of ib in [0, 300) ms = 90.3 +/- 2",
+      "value": 90.3,
+      "tol": 0.001
+    },
+    {
+      "step": "ch",
+      "condition": "spike_count of ch in [0, 300) ms in [26, 30]",
+      "value": 28.0,
+      "tol": 0.001
+    },
+    {
+      "step": "make_burster",
+      "condition": "(spike_time of burster in [0, 300) ms) - (spike_time of burster in [0, 300) ms) < 15",
+      "value": 13.7,
+      "tol": 0.001
+    },
+    {
+      "step": "make_burster",
+      "condition": "isi_mean of burster in [100, 300) ms > 25",
+      "value": 73.4,
+      "tol": 0.001
+    }
+  ]
+}

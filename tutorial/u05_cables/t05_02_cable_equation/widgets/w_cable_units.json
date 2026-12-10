@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_cable_units",
+ "title": "Per area and per length",
+ "caption": "Change the membrane resistance and the radius. See the leak conductance and the cable's constants.",
+ "vars": [
+  {
+   "name": "rm",
+   "label": "r_m",
+   "unit": "ohm cm2",
+   "min": 1000,
+   "max": 50000,
+   "step": 10,
+   "value": 20000,
+   "log": true
+  },
+  {
+   "name": "a_um",
+   "label": "radius a",
+   "unit": "um",
+   "min": 0.25,
+   "max": 10,
+   "step": 0.25,
+   "value": 2
+  },
+  {
+   "name": "rL",
+   "label": "r_L",
+   "unit": "ohm cm",
+   "min": 30,
+   "max": 400,
+   "step": 1,
+   "value": 200
+  }
+ ],
+ "outputs": [
+  {
+   "name": "gL",
+   "label": "gL = 1000 / r_m",
+   "unit": "mS/cm2",
+   "expr": "1000 / rm",
+   "digits": 4
+  },
+  {
+   "name": "tau",
+   "label": "time constant r_m c_m",
+   "unit": "ms",
+   "expr": "rm * 1e-3",
+   "digits": 2
+  },
+  {
+   "name": "lam",
+   "label": "length constant",
+   "unit": "mm",
+   "expr": "10 * sqrt(a_um * 1e-4 * rm / (2 * rL))",
+   "digits": 3
+  },
+  {
+   "name": "perim",
+   "label": "membrane per um of cable, 2 pi a",
+   "unit": "um2",
+   "expr": "2 * pi * a_um",
+   "digits": 2
+  }
+ ],
+ "questions": [
+  {
+   "id": "squid",
+   "prompt": "Set r_m = 3340. What is gL?",
+   "answer": {
+    "value": 0.2994,
+    "tol": 0.005,
+    "unit": "mS/cm2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_population": {
+      "kind": {
+        "target": {
+          "node": "population",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: 100 neurons at 200 Hz"
+    },
+    "raster_single": {
+      "kind": {
+        "target": {
+          "node": "single",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: One neuron at 100 Hz"
+    }
+  },
+  "meta": {
+    "description": "One hundred Poisson neurons give a good rate estimate from a single 1 ms snapshot, while one neuron cannot.",
+    "title": "A population reads out a rate in one millisecond"
+  },
+  "populations": {
+    "population": {
+      "component": "bionet.poisson",
+      "label": "100 neurons at 200 Hz",
+      "params": {
+        "rate": 0.2
+      },
+      "size": 100
+    },
+    "single": {
+      "component": "bionet.poisson",
+      "label": "One neuron at 100 Hz",
+      "params": {
+        "rate": 0.1
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

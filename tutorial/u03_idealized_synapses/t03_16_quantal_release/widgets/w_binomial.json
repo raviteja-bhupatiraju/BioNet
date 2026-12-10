@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_binomial",
+  "title": "How many quanta are released?",
+  "caption": "Set the number of active zones and the release probability. The bars show the chance of each count. N = 10 with s = 0.5 or 0.2 gives Fig. 3.11. If you have not made the lesson's predictions yet, make them before setting s = 0.2.",
+  "vars": [
+    {
+      "name": "N",
+      "label": "active zones N",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "value": 10
+    },
+    {
+      "name": "s",
+      "label": "release probability s",
+      "min": 0.05,
+      "max": 0.95,
+      "step": 0.05,
+      "value": 0.5
+    }
+  ],
+  "outputs": [
+    {
+      "name": "p0",
+      "label": "chance of no release",
+      "expr": "(1 - s)^N",
+      "digits": 3
+    },
+    {
+      "name": "mean",
+      "label": "mean N s",
+      "expr": "N*s",
+      "unit": "quanta",
+      "digits": 2
+    },
+    {
+      "name": "var",
+      "label": "variance N s (1 - s)",
+      "expr": "N*s*(1 - s)",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "bar",
+    "x": {
+      "var": "k",
+      "from": 0,
+      "to": 50,
+      "n": 51
+    },
+    "series": [
+      {
+        "label": "binomial",
+        "expr": "k <= N ? exp((((N) < 0.5 ? 0 : (N)*ln((N)) - (N) + 0.5*ln(2*pi*(N)) + 1/(12*(N)) - 1/(360*(N)^3)) - ((k) < 0.5 ? 0 : (k)*ln((k)) - (k) + 0.5*ln(2*pi*(k)) + 1/(12*(k)) - 1/(360*(k)^3)) - ((N - k) < 0.5 ? 0 : (N - k)*ln((N - k)) - (N - k) + 0.5*ln(2*pi*(N - k)) + 1/(12*(N - k)) - 1/(360*(N - k)^3))) + k*ln(s) + (N - k)*ln(1 - s)) : 0",
+        "style": "bars"
+      },
+      {
+        "label": "Poisson, same mean",
+        "expr": "exp(k*ln(N*s) - N*s - ((k) < 0.5 ? 0 : (k)*ln((k)) - (k) + 0.5*ln(2*pi*(k)) + 1/(12*(k)) - 1/(360*(k)^3)))",
+        "style": "points"
+      },
+      {
+        "label": "Gaussian, same mean and variance",
+        "expr": "exp(-0.5*((k - N*s)/sqrt(N*s*(1 - s)))^2)/sqrt(2*pi*N*s*(1 - s))",
+        "style": "dashed"
+      }
+    ],
+    "x_label": "quanta released k",
+    "y_label": "probability"
+  },
+  "questions": [
+    {
+      "id": "p0_02",
+      "prompt": "With N = 5 and s = 0.2, how likely is a complete failure? Work it out first, then set the sliders to check.",
+      "answer": {
+        "value": 0.328,
+        "tol": 0.005
+      },
+      "explanation": "All five zones must fail: 0.8 to the power 5 = 0.328."
+    }
+  ]
+}

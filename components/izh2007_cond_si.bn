@@ -1,0 +1,63 @@
+// Izhikevich (2007) simple model with the semi-implicit synaptic update of book eq. 3.23 (Izhikevich
+// 2010) and spike-time interpolation eq. 3.24, as explicit one-step maps (idiom I3). No ODE block: the
+// event rules are the whole numerical method. Rule order (docs/plans/l-ch3syn.md 3):
+//   A  map:       v_old = v; v = eq. 3.23 (u at step start); u = forward Euler with v_old (Jacobi)
+//   B  threshold: t_spike = eq. 3.24; v = c; u += d; emit
+//   C  monitor:   i_tot
+// With g_e = g_i = 0 the map is the same forward Euler as book.izh2007_cond.
+component izh2007_cond_si : neuron {
+  id "book.izh2007_cond_si"; version "0.1.0"; rung 5; differentiable none;
+
+  param c_m    : pF   = 100  [1 .. 10000]     live "Membrane capacitance C.";
+  param k      : nS/mV = 0.7 [0.01 .. 10]     live "Gain of the quadratic voltage term k(v - v_r)(v - v_t).";
+  param v_r    : mV   = -60  [-100 .. 0]      live "Resting potential.";
+  param v_t    : mV   = -40  [-100 .. 0]      live "Instantaneous threshold potential (the upper root of the quadratic).";
+  param a      : 1/ms = 0.03 [0.001 .. 1]     live "Recovery rate of u.";
+  param b      : nS   = -2   [-50 .. 50]      live "Sensitivity of u to subthreshold voltage (negative: amplifying, as in the default regular-spiking cell).";
+  param c      : mV   = -50  [-100 .. 0]      live "Reset voltage after a spike.";
+  param d      : pA   = 100  [0 .. 5000]      live "Jump of u at every spike (spike-frequency adaptation).";
+  param v_peak : mV   = 35   [0 .. 100]       live "Spike cutoff: v is reset when it reaches this value.";
+  param i_e    : pA   = 0    [-5000 .. 5000]  live "Constant injected (bias) current.";
+  param e_e    : mV   = 0    [-100 .. 60]     live "Reversal potential of the excitatory conductance g_e.";
+  param e_i    : mV   = -80  [-120 .. 0]      live "Reversal potential of the inhibitory conductance g_i.";
+
+  state v       : mV = v_r     "Membrane potential.";
+  state u       : pA = 0 pA    "Recovery current (lumped potassium activation and sodium inactivation).";
+  state v_old   : mV = v_r     "Membrane potential at the start of the last step, V(t), used by the implicit synapse update and the spike-time estimate.";
+  state t_spike : ms = -1 ms   "Interpolated time of the most recent spike, estimated between time steps (-1 ms = no spike yet).";
+  state i_tot   : pA = 0 pA    "Total input current i_e + i_syn + g_e(e_e - v) + g_i(e_i - v) of the last step, with v at the step end (recorded for plots).";
+
+  port in  g_e    : Conductance;
+  port in  g_i    : Conductance;
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on when t >= 0 ms {
+    v_old = v;
+    v = (v + dt*(k*(v - v_r)*(v - v_t) - u + i_e + i_syn + g_e*e_e + g_i*e_i)/c_m)/(1 + dt*(g_e + g_i)/c_m);
+    u = u + dt*a*(b*(v_old - v_r) - u);
+  }
+  on when v >= v_peak { t_spike = t - dt + dt*(v_peak - v_old)/(v - v_old); v = c; u += d; emit spikes; }
+  on when t >= 0 ms { i_tot = i_e + i_syn + g_e*(e_e - v) + g_i*(e_i - v); }
+
+  doc {
+    one "The same Izhikevich neuron with synapse inputs, but the synaptic term is computed from the voltage at the end of each step (an implicit update), so no amount of synaptic conductance can make the simulation blow up; it also estimates each spike time between time steps.";
+    paragraph "A cortical neuron can receive thousands of inputs. With forward Euler at a 1 ms step a large total conductance makes the update overshoot: the voltage jumps past the synaptic battery, then further back, and the simulation produces nonsense. Izhikevich's fix treats only the synaptic part backwards in time: the voltage that multiplies the conductance is the new, unknown voltage. Because that term is linear in v, the equation can still be solved in one line, and the new voltage is always a weighted average that the conductance can only pull towards the batteries, never past them. The rest of the model stays forward Euler. For moderate input the two methods give the same spikes. The component also records t_spike, the time at which the voltage crossed v_peak, interpolated linearly inside the step, which is finer than the 1 ms grid.";
+    derivation "Forward Euler: V' = V + phi (f(V, U) + I_inj + sum_k E_k G_k - V sum_k G_k), phi = dt/C, f = k (V - v_r)(V - v_t) - U. Replace the last V by V' and solve: V' = (V + phi (f(V, U) + I_inj + sum_k E_k G_k))/(1 + phi sum_k G_k); here sum_k E_k G_k = e_e g_e + e_i g_i and I_inj = i_e + i_syn. Stability: for the synaptic part alone V' - E = (V - E)/(1 + phi G), a contraction for every G >= 0, whereas forward Euler gives V' - E = (V - E)(1 - phi G), unstable for phi G > 2 (G > 200 nS at C = 100 pF, dt = 1 ms). Example: G = 2000 nS inhibitory with E = -80 mV: semi-implicit V goes to -79.7 mV in one step; forward Euler multiplies the deviation by -19 per step. U uses V(t) (Jacobi order: both variables from the start-of-step values, as in the Izhikevich neuron with synapse inputs). Spike time (linear interpolation inside the step): t_spike = t + dt (v_peak - V(t))/(V(t + dt) - V(t)), where t is the step start; the denominator is positive because V(t) < v_peak <= V(t + dt). The U update is not redone with t_spike - t.";
+    grounding "Established: the semi-implicit treatment of the conductance term is the standard way to keep conductance-based point neurons stable at coarse steps (Izhikevich 2010; Rotter and Diesmann 1999 for the exact linear case). Abstraction: the same phenomenological neuron as the Izhikevich neuron with synapse inputs. Engineering choice: the numerical method is written as an explicit map in an event rule instead of a built-in solver; linear interpolation of the spike time is first-order accurate.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 94-95 (eqs. 3.18-3.24).";
+    ref "Izhikevich EM (2010) Hybrid spiking models. Phil Trans R Soc A 368:5061-5070.";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapter 8.";
+    ref "Hansel D, Mato G, Meunier C, Neltner L (1998) On numerical simulations of integrate-and-fire neural networks. Neural Comput 10:467-483.";
+    elaborates "book.izh2007_cond";
+    misconception "Implicit methods need an iterative solver. Here only the term that is linear in V is implicit, so the new voltage follows from one division.";
+    misconception "A stable method is automatically accurate. The semi-implicit step cannot blow up, but at dt = 1 ms the quadratic part is still forward Euler and spike times are only accurate to about a step.";
+    misconception "Spike times in a simulation are always multiples of dt. Interpolating where the voltage crossed v_peak gives a time inside the step.";
+    experiment "Give an inhibitory alpha synapse with a 2000 nS peak to this cell and to the Izhikevich neuron with synapse inputs at dt = 1 ms: only the forward-Euler cell produces wild voltages and spurious spikes.";
+    experiment "With moderate input compare the spike steps of both cells: they are identical.";
+    experiment "Probe t_spike and check that it always lies within the step that reported the spike.";
+    status "engineering trick";
+  }
+}

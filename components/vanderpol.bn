@@ -1,0 +1,47 @@
+// Book chapter 7, eq. 7.8-7.11 (pp. 258-259, Fig 7.2): the van der Pol relaxation oscillator in Lienard
+// form, x1' = c (x1 - x1^3/3 + x2), x2' = -x1/c. With c = 3 the limit cycle has period 8.86 time units
+// (milliseconds here). A spike event is emitted each time x1 rises through x_detect, to count cycles.
+component vanderpol : neuron {
+  id "book.vanderpol"; version "0.1.0"; rung 2; differentiable none;
+
+  param c        : 1 = 3    [0.1 .. 10] live "Nonlinearity c (a typical value is 3). Large c gives sharper relaxation jumps.";
+  param x1_0     : 1 = 1    [-5 .. 5]   live "Start value of x1 (used when the simulation starts or restarts).";
+  param x2_0     : 1 = 0    [-5 .. 5]   live "Start value of x2 (used when the simulation starts or restarts).";
+  param x_detect : 1 = 1.5  [-3 .. 3]   live "A spike event is emitted when x1 rises through this value (one per cycle).";
+  param x_rearm  : 1 = 0    [-3 .. 3]   live "x1 must fall below this value before the next spike event can be emitted.";
+
+  state x1    : 1 = x1_0 "Main variable (the displacement x of the oscillator).";
+  state x2    : 1 = x2_0 "Lienard variable x2 = x'/c + x^3/3 - x: it carries the velocity and the cubic term.";
+  state armed : 1 = 1    "Cycle latch: 1 if the next upward crossing of x_detect emits a spike event, else 0.";
+
+  port out spikes : Spikes;
+
+  solver rk4; max_dt 0.02 ms;
+
+  dynamics {
+    d(x1)/dt = c*(x1 - x1*x1*x1/3 + x2)/(1 ms);
+    d(x2)/dt = -x1/(c*(1 ms));
+  }
+
+  on when x1 >= x_detect and armed > 0.5 { armed = 0; emit spikes; }
+  on when x1 < x_rearm and armed < 0.5 { armed = 1; }
+
+  doc {
+    one "The classic self-sustained oscillator: unlike a spring it does not matter where you start, every trajectory settles onto the same repeating loop.";
+    paragraph "The van der Pol oscillator is a spring whose friction depends on the size of the swing: friction is negative (it pumps energy in) for small swings and positive (it takes energy out) for large ones. Small oscillations therefore grow and large ones shrink, and everything converges to one particular loop, the limit cycle. That makes it an intrinsic oscillator: it needs no input to keep going, and a push off the loop simply decays back onto it. The shape is not a sine wave but a relaxation oscillation with slow stretches and fast jumps, as for a spiking neuron. The model is the stepping stone to FitzHugh-Nagumo, the first reduced neuron model. The second-order equation is rewritten with Lienard's trick (x2 = x'/c + x^3/3 - x), here with c = 3. The component emits a spike event each time x1 rises through x_detect, so the rate of the cycle can be counted like firing. One time unit is one millisecond here.";
+    derivation "Second-order form: x'' + c (x^2 - 1) x' + x = 0. Lienard variables x1 = x, x2 = x'/c + x^3/3 - x give dx1/dt = c (x1 - x1^3/3 + x2) and dx2/dt = -x1/c (c = 3 by default). Equilibrium: only the origin. The Jacobian there is [[c, c], [-1/c, 0]], with trace c and determinant 1; for c = 3 the eigenvalues are (3 +- sqrt(5))/2 = 2.618 and 0.382, both positive real, so the origin is an unstable node: a start near it moves away from the origin without spiralling. The cubic nullcline x2 = x1^3/3 - x1 and the line x1 = 0 bound the cycle. For c = 3 the limit cycle has period 8.86 time units (measured with RK4, dt = 0.01), amplitude of x1 about 2 and is a stable attractor: the starts (1, 0) and (-1, 0) reach the same loop. Numerics: fourth-order Runge-Kutta at dt <= 0.02 ms. Spike events use a latch: emit when x1 >= x_detect and the latch is 1, then clear it; re-arm when x1 < x_rearm.";
+    grounding "Established as a mathematical model of electronic circuits and heart muscle (van der Pol 1926) and the direct ancestor of the FitzHugh-Nagumo neuron. It is not a neuron model: x1 is not a membrane voltage, there is no threshold and no input. Its limit cycle is a good picture of regular firing of a neuron that is driven above its firing threshold.";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.8-7.11, Fig 7.2, pp. 258-259.";
+    ref "van der Pol B (1926) On relaxation-oscillations. Philos Mag 2:978-992.";
+    ref "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapter 4.";
+    elaborates "book.damped_spring";
+    simplifies "book.fhn";
+    misconception "A nonlinear oscillator behaves like a pendulum with a different shape. Its key new property is an attractor: whatever the start, the system ends on the same loop, which a linear system can never do.";
+    misconception "The oscillation is a sine wave of changing size. For c = 3 the wave form is far from sinusoidal: slow drifts alternate with fast jumps.";
+    experiment "Run both starts (1, 0) and (-1, 0) and show that after about 15 ms they trace the same loop, with period 8.86 ms.";
+    experiment "Lower c to 0.3 and compare the wave form with the sine of the undamped oscillator; then raise c to 8 to sharpen the jumps.";
+    experiment "Start at (0.01, 0) very close to the origin and watch how long the small oscillation takes to grow to the full cycle.";
+    status "useful abstraction";
+  }
+}

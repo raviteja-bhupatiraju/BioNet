@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_04_rc_battery",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_03_rc_discharge"
+  ],
+  "requires": [],
+  "labs": [
+    "10_book_ch2"
+  ],
+  "steps": {
+    "battery": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "battery"
+    },
+    "predict_63": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "charging"
+    },
+    "charge_curve": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "charging",
+      "figures": [
+        "2.5"
+      ]
+    },
+    "same_end_slower": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "two-jobs"
+    },
+    "shift_only": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "two-jobs"
+    },
+    "predict_above": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "start-above"
+    },
+    "start_above": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "start-above"
+    },
+    "two_roles": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "two-jobs"
+    }
+  },
+  "pins": [
+    {
+      "step": "charge_curve",
+      "condition": "v_max of cell_a in [0, 3.65) ms = -58.679 +/- 0.02",
+      "value": -58.678795,
+      "tol": 0.001
+    },
+    {
+      "step": "charge_curve",
+      "condition": "v_max of cell_a in [0, 18.05) ms = -55.067 +/- 0.02",
+      "value": -55.067379,
+      "tol": 0.001
+    },
+    {
+      "step": "same_end_slower",
+      "condition": "v_max of cell_b in [0, 20.05) ms = -58.679 +/- 0.05",
+      "value": -58.678795,
+      "tol": 0.001
+    },
+    {
+      "step": "same_end_slower",
+      "condition": "v_max of cell_b in [0, 3.65) ms < -63",
+      "value": -63.352703,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "v_max of rc in [0, 20) ms in [19.7, 20]",
+      "value": 19.726046,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "trace_at of rc.v at 3.6 ms = 13.679 +/- 0.01",
+      "value": 13.678795,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "trace_at of rc.v at 18 ms = 10.067 +/- 0.005",
+      "value": 10.067379,
+      "tol": 0.001
+    }
+  ]
+}

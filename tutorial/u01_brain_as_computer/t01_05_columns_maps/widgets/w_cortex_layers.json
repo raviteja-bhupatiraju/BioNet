@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_cortex_layers",
+  "title": "Layers, columns and maps",
+  "caption": "Hover the parts. The six layers stack from the surface down. A column runs through all six. Seen from above, the preferred edge angle turns slowly from column to column.",
+  "svg": "assets/cortex_layers.svg",
+  "credit": "Original drawing for BioNet, after the ideas of Maida Table 1.1 (p. 26) and Figs 1.9 and 1.11 (pp. 27, 32)",
+  "hotspots": [
+    {"svg_id": "layer_1", "label": "Layer I: mostly dendrites and axons, few cell bodies; feedback arrives here"},
+    {"svg_id": "layer_2", "label": "Layer II: pyramidal cells that send output to other areas on the same side"},
+    {"svg_id": "layer_3", "label": "Layer III: pyramidal cells that send output to the other half of the brain", "glossary": "pyramidal neuron"},
+    {"svg_id": "layer_4", "label": "Layer IV: the input layer, where fibres from the thalamus arrive"},
+    {"svg_id": "layer_5", "label": "Layer V: pyramidal cells that send output down to the brainstem and basal ganglia"},
+    {"svg_id": "layer_6", "label": "Layer VI: pyramidal cells that send output back to the thalamus"},
+    {"svg_id": "orientation_map", "label": "An orientation map: neighbouring columns prefer slowly turning edge angles", "glossary": "topographic map"},
+    {"svg_id": "column", "label": "A column: cells through all six layers share a preference"},
+    {"svg_id": "minicolumn", "label": "A minicolumn: a chain of 80 to 100 cells, 40 to 50 um wide", "glossary": "minicolumn"}
+  ]
+}

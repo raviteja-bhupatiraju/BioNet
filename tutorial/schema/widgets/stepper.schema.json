@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/stepper.schema.json",
+  "title": "Widget kind 'stepper': a scripted algorithm on small data with 'Next step' and graded predictions",
+  "description": "algorithm is one of the ids implemented in the app (L-tutorial-ui, T-D3). data is the algorithm's input; its shape per algorithm is listed in docs/plans/l-tutorial-core.md §5.3 and every number in it must be finite. Predictions appear before the step at_step is shown.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "id", "title", "algorithm", "data"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "stepper"},
+    "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "algorithm": {"enum": ["euler_geometry", "izh_step_through", "stencil", "matrix_fd", "stability_modes", "ghost_point", "thomas", "hines_numbering", "hines_eliminate", "leapfrog", "interp_crossing", "trace_vs_list", "coin_poisson", "outer_product_memory"]},
+    "data": {"type": "object"},
+    "max_steps": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["at_step", "prompt", "answer"],
+        "properties": {
+          "at_step": {"type": "integer", "minimum": 0},
+          "prompt": {"type": "string"},
+          "answer": {"$ref": "common.schema.json#/$defs/question/properties/answer"},
+          "explanation": {"type": "string"}
+        }
+      }
+    }
+  }
+}

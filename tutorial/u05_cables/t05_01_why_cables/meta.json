@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_01_why_cables",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_07_fi_type2"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "fuse": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "fuse"
+    },
+    "predict_arrival": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "fuse"
+    },
+    "travels": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "travel",
+      "requires": [
+        "instrument:space_time"
+      ]
+    },
+    "pde": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "pde"
+    },
+    "delay_shortcut": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "delay"
+    },
+    "delay_value": {
+      "reader_anchor": "delay",
+      "note": "Added lab (user mandate): the delay a network model would use."
+    },
+    "when_cable": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "delay"
+    }
+  },
+  "pins": [
+    {
+      "step": "travels",
+      "condition": "(crossing_time of axon[75].v in [0, 10) ms) - (crossing_time of axon[25].v in [0, 10) ms)",
+      "value": 4.229230418003849,
+      "tol": 0.0008458460836007698
+    },
+    {
+      "step": "travels",
+      "condition": "crossing_velocity of axon[25, 75].v in [0, 10) ms",
+      "value": 0.47289927535893833,
+      "tol": 9.457985507178767e-05
+    },
+    {
+      "step": "delay_value",
+      "condition": "crossing_time of axon[100].v in [0, 10) ms",
+      "value": 8.67156891173006,
+      "tol": 0.0017343137823460119
+    }
+  ]
+}

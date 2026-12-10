@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "mg_cortex_explorer",
+  "kind": "hotspot_hunt",
+  "title": "Cortex Explorer",
+  "book": {
+    "pages": [
+      24,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32
+    ],
+    "figures": [
+      "1.5",
+      "1.9",
+      "1.10",
+      "1.11"
+    ]
+  },
+  "lesson": "bionet.tutorial.t01_05_columns_maps",
+  "diagram": "tutorial/u01_brain_as_computer/t01_05_columns_maps/widgets/w_cortex_layers.json",
+  "prompts": [
+    {
+      "text": "Find the input layer, where fibres from the thalamus arrive.",
+      "hotspot": "layer_4"
+    },
+    {
+      "text": "Find the layer whose cells send output to the thalamus.",
+      "hotspot": "layer_6"
+    },
+    {
+      "text": "Find the layer that talks to the other half of the brain.",
+      "hotspot": "layer_3"
+    },
+    {
+      "text": "Find the layer that sends output down to the brainstem.",
+      "hotspot": "layer_5"
+    },
+    {
+      "text": "Find a column: cells stacked through all six layers.",
+      "hotspot": "column"
+    },
+    {
+      "text": "Find a minicolumn, the thin chain of cells inside a column.",
+      "hotspot": "minicolumn"
+    },
+    {
+      "text": "Find the map seen from above, where the preferred edge angle turns slowly from column to column.",
+      "hotspot": "orientation_map"
+    }
+  ]
+}

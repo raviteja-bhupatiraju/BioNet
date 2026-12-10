@@ -1,0 +1,1319 @@
+{
+  "schema": 1,
+  "id": "bionet.game.lab_circuit_detective",
+  "title": "Circuit Detective",
+  "version": "0.1.0",
+  "summary": "A short lab about a synapse circuit that can change its own strength. You test which of the three numbers in E = N s K is the best lever, and where each one runs out of room.",
+  "misconception": {
+    "statement": "Release probability is the strongest lever on a synapse: raising it helps more than adding release sites or bigger quanta.",
+    "why_plausible": "Release probability is the knob most often named in plasticity papers, and it sounds like the one that decides whether anything happens at all.",
+    "correct_view": "Efficacy is a product, E = N s K, so doubling any one factor doubles the mean effect. The factors differ in other ways: s cannot pass 1, and s and N also change how often a spike releases nothing. Honest caveat: E is only a mean; this lab ignores the cost of building sites or channels.",
+    "how_attacked": "double_any doubles each factor of one synapse in turn and all three counters rise the same amount. four_times shows that s alone cannot make a 4x stronger synapse."
+  },
+  "learning_goals": [
+    "Show that doubling N, s or K doubles the efficacy E = N s K.",
+    "Compare how often doubled synapses fail to release anything.",
+    "Find which factor runs out of room first."
+  ],
+  "components": [
+    "bionet.regular_input",
+    "bionet.perfect_if",
+    "book.quantal_syn"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, section 3.7, eq. 3.39, p. 114; section 3.8.1, p. 115."
+  ],
+  "engine": "julia",
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "pre",
+        "size": 100,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "phase0",
+            0.5
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_base",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_n",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_s",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_k",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_d",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "syn_base",
+        "pre": "pre",
+        "post": "cnt_base",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            31.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_n",
+        "pre": "pre",
+        "post": "cnt_n",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            20.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            32.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_s",
+        "pre": "pre",
+        "post": "cnt_s",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.4
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            33.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_k",
+        "pre": "pre",
+        "post": "cnt_k",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            34.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_d",
+        "pre": "pre",
+        "post": "cnt_d",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 5.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            4.0
+          ],
+          [
+            "p_rel",
+            0.5
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            35.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 10000.0,
+    "probes": [
+      {
+        "pop": "cnt_base",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_n",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_s",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_k",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_d",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "pre": [
+      40.0,
+      0.0
+    ],
+    "cnt_base": [
+      300.0,
+      -160.0
+    ],
+    "cnt_n": [
+      300.0,
+      -80.0
+    ],
+    "cnt_s": [
+      300.0,
+      0.0
+    ],
+    "cnt_k": [
+      300.0,
+      80.0
+    ],
+    "cnt_d": [
+      300.0,
+      160.0
+    ]
+  },
+  "book": {
+    "items": [
+      "3.33"
+    ],
+    "pages": [
+      114,
+      115
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Counter voltages (each adds up the charge it receives)",
+      "traces": [
+        {
+          "pop": "cnt_base",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "cnt_n",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "cnt_s",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "cnt_k",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "cnt_d",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "title": "A circuit still to be drawn",
+      "body": {
+        "type": "narrative",
+        "text": "How could a synapse circuit change its efficacy? The clue is the efficacy formula E = N x s x K.\n\nN is the number of release sites, s the chance that one site releases, and K the current from one quantum. In this lab 100 senders each fire 100 spikes. Each counter cell adds up all the charge it receives, so its final voltage shows E. The base synapse has N = 10, s = 0.2 and K = 10 pA."
+      }
+    },
+    {
+      "id": "predict_double",
+      "title": "Predict: which lever?",
+      "body": {
+        "type": "prediction",
+        "prompt": "You may double one factor of the base synapse: N to 20, s to 0.4, or K to 20 pA. Which choice raises the mean effect the most?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Doubling N",
+            "Doubling s",
+            "Doubling K",
+            "All three the same"
+          ],
+          "correct": 3
+        },
+        "observe": [],
+        "explanation": "All three give E = 40 pA, twice the base 20 pA. In a product every factor counts the same."
+      }
+    },
+    {
+      "id": "double_any",
+      "title": "Check: three doubled synapses",
+      "run_ms": 10000.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10000.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Run the lab as it is, for the full 10 s.",
+        "explanation": "The base counter rises about 16 mV. The counters for doubled N, s and K each rise about 33 mV, the same within the noise of random release."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_base",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -85.5,
+            "hi": -81.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_n",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -69.5,
+            "hi": -65.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_s",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -69.5,
+            "hi": -65.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_k",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -69.5,
+            "hi": -65.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_last",
+            "pop": "cnt_n",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "b": {
+            "metric": "trace_last",
+            "pop": "cnt_k",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -1.0,
+            "hi": 1.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_last",
+            "pop": "cnt_s",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "b": {
+            "metric": "trace_last",
+            "pop": "cnt_k",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -1.0,
+            "hi": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_reliable",
+      "title": "Predict: the most reliable",
+      "body": {
+        "type": "prediction",
+        "prompt": "The three doubled synapses have the same mean. Which one most rarely releases nothing at all after a spike?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "N = 20, s = 0.2, K = 10 pA",
+            "N = 10, s = 0.4, K = 10 pA",
+            "N = 10, s = 0.2, K = 20 pA"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "A spike releases nothing when every site fails: (1 - s) to the power N. That is 0.8^20 = 1.2 percent for doubled N, 0.6^10 = 0.6 percent for doubled s, and 0.8^10 = 10.7 percent for doubled K. Bigger quanta do not help reliability at all."
+      }
+    },
+    {
+      "id": "predict_headroom",
+      "title": "Predict: room to grow",
+      "body": {
+        "type": "prediction",
+        "prompt": "Synapse D has N = 4, s = 0.5 and K = 5 pA, so E = 10 pA. Which single factor can NOT make it four times stronger?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "N, the number of sites",
+            "s, the release probability",
+            "K, the quantal current"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "s is a probability, so it stops at 1. That only doubles E. N = 16 or K = 20 pA gives four times."
+      }
+    },
+    {
+      "id": "four_times",
+      "title": "Challenge: four times stronger",
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "syn_d",
+            "name": "n_sites"
+          },
+          {
+            "proj": "syn_d",
+            "name": "p_rel"
+          },
+          {
+            "proj": "syn_d",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "syn_d",
+            "name": "n_sites",
+            "min": 1.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "proj": "syn_d",
+            "name": "p_rel",
+            "min": 0.05,
+            "max": 1.0,
+            "step": 0.05
+          },
+          {
+            "proj": "syn_d",
+            "name": "weight",
+            "min": 1.0,
+            "max": 40.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "run_ms": 10000.0,
+      "body": {
+        "type": "challenge",
+        "goal": "Make synapse D four times stronger, so its counter cell rises about 33 mV instead of 8 mV. Change one factor only.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10000.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "hints": [
+          "E = N x s x K. Which factor still has room to grow four times?",
+          "N = 16 sites, or K = 20 pA. s cannot go above 1."
+        ],
+        "explanation": "Four times the sites or four times the quantum both work. Release probability alone runs out at s = 1."
+      },
+      "proj_solution": [
+        {
+          "proj": "syn_d",
+          "name": "n_sites",
+          "value": 16.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_d",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -69.5,
+            "hi": -65.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sketch",
+      "title": "A sketch of the missing circuit",
+      "body": {
+        "type": "narrative",
+        "text": "Here is one way to draw that circuit. It is BioNet's own sketch; other designs are possible.\n\nIn front of the synaptic conductance sits a release box. On each spike it rolls N dice, each landing with chance s. The number of quanta it releases scales a conductance pulse of size K. Plasticity can then turn three different knobs. N and s sit in the sender, K in the receiver."
+      }
+    },
+    {
+      "id": "reflect",
+      "title": "Your turn",
+      "body": {
+        "type": "reflection",
+        "prompt": "A synapse must become stronger and also more reliable. Which factor would you change, and why?",
+        "model_answer": "Raise the release probability s or the number of sites N. Both raise E and make total failures rarer. A bigger quantum K raises E but leaves the failure rate unchanged."
+      }
+    }
+  ],
+  "recap": [
+    "Efficacy is a product, E = N x s x K, so doubling any factor doubles E.",
+    "More sites or a higher release probability also make failures rarer; a bigger quantum does not.",
+    "Release probability cannot pass 1, so it runs out of room first."
+  ],
+  "quiz": [
+    {
+      "question": "N = 5, s = 0.4, K = 10 pA. What is E?",
+      "options": [
+        "2 pA",
+        "20 pA",
+        "50 pA"
+      ],
+      "correct": 1,
+      "why": "5 x 0.4 x 10 = 20 pA."
+    },
+    {
+      "question": "Which change leaves the chance of a total failure unchanged?",
+      "options": [
+        "Doubling N",
+        "Doubling s",
+        "Doubling K"
+      ],
+      "correct": 2,
+      "why": "Failures depend only on N and s: (1 - s) to the power N."
+    },
+    {
+      "question": "Why can s alone not make a synapse with s = 0.5 four times stronger?",
+      "options": [
+        "s cannot exceed 1",
+        "s only affects reliability",
+        "s is postsynaptic"
+      ],
+      "correct": 0,
+      "why": "s is a probability; at most it doubles from 0.5 to 1."
+    }
+  ]
+}

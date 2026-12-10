@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_knee_jerk",
+  "title": "Knee-jerk",
+  "version": "0.1.0",
+  "summary": "Build challenge: build the knee-jerk reflex from its sensors and muscles.",
+  "misconception": {
+    "statement": "To relax a muscle, a sensor sends it a 'stop' signal directly.",
+    "why_plausible": "Stop and go sound like two messages.",
+    "correct_view": "Relaxing the opposite muscle needs an inhibitory interneuron.",
+    "how_attacked": "The learner builds both pathways."
+  },
+  "learning_goals": ["Build a reflex with an inhibitory interneuron from scratch."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 32 (spinal reflexes). McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "sensors", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "front",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "back",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [{"pop": "front", "state": "v", "neurons": [0]}, {"pop": "back", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"sensors": [0.0, 0.0], "front": [364.0, -140.0], "back": [504.0, 140.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["sensors", "front", "back"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Knee-jerk",
+      "body": {
+        "type": "challenge",
+        "goal": "Build the reflex yourself. When the knee is tapped at 100 ms, the front muscle must fire within 15 ms, and the back muscle must pause.",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "front", "window": {"t_start_ms": 100.0, "t_end_ms": 150.0}},
+            "test": {"op": "between", "lo": 100.0, "hi": 115.0},
+            "say": "The front muscle fires within 15 ms of the tap"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "back", "window": {"t_start_ms": 110.0, "t_end_ms": 140.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The back muscle pauses during the kick"
+          }
+        ],
+        "hints": [
+          "Link the sensors straight to the front muscle.",
+          "The sensors can only excite. Add a middle neuron for the back muscle.",
+          "Sensors to middle neuron, then middle neuron to back muscle with an Inhibit link."
+        ],
+        "explanation": "One direct link kicks; one middle neuron brakes the opposite muscle. That is the whole knee-jerk circuit."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 6},
+      "protocol": [
+        {"at_ms": 100.0, "pop": "sensors", "name": "rate", "value": 0.3},
+        {"at_ms": 110.0, "pop": "sensors", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how does your circuit kick and relax at the same time?",
+        "model_answer": "The sensors excite the front muscle directly, so it fires. They also excite a middle neuron that inhibits the back muscle, so it pauses."
+      }
+    }
+  ],
+  "remember": "Sensors excite; a middle neuron brakes the other muscle.",
+  "recap": ["You built a reflex with a braking middle neuron."],
+  "labels": {"sensors": {"text": "Stretch sensors"}, "front": {"text": "Front muscle"}, "back": {"text": "Back muscle"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "sensors", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "front",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "back",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {
+        "id": "middle",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sensors_to_front",
+        "pre": "sensors",
+        "post": "front",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "sensors_to_middle",
+        "pre": "sensors",
+        "post": "middle",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "middle_to_back",
+        "pre": "middle",
+        "post": "back",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  }
+}

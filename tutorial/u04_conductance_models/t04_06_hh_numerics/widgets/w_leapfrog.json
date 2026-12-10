@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_leapfrog",
+  "algorithm": "leapfrog",
+  "title": "Half steps and whole steps",
+  "caption": "Gates move at half steps, the voltage at whole steps.",
+  "data": {
+    "dt": 0.02,
+    "n": 10,
+    "v0": -65.0,
+    "gate0": 0.0529
+  }
+}

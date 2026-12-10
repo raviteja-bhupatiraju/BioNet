@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_09_full_cable_solver",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_08_cn_boundaries"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "add_terms": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "add-terms",
+      "widgets": [
+        "w_delta_phi"
+      ]
+    },
+    "predict_delta": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "add-terms",
+      "widgets": [
+        "w_delta_phi"
+      ]
+    },
+    "fe_ok": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fe-limit"
+    },
+    "fe_bad": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fe-limit"
+    },
+    "cn_big_step": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "cn-step",
+      "note": "Compared at 150 ms (steady state) with the forward-Euler run of fe_ok; cross-run comparison is not expressible."
+    },
+    "inputs_both_levels": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cn-step"
+    },
+    "units_care": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "cn-step"
+    }
+  },
+  "pins": [
+    {
+      "step": "fe_ok",
+      "condition": "trace_at of cable[160].v at 150 ms",
+      "value": 7.953693389892578,
+      "tol": 0.0015907386779785157
+    },
+    {
+      "step": "fe_ok",
+      "condition": "(trace_at of cable[200].v at 150 ms) - (trace_at of cable[201].v at 150 ms)",
+      "value": 0.07225298881530762,
+      "tol": 1.4450597763061525e-05
+    },
+    {
+      "step": "fe_bad",
+      "condition": "(trace_at of cable[200].v at 150 ms) - (trace_at of cable[201].v at 150 ms)",
+      "value": -0.7436771392822266,
+      "tol": 0.00014873542785644533
+    },
+    {
+      "step": "cn_big_step",
+      "condition": "trace_at of cable[160].v at 150 ms",
+      "value": 7.953692743855138,
+      "tol": 0.0015907385487710277
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p5_4_teach_a_reflex",
+  "title": "Teach a reflex (Pavlov's bell)",
+  "version": "0.1.0",
+  "summary": "Pair a bell with food and the bell alone learns to make a dog drool.",
+  "misconception": {
+    "statement": "Learning needs a teacher who knows the right answer.",
+    "why_plausible": "School learning has teachers.",
+    "correct_view": "Associative learning can emerge from a local timing rule at each synapse: a cue that reliably precedes a response gets wired to it.",
+    "how_attacked": "bell_only shows the bell has no effect; train pairs bell and food and tests the bell alone; quick_study trades pairings for learning speed."
+  },
+  "learning_goals": ["Build learning by pairing a cue with a reward.", "Explain conditioning with spike timing."],
+  "components": ["bionet.lif", "bionet.regular_input", "bionet.exp_cond", "bionet.exp_cond_stdp"],
+  "references": [
+    "Pavlov IP (1927) Conditioned Reflexes. Oxford University Press.",
+    "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 18:10464-10472.",
+    "Hebb DO (1949) The Organization of Behavior. Wiley."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "bell",
+        "size": 10,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.5], ["t_start", 0.0], ["t_stop", 10000000.0]]
+      },
+      {
+        "id": "food",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.45], ["t_start", 1000.0], ["t_stop", 3000.0]]
+      },
+      {
+        "id": "drool",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "bell_to_drool",
+        "pre": "bell",
+        "post": "drool",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          ["tau_syn", 5.0],
+          ["e_rev", 0.0],
+          ["tau_plus", 20.0],
+          ["tau_minus", 20.0],
+          ["a_plus", 0.2],
+          ["a_minus", 0.24],
+          ["w_min", 0.0],
+          ["w_max", 4.0]
+        ]
+      },
+      {
+        "id": "food_to_drool",
+        "pre": "food",
+        "post": "drool",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 4000.0, "probes": [{"pop": "drool", "state": "v", "neurons": [0]}]},
+  "layout": {"bell": [0.0, -112.0], "food": [0.0, 140.0], "drool": [364.0, 0.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["bell", "food", "drool"]}],
+  "steps": [
+    {
+      "id": "bell_only",
+      "title": "Just a bell",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 0.0, "t_end_ms": 4000.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The bell never makes the dog drool"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "A dog's brain, very simplified. Bell neurons ring 10 times a second. Food makes the drool neuron fire. Press Run: with no food, the bell does nothing.",
+        "watch": "A simple dog's brain: bell, food and drool neurons. Run it with the bell alone."
+      },
+      "setup": [{"pop": "food", "name": "rate", "value": 0.0}]
+    },
+    {
+      "id": "build_learn",
+      "title": "Add a Learn link",
+      "body": {
+        "type": "narrative",
+        "text": "The bell isn't linked to the drool neuron yet. Pick the dashed Learn link on the shelf and drag from the bell to the drool neuron. A Learn link starts weak and can grow."
+      },
+      "build": [{"proj": "bell_to_drool"}]
+    },
+    {
+      "id": "predict_pavlov",
+      "title": "Guess first",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now, from 1 to 3 seconds, food comes just after every bell. Then the food stops. What will the bell alone do in the last second?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Nothing, as before", "Make the dog drool", "Make the dog drool only if food comes too"],
+          "correct": 1
+        },
+        "observe": [{"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 3100.0, "t_end_ms": 4000.0}}],
+        "explanation": "The bell alone now makes the dog drool. It learned.",
+        "option_why": [
+          "Something changed while bell and drool fired together.",
+          "",
+          "Watch the last second: there is no food at all."
+        ]
+      }
+    },
+    {
+      "id": "train",
+      "title": "Bell, then food",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "Before training, the bell alone does nothing"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 3100.0, "t_end_ms": 4000.0}},
+            "test": {"op": "ge", "value": 5.0},
+            "say": "After training, the bell alone makes the dog drool"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Press Run. Look at the drool row: nothing at first, then a spike after every bell and food, and in the last second a spike after every bell alone.",
+        "watch": "Run it and watch the drool row, before and after training."
+      }
+    },
+    {
+      "id": "explain",
+      "title": "A new reflex",
+      "body": {
+        "type": "narrative",
+        "text": "During training, the bell always fired just before the drool neuron. So its Learn links grew, until the bell alone was enough.\n\nThat is how Pavlov's dogs learned to drool at a bell. You built learning from one simple rule."
+      },
+      "under_the_hood": "Ivan Pavlov described this **conditioning** around 1900. The bell is a neutral cue; pairing it with food, again and again, makes it trigger the reflex alone. Real conditioning involves many brain areas, but the timing rule you used is part of it.\n\n**Go deeper:** Textbook lessons 1.7 and 3.14."
+    },
+    {
+      "id": "quick_study",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Now the food stops at 1.5 seconds: only five pairings. Make the dog learn anyway by changing the learning speed.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 3100.0, "t_end_ms": 4000.0}},
+            "test": {"op": "ge", "value": 5.0},
+            "say": "After training, the bell alone makes the dog drool"
+          }
+        ],
+        "hints": ["Fewer pairings need bigger steps.", "Training is four times shorter.", "Try 0.8."],
+        "explanation": "A faster learner needs fewer pairings. Some real memories form after a single experience."
+      },
+      "setup": [{"pop": "food", "name": "t_stop", "value": 1500.0}],
+      "controls": {
+        "proj_visible": [{"proj": "bell_to_drool", "name": "a_plus"}],
+        "proj_changeable": [{"proj": "bell_to_drool", "name": "a_plus", "min": 0.0, "max": 1.0, "step": 0.05}]
+      },
+      "proj_solution": [{"proj": "bell_to_drool", "name": "a_plus", "value": 0.8}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Explain, using the words spike and link, how the dog learned to drool at the bell.",
+        "model_answer": "During training the bell's spikes came just before the drool neuron's spikes, so the bell's Learn links grew until the bell alone could fire the drool neuron."
+      }
+    }
+  ],
+  "remember": "A cue that keeps coming just before a response gets wired to it.",
+  "recap": [
+    "A cue that comes just before a response gets wired to it.",
+    "After training the cue alone triggers the response.",
+    "Learning speed sets how many pairings are needed."
+  ],
+  "labels": {
+    "bell": {"text": "Bell"},
+    "food": {"text": "Food"},
+    "drool": {"text": "Drool"},
+    "bell_to_drool.a_plus": {"text": "Learning speed", "unit": "nS"},
+    "food.t_stop": {"text": "Food stops at", "unit": "ms"}
+  }
+}

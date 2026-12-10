@@ -1,0 +1,102 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.4"
+    ],
+    "items": [
+      "4.4",
+      "4.9"
+    ],
+    "pages": [
+      127,
+      140
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "pop": "cell",
+      "window_ms": [
+        0,
+        10
+      ]
+    },
+    {
+      "between": [
+        38.0,
+        41.0
+      ],
+      "metric": "probe_max",
+      "probe": "cell.v",
+      "window_ms": [
+        0,
+        10
+      ]
+    },
+    {
+      "between": [
+        3000.0,
+        3400.0
+      ],
+      "metric": "probe_max",
+      "probe": "cell.g_na_t",
+      "window_ms": [
+        0,
+        10
+      ]
+    },
+    {
+      "between": [
+        1150.0,
+        1350.0
+      ],
+      "metric": "probe_max",
+      "probe": "cell.g_k_t",
+      "window_ms": [
+        0,
+        10
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "cell"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "electrode"
+      }
+    ]
+  },
+  "one_line": "A 0.1 ms pulse of 10 nA starts one action potential; sodium conductance opens first, potassium follows.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "One action potential and its conductances",
+  "try_this": [
+    "Probe the gates m, h and n and put them in order: which gate moves first, and which one is slowest to recover?",
+    "Lower the pulse to 5000 pA and see that the neuron does not fire. Find the smallest pulse that still fires, between 6000 and 8000 pA.",
+    "Set g_k of the cell to 0 and look at what happens to the end of the spike."
+  ],
+  "what_to_watch": "A very short, strong pulse (100 uA/cm2, which is 10 nA on this patch) pushes the voltage past threshold at 0.5 ms. The voltage rises to about +39 mV and falls below rest. Sodium conductance peaks first and is gone within about a millisecond. Potassium conductance peaks later and lasts longer, which causes the dip below rest."
+}

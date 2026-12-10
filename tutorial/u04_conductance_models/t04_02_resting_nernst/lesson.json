@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_02_resting_nernst",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Why there is a resting potential: the Nernst equation",
+  "summary": "Find where the membrane's batteries come from. Diffusion and electric drift balance at the Nernst potential; you will compute E_K and E_Na and watch the resting voltage follow E_K, partly.",
+  "misconception": {
+    "statement": "The resting potential exists because the cell pumps charge out all the time.",
+    "why_plausible": "Textbooks mention the sodium-potassium pump right next to the resting potential, and the pump does move charge.",
+    "correct_view": "Rest comes from a membrane that is mostly permeable to potassium, whose concentration gradient sets E_K. Pumps maintain the gradients over minutes; they do not directly set the voltage. Honest caveat: the pump is slightly electrogenic and adds a few mV in many cells.",
+    "how_attacked": "predict_ek and nernst_component compute the battery from concentrations alone; predict_rest_shift and rest_vs_ek show the voltage moving with E_K while the pump is not in the model at all."
+  },
+  "learning_goals": [
+    "Explain how diffusion and drift balance at an equilibrium potential.",
+    "Compute a Nernst potential from two concentrations.",
+    "Explain why rest lies close to E_K but not on it.",
+    "See the resting voltage move when E_K changes."
+  ],
+  "components": [
+    "bionet.hh",
+    "book.nernst"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 120-125, 143.",
+    "Johnston D, Wu SM (1995) Foundations of Cellular Neurophysiology. MIT Press.",
+    "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer.",
+    "Sterratt D, Graham B, Gillies A, Willshaw D (2011) Principles of Computational Modelling in Neuroscience. Cambridge University Press."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "p_77",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "e_k",
+            -77.0
+          ]
+        ]
+      },
+      {
+        "id": "p_90",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "e_k",
+            -90.0
+          ]
+        ]
+      },
+      {
+        "id": "p_60",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "e_k",
+            -60.0
+          ]
+        ]
+      },
+      {
+        "id": "na",
+        "size": 1,
+        "component": "book.nernst",
+        "params": [
+          [
+            "temp",
+            293.0
+          ],
+          [
+            "z",
+            1.0
+          ],
+          [
+            "c_out",
+            440.0
+          ],
+          [
+            "c_in",
+            50.0
+          ]
+        ]
+      },
+      {
+        "id": "k",
+        "size": 1,
+        "component": "book.nernst",
+        "params": [
+          [
+            "temp",
+            293.0
+          ],
+          [
+            "z",
+            1.0
+          ],
+          [
+            "c_out",
+            20.0
+          ],
+          [
+            "c_in",
+            400.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "p_77",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p_90",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p_60",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "na",
+        "state": "e_ion",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "k",
+        "state": "e_ion",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "diffusion_drift",
+      "title": "Two forces",
+      "body": {
+        "type": "narrative",
+        "text": "Picture salt water on both sides of a wall, with more salt on the left. The wall lets only sodium through.\n\nSodium diffuses right, from crowded to sparse. Each ion carries a positive charge, so charge builds up on the right. That charge pulls sodium back. When the two pulls balance, the flow stops and a steady voltage remains."
+      }
+    },
+    {
+      "id": "nernst",
+      "title": "The Nernst equation",
+      "body": {
+        "type": "narrative",
+        "text": "The balancing voltage is E = (RT/zF) ln(c_out/c_in). R is the gas constant, T the temperature in kelvin, z the charge of the ion and F Faraday's constant.\n\nOnly the ratio of the two concentrations matters, and only through its logarithm. At 20 °C, RT/F is about 25.4 mV."
+      }
+    },
+    {
+      "id": "predict_ek",
+      "title": "Potassium's battery",
+      "body": {
+        "type": "prediction",
+        "prompt": "Potassium is 400 mM (millimolar) inside the squid axon and 20 mM outside. At 20 °C, RT/F is about 25.4 mV. Use E = 25.4 × ln(c_out/c_in), with a calculator for ln. What is E_K in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": -76.0,
+          "tol": 2.0,
+          "unit": "mV"
+        },
+        "explanation": "25.4 × ln(20/400) = 25.4 × (-3.0) = -76 mV. It is negative because potassium is crowded inside."
+      }
+    },
+    {
+      "id": "predict_ena",
+      "title": "Sodium's battery",
+      "body": {
+        "type": "prediction",
+        "prompt": "Sodium is 50 mM inside and 440 mM outside. Use the same formula. What is E_Na in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": 55.0,
+          "tol": 2.0,
+          "unit": "mV"
+        },
+        "explanation": "25.4 × ln(440/50) = 25.4 × 2.17 = 55 mV. It is positive because sodium is crowded outside."
+      }
+    },
+    {
+      "id": "nernst_component",
+      "title": "Nernst in a component",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "na",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              },
+              "state": "e_ion"
+            },
+            "test": {
+              "op": "approx",
+              "value": 55.158,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "k",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              },
+              "state": "e_ion"
+            },
+            "test": {
+              "op": "approx",
+              "value": -75.98,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The two Nernst populations should read about +55.2 mV and -76.0 mV. Reload the lesson to restore the concentrations.",
+        "explanation": "The Nernst potential component evaluates the same formula: +55.2 mV for sodium and -76.0 mV for potassium. The two batteries are 131 mV apart."
+      }
+    },
+    {
+      "id": "predict_rest_shift",
+      "title": "Change E_K",
+      "body": {
+        "type": "prediction",
+        "prompt": "At rest the patch is mostly permeable to potassium: most open channels pass potassium. The model's E_K is -77 mV. If E_K moves from -77 to -90 mV, where does the resting voltage go?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Down by a few mV",
+            "Down by the full 13 mV",
+            "It does not change"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "p_90",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "It moves only part of the way. Sodium and leak channels also pull on the voltage."
+      }
+    },
+    {
+      "id": "rest_vs_ek",
+      "title": "Rest follows E_K, partly",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "p_77",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.9964,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "p_90",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -67.8533,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "p_60",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 21.0,
+              "hi": 21.0
+            }
+          }
+        ],
+        "on_fail": "Check that the three patches still have e_k = -77, -90 and -60 mV. Reload the lesson to restore them.",
+        "explanation": "Rest moved by about 2.9 mV, not 13. And raising E_K to -60 mV makes the patch fire on its own, about 21 times in 300 ms. Too much potassium in the blood depolarises cells in the same way."
+      }
+    },
+    {
+      "id": "pump",
+      "title": "The pump's job",
+      "body": {
+        "type": "narrative",
+        "text": "The sodium-potassium pump uses energy to keep the concentrations different. It pushes sodium out and potassium in.\n\nAbout half of a neuron's energy goes into this work. Without the pump, the batteries would slowly run down. The pump keeps the batteries charged; the channels set the voltage."
+      }
+    },
+    {
+      "id": "log_ratio",
+      "title": "Why a logarithm?",
+      "body": {
+        "type": "reflection",
+        "prompt": "What happens to E if the concentrations are equal on both sides?",
+        "model_answer": "ln(1) = 0, so E = 0 mV. With no concentration difference there is no battery."
+      }
+    }
+  ],
+  "recap": [
+    "Diffusion and drift balance at the equilibrium (Nernst) potential.",
+    "E = (RT/zF) ln(c_out/c_in): E_Na about +55 mV, E_K about -76 mV.",
+    "Rest lies near E_K because potassium channels dominate at rest.",
+    "Pumps maintain the gradients; they do not set the voltage directly."
+  ],
+  "quiz": [
+    {
+      "question": "Doubling both concentrations changes E by...",
+      "options": [
+        "A lot",
+        "Nothing"
+      ],
+      "correct": 1,
+      "why": "Only the ratio matters. Doubling both leaves the ratio, and so E, unchanged."
+    },
+    {
+      "question": "Rest is close to E_K because at rest...",
+      "options": [
+        "Potassium permeability dominates",
+        "Sodium permeability dominates"
+      ],
+      "correct": 0,
+      "why": "Most open channels at rest pass potassium, so the voltage sits near its battery."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.1",
+      "4.2"
+    ],
+    "figures": [
+      "4.1",
+      "4.2"
+    ],
+    "pages": [
+      121,
+      122,
+      123,
+      124
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Rest with three E_K values",
+      "traces": [
+        {
+          "pop": "p_77",
+          "state": "v"
+        },
+        {
+          "pop": "p_90",
+          "state": "v"
+        },
+        {
+          "pop": "p_60",
+          "state": "v"
+        }
+      ]
+    }
+  ]
+}

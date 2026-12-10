@@ -1,0 +1,174 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_one_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "one",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with one alpha input g_e_obs"
+    },
+    "probe_one_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "one",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with one alpha input v"
+    },
+    "probe_two_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "two",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with two alpha inputs g_e_obs"
+    },
+    "probe_two_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "two",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with two alpha inputs v"
+    },
+    "raster_spk1": {
+      "kind": {
+        "target": {
+          "node": "spk1",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Spike at 1 ms"
+    },
+    "raster_spk2": {
+      "kind": {
+        "target": {
+          "node": "spk2",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Spike at 2 ms"
+    }
+  },
+  "meta": {
+    "description": "An alpha-function synapse opens a smooth conductance pulse that peaks half a millisecond after a spike; two spikes 1 ms apart add up.",
+    "title": "Alpha conductance: one spike and two spikes"
+  },
+  "populations": {
+    "one": {
+      "component": "book.lif_cond",
+      "label": "Cell with one alpha input",
+      "params": {},
+      "size": 1
+    },
+    "spk1": {
+      "component": "bionet.single_spike",
+      "label": "Spike at 1 ms",
+      "params": {
+        "t_spike": 1.0
+      },
+      "size": 1
+    },
+    "spk2": {
+      "component": "bionet.single_spike",
+      "label": "Spike at 2 ms",
+      "params": {
+        "t_spike": 2.0
+      },
+      "size": 1
+    },
+    "two": {
+      "component": "book.lif_cond",
+      "label": "Cell with two alpha inputs",
+      "params": {},
+      "size": 1
+    }
+  },
+  "projections": {
+    "spk1_one": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Alpha synapse (spike 1)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "one",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk1",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.18393972058572117
+    },
+    "spk1_two": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Alpha synapse (spike 1)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "two",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk1",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.18393972058572117
+    },
+    "spk2_two": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Alpha synapse (spike 2)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "two",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk2",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.18393972058572117
+    }
+  },
+  "protocol": {
+    "duration_ms": 6.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

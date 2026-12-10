@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_big_o",
+ "title": "Counting operations",
+ "caption": "Two ways to count work. An example: 100 n + 20 n squared against n cubed.",
+ "vars": [
+  {
+   "name": "nmax",
+   "label": "largest n shown",
+   "min": 10,
+   "max": 200,
+   "step": 1,
+   "value": 60
+  }
+ ],
+ "outputs": [
+  {
+   "name": "cross",
+   "label": "n where n cubed overtakes",
+   "expr": "10 + 10 * sqrt(2)",
+   "digits": 1
+  }
+ ],
+ "plot": {
+  "type": "line",
+  "x": {
+   "var": "n",
+   "from": 1,
+   "to": "nmax",
+   "n": 200
+  },
+  "series": [
+   {
+    "label": "100 n + 20 n squared",
+    "expr": "100 * n + 20 * n^2"
+   },
+   {
+    "label": "n cubed",
+    "expr": "n^3",
+    "style": "dashed"
+   }
+  ],
+  "x_label": "n",
+  "y_label": "operations"
+ },
+ "questions": [
+  {
+   "id": "cross",
+   "prompt": "Where do the two curves cross?",
+   "answer": {
+    "value": 24.1,
+    "tol": 1.0
+   }
+  }
+ ]
+}

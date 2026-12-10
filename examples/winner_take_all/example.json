@@ -1,0 +1,77 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 2000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 650,
+        "count_min": 350,
+        "exact": 495,
+        "pop": "choice_a"
+      },
+      {
+        "count_max": 250,
+        "count_min": 80,
+        "exact": 155,
+        "pop": "choice_b"
+      },
+      {
+        "count_max": 60,
+        "count_min": 0,
+        "exact": 15,
+        "pop": "choice_c"
+      },
+      {
+        "count_max": 120,
+        "count_min": 10,
+        "exact": 48,
+        "pop": "inhibitors"
+      },
+      {
+        "count_max": 2600,
+        "count_min": 2200,
+        "exact": 2374,
+        "pop": "input_a"
+      },
+      {
+        "count_max": 2200,
+        "count_min": 1800,
+        "exact": 1990,
+        "pop": "input_b"
+      },
+      {
+        "count_max": 1770,
+        "count_min": 1430,
+        "exact": 1593,
+        "pop": "input_c"
+      }
+    ],
+    "relations": [
+      {
+        "factor": 2.0,
+        "less": "choice_b",
+        "more": "choice_a"
+      },
+      {
+        "factor": 2.0,
+        "less": "choice_c",
+        "more": "choice_b"
+      }
+    ]
+  },
+  "one_line": "Three groups compete for the same inhibitory neurons, and the one with the strongest input silences the others.",
+  "schema": 1,
+  "tags": [
+    "network",
+    "inhibition",
+    "coding"
+  ],
+  "title": "Winner takes all",
+  "try_this": [
+    "Give all three inputs the same rate, 0.01 per ms. Who wins now?",
+    "Set the weights from the inhibitors to the choices to 0. How different are the three groups without competition?",
+    "Swap the rates of inputs A and C and check that the winner changes."
+  ],
+  "what_to_watch": "Input A is a little stronger than B, and B a little stronger than C (12, 10 and 8 spikes per second). The differences in the output are much bigger: choice A fires about three times as much as B, and C hardly fires at all. Every group excites the shared inhibitors, which then hold everyone down, but the strongest group keeps winning."
+}

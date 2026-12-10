@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p1_4_leaky_bucket",
+  "title": "The leaky bucket",
+  "version": "0.1.0",
+  "summary": "A weak push never makes a neuron fire: charge leaks out. Find the smallest push that does, and make a neuron hard to wake.",
+  "misconception": {
+    "statement": "Any push makes a neuron fire if you wait long enough, because charge keeps adding up.",
+    "why_plausible": "A bucket under a tap always fills in the end, and adding up small amounts feels like it must reach any total.",
+    "correct_view": "The membrane leaks, and the leak grows with the voltage. A push below the threshold level (187.5 pA here) settles below the firing line forever.",
+    "how_attacked": "predict_small asks for the long-run outcome; saturate shows the voltage levelling off; guess_min and just_fires find the smallest push; hard_to_wake changes the leak through the size."
+  },
+  "learning_goals": [
+    "Explain why a weak push never makes a neuron fire.",
+    "Find the smallest push that makes a neuron fire.",
+    "Explain how a neuron's size changes the push it needs."
+  ],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "neuron_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 150.0]
+        ]
+      },
+      {
+        "id": "neuron_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [{"pop": "neuron_a", "state": "v", "neurons": [0]}, {"pop": "neuron_b", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"neuron_a": [0.0, 0.0], "neuron_b": [0.0, 224.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [{"pop": "neuron_a", "state": "v", "neurons": [0]}, {"pop": "neuron_b", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["neuron_a", "neuron_b"]}
+  ],
+  "steps": [
+    {
+      "id": "predict_small",
+      "title": "A small push",
+      "body": {
+        "type": "prediction",
+        "prompt": "Neuron A gets a small push that never stops. If we wait long enough, what happens?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It fires, just late: the charge keeps adding up",
+            "Its voltage climbs, levels off below the firing line, and never fires",
+            "It doesn't move at all"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "v_max", "pop": "neuron_a", "window": {"t_start_ms": 500.0, "t_end_ms": 1000.0}}],
+        "explanation": "The voltage climbs, then stops just under the firing line.",
+        "option_why": [
+          "That would be true for a bucket with no hole. Watch what the leak does.",
+          "",
+          "Any push moves the voltage a little. Watch the line."
+        ]
+      },
+      "setup": [{"pop": "neuron_a", "name": "i_e", "value": 150.0}],
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}]}
+    },
+    {
+      "id": "saturate",
+      "title": "Watch for a second",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "neuron_a", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "Neuron A never fires"
+          },
+          {
+            "query": {"metric": "v_max", "pop": "neuron_a", "window": {"t_start_ms": 500.0, "t_end_ms": 1000.0}},
+            "test": {"op": "approx", "value": -53.0, "tol": 0.05},
+            "say": "Its line levels off 3 mV below the firing line"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Look at the line: it rises fast at first, then slower and slower. It stops just under the firing line.",
+        "watch": "Run it for a second and watch where the line goes."
+      },
+      "setup": [{"pop": "neuron_a", "name": "i_e", "value": 150.0}],
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}]}
+    },
+    {
+      "id": "explain",
+      "title": "A bucket with a hole",
+      "body": {
+        "type": "narrative",
+        "text": "A neuron's skin is leaky: charge keeps trickling out. The higher the voltage, the faster it leaks. Neuron A stops where the leak takes out exactly what the push puts in.\n\nTo fire, the push must beat the leak at the firing line."
+      },
+      "under_the_hood": "**In words:** the voltage settles at rest plus push times 0.08 mV. Here: -65 + 150 x 0.08 = -53 mV, three short of the firing line at -50.\n\n**Go deeper:** Textbook lessons 2.1 (Ohm's law) and 2.5."
+    },
+    {
+      "id": "guess_min",
+      "title": "Your guess",
+      "body": {
+        "type": "prediction",
+        "prompt": "What is the smallest push that makes neuron A fire? Type a guess.",
+        "answer": {"kind": "numeric", "value": 187.5, "tol": 10.0, "unit": "pA"},
+        "observe": [],
+        "explanation": "Test it on the next card."
+      },
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}]}
+    },
+    {
+      "id": "just_fires",
+      "title": "Only just",
+      "body": {
+        "type": "challenge",
+        "goal": "Find a push that makes neuron A fire, but only just: its first spike comes after 50 ms.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "neuron_a", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "Neuron A fires"
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "neuron_a",
+              "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}
+            },
+            "test": {"op": "ge", "value": 50.0},
+            "say": "Its first spike comes after 50 ms"
+          }
+        ],
+        "hints": [
+          "Start at your guess and go up in small steps.",
+          "The first spike comes later the closer you are to the smallest push.",
+          "Try 195."
+        ],
+        "explanation": "The answer is 187.5. There the leak and the push balance exactly at the firing line. Just above it, the first spike comes late, because the last millivolt is the slowest."
+      },
+      "setup": [{"pop": "neuron_a", "name": "i_e", "value": 150.0}],
+      "controls": {
+        "visible": [{"pop": "neuron_a", "name": "i_e"}],
+        "changeable": [{"pop": "neuron_a", "name": "i_e", "min": 150.0, "max": 250.0, "step": 2.5}]
+      },
+      "solution": [{"pop": "neuron_a", "name": "i_e", "value": 195.0}]
+    },
+    {
+      "id": "hard_to_wake",
+      "title": "Make it yours",
+      "live": {"window_ms": 1000.0},
+      "body": {
+        "type": "challenge",
+        "goal": "Neuron B gets a push of 300. Change its size so that this push is not enough to fire it. Bigger means more skin, so more leak.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "neuron_b", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "Neuron B never fires"
+          }
+        ],
+        "hints": ["Bigger size means more leak.", "At size 250, B fires. Try much bigger.", "Try 500."],
+        "explanation": "Big neurons need a bigger push to fire. That's one reason different neurons in your brain respond to different amounts of input."
+      },
+      "controls": {
+        "visible": [{"pop": "neuron_b", "name": "i_e"}, {"pop": "neuron_b", "name": "c_m"}],
+        "changeable": [{"pop": "neuron_b", "name": "c_m", "min": 100.0, "max": 1000.0, "step": 50.0}]
+      },
+      "solution": [{"pop": "neuron_b", "name": "c_m", "value": 500.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does a weak push never make a neuron fire, however long you wait?",
+        "model_answer": "Charge leaks out faster the higher the voltage gets, so a weak push stops at a level below the firing line."
+      }
+    }
+  ],
+  "remember": "A neuron leaks. A push too weak to reach the firing line never makes it fire.",
+  "recap": [
+    "A neuron's skin leaks charge, faster at higher voltage.",
+    "A weak push settles below the firing line and never fires.",
+    "A bigger neuron leaks more and needs a bigger push."
+  ],
+  "labels": {
+    "neuron_a": {"text": "Neuron A"},
+    "neuron_b": {"text": "Neuron B"},
+    "neuron_a.i_e": {"text": "Push", "unit": "pA"},
+    "neuron_b.i_e": {"text": "Push", "unit": "pA"},
+    "neuron_b.c_m": {"text": "Size", "unit": "pF"}
+  }
+}

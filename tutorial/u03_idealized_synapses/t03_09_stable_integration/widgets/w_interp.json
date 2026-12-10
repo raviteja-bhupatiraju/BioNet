@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_interp",
+  "title": "Where did V cross the peak?",
+  "caption": "Two samples, one step apart. A straight line between them crosses the peak at the interpolated spike time.",
+  "algorithm": "interp_crossing",
+  "data": {
+    "t": [
+      34.0,
+      35.0,
+      36.0
+    ],
+    "v": [
+      -38.0,
+      -20.0,
+      60.0
+    ],
+    "level": 35.0
+  },
+  "predictions": [
+    {
+      "at_step": 1,
+      "prompt": "Where does the line from (35 ms, -20 mV) to (36 ms, 60 mV) cross 35 mV?",
+      "answer": {
+        "value": 35.6875,
+        "tol": 0.01,
+        "unit": "ms"
+      },
+      "explanation": "t = 35 + 1 x (35 - (-20)) / (60 - (-20)) = 35.69 ms."
+    }
+  ]
+}

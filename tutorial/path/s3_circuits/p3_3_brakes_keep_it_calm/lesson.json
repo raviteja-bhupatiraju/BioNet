@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p3_3_brakes_keep_it_calm",
+  "title": "Brakes keep it calm",
+  "version": "0.1.0",
+  "summary": "Add brake neurons to a runaway crowd. Excitation and inhibition balance, and the crowd fires calmly and irregularly.",
+  "misconception": {
+    "statement": "Inhibition just switches activity off.",
+    "why_plausible": "Brakes stop cars.",
+    "correct_view": "Feedback inhibition tracks excitation: it scales with the crowd's activity, so it stabilises a moderate, irregular rate rather than silencing the network.",
+    "how_attacked": "runaway shows the crowd without inhibition; build_brakes adds feedback inhibition; tune shows the rate set by the inhibitory strength."
+  },
+  "learning_goals": ["Build feedback inhibition onto a crowd.", "Explain how excitation and inhibition balance."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "van Vreeswijk C, Sompolinsky H (1996) Chaos in neuronal networks with balanced excitatory and inhibitory activity. Science 274:1724-1726.",
+    "Brunel N (2000) Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. J Comput Neurosci 8:183-208."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "input", "size": 400, "component": "bionet.poisson", "params": [["rate", 0.02]]},
+      {
+        "id": "crowd",
+        "size": 400,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brakes",
+        "size": 100,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "crowd_to_crowd",
+        "pre": "crowd",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "crowd_to_brakes",
+        "pre": "crowd",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_crowd",
+        "pre": "input",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_brakes",
+        "pre": "input",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brakes_to_crowd",
+        "pre": "brakes",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "brakes_to_brakes",
+        "pre": "brakes",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "crowd", "state": "v", "neurons": [0]}]},
+  "layout": {"input": [0.0, 0.0], "crowd": [364.0, -112.0], "brakes": [364.0, 196.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["crowd", "brakes"]},
+    {"kind": "trace", "title": "One crowd neuron", "traces": [{"pop": "crowd", "state": "v", "neurons": [0]}]}
+  ],
+  "steps": [
+    {
+      "id": "runaway",
+      "title": "No brakes",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 100.0},
+            "say": "The crowd runs away"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "This crowd has no brakes yet. Press Run: it runs away, every neuron firing flat out.",
+        "watch": "This crowd excites itself and has no brakes yet. Run it and watch the crowd."
+      },
+      "proj_setup": [
+        {"proj": "crowd_to_brakes", "name": "weight", "value": 0.0},
+        {"proj": "brakes_to_crowd", "name": "weight", "value": 0.0},
+        {"proj": "brakes_to_brakes", "name": "weight", "value": 0.0},
+        {"proj": "input_to_brakes", "name": "weight", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_brakes",
+      "title": "Add the brakes",
+      "body": {
+        "type": "narrative",
+        "text": "Drop a group of brake neurons on the outline. Link the crowd to the brakes, then link the brakes back to the crowd. The crowd should excite the brakes, and the brakes should calm the crowd: pick the right kind for each link."
+      },
+      "build": [{"pop": "brakes"}, {"proj": "crowd_to_brakes"}, {"proj": "brakes_to_crowd"}]
+    },
+    {
+      "id": "predict_brakes",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the crowd excites the brakes, and the brakes inhibit the crowd. What will the crowd do?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Stop firing completely", "Fire calmly and irregularly", "Still run away"],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+          {"metric": "isi_cv", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}}
+        ],
+        "explanation": "The brakes push back just enough: the crowd fires calmly, at random moments.",
+        "option_why": [
+          "The brakes only fire when the crowd excites them. If the crowd goes quiet, so do the brakes.",
+          "",
+          "The brakes get busier as the crowd gets busier, so they push back harder."
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Balance",
+      "body": {
+        "type": "narrative",
+        "text": "When the crowd gets busy, it excites the brakes more, and they push back harder. When it calms down, the brakes ease off.\n\nThe crowd ends up balanced, firing a few times a second at random moments. Much of your cortex works like this."
+      },
+      "under_the_hood": "Every crowd neuron gets a big push from excitation and a big pull from inhibition. They nearly cancel, so the voltage hovers just below the firing line and random wobbles set off each spike. That is why the firing is irregular.\n\n**Go deeper:** Textbook lessons 1.5 and 1.6, and the Explore example \"Balanced excitation and inhibition\"."
+    },
+    {
+      "id": "tune",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Weaken the brakes until the crowd fires 15 to 30 times a second, without running away.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "between", "lo": 15.0, "hi": 30.0},
+            "say": "The crowd fires 15 to 30 times a second"
+          }
+        ],
+        "hints": [
+          "Weaker brakes let the crowd get busier.",
+          "Go down in small steps: below about 2.5 it runs away.",
+          "Try 3."
+        ],
+        "explanation": "Brake strength sets how busy the crowd is allowed to get. Too weak, and the loop wins."
+      },
+      "controls": {
+        "proj_visible": [{"proj": "brakes_to_crowd", "name": "weight"}],
+        "proj_changeable": [{"proj": "brakes_to_crowd", "name": "weight", "min": 0.0, "max": 4.0, "step": 0.1}]
+      },
+      "proj_solution": [{"proj": "brakes_to_crowd", "name": "weight", "value": 3.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "How do the brakes keep the crowd calm without silencing it?",
+        "model_answer": "The busier the crowd, the more it excites the brakes and the harder they push back; when it calms, the brakes ease off."
+      }
+    }
+  ],
+  "remember": "Brakes that the crowd excites push back harder when it gets busy, so it stays calm without going silent.",
+  "recap": [
+    "Brakes that the crowd excites push back as the crowd gets busy.",
+    "Balanced crowds fire calmly and irregularly.",
+    "Brake strength sets how busy the crowd gets."
+  ],
+  "labels": {
+    "input": {"text": "Input"},
+    "crowd": {"text": "Excite crowd"},
+    "brakes": {"text": "Brakes"},
+    "crowd_to_crowd.weight": {"text": "Strength (crowd to itself)", "unit": "nS"},
+    "brakes_to_crowd.weight": {"text": "Brake strength", "unit": "nS"}
+  }
+}

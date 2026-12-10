@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "kind": "stepper",
+ "id": "w_hines",
+ "title": "Hines elimination, step by step",
+ "caption": "The six-compartment tree of Fig 6.16. Each Next folds one row into its parent, then back substitution runs from the root.",
+ "algorithm": "hines_eliminate",
+ "data": {
+  "parent": [
+   2,
+   2,
+   5,
+   5,
+   5,
+   -1
+  ],
+  "diag": [
+   3.0,
+   3.0,
+   4.0,
+   2.0,
+   2.0,
+   4.0
+  ],
+  "off": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   0.0
+  ],
+  "rhs": [
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "predictions": [
+  {
+   "at_step": 1,
+   "prompt": "Row 1 has just been folded into its parent. Which row changes?",
+   "answer": {
+    "options": [
+     "Row 2",
+     "Row 3",
+     "Row 6"
+    ],
+    "correct": 1
+   },
+   "explanation": "Compartment 1's parent is compartment 3 (index 2)."
+  }
+ ]
+}

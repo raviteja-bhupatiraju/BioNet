@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_gate",
+  "title": "Four gates, one channel",
+  "caption": "The channel is open only when all three m gates and the h gate are open.",
+  "svg": "assets/gate.svg",
+  "credit": "Original drawing for BioNet",
+  "hotspots": [
+    {
+      "svg_id": "m_gates",
+      "label": "Three m gates open with depolarisation",
+      "glossary": "gating variable"
+    },
+    {
+      "svg_id": "h_gate",
+      "label": "The h gate closes with depolarisation"
+    },
+    {
+      "svg_id": "pore",
+      "label": "The pore passes sodium when every gate is open",
+      "glossary": "ion channel"
+    }
+  ]
+}

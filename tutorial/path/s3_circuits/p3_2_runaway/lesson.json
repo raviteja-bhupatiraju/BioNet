@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p3_2_runaway",
+  "title": "Runaway!",
+  "version": "0.1.0",
+  "summary": "Switch the brakes off and a crowd of neurons that excite each other explodes.",
+  "misconception": {
+    "statement": "More excitation just means a bit more activity, in proportion.",
+    "why_plausible": "Turning a knob a little usually changes things a little.",
+    "correct_view": "Recurrent excitation is positive feedback: without inhibition, activity grows until neurons fire at their ceiling.",
+    "how_attacked": "calm shows balanced activity; predict_runaway asks what removing inhibition does; brakes_off shows the explosion; weaker_loop finds how weak the loop must be."
+  },
+  "learning_goals": ["Explain why recurrent excitation runs away.", "Explain how inhibition keeps a crowd calm."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "van Vreeswijk C, Sompolinsky H (1996) Chaos in neuronal networks with balanced excitatory and inhibitory activity. Science 274:1724-1726.",
+    "Brunel N (2000) Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. J Comput Neurosci 8:183-208."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "input", "size": 400, "component": "bionet.poisson", "params": [["rate", 0.02]]},
+      {
+        "id": "crowd",
+        "size": 400,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brakes",
+        "size": 100,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "crowd_to_crowd",
+        "pre": "crowd",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "crowd_to_brakes",
+        "pre": "crowd",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_crowd",
+        "pre": "input",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_brakes",
+        "pre": "input",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brakes_to_crowd",
+        "pre": "brakes",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "brakes_to_brakes",
+        "pre": "brakes",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "crowd", "state": "v", "neurons": [0]}]},
+  "layout": {"input": [0.0, 0.0], "crowd": [364.0, -112.0], "brakes": [364.0, 196.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["crowd", "brakes"]},
+    {"kind": "trace", "title": "One crowd neuron", "traces": [{"pop": "crowd", "state": "v", "neurons": [0]}]}
+  ],
+  "steps": [
+    {
+      "id": "calm",
+      "title": "A calm crowd",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "between", "lo": 3.0, "hi": 15.0},
+            "say": "The crowd fires calmly"
+          },
+          {
+            "query": {"metric": "isi_cv", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 0.5},
+            "say": "Its spikes are irregular"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Here is a crowd of 400 neurons that excite each other, plus 100 brake neurons that inhibit them. Random input keeps everyone busy. Press Run: the crowd fires calmly and irregularly.",
+        "watch": "A crowd excites itself and brakes hold it back. Run it and watch the crowd."
+      }
+    },
+    {
+      "id": "predict_runaway",
+      "title": "Guess first",
+      "body": {
+        "type": "prediction",
+        "prompt": "What happens if you switch the brakes off?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The crowd gets a bit busier",
+            "The crowd explodes: every neuron fires as fast as it can",
+            "The crowd goes quiet"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}}],
+        "explanation": "Without the brakes, excitement feeds on itself.",
+        "option_why": [
+          "The crowd's neurons excite each other. Think about what one extra spike sets off.",
+          "",
+          "The brakes only ever push down. Without them, nothing pushes down."
+        ]
+      },
+      "proj_setup": [
+        {"proj": "brakes_to_crowd", "name": "weight", "value": 0.0},
+        {"proj": "brakes_to_brakes", "name": "weight", "value": 0.0}
+      ]
+    },
+    {
+      "id": "brakes_off",
+      "title": "Brakes off",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Switch the brakes off: set the brake strength to 0. Then press Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 100.0},
+            "say": "The crowd fires more than 100 times a second"
+          }
+        ],
+        "explanation": "Look at the spike rows: a solid block. Every neuron fires almost as fast as it can."
+      },
+      "controls": {
+        "proj_visible": [{"proj": "brakes_to_crowd", "name": "weight"}],
+        "proj_changeable": [{"proj": "brakes_to_crowd", "name": "weight", "min": 0.0, "max": 4.0, "step": 4.0}]
+      },
+      "expect_proj": [{"proj": "brakes_to_crowd", "name": "weight", "value": 0.0, "tol": 0.0}]
+    },
+    {
+      "id": "explain",
+      "title": "Runaway!",
+      "body": {
+        "type": "narrative",
+        "text": "Each crowd neuron that fires excites others, which excite more. The loop feeds itself, like a microphone too close to its speaker.\n\nThe brakes push back exactly when the crowd gets busy. That keeps it calm."
+      },
+      "under_the_hood": "Each crowd neuron listens to 40 others and to 40 random inputs. A seizure is, in part, a runaway like this one: excitation outgrows inhibition.\n\n**Go deeper:** Textbook lessons 1.5 and 1.6."
+    },
+    {
+      "id": "weaker_loop",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Brakes still off. Weaken the crowd's links to itself until it stops running away: below 30 spikes a second.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 30.0},
+            "say": "The crowd fires 30 times a second or less"
+          }
+        ],
+        "hints": ["A weaker loop feeds itself less.", "Try a quarter of the strength, then go lower.", "Try 0.05."],
+        "explanation": "With weak enough links the loop can't feed itself. But then the crowd can't work together either. Brakes are the better fix."
+      },
+      "proj_setup": [
+        {"proj": "brakes_to_crowd", "name": "weight", "value": 0.0},
+        {"proj": "brakes_to_brakes", "name": "weight", "value": 0.0}
+      ],
+      "controls": {
+        "proj_visible": [{"proj": "crowd_to_crowd", "name": "weight"}],
+        "proj_changeable": [{"proj": "crowd_to_crowd", "name": "weight", "min": 0.0, "max": 0.5, "step": 0.05}]
+      },
+      "proj_solution": [{"proj": "crowd_to_crowd", "name": "weight", "value": 0.05}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does a crowd of neurons that excite each other run away without brakes?",
+        "model_answer": "Every spike excites more neurons, which fire and excite even more, so activity grows until everyone fires flat out."
+      }
+    }
+  ],
+  "remember": "Neurons that excite each other feed on themselves: without brakes, they run away.",
+  "recap": [
+    "Neurons that excite each other can run away.",
+    "Inhibition pushes back when the crowd gets busy.",
+    "Balance between the two keeps the crowd calm."
+  ],
+  "labels": {
+    "input": {"text": "Input"},
+    "crowd": {"text": "Excite crowd"},
+    "brakes": {"text": "Brakes"},
+    "crowd_to_crowd.weight": {"text": "Strength (crowd to itself)", "unit": "nS"},
+    "brakes_to_crowd.weight": {"text": "Brake strength", "unit": "nS"}
+  }
+}

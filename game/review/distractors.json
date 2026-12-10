@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "items": [
+    {"lesson": "bionet.game.boss.b2_spike_sculptor", "step": "predict_rheobase", "values": [18.75, 1875.0, 250.0]},
+    {"lesson": "bionet.game.boss.b2_spike_sculptor", "step": "predict_isi", "values": [21.6, 12.7, 50.8]},
+    {"lesson": "bionet.game.boss.b4_squid_axon", "step": "predict_ek", "values": [55.2, -65.0, -90.0]},
+    {"lesson": "bionet.game.boss.b4_squid_axon", "step": "predict_rheobase", "values": [630.0, 100.0, 23.0]},
+    {"lesson": "bionet.game.boss.b7_hopf_hunter", "step": "predict_period", "values": [6.28, 22.5, 3.0]}
+  ]
+}

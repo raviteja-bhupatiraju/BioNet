@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_09_izhikevich_hybrid",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "The Izhikevich model as a hybrid dynamical system",
+  "summary": "Read Izhikevich's simple model as a hybrid system: a smooth flow plus a reset. Its rest point and threshold saddle merge at rheobase, so the cell can start firing arbitrarily slowly, unlike Hodgkin-Huxley.",
+  "misconception": {
+    "statement": "All spiking models start firing the same way.",
+    "why_plausible": "Every model in this course ends up firing faster when the current rises, so their onsets seem alike.",
+    "correct_view": "The Izhikevich RS cell starts at arbitrarily low rates (a saddle-node on an invariant circle, type I), while Hodgkin-Huxley and FitzHugh-Nagumo jump to a finite rate (Hopf, type II). Honest caveat: with other values of a and b the same Izhikevich equations can behave like a type II resonator.",
+    "how_attacked": "predict_rheobase and onset show the RS cell firing at 1 Hz just above its saddle-node point; resonator shows that the parameters a and b move the onset."
+  },
+  "learning_goals": [
+    "Draw the Izhikevich phase plane with its parabola and line nullclines and the reset jumps.",
+    "Find the rheobase as the current where rest point and saddle merge (saddle-node).",
+    "Contrast its slow onset (type I) with FitzHugh-Nagumo and Hodgkin-Huxley (type II)."
+  ],
+  "components": [
+    "book.izhikevich2007"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 277-278.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley.",
+    "Wilson HR (1999) Spikes, Decisions, and Actions. Oxford University Press.",
+    "Boyce WE, DiPrima RC (1997) Elementary Differential Equations and Boundary Value Problems, 6th ed. Wiley."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "rs51",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            51.0
+          ]
+        ]
+      },
+      {
+        "id": "rs52",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            52.0
+          ]
+        ]
+      },
+      {
+        "id": "rs55",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            55.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 3000.0,
+    "probes": [
+      {
+        "pop": "rs51",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs52",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs55",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs55",
+        "state": "u",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "hybrid",
+      "title": "Smooth, then jump",
+      "body": {
+        "type": "narrative",
+        "text": "Like the integrate-and-fire neuron, Izhikevich's model runs smoothly, then jumps at a spike. When V reaches its peak, V is reset and U is bumped up.\n\nUnlike integrate-and-fire, its smooth part has the right shape near threshold. So it starts firing the way real cells do."
+      }
+    },
+    {
+      "id": "planes",
+      "title": "The phase plane",
+      "body": {
+        "type": "narrative",
+        "text": "In the (V, U) plane the V-nullcline is a parabola and the U-nullcline is a straight line. Where they cross lie a rest point and a 'threshold' saddle.\n\nA spike runs off to V_peak and jumps back to (c, U + d). Then the flow carries the state round again."
+      },
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "rs55",
+            "state": "v",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "rs55",
+            "state": "u",
+            "neuron": 0
+          },
+          "title": "The (V, U) plane",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "predict_rheobase",
+      "title": "When do the crossings vanish?",
+      "body": {
+        "type": "prediction",
+        "prompt": "For the regular-spiking cell, with x = V - V_rest, the two nullclines cross where 0.7 x² - 12 x + I = 0. A quadratic has real solutions while B² - 4AC ≥ 0. Up to which current I (in pA) do crossings exist?",
+        "answer": {
+          "kind": "numeric",
+          "value": 51.4,
+          "tol": 1.0,
+          "unit": "pA"
+        },
+        "explanation": "Crossings exist while the discriminant 144 - 2.8 I is not negative, so up to I = 51.4 pA. Above it the rest point and the saddle merge and vanish: a saddle-node bifurcation."
+      }
+    },
+    {
+      "id": "onset",
+      "title": "Slow onset",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs51",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "rs52",
+              "window": {
+                "t_start_ms": 1000.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.5
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "rs55",
+              "window": {
+                "t_start_ms": 1000.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "The three cells need i_e = 51, 52 and 55 pA with the regular-spiking parameters. Reload the lesson to restore them.",
+        "explanation": "51 pA: rest. 52 pA: one spike per second. 55 pA: three per second. Just above 51.4 pA the cell fires as slowly as you like: type I, the opposite of the Hodgkin-Huxley jump."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "rs51",
+            "rs52",
+            "rs55"
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "rs55",
+            "state": "v",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "rs55",
+            "state": "u",
+            "neuron": 0
+          },
+          "title": "The (V, U) plane",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "title": "Change b",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rs55",
+            "name": "b"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "rs55",
+            "name": "b",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set b = +0.5 for the 55-pA cell. The U-nullcline now tilts the other way. Does the cell still fire?",
+        "expect_params": [
+          {
+            "pop": "rs55",
+            "name": "b",
+            "value": 0.5,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs55",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "It stops firing and rests at -55 mV. With b = +0.5 the crossings exist while 0.7 x² - 14.5 x + I = 0 has solutions, which is up to about 75 pA. The parameters a and b decide where and how firing starts."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "rs55",
+            "window": {
+              "t_start_ms": 2900.0,
+              "t_end_ms": 3000.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -55.0,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "rs55",
+            "state": "v",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "rs55",
+            "state": "u",
+            "neuron": 0
+          },
+          "title": "The (V, U) plane",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ],
+      "solution": [
+        {
+          "pop": "rs55",
+          "name": "b",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "title": "Where to go next",
+      "body": {
+        "type": "narrative",
+        "text": "To go further, read Strogatz for dynamical systems in general, and Wilson for examples from neuroscience.\n\nIzhikevich's Dynamical Systems in Neuroscience is the deep dive. Boyce and DiPrima cover differential equations."
+      }
+    },
+    {
+      "id": "choose_by_dynamics",
+      "title": "Picking by dynamics",
+      "body": {
+        "type": "reflection",
+        "prompt": "In one sentence each, how do integrate-and-fire, the Izhikevich RS cell and Hodgkin-Huxley start firing as the current rises?",
+        "model_answer": "Integrate-and-fire: at rheobase, at an arbitrarily low rate, because of a threshold rule. Izhikevich RS: a saddle-node bifurcation, also at an arbitrarily low rate (type I). Hodgkin-Huxley: a Hopf bifurcation, at a sudden finite rate (type II)."
+      }
+    }
+  ],
+  "recap": [
+    "Hybrid model: a smooth flow plus a reset.",
+    "Parabolic V-nullcline and straight U-nullcline.",
+    "Rest and saddle merge at rheobase: saddle-node, type I.",
+    "a and b decide integrator or resonator behaviour."
+  ],
+  "quiz": [
+    {
+      "question": "The RS cell's rheobase in this model is about...",
+      "options": [
+        "51 pA",
+        "630 pA"
+      ],
+      "correct": 0,
+      "why": "The discriminant 144 - 2.8 I vanishes at I = 51.4 pA."
+    },
+    {
+      "question": "A saddle-node onset allows...",
+      "options": [
+        "Arbitrarily slow firing",
+        "Only fast firing"
+      ],
+      "correct": 0,
+      "why": "Near the merged point the state lingers for a long time, so the period can be as long as you like."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.14"
+    ],
+    "pages": [
+      277,
+      278
+    ]
+  }
+}

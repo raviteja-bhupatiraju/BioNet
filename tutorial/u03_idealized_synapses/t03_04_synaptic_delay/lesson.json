@@ -1,0 +1,807 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_04_synaptic_delay",
+  "title": "Synaptic delay and the step function",
+  "version": "0.1.0",
+  "summary": "Real synapses respond a little after the spike arrives. You will meet the step function that switches a curve on, and see that a delay moves a response without changing it.",
+  "misconception": {
+    "statement": "A delay weakens a synapse.",
+    "why_plausible": "In everyday life a delayed message often arrives garbled or too late to matter, so 'later' feels like 'weaker'.",
+    "correct_view": "A delay shifts the response in time; with the step function the waveform is the same shifted curve (eq. 3.10). Honest caveat: in a network, a late arrival can matter less because other inputs have already acted, which the challenge hints at.",
+    "how_attacked": "predict_shift asks for a guess; shifted shows three identical bumps at different times; align shows that timing, not size, is what a delay changes."
+  },
+  "learning_goals": [
+    "Use the step function H(x) to switch a curve on at a chosen time.",
+    "Shift a synaptic response by a delay s_d, as in G(t - s_d)H(t - s_d).",
+    "Show that delays move responses in time without changing their size.",
+    "Combine spike time and delay to predict an arrival time."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "l_d1",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_d3",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_d5",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "s_early",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "s_late",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "e_d5",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "e_d1",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "d1",
+        "pre": "sender",
+        "post": "l_d1",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "d3",
+        "pre": "sender",
+        "post": "l_d3",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 3.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "d5",
+        "pre": "sender",
+        "post": "l_d5",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 5.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "early_d5",
+        "pre": "s_early",
+        "post": "e_d5",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 5.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "late_d1",
+        "pre": "s_late",
+        "post": "e_d1",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "l_d1",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_d3",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_d5",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "e_d5",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "e_d1",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "heaviside",
+      "title": "A mathematical switch",
+      "body": {
+        "type": "narrative",
+        "text": "So far a synapse acted the moment a spike arrived. Real synapses wait 1 to 2 ms. How do we write that delay in an equation?\n\nWe use the step function H(x). It is 0 when x is negative and 1 otherwise. Multiply any curve by H(t - s) and the curve is switched off before time s. In code it is just an if: if t < s the value is 0, else it is the curve.\n\nTo delay a synaptic response by s_d, write t - s_d wherever the formula had t, and multiply by H(t - s_d). Writing t - s_d shifts the curve right: its start, where t - s_d = 0, now falls at t = s_d. Before s_d nothing happens. After it, the usual response runs."
+      }
+    },
+    {
+      "id": "predict_shift",
+      "title": "Guess first: three delays",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "s_early",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "s_late",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Three listeners get the same synapse from the same sender, with delays of 1, 3 and 5 ms. Will the 5 ms response be smaller than the 1 ms one?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, a longer delay weakens it",
+            "No, it is the same size, just later"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "A delay only shifts the response in time. Its shape and size stay the same."
+      }
+    },
+    {
+      "id": "shifted",
+      "title": "Watch: the same bump, shifted",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "s_early",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "s_late",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_d1",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_d3",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_d5",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_d3",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 30.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_d5",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 32.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          }
+        ],
+        "on_fail": "All three bumps should reach -64.18 mV. Check that the sender gets 250 pA. If so, please report it.",
+        "explanation": "Three identical bumps of 0.8 mV, starting at 28.8, 30.8 and 32.8 ms. The delay moved each response, nothing more."
+      }
+    },
+    {
+      "id": "align",
+      "title": "Challenge: beat the short delay",
+      "controls": {
+        "visible": [
+          {
+            "pop": "s_early",
+            "name": "i_e"
+          },
+          {
+            "pop": "s_late",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "s_early",
+            "name": "i_e",
+            "min": 190.0,
+            "max": 1000.0,
+            "step": 5.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "sender",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "s_early",
+          "name": "i_e",
+          "value": 190.0
+        },
+        {
+          "pop": "s_late",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Two more pairs are on the canvas. s_late reaches e_d1 through a 1 ms delay. s_early reaches e_d5 through a 5 ms delay. s_late fires at 27.8 ms. Change only s_early's current so that e_d5 has clearly started to rise (above -64.5 mV) before e_d1 even begins, at 28.8 ms.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "e_d5",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              }
+            },
+            "test": {
+              "op": "gt",
+              "value": -64.5
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "e_d1",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "s_late",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 27.8,
+              "tol": 0.05
+            }
+          }
+        ],
+        "hints": [
+          "Run it first as it is. With 190 pA s_early is barely above rheobase, the smallest current that makes it fire. It does not fire at all within the 60 ms run.",
+          "Remember lesson 2.5: a stronger current fires a neuron sooner.",
+          "s_early's spike needs 5 ms to arrive and a few more ms to lift e_d5. Aim for a first spike before about 20 ms."
+        ],
+        "explanation": "A sender with a long delay can still win if it fires early enough. Any current from about 290 pA up works. With 400 pA s_early fires at 12.7 ms, its spike lands at 17.7 ms, and e_d5 is near its peak by 28 ms. Arrival time is spike time plus delay."
+      },
+      "solution": [
+        {
+          "pop": "s_early",
+          "name": "i_e",
+          "value": 400.0
+        }
+      ]
+    },
+    {
+      "id": "why_delay_matters",
+      "title": "Think about it: why model delays?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Give one reason why a simulation should include synaptic and axonal delays.",
+        "model_answer": "Spike-timing learning rules (lesson 3.12) and synchrony depend on when spikes arrive, not only on whether they arrive. In big brains long axons add delays of many milliseconds, which can change who fires first."
+      }
+    }
+  ],
+  "recap": [
+    "H(t - s) is 0 before s and 1 after it: a switch.",
+    "G(t - s_d)H(t - s_d) is the same synaptic response, delayed by s_d.",
+    "Delays shift responses; they do not weaken them.",
+    "Arrival time = spike time + delay."
+  ],
+  "quiz": [
+    {
+      "question": "H(-0.1) equals...",
+      "options": [
+        "0",
+        "1",
+        "0.5"
+      ],
+      "correct": 0,
+      "why": "The step function is 0 for every negative argument."
+    },
+    {
+      "question": "A 5 ms delay changes the PSP's...",
+      "options": [
+        "size",
+        "timing",
+        "sign"
+      ],
+      "correct": 1,
+      "why": "It shifts the curve in time and nothing else."
+    },
+    {
+      "question": "A spike leaves at 20 ms through a 3 ms delay. When does the response start?",
+      "options": [
+        "17 ms",
+        "20 ms",
+        "23 ms"
+      ],
+      "correct": 2,
+      "why": "Arrival time = spike time + delay = 23 ms."
+    }
+  ],
+  "layout": {
+    "sender": [
+      40,
+      -120
+    ],
+    "l_d1": [
+      300,
+      -200
+    ],
+    "l_d3": [
+      300,
+      -120
+    ],
+    "l_d5": [
+      300,
+      -40
+    ],
+    "s_early": [
+      40,
+      120
+    ],
+    "s_late": [
+      40,
+      220
+    ],
+    "e_d5": [
+      300,
+      120
+    ],
+    "e_d1": [
+      300,
+      220
+    ]
+  },
+  "book": {
+    "items": [
+      "3.8"
+    ],
+    "pages": [
+      86
+    ]
+  }
+}

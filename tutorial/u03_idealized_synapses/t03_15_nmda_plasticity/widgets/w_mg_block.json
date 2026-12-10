@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_mg_block",
+  "title": "How much of the NMDA channel is unblocked?",
+  "caption": "At rest almost every NMDA pore is plugged by magnesium. Depolarise the membrane and the plug comes out. Formula after Jahr and Stevens (1990).",
+  "vars": [
+    {
+      "name": "V",
+      "label": "membrane voltage",
+      "min": -100,
+      "max": 40,
+      "step": 1,
+      "value": -65,
+      "unit": "mV",
+      "glossary": "membrane potential"
+    },
+    {
+      "name": "mg",
+      "label": "magnesium",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.1,
+      "value": 1,
+      "unit": "mM"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "B",
+      "label": "unblocked fraction",
+      "expr": "1/(1 + mg/3.57*exp(-0.062*V))",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "v",
+      "from": -100,
+      "to": 40,
+      "n": 281
+    },
+    "series": [
+      {
+        "label": "unblocked fraction B(V)",
+        "expr": "1/(1 + mg/3.57*exp(-0.062*v))"
+      }
+    ],
+    "x_label": "voltage (mV)",
+    "y_label": "fraction"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_08_rs_with_synapses",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_05_temporal_summation",
+    "t02_10_izhikevich_model"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "setup": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "experiment",
+      "figures": [
+        "3.6"
+      ],
+      "note": "deviation: inputs are plain Poisson trains (bionet.poisson); the book's 2 ms dead time needs book.poisson_ref (L-stoch). Phase locking is not checked: at 115 pA the RS cell fires at its own rate (L-ch3syn plan section 5). | poisson_bands: synapses_shift depends on the Poisson inputs: bands hold for seeds 1..20"
+    },
+    "predict_shift": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "baseline": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "experiment",
+      "figures": [
+        "3.7"
+      ]
+    },
+    "synapses_shift": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "shift",
+      "note": "overlay: {\"figure\": \"3.7\", \"note\": \"shape only\"}"
+    },
+    "limits": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "limits"
+    },
+    "background": {
+      "plan": [
+        "S6"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "baseline",
+      "condition": "spike_count of rs_only in [0, 400) ms",
+      "value": 7.0,
+      "tol": 0.007
+    },
+    {
+      "step": "baseline",
+      "condition": "first_spike_time of rs_only in [0, 400) ms",
+      "value": 36.0,
+      "tol": 0.036
+    },
+    {
+      "step": "baseline",
+      "condition": "trace_min of rs_only.i_tot in [1, 400) ms",
+      "value": 85.000092,
+      "tol": 0.085
+    },
+    {
+      "step": "baseline",
+      "condition": "trace_max of rs_only.i_tot in [1, 400) ms",
+      "value": 144.999969,
+      "tol": 0.145
+    },
+    {
+      "step": "synapses_shift",
+      "condition": "spike_count of inputs in [0, 400) ms",
+      "value": 34.0,
+      "tol": 0.034
+    },
+    {
+      "step": "synapses_shift",
+      "condition": "spike_count of rs_syn in [0, 400) ms",
+      "value": 10.0,
+      "tol": 0.01
+    },
+    {
+      "step": "synapses_shift",
+      "condition": "(spike_count of rs_syn in [0, 400) ms) - (spike_count of rs_only in [0, 400) ms)",
+      "value": 3.0,
+      "tol": 0.003
+    },
+    {
+      "step": "zero_weight",
+      "condition": "spike_count of rs_syn in [0, 400) ms",
+      "value": 7.0,
+      "tol": 0.007
+    },
+    {
+      "step": "zero_weight",
+      "condition": "first_spike_time of rs_syn in [0, 400) ms",
+      "value": 36.0,
+      "tol": 0.036
+    }
+  ]
+}

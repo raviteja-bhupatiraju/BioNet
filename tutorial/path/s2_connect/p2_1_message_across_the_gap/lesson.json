@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p2_1_message_across_the_gap",
+  "title": "A message across the gap",
+  "version": "0.1.0",
+  "summary": "Link two neurons. One spike crosses the synapse and gives the listener a tiny bump, not a spike.",
+  "misconception": {
+    "statement": "When one neuron fires, the next one fires too, like a wire passing on a signal.",
+    "why_plausible": "Diagrams draw neurons joined by lines, and wires pass signals on unchanged.",
+    "correct_view": "A spike crosses a synapse as a small change in the listener's voltage (under 1 mV here). The listener fires only when many bumps add up.",
+    "how_attacked": "predict_connect asks what one spike does; connect shows a bump of about 0.8 mV; giant shows what an exceptionally strong synapse needs."
+  },
+  "learning_goals": [
+    "Link one neuron to another.",
+    "Describe what one spike does to the listener.",
+    "Explain why one spike is usually not enough."
+  ],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 250.0]
+        ]
+      },
+      {
+        "id": "listener",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sender_to_listener",
+        "pre": "sender",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [{"pop": "sender", "state": "v", "neurons": [0]}, {"pop": "listener", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"sender": [0.0, 0.0], "listener": [336.0, 0.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [{"pop": "sender", "state": "v", "neurons": [0]}, {"pop": "listener", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["sender", "listener"]}
+  ],
+  "steps": [
+    {
+      "id": "alone",
+      "title": "Two neurons",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "sender", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 27.8, "tol": 0.05},
+            "say": "The sender fires at about 28 ms"
+          },
+          {
+            "query": {"metric": "v_max", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": -65.0, "tol": 0.001},
+            "say": "The listener stays at rest"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "The sender fires once, at about 28 ms. The listener's line stays flat: nothing connects them yet.",
+        "watch": "One neuron fires. How could its spike reach another? Run both. Watch the listener."
+      },
+      "proj_setup": [{"proj": "sender_to_listener", "name": "weight", "value": 0.0}]
+    },
+    {
+      "id": "connect",
+      "title": "Draw the link",
+      "body": {"type": "narrative", "text": "Drag from the sender's dot to the listener to link them."},
+      "build": [{"proj": "sender_to_listener"}]
+    },
+    {
+      "id": "predict_connect",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the sender is linked to the listener. When the sender fires, what will the listener do?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Fire a spike too", "Rise a tiny bit, then sink back", "Nothing"],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "v_max", "pop": "listener", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}},
+          {"metric": "spike_count", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}}
+        ],
+        "explanation": "Just after the sender's spike, the listener's line bumps up by less than one millivolt. Then it sinks back to rest.",
+        "option_why": [
+          "One spike is a small message. Watch how far the listener's line moves.",
+          "",
+          "The link does carry the spike. Watch the listener's line closely."
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "A gap, not a wire",
+      "body": {
+        "type": "narrative",
+        "text": "You just used a synapse, a connection where one neuron signals another. Here a spike makes the sender release a chemical across a tiny gap. The listener's voltage rises.\n\nThe bump here is under 1 mV. To fire, the listener needs about 15."
+      },
+      "under_the_hood": "The chemical opens little doors in the listener's skin for a few milliseconds. Charge flows in and lifts the voltage. The strength sets how many doors open; 1 means 1 nS (nanosiemens).\n\n**Go deeper:** Textbook lessons 1.2 and 3.1."
+    },
+    {
+      "id": "giant",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Make the link so strong that one spike fires the listener. Strength is counted in nS: a bigger number is a stronger link.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "One spike from the sender fires the listener"
+          }
+        ],
+        "hints": ["The bump grows with the strength. You need about 15 mV.", "Try strengths above 20.", "Try 25."],
+        "explanation": "A strong enough link fires the listener with one spike. Rare giant synapses like this exist, for example in the brainstem's hearing circuits. Most synapses are weak."
+      },
+      "controls": {
+        "proj_visible": [{"proj": "sender_to_listener", "name": "weight"}],
+        "proj_changeable": [{"proj": "sender_to_listener", "name": "weight", "min": 1.0, "max": 40.0, "step": 1.0}]
+      },
+      "proj_solution": [{"proj": "sender_to_listener", "name": "weight", "value": 25.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why doesn't one spike from the sender make the listener fire?",
+        "model_answer": "One spike across an ordinary synapse gives only a small bump, far less than the climb to the firing line."
+      }
+    }
+  ],
+  "remember": "One spike gives the listener only a small bump. It takes many bumps to fire it.",
+  "recap": [
+    "At a chemical synapse, a signal crosses a tiny gap between cells.",
+    "One spike gives the listener a small bump, not a spike.",
+    "A very strong link can fire the listener alone, but most are weak."
+  ],
+  "labels": {
+    "sender": {"text": "Sender"},
+    "listener": {"text": "Listener"},
+    "sender.i_e": {"text": "Push", "unit": "pA"},
+    "sender_to_listener.weight": {"text": "Strength", "unit": "nS"}
+  }
+}

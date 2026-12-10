@@ -1,0 +1,383 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_09_full_cable_solver",
+ "title": "A solver for the full cable",
+ "version": "0.1.0",
+ "summary": "Add the leak and the input to the grid solver. You compute the coupling number delta, straddle forward Euler's real limit, and let Crank-Nicolson take 50 times bigger steps.",
+ "misconception": {
+  "statement": "The heat-equation stability rule carries over unchanged.",
+  "why_plausible": "The cable equation looks like the heat equation plus small extra terms.",
+  "correct_view": "With physical units the limit is on delta = dt a / (2 r_L c_m dx squared) and the leak: 4 delta + phi g_m <= 2. Thin cables with low r_L need much smaller steps.",
+  "how_attacked": "predict_delta computes delta for the reference step; fe_ok and fe_bad straddle the real limit at 0.0062 versus 0.00625 ms."
+ },
+ "learning_goals": [
+  "Add leak and injection to the grid update.",
+  "Identify delta and phi, and use 4 delta + phi g_m <= 2 for forward Euler.",
+  "Assemble the Crank-Nicolson update with theta-weighted inputs."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 172-176."
+ ],
+ "network": {
+  "dt_ms": 0.31,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "cable",
+    "size": 401,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      401.0
+     ],
+     [
+      "seg1_len_um",
+      10025.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg1_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      160.0
+     ],
+     [
+      "inj1_amp",
+      100.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 150.0,
+  "probes": [
+   {
+    "pop": "cable",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     150,
+     155,
+     159,
+     160,
+     161,
+     165,
+     170,
+     199,
+     200,
+     201,
+     240,
+     397,
+     398,
+     399,
+     400
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "cable": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.11"
+  ],
+  "figures": [],
+  "pages": [
+   172,
+   176
+  ]
+ },
+ "steps": [
+  {
+   "id": "add_terms",
+   "title": "Add leak and input",
+   "body": {
+    "type": "narrative",
+    "text": "The full cable adds two terms to the heat equation: the leak, -g_m V, and the injected current.\n\nWith real units the update needs two numbers. delta = dt a / (2 r_L c_m dx squared) couples the neighbours. phi = dt / c_m converts membrane currents into voltage steps. Both play the role eta played on the bare rod.\n\nThe lab cable is the course's standard dendrite: 10 mm, radius 2 um, 401 points 25 um apart, 100 pA at x = -1 mm."
+   }
+  },
+  {
+   "id": "predict_delta",
+   "title": "Compute delta",
+   "body": {
+    "type": "prediction",
+    "prompt": "dt = 0.31 ms, dx = 25 um, a = 2 um, r_L = 200 ohm cm, c_m = 1 uF per cm2. Put lengths in cm. Ohm times uF is a microsecond, so enter dt as 310 us. What is delta?",
+    "answer": {
+     "kind": "numeric",
+     "value": 24.8,
+     "tol": 1.0,
+     "unit": "dimensionless"
+    },
+    "explanation": "With dt = 310 us, a = 0.0002 cm and dx squared = 0.0000063 cm2: delta = 310 x 0.0002 / (2 x 200 x 1 x 0.0000063) = 24.8. The units cancel, as they must. That is 50 times the forward-Euler limit of 1/2. Only an implicit method can take this step."
+   }
+  },
+  {
+   "id": "fe_ok",
+   "title": "Forward Euler just inside the limit",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run forward Euler (theta = 0) at dt = 0.0062 ms for 150 ms. That is 24,194 steps; give it a moment.",
+    "explanation": "At dt = 0.0062 ms, 4 delta + phi g_m is just below 2. Forward Euler is stable and reaches 7.96 mV under the input. At x = 0 the voltage falls smoothly away from the input: 0.07 mV from one point to the next."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 7.96,
+      "tol": 0.08
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       201
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.06,
+      "hi": 0.09
+     }
+    }
+   ],
+   "run_ms": 150.0,
+   "dt_ms": 0.0062,
+   "setup": [
+    {
+     "pop": "cable",
+     "name": "theta",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "fe_bad",
+   "title": "Forward Euler just outside the limit",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run forward Euler at dt = 0.00625 ms for 150 ms.",
+    "explanation": "One percent more step and 4 delta + phi g_m is 2.0003. At x = 0 the point is now 0.74 mV below its neighbour farther from the input. The true voltage can never do that. A zig-zag has grown over 24,000 steps, and it keeps growing. This is a catastrophic instability."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       201
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.0
+     }
+    }
+   ],
+   "run_ms": 150.0,
+   "dt_ms": 0.00625,
+   "setup": [
+    {
+     "pop": "cable",
+     "name": "theta",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "cn_big_step",
+   "title": "Crank-Nicolson's big step",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run Crank-Nicolson at dt = 0.31 ms for 150 ms: only 484 steps.",
+    "explanation": "The same 7.96 mV with 50 times fewer steps. The analytic peak on an infinite cable is I R_lambda / 2 = 7.96 mV."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 7.96,
+      "tol": 0.08
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_min",
+      "pop": "cable",
+      "neurons": [
+       397,
+       398,
+       399,
+       400
+      ],
+      "window": {
+       "t_start_ms": 100.0,
+       "t_end_ms": 150.0
+      }
+     },
+     "test": {
+      "op": "ge",
+      "value": -0.01
+     }
+    }
+   ],
+   "run_ms": 150.0,
+   "dt_ms": 0.31,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "cable",
+       "state": "v",
+       "neurons": [
+        160,
+        200,
+        240
+       ]
+      }
+     ],
+     "title": "Voltage at -1, 0 and +1 mm"
+    }
+   ]
+  },
+  {
+   "id": "inputs_both_levels",
+   "title": "Inputs at both time levels",
+   "body": {
+    "type": "narrative",
+    "text": "In Crank-Nicolson the input is averaged over the old and the new time: (1 - theta) i(old) + theta i(new). With a steady input that makes no difference. With a changing input it matters (lesson 5.11)."
+   }
+  },
+  {
+   "id": "units_care",
+   "title": "Units",
+   "body": {
+    "type": "reflection",
+    "prompt": "Be careful with units here. Name one quantity that must come out dimensionless.",
+    "model_answer": "delta, and also phi times g_m. They multiply voltages to give voltages, so they must have no units."
+   }
+  }
+ ],
+ "recap": [
+  "The full update needs delta (coupling) and phi = dt / c_m (membrane).",
+  "Forward Euler needs 4 delta + phi g_m <= 2.",
+  "Crank-Nicolson averages inputs over both time levels and takes big steps safely."
+ ],
+ "quiz": [
+  {
+   "question": "phi = ...",
+   "options": [
+    "dt / c_m",
+    "c_m / dt",
+    "dt / dx squared"
+   ],
+   "correct": 0,
+   "why": "phi turns a current density into a voltage change over one step."
+  },
+  {
+   "question": "Forward Euler needs roughly delta <= ...",
+   "options": [
+    "1/2",
+    "50",
+    "24.8"
+   ],
+   "correct": 0,
+   "why": "With a small leak, 4 delta <= 2."
+  }
+ ]
+}

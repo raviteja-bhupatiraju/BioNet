@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p4_2_close_race",
+  "title": "Close race, clear winner",
+  "version": "0.1.0",
+  "summary": "With a shared referee, a small difference in input becomes a big difference in firing, and changing one input flips the decision.",
+  "misconception": {
+    "statement": "If inputs differ only a little, the outputs can only differ a little.",
+    "why_plausible": "Most things respond in proportion.",
+    "correct_view": "Subtractive shared inhibition plus the firing threshold amplifies differences.",
+    "how_attacked": "predict_ratio asks for the output ratio; flip_winner flips the decision."
+  },
+  "learning_goals": ["Explain how a referee turns small differences into big ones.", "Flip a decision by changing one input."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Wang XJ (2002) Probabilistic decision making by slow reverberation in cortical circuits. Neuron 36:955-968.",
+    "Amari S, Arbib MA (1977) Competition and cooperation in neural nets. In: Systems Neuroscience, Academic Press, pp. 119-165."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "referee",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 10.0],
+          ["c_m", 100.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {"id": "input_a", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.012]]},
+      {"id": "input_b", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "input_c", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.008]]}
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_itself",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_b_to_itself",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_c_to_itself",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_referee",
+        "pre": "choice_a",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_a",
+        "pre": "referee",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_b_to_referee",
+        "pre": "choice_b",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_b",
+        "pre": "referee",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_c_to_referee",
+        "pre": "choice_c",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_c",
+        "pre": "referee",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 2000.0, "probes": [{"pop": "choice_a", "state": "v", "neurons": [0]}]},
+  "layout": {
+    "input_a": [0.0, 0.0],
+    "input_b": [0.0, 196.0],
+    "input_c": [0.0, 392.0],
+    "choice_a": [336.0, 0.0],
+    "choice_b": [336.0, 196.0],
+    "choice_c": [336.0, 392.0],
+    "referee": [644.0, 196.0]
+  },
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["choice_a", "choice_b", "choice_c", "referee"]}],
+  "steps": [
+    {
+      "id": "predict_ratio",
+      "title": "Close race",
+      "body": {
+        "type": "prediction",
+        "prompt": "Input A is 12 spikes a second, input C is 8. A friend says: then group A can only fire about one and a half times as much as group C. With the referee on, what do you expect?",
+        "answer": {
+          "kind": "choice",
+          "options": ["About one and a half times as much", "Many times as much", "The same"],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+          {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}}
+        ],
+        "explanation": "Group A fires many times as much as group C.",
+        "option_why": [
+          "That is how it was without the referee. Watch what shared inhibition does.",
+          "",
+          "The inputs differ, and the referee treats both the same."
+        ]
+      }
+    },
+    {
+      "id": "clear_winner",
+      "title": "A clear winner",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "between", "lo": 14.0, "hi": 30.0},
+            "say": "A wins: 14 to 30 spikes a second"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_b", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "between", "lo": 3.0, "hi": 15.0},
+            "say": "B fires much less"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 5.0},
+            "say": "C is nearly silent"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Look at the rates: A fires many times more than C, though its input is only one and a half times stronger.",
+        "watch": "Run it with the referee on and compare A's rate with C's."
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Sweets",
+      "body": {
+        "type": "narrative",
+        "text": "Three friends have 10, 8 and 6 sweets. A rule says: everybody gives 5 to the referee. Now they have 5, 3 and 1. Before, the first had less than twice as many as the last. Now he has five times as many.\n\nThe referee does the same with spikes."
+      },
+      "under_the_hood": "Subtracting the same amount from every group, then cutting off below zero (a neuron can't fire less than not at all), stretches small differences. The referee's amount grows with the total activity, which is why the choice holds steady.\n\n**Go deeper:** Textbook lesson 1.6."
+    },
+    {
+      "id": "flip_winner",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Change only input C so that group C becomes the clear winner: C at least 20 spikes a second, A at most 8.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 20.0},
+            "say": "C fires at least 20 times a second"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 8.0},
+            "say": "A fires 8 times a second or less"
+          }
+        ],
+        "hints": ["C needs the strongest input now.", "Input A is 12. Go well above it.", "Try 20."],
+        "explanation": "Once C's input is the strongest, the referee works for C. The circuit picks whichever input is strongest."
+      },
+      "controls": {
+        "visible": [{"pop": "input_c", "name": "rate"}],
+        "changeable": [{"pop": "input_c", "name": "rate", "min": 0.0, "max": 0.03, "step": 0.001}]
+      },
+      "solution": [{"pop": "input_c", "name": "rate", "value": 0.02}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why can a small difference in input give a big difference in firing with a referee?",
+        "model_answer": "The referee pushes all groups down by the same amount, so the weaker group drops to almost nothing while the stronger keeps a good part of its firing."
+      }
+    }
+  ],
+  "remember": "Take the same amount away from everyone, and small differences become big ones.",
+  "recap": ["A referee turns a small lead into a big difference.", "Changing one input can flip the decision."],
+  "labels": {
+    "input_a": {"text": "Input A"},
+    "input_b": {"text": "Input B"},
+    "input_c": {"text": "Input C"},
+    "choice_a": {"text": "Choice A"},
+    "choice_b": {"text": "Choice B"},
+    "choice_c": {"text": "Choice C"},
+    "referee": {"text": "Referee"},
+    "input_c.rate": {"text": "Input C", "unit": "spikes/s", "scale": 1000.0},
+    "referee.i_e": {"text": "Push", "unit": "pA"}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "cold": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "electrode": {
+      "collapsed": false,
+      "pos": [
+        660.0,
+        100.0
+      ]
+    },
+    "warm": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

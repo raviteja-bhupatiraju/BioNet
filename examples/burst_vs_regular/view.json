@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "burst_reader": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        100.0
+      ]
+    },
+    "bursts": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "regular": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        240.0
+      ]
+    },
+    "regular_reader": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        240.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

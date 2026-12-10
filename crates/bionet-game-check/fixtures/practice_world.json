@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "practice",
+  "title": "Practice World",
+  "tagline": "Seven lessons to test the rules.",
+  "story": "A small world made from the builtin lessons. It checks stars, XP, ranks and badges.",
+  "color": "accent",
+  "icon": "flask",
+  "pages": [
+    7,
+    8
+  ],
+  "nodes": [
+    {
+      "id": "bionet.lesson.00_basics",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.01_lif",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.02_synapses",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.03_noise",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.04_balance",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.05_stdp",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.06_wta",
+      "kind": "boss"
+    }
+  ]
+}

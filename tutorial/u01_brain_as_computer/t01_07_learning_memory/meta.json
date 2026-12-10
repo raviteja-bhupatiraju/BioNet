@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_07_learning_memory",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t01_02_synapse_dale"
+  ],
+  "requires": [],
+  "labs": [
+    "16_book_ch3_plasticity"
+  ],
+  "steps": {
+    "hebb": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "hebb"
+    },
+    "predict_who_learns": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "timing"
+    },
+    "learned": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "timing"
+    },
+    "no_teacher": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "timing"
+    },
+    "ltp_history": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "ltp"
+    },
+    "associative_memory": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "memory"
+    },
+    "explore_memory": {
+      "reader_anchor": "memory",
+      "widgets": [
+        "w_outer_product"
+      ],
+      "requires": [
+        "widget:stepper"
+      ],
+      "note": "Plan S6 widget W-outer-product; hidden until the tutorial UI has widgets."
+    },
+    "model_neuron": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "model-neurons"
+    },
+    "use_vs_cause": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "timing"
+    },
+    "outer_product": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "memory",
+      "note": "book.hebb_rate (theta 0, tau_r 50 ms, eta 3, w_max 6): learn A-X 0-400 ms, B-Y 600-1000 ms, recall A 1200-1400, B 1500-1700 (protocol on the cue rates)"
+    }
+  },
+  "pins": [
+    {
+      "step": "learned",
+      "condition": "first_spike_time of teacher in [2500, 2550) ms = 2542.9 +/- 0.05",
+      "value": 2542.9
+    },
+    {
+      "step": "learned",
+      "condition": "first_spike_time of student_a in [2500, 2550) ms = 2541.3 +/- 0.3",
+      "value": 2541.3
+    },
+    {
+      "step": "learned",
+      "condition": "first_spike_time of student_b in [2500, 2550) ms = 2545.9 +/- 0.3",
+      "value": 2545.9
+    },
+    {
+      "step": "learned",
+      "condition": "spike_count of student_a in [2500, 3000) ms >= 15",
+      "value": 20.0
+    },
+    {
+      "step": "learned",
+      "condition": "spike_count of student_b in [2500, 3000) ms = 10 +/- 0",
+      "value": 10.0
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of teacher in [0, 3000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of early in [0, 3000) ms = 600 +/- 0",
+      "value": 600.0
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of student_a in [0, 3000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of student_b in [0, 3000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "outer_product",
+      "condition": "spike_count of out_x in [1200, 1400) ms",
+      "value": 9.0,
+      "tol": 0.009
+    },
+    {
+      "step": "outer_product",
+      "condition": "spike_count of out_y in [1200, 1400) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "outer_product",
+      "condition": "spike_count of out_y in [1500, 1700) ms",
+      "value": 9.0,
+      "tol": 0.009
+    },
+    {
+      "step": "outer_product",
+      "condition": "spike_count of out_x in [1500, 1700) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "outer_product",
+      "condition": "trace_last of a_to_x.w in [1700, 1800) ms",
+      "value": 6.0,
+      "tol": 0.006
+    },
+    {
+      "step": "outer_product",
+      "condition": "trace_last of b_to_y.w in [1700, 1800) ms",
+      "value": 6.0,
+      "tol": 0.006
+    },
+    {
+      "step": "outer_product",
+      "condition": "trace_last of a_to_y.w in [1700, 1800) ms",
+      "value": 0.556306,
+      "tol": 0.001
+    },
+    {
+      "step": "outer_product",
+      "condition": "trace_last of b_to_x.w in [1700, 1800) ms",
+      "value": 0.574879,
+      "tol": 0.001
+    }
+  ]
+}

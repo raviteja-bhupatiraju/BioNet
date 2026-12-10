@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "vp_0": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    },
+    "vp_20": {
+      "collapsed": false,
+      "pos": [
+        660.0,
+        100.0
+      ]
+    },
+    "vp_40": {
+      "collapsed": false,
+      "pos": [
+        940.0,
+        100.0
+      ]
+    },
+    "vp_60": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "vp_m20": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

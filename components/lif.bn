@@ -1,0 +1,55 @@
+// Leaky integrate-and-fire point neuron with a constant bias current i_e.
+// Builtin id: the engines run their native BNSS-1 kernel for bionet.lif and read only the parameter
+// metadata, the init of v and max_dt from this file (docs/plans/refengine.md sections 3.5 and 5.2).
+// Units: ms, mV, pA, pF (pA/pF = mV/ms). Doc strings: one line, ASCII, no double quotes, no backslashes.
+component lif : neuron {
+  id "bionet.lif"; version "0.1.0"; rung 4; differentiable none;
+
+  param tau_m   : ms = 20  [1 .. 200]      live "Membrane time constant tau_m = R*c_m.";
+  param c_m     : pF = 250 [1 .. 10000]    live "Membrane capacitance.";
+  param v_rest  : mV = -65 [-100 .. 0]     live "Resting potential (reversal potential of the leak).";
+  param v_reset : mV = -70 [-100 .. 0]     live "Membrane potential right after a spike; must stay below v_th.";
+  param v_th    : mV = -50 [-100 .. 20]    live "Spike threshold.";
+  param t_ref   : ms = 2   [0 .. 50]       live "Absolute refractory period: v is held at v_reset.";
+  param i_e     : pA = 0   [-5000 .. 5000] live "Constant injected (bias) current.";
+
+  state v : mV = v_rest "Membrane potential.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 0.5 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + (i_syn + i_e)/c_m;
+  }
+
+  on when v >= v_th { v = v_reset; emit spikes; refractory t_ref; }
+
+  doc {
+    one "A point neuron whose membrane charges like a leaky capacitor and that emits a spike event and resets whenever the voltage reaches a fixed threshold.";
+    paragraph "The membrane is modelled as a capacitor c_m in parallel with a leak resistor R = tau_m/c_m whose battery is v_rest. Input current charges the capacitor; the leak pulls the voltage back to rest with time constant tau_m. Below threshold the model is exactly linear, so a constant current drives v exponentially towards v_inf = v_rest + I*R. When v reaches v_th the model emits a spike, sets v to v_reset and clamps it there for t_ref. The default v_reset of -70 mV lies below v_rest, a crude stand-in for the after-hyperpolarisation that follows a real spike. The action potential itself is not modelled: the spike is an event, so the LIF keeps spike timing and discards spike shape. Its firing rate grows with input current along a closed-form f-I curve that starts at the rheobase (v_th - v_rest)/R.";
+    derivation "Charge balance on the membrane: c_m dv/dt = -(v - v_rest)/R + I with I = i_syn + i_e. Divide by c_m and set tau_m = R*c_m: dv/dt = (v_rest - v)/tau_m + I/c_m, in mV/ms on both sides because pA/pF = mV/ms. For constant I the exact solution is v(t) = v_inf + (v0 - v_inf) exp(-t/tau_m) with v_inf = v_rest + I*R, and exact_linear integration applies it step by step while the input is held constant over each step. Firing needs v_inf > v_th. From rest the first spike comes after t1 = tau_m ln((v_inf - v_rest)/(v_inf - v_th)). Every later interval starts at v_reset, so the steady interspike interval is T = t_ref + tau_m ln((v_inf - v_reset)/(v_inf - v_th)) and the rate is f = 1/T in 1/ms (multiply by 1000 for Hz). Rheobase: the neuron fires only if I > (v_th - v_rest)/R. For large I the climb time approaches tau_m (v_th - v_reset)/(I*R) and f approaches 1/t_ref. Defaults: R = 20 ms / 250 pF = 0.08 mV/pA (80 megaohm), leak conductance c_m/tau_m = 12.5 nS, rheobase 187.5 pA; at 300 pA, t1 = 19.6 ms, T = 25.4 ms and f = 39.4 Hz. On a time grid the threshold is tested at the end of each step and t_ref is rounded to whole steps, so measured intervals are rounded up to the grid.";
+    grounding "Established: the passive membrane behaves as an RC circuit with time constants of roughly 10 to 30 ms in many cortical neurons, and spikes are close to all-or-none events whose rate grows with input. Abstraction: the whole cell is one compartment (no dendritic filtering), the leak is voltage independent, the threshold is a fixed voltage, and spike generation, after-hyperpolarisation, adaptation and the recovery of sodium channels are replaced by a reset plus a dead time. Consequences: no spike shape, no adaptation (the rate stays constant under constant input), no distinction between type I and type II onset, perfectly regular firing under constant input, and an f-I curve that is exact only for constant current. Despite this, integrate-and-fire models with adaptation predict the spike timing of real cortical neurons surprisingly well under fluctuating input (Jolivet et al. 2008).";
+    ref "Lapicque L (1907) Recherches quantitatives sur l'excitation electrique des nerfs traitee comme une polarisation. J Physiol Pathol Gen 9:620-635.";
+    ref "Abbott LF (1999) Lapicque's introduction of the integrate-and-fire model neuron (1907). Brain Res Bull 50:303-304.";
+    ref "Brunel N, van Rossum MCW (2007) Lapicque's 1907 paper: from frogs to integrate-and-fire. Biol Cybern 97:337-339.";
+    ref "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 1.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    ref "Burkitt AN (2006) A review of the integrate-and-fire neuron model: I. Homogeneous synaptic input. Biol Cybern 95:1-19.";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    ref "Jolivet R, Kobayashi R, Rauch A, Naud R, Shinomoto S, Gerstner W (2008) A benchmark test for a quantitative assessment of simple neuron models. J Neurosci Methods 169:417-424. (verify)";
+    simplifies "bionet.adex";
+    simplifies "bionet.hh";
+    elaborates "bionet.perfect_if";
+    misconception "A stronger input makes a bigger spike. In the LIF the spike has no amplitude at all, and in real neurons it is close to all-or-none; input strength shows up as firing rate.";
+    misconception "A spike is the same as an activation. An ANN activation is a graded number computed instantly from the input; a LIF output is a sequence of all-or-none events in time, produced by a state that integrates input with memory tau_m.";
+    misconception "The membrane follows the input instantly. It is a low-pass filter: after a current step it needs about tau_m to cover 63 percent of the way to its new steady state.";
+    misconception "Any positive input eventually makes the neuron fire. Below the rheobase (v_th - v_rest)/R the voltage settles under threshold and the neuron stays silent forever.";
+    experiment "Inject constant currents from 0 to 1000 pA in steps of 50 pA and plot the f-I curve against the closed form; find the rheobase and the 1/t_ref ceiling.";
+    experiment "Double c_m while keeping tau_m fixed: the steady-state depolarisation halves but the time course is unchanged.";
+    experiment "Set t_ref to 0 and drive with 5000 pA: what limits the rate now, and what does the time step have to do with it?";
+    experiment "Drive the neuron with Poisson input through the standard exponential conductance synapse and compare the ISI CV with the CV of 0 under constant current.";
+    status "useful abstraction";
+  }
+}

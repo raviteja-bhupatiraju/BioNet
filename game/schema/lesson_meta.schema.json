@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/lesson_meta.schema.json",
+  "title": "game/bosses/<id>/meta.json and game/labs/<id>/meta.json: the same sidecar as a tutorial lesson (l-tutorial-core §3), for boss and stub-lab lessons",
+  "description": "Tier, lane needs, step requires (unmet: the step is hidden in the app and skipped by the checker, T-D5) and pinned values measured on the lesson engine. Same serde type as the tutorial (bionet_tutorial_check::data::Meta).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "lesson",
+    "tier"
+  ],
+  "properties": {
+    "schema": {
+      "$ref": "#/$defs/c_schema_version"
+    },
+    "lesson": {
+      "$ref": "#/$defs/c_lesson_full_id",
+      "description": "Must equal lesson.json id."
+    },
+    "tier": {
+      "$ref": "#/$defs/c_tier",
+      "description": "Must equal the manifest tier. R0: engine any, builtins only. R0j: engine julia, every component in components/ today. needs: 'needs' non-empty."
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/c_lane"
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/c_lesson_short_id"
+      },
+      "description": "Direct prerequisites (plan §2.3); must be manifest lessons that come earlier in the course order, except t07_* may depend on t04_*."
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/c_requirement"
+      },
+      "description": "Lesson-level needs; the app shows 'coming soon' for the whole lesson while one is missing."
+    },
+    "labs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9][0-9]_[a-z0-9_]+$"
+      },
+      "description": "Optional per-chapter lab lessons under lessons/ (e.g. 10_book_ch2) linked as practice."
+    },
+    "seed_count": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 20,
+      "description": "Seeds 1..n over which Poisson-dependent conditions must pass on bionet-ref (default 20, plan §1.5)."
+    },
+    "steps": {
+      "type": "object",
+      "description": "Keyed by step id of lesson.json (every key must exist there).",
+      "additionalProperties": {
+        "$ref": "#/$defs/step_meta"
+      }
+    },
+    "pins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pin"
+      }
+    }
+  },
+  "$defs": {
+    "step_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/c_plan_step"
+          },
+          "description": "Plan step labels this step implements (coverage.json refers to S<k>)."
+        },
+        "reader_anchor": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Anchor in reader.md ({#anchor}) the reader scrolls to."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/c_requirement"
+          },
+          "description": "Unmet: the app hides the step with 'This part arrives in a later update' and the checker skips it (T-D5)."
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/c_widget_id"
+          },
+          "description": "Widgets shown with the step (files widgets/<id>.json of this lesson)."
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/c_figure_id"
+          },
+          "description": "Book figures this step re-creates or explains (must agree with figures.json targets)."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "condition",
+        "value"
+      ],
+      "description": "A measured value (regression golden). The checker runs the lesson with its reference learner (seed = lesson seed unless given) on the lesson's engine and compares the measured value of the first condition (or observed metric) of that step whose description starts with 'condition'.",
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/c_step_id"
+        },
+        "condition": {
+          "type": "string",
+          "description": "Prefix of ConditionReport.description, e.g. 'mean_rate of cells in [100, 200)'."
+        },
+        "value": {
+          "type": "number"
+        },
+        "tol": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Default 1e-4 (deterministic); use a band for solver-dependent Julia values."
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "c_schema_version": {
+      "const": 1
+    },
+    "c_lesson_full_id": {
+      "type": "string",
+      "pattern": "^bionet\\.game\\.[a-z0-9_.]+$"
+    },
+    "c_tier": {
+      "type": "string",
+      "enum": [
+        "R0",
+        "R0j",
+        "needs"
+      ]
+    },
+    "c_lane": {
+      "type": "string",
+      "pattern": "^L-[a-z0-9-]+$"
+    },
+    "c_lesson_short_id": {
+      "type": "string",
+      "pattern": "^t0[0-7]_[0-9][0-9]_[a-z0-9_]+$"
+    },
+    "c_requirement": {
+      "type": "string",
+      "pattern": "^[a-z]+:[A-Za-z0-9_.:-]+$"
+    },
+    "c_plan_step": {
+      "type": "string",
+      "pattern": "^[SM][0-9]+$"
+    },
+    "c_widget_id": {
+      "type": "string",
+      "pattern": "^w_[a-z0-9_]+$"
+    },
+    "c_figure_id": {
+      "type": "string",
+      "pattern": "^[1-7]\\.[0-9]+[a-z]?$"
+    },
+    "c_step_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    }
+  }
+}

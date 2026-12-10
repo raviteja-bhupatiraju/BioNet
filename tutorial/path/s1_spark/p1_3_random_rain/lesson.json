@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p1_3_random_rain",
+  "title": "Random rain",
+  "version": "0.1.0",
+  "summary": "Twenty identical neurons fire in lockstep with a steady push. Add random input spikes and they fire irregularly.",
+  "misconception": {
+    "statement": "Neurons fire like clocks, so irregular firing means the neurons are different or broken.",
+    "why_plausible": "With a steady push one model neuron is a perfect clock, and identical things should behave identically.",
+    "correct_view": "Real neurons get random input from thousands of others. Identical neurons with independent random input fire irregularly and out of step.",
+    "how_attacked": "lockstep shows clock-like firing; predict_rain asks what random input does; build_rain shows scattered, irregular spikes."
+  },
+  "learning_goals": [
+    "Add a source of random spikes and link it to neurons.",
+    "Describe regular and irregular firing.",
+    "Explain why identical neurons can fire at different times."
+  ],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Softky WR, Koch C (1993) The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs. J Neurosci 13:334-350."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 7,
+    "pops": [
+      {
+        "id": "cells",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {"id": "rain", "size": 200, "component": "bionet.poisson", "params": [["rate", 0.01]]}
+    ],
+    "projs": [
+      {
+        "id": "rain_to_cells",
+        "pre": "rain",
+        "post": "cells",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 100},
+        "weight": 0.7,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 2000.0, "probes": [{"pop": "cells", "state": "v", "neurons": [0, 1]}]},
+  "layout": {"rain": [-336.0, 0.0], "cells": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["cells"]},
+    {
+      "kind": "trace",
+      "title": "Voltage of one neuron",
+      "traces": [{"pop": "cells", "state": "v", "neurons": [0]}]
+    }
+  ],
+  "steps": [
+    {
+      "id": "lockstep",
+      "title": "Twenty neurons",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "between", "lo": 38.0, "hi": 40.0},
+            "say": "Each neuron fires about 39 times a second"
+          },
+          {
+            "query": {"metric": "isi_cv", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 0.05},
+            "say": "The gaps between spikes are all the same"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Here are twenty identical neurons with the same steady push. Look at the spike rows: they fire in perfect step, like a marching band.",
+        "watch": "Twenty identical neurons, one steady push each. Run them and look at their spike rows."
+      },
+      "setup": [{"pop": "rain", "name": "rate", "value": 0.0}, {"pop": "cells", "name": "i_e", "value": 300.0}]
+    },
+    {
+      "id": "build_rain",
+      "title": "Let it rain",
+      "body": {
+        "type": "narrative",
+        "text": "The push is now off. Drag Random spikes onto the dashed outline on the left. Then drag from its dot to the twenty neurons to link them."
+      },
+      "setup": [{"pop": "rain", "name": "rate", "value": 0.01}, {"pop": "cells", "name": "i_e", "value": 0.0}],
+      "build": [{"pop": "rain"}, {"proj": "rain_to_cells"}]
+    },
+    {
+      "id": "predict_rain",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "Real neurons don't get a steady push. They get a rain of spikes from thousands of others, at random moments. Now the twenty get random rain. Will they still fire together?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, still perfectly together",
+            "No, each one fires at its own times",
+            "None of them will fire at all"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 2000.0}},
+          {"metric": "isi_cv", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 2000.0}}
+        ],
+        "explanation": "They no longer march in step: each neuron fires at its own uneven moments. Some spikes still line up by chance, because the neurons share some of the same raindrops. Look at the spike rows.",
+        "option_why": [
+          "They would if each one got the exact same rain. Each one gets its own drops.",
+          "",
+          "Many small drops add up. Watch."
+        ]
+      },
+      "setup": [{"pop": "rain", "name": "rate", "value": 0.01}, {"pop": "cells", "name": "i_e", "value": 0.0}]
+    },
+    {
+      "id": "explain",
+      "title": "Why they scatter",
+      "body": {
+        "type": "narrative",
+        "text": "Each neuron gets its own mix of random drops. Sometimes many arrive close together and push it over the firing line. Sometimes few arrive.\n\nSo real neurons fire irregularly, even though each one follows the same simple rule."
+      },
+      "under_the_hood": "Each of the 200 rain sources fires about 10 times a second, at random. Each neuron listens to 100 of them. Every drop gives a small bump that fades in a few milliseconds.\n\n**Go deeper:** Textbook lesson 2.12, \"Random spike trains\"."
+    },
+    {
+      "id": "heavier",
+      "title": "Make it yours",
+      "live": {"window_ms": 2000.0},
+      "body": {
+        "type": "challenge",
+        "goal": "Make the rain heavier so the neurons fire 20 to 30 times a second.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 2000.0}},
+            "test": {"op": "between", "lo": 20.0, "hi": 30.0},
+            "say": "The neurons fire 20 to 30 times a second"
+          }
+        ],
+        "hints": [
+          "Heavier rain means more drops per second.",
+          "A little heavier is enough: about one and a quarter times the rain.",
+          "Try 12.5."
+        ],
+        "explanation": "More drops per second lift the voltage closer to the firing line, so random bunches cross it more often. The timing stays irregular."
+      },
+      "setup": [{"pop": "rain", "name": "rate", "value": 0.01}, {"pop": "cells", "name": "i_e", "value": 0.0}],
+      "controls": {
+        "visible": [{"pop": "rain", "name": "rate"}],
+        "changeable": [{"pop": "rain", "name": "rate", "min": 0.005, "max": 0.03, "step": 0.0005}]
+      },
+      "solution": [{"pop": "rain", "name": "rate", "value": 0.0125}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Twenty identical neurons fire at different times. Why?",
+        "model_answer": "Each one gets its own random input spikes, so each one crosses the firing line at its own moments."
+      }
+    }
+  ],
+  "remember": "Random input makes identical neurons fire at their own, uneven moments.",
+  "recap": [
+    "Identical neurons with a steady push fire in lockstep.",
+    "Random input makes neurons fire irregularly.",
+    "Heavier rain means more spikes, still irregular."
+  ],
+  "labels": {
+    "cells": {"text": "Twenty neurons"},
+    "rain": {"text": "Random spikes"},
+    "cells.i_e": {"text": "Push", "unit": "pA"},
+    "rain.rate": {"text": "Rain", "unit": "spikes/s", "scale": 1000.0},
+    "rain_to_cells.weight": {"text": "Strength", "unit": "nS"}
+  }
+}

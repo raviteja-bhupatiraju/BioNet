@@ -1,0 +1,799 @@
+{
+  "schema": 1,
+  "title": "Brain Simulation: an interactive course",
+  "book": {
+    "author": "Anthony S. Maida",
+    "title": "Brain Simulation: Essential Modeling Techniques for Computational Neuroscience",
+    "draft": "draft of May 3 2025 (copyright 2007-2015), University of Louisiana at Lafayette",
+    "pages": 292
+  },
+  "units": [
+    {
+      "unit": 0,
+      "dir": "u00_welcome",
+      "title": "Welcome",
+      "chapter_title": "Preface",
+      "pages": [7, 8],
+      "lane": "L-tutorial-core",
+      "lessons": [{"id": "t00_01_welcome", "title": "Welcome: how this course works", "book_ref": "Preface (7-8)", "sections": ["Preface"], "pages": [[7, 8]], "tier": "R0"}]
+    },
+    {
+      "unit": 1,
+      "dir": "u01_brain_as_computer",
+      "title": "The Brain as Computer",
+      "chapter_title": "Chapter 1: The Brain as Computer",
+      "pages": [11, 40],
+      "lane": "L-tutorial-u12",
+      "lessons": [
+        {
+          "id": "t01_01_computing_element",
+          "title": "The neuron and its all-or-none spike",
+          "book_ref": "1, 1.1 (11-14)",
+          "sections": ["1", "1.1"],
+          "pages": [[11, 14]],
+          "tier": "R0j",
+          "tier_note": "Peaks pinned on Julia: first spike about +40 mV, later spikes about +31 mV in both patches."
+        },
+        {
+          "id": "t01_02_synapse_dale",
+          "title": "Synapses: excite or inhibit, never both",
+          "book_ref": "1.1.1 (14-17)",
+          "sections": ["1.1.1"],
+          "pages": [[14, 17]],
+          "tier": "R0"
+        },
+        {
+          "id": "t01_03_speed_limits",
+          "title": "A slow computer: refractory ceiling and rate reading",
+          "book_ref": "1.1.2 (17-18)",
+          "sections": ["1.1.2"],
+          "pages": [[17, 18]],
+          "tier": "R0"
+        },
+        {
+          "id": "t01_04_cortex_map",
+          "title": "A tour of the cortex: sheets, areas, layers",
+          "book_ref": "1.2-1.2.4 (18-29)",
+          "sections": ["1.2", "1.2.1", "1.2.2", "1.2.3", "1.2.4"],
+          "pages": [[18, 29]],
+          "tier": "R0"
+        },
+        {
+          "id": "t01_05_columns_maps",
+          "title": "Columns, minicolumns and maps",
+          "book_ref": "1.3-1.3.3 (29-37)",
+          "sections": ["1.3", "1.3.1", "1.3.2", "1.3.3"],
+          "pages": [[29, 37]],
+          "tier": "R0j",
+          "tier_note": "Julia lesson: big_column simulates a 3,560-cell layered column (Traub, p. 33) and rf_* a centre-surround row; builtins only, Julia for speed."
+        },
+        {
+          "id": "t01_06_population_code",
+          "title": "Fast answers from slow neurons: population coding",
+          "book_ref": "1.4 (37-39)",
+          "sections": ["1.4"],
+          "pages": [[37, 39]],
+          "tier": "R0"
+        },
+        {
+          "id": "t01_07_learning_memory",
+          "title": "Learning lives in synapses",
+          "book_ref": "1.4 learning, 1.4.1, 1.5, 1.5.1 (39-40)",
+          "sections": ["1.4", "1.4.1", "1.5", "1.5.1"],
+          "pages": [[39, 40]],
+          "tier": "R0j",
+          "tier_note": "Julia lesson: outer_product stores two pattern pairs with book.hebb_rate; lab 16_book_ch3_plasticity (BCM, LTP/LTD) is optional practice."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "dir": "u02_idealized_neurons",
+      "title": "Idealized Spiking Neurons",
+      "chapter_title": "Chapter 2: Idealized Spiking Neurons",
+      "pages": [41, 74],
+      "lane": "L-tutorial-u12",
+      "lessons": [
+        {
+          "id": "t02_01_charge_ohm",
+          "title": "Charge, current, voltage and Ohm's law",
+          "book_ref": "2.1, 2.2.1 (41-46)",
+          "sections": ["2.1", "2.2.1"],
+          "pages": [[41, 46]],
+          "tier": "R0"
+        },
+        {
+          "id": "t02_02_membrane_capacitor",
+          "title": "The membrane is a capacitor",
+          "book_ref": "2.2.1 capacitance (46-48)",
+          "sections": ["2.2.1"],
+          "pages": [[46, 48]],
+          "tier": "R0"
+        },
+        {
+          "id": "t02_03_rc_discharge",
+          "title": "Letting go: the RC discharge",
+          "book_ref": "2.2.1 Kirchhoff (49-51)",
+          "sections": ["2.2.1"],
+          "pages": [[49, 51]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.rc_circuit is in components/ (L-ch2 merged); engine julia."
+        },
+        {
+          "id": "t02_04_rc_battery",
+          "title": "Charging toward a battery",
+          "book_ref": "2.2.2 (52-53)",
+          "sections": ["2.2.2"],
+          "pages": [[52, 53]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "S6 uses book.rc_circuit, so the whole lesson runs on Julia (bionet.lif values are bit-identical to bionet-ref)."
+        },
+        {
+          "id": "t02_05_if_neuron",
+          "title": "The integrate-and-fire neuron",
+          "book_ref": "2.3, 2.3.1 (53-56)",
+          "sections": ["2.3", "2.3.1"],
+          "pages": [[53, 56]],
+          "tier": "R0"
+        },
+        {
+          "id": "t02_06_reset_refractory",
+          "title": "Reset and the refractory period",
+          "book_ref": "2.3.2, 2.3.3 (56)",
+          "sections": ["2.3.2", "2.3.3"],
+          "pages": [[56, 56]],
+          "tier": "R0"
+        },
+        {
+          "id": "t02_07_isi_fi",
+          "title": "Interspike interval, rheobase and the f-I curve",
+          "book_ref": "2.3.4 (57-59)",
+          "sections": ["2.3.4"],
+          "pages": [[57, 59]],
+          "tier": "R0"
+        },
+        {
+          "id": "t02_08_euler_methods",
+          "title": "Teaching a computer to integrate: two Euler methods",
+          "book_ref": "2.3.5, 2.3.6 (59-64)",
+          "sections": ["2.3.5", "2.3.6"],
+          "pages": [[59, 64]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.lif_norm_* in components/; runs uses step dt_ms (L-lessonfmt merged)."
+        },
+        {
+          "id": "t02_09_units_limits",
+          "title": "Real units, and what the IF neuron cannot do",
+          "book_ref": "2.3.7, 2.4 intro (64-65)",
+          "sections": ["2.3.7", "2.4"],
+          "pages": [[64, 65]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "S6 teaser uses bionet.izhikevich, so the lesson runs on Julia."
+        },
+        {
+          "id": "t02_10_izhikevich_model",
+          "title": "Izhikevich's simple model: three cortical cells",
+          "book_ref": "2.4.1 (65-67)",
+          "sections": ["2.4.1"],
+          "pages": [[65, 67]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.izhikevich2007 + book.stim_step in components/."
+        },
+        {
+          "id": "t02_11_izh_program_stepsize",
+          "title": "Running the chattering program; big steps",
+          "book_ref": "2.4.2, 2.4.3 (67-70)",
+          "sections": ["2.4.2", "2.4.3"],
+          "pages": [[67, 70]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "S6 instability is a narrative (expected_error not expressible, NEEDS TC2)."
+        },
+        {
+          "id": "t02_12_poisson_trains",
+          "title": "Irregular spikes from a Poisson process",
+          "book_ref": "2.5 (70-73)",
+          "sections": ["2.5"],
+          "pages": [[70, 73]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Julia lesson: S6 runs book.poisson_ref (2 ms dead time) and S7 book.poisson_inhom (rate swing); lab 17_book_noise is optional practice."
+        },
+        {
+          "id": "t02_13_linear_ode",
+          "title": "The one equation behind it all",
+          "book_ref": "2.6, 2.7.1 (73-74)",
+          "sections": ["2.6", "2.7.1"],
+          "pages": [[73, 74]],
+          "tier": "R0"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "dir": "u03_idealized_synapses",
+      "title": "Idealized Synapses",
+      "chapter_title": "Chapter 3: Idealized Synapses",
+      "pages": [75, 117],
+      "lane": "L-tutorial-u3",
+      "lessons": [
+        {"id": "t03_01_networks_graphs", "title": "Neural networks as directed graphs", "book_ref": "3.1 (75-78)", "sections": ["3.1"], "pages": [[75, 78]], "tier": "R0"},
+        {"id": "t03_02_synaptic_biology", "title": "Inside a chemical synapse", "book_ref": "3.2 (78-81)", "sections": ["3.2"], "pages": [[78, 81]], "tier": "R0"},
+        {
+          "id": "t03_03_alpha_conductance",
+          "title": "The synaptic equivalent circuit and the α-function",
+          "book_ref": "3.3.1, 3.3.2 (81-86)",
+          "sections": ["3.3.1", "3.3.2"],
+          "pages": [[81, 86]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "all steps run on Julia with L-ch3syn components"
+        },
+        {"id": "t03_04_synaptic_delay", "title": "Synaptic delay and the step function", "book_ref": "3.3.3 (86)", "sections": ["3.3.3"], "pages": [[86, 86]], "tier": "R0"},
+        {
+          "id": "t03_05_temporal_summation",
+          "title": "Temporal summation of spike trains",
+          "book_ref": "3.3.4 (86-88)",
+          "sections": ["3.3.4"],
+          "pages": [[86, 88]],
+          "tier": "R0j",
+          "needs": []
+        },
+        {
+          "id": "t03_06_conductance_traces",
+          "title": "Conductance traces: memory without a list",
+          "book_ref": "3.3.5 (89-90)",
+          "sections": ["3.3.5"],
+          "pages": [[89, 90]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "difference instrument is display-only"
+        },
+        {
+          "id": "t03_07_shunting",
+          "title": "Many synapses; excitation, inhibition, shunting",
+          "book_ref": "3.3.6, 3.3.7 (90-92)",
+          "sections": ["3.3.6", "3.3.7"],
+          "pages": [[90, 92]],
+          "tier": "R0"
+        },
+        {
+          "id": "t03_08_rs_with_synapses",
+          "title": "A cortical cell listening to three synapses",
+          "book_ref": "3.3.8 (92-94)",
+          "sections": ["3.3.8"],
+          "pages": [[92, 94]],
+          "tier": "R0j",
+          "needs": []
+        },
+        {
+          "id": "t03_09_stable_integration",
+          "title": "Keeping the simulation stable; spike-time interpolation",
+          "book_ref": "3.3.9 (94-95)",
+          "sections": ["3.3.9"],
+          "pages": [[94, 95]],
+          "tier": "R0j",
+          "needs": []
+        },
+        {
+          "id": "t03_10_hebb_ltp",
+          "title": "Hebb's idea and the discovery of LTP",
+          "book_ref": "3.4, 3.4.1, 3.4.2 (95-99)",
+          "sections": ["3.4", "3.4.1", "3.4.2"],
+          "pages": [[95, 99]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "builtin STDP on Julia with weight probes; the rate-rule step waits for L-ch3plast"
+        },
+        {
+          "id": "t03_11_plasticity_types",
+          "title": "Short-term, long-term and homeostatic plasticity",
+          "book_ref": "3.4.3 (99)",
+          "sections": ["3.4.3"],
+          "pages": [[99, 99]],
+          "also_pages": [[108, 109]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "the paired-pulse steps use book.stp_tm (generated, Julia); builtin STDP runs natively on Julia"
+        },
+        {
+          "id": "t03_12_stdp_rule",
+          "title": "Spike-timing-dependent plasticity",
+          "book_ref": "3.4.4 (99-102)",
+          "sections": ["3.4.4"],
+          "pages": [[99, 102]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "all steps run on Julia with L-ch3plast components (book.stdp_mult_alpha)"
+        },
+        {
+          "id": "t03_13_stdp_implementation",
+          "title": "Implementing STDP: direct and trace methods",
+          "book_ref": "3.4.5 (102-106)",
+          "sections": ["3.4.5"],
+          "pages": [[102, 106]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "all steps run on Julia with L-ch3plast components (book.stdp_mult_direct, book.stdp_mult_alpha)"
+        },
+        {
+          "id": "t03_14_stdp_many_inputs",
+          "title": "STDP across a thousand inputs",
+          "book_ref": "3.4.6, 3.4.7 (106-108)",
+          "sections": ["3.4.6", "3.4.7"],
+          "pages": [[106, 108]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "the weight split (S4) is graded with decimated weight probes; the correlation (S5, book.poisson_corr) and latency steps are not authored yet"
+        },
+        {
+          "id": "t03_15_nmda_plasticity",
+          "title": "NMDA receptors: the coincidence detector",
+          "book_ref": "3.5 (108-111)",
+          "sections": ["3.5"],
+          "pages": [[108, 111]],
+          "also_pages": [[77, 78]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "NMDA, back-propagation, veto and early/late LTP labs use generated components and bionet.cable_hh on Julia"
+        },
+        {
+          "id": "t03_16_quantal_release",
+          "title": "Unreliable synapses and quantal release",
+          "book_ref": "3.6, 3.6.1, 3.10.1 (111-117)",
+          "sections": ["3.6", "3.6.1", "3.10.1"],
+          "pages": [[111, 117]],
+          "tier": "R0j",
+          "needs": []
+        },
+        {
+          "id": "t03_17_efficacy_sites",
+          "title": "Synaptic efficacy and where learning can happen",
+          "book_ref": "3.7, 3.8, 3.8.1, 3.9 (114-115)",
+          "sections": ["3.7", "3.8", "3.8.1", "3.9"],
+          "pages": [[114, 115]],
+          "tier": "R0j",
+          "needs": []
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "dir": "u04_conductance_models",
+      "title": "Conductance Models (Hodgkin-Huxley)",
+      "chapter_title": "Chapter 4: Conductance Models of Spiking Neurons",
+      "pages": [119, 143],
+      "lane": "L-tutorial-u47",
+      "lessons": [
+        {
+          "id": "t04_01_patch_model",
+          "title": "From circuits to a patch of membrane",
+          "book_ref": "4.1, 4.2 (119-120)",
+          "sections": ["4.1", "4.2"],
+          "pages": [[119, 120]],
+          "tier": "R0j"
+        },
+        {
+          "id": "t04_02_resting_nernst",
+          "title": "Why there is a resting potential: the Nernst equation",
+          "book_ref": "4.3.1, 4.3.2, 4.7.2 (120-124, 143)",
+          "sections": ["4.3.1", "4.3.2", "4.7.2"],
+          "pages": [[120, 124], [143, 143]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.nernst (L-ch4) merged"
+        },
+        {
+          "id": "t04_03_ap_story",
+          "title": "The action potential, qualitatively",
+          "book_ref": "4.3.3 (124-127)",
+          "sections": ["4.3.3"],
+          "pages": [[124, 127]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.stim_step (L-stim) merged"
+        },
+        {
+          "id": "t04_04_hh_circuit",
+          "title": "The Hodgkin-Huxley circuit and its gates",
+          "book_ref": "4.3.4 (128-133)",
+          "sections": ["4.3.4"],
+          "pages": [[128, 133]],
+          "tier": "R0j"
+        },
+        {
+          "id": "t04_05_gating_curves",
+          "title": "Steady states and time constants of the gates",
+          "book_ref": "4.3.5 (part), 4.3.6 (133-137)",
+          "sections": ["4.3.5", "4.3.6"],
+          "pages": [[133, 137]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "W-rates and W-flow widgets need L-tutorial-ui (display only)"
+        },
+        {
+          "id": "t04_06_hh_numerics",
+          "title": "Simulating HH step by step",
+          "book_ref": "4.3.5, 4.4, 4.7.1 (133-143)",
+          "sections": ["4.3.5", "4.4", "4.7.1"],
+          "pages": [[133, 143]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "book.hh_book and book.stim_step merged; overlays need L-instruments (display only)"
+        },
+        {
+          "id": "t04_07_fi_type2",
+          "title": "Rheobase, repetitive firing and type II neurons",
+          "book_ref": "4.5 (140-141)",
+          "sections": ["4.5"],
+          "pages": [[140, 141]],
+          "tier": "R0j"
+        },
+        {
+          "id": "t04_08_hh_review",
+          "title": "Review: IF, Izhikevich and HH side by side",
+          "book_ref": "4.6 (141), 2.4.3 (69)",
+          "sections": ["4.6", "2.4.3"],
+          "pages": [[141, 141]],
+          "also_pages": [[69, 69]],
+          "tier": "R0j"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "dir": "u05_cables",
+      "title": "Dendritic and Axonal Cables",
+      "chapter_title": "Chapter 5: Modeling Dendritic and Axonal Cables",
+      "pages": [145, 202],
+      "lane": "L-tutorial-u56",
+      "lessons": [
+        {
+          "id": "t05_01_why_cables",
+          "title": "Why a neuron is not a point",
+          "book_ref": "5.1 (145-146)",
+          "sections": ["5.1"],
+          "pages": [[145, 146]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_02_cable_equation",
+          "title": "Building the cable equation from slices",
+          "book_ref": "5.2, 5.2.1, 5.2.2 (146-152)",
+          "sections": ["5.2", "5.2.1", "5.2.2"],
+          "pages": [[146, 152]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_03_length_constant",
+          "title": "τ and λ: the two constants of a cable",
+          "book_ref": "5.2.3, 5.2.4 (152-155)",
+          "sections": ["5.2.3", "5.2.4"],
+          "pages": [[152, 155]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_04_superposition",
+          "title": "Adding inputs: superposition on a passive cable",
+          "book_ref": "5.2.5, 5.2.6 (155-158)",
+          "sections": ["5.2.5", "5.2.6"],
+          "pages": [[155, 158]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_05_fe_heat",
+          "title": "Forward Euler on a grid",
+          "book_ref": "5.3, 5.3.1-5.3.3 (158-164)",
+          "sections": ["5.3", "5.3.1", "5.3.2", "5.3.3"],
+          "pages": [[158, 164]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_06_stability",
+          "title": "When simulations explode: conditional stability",
+          "book_ref": "5.3.4 (165)",
+          "sections": ["5.3.4"],
+          "pages": [[165, 165]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_07_backward_euler",
+          "title": "Backward Euler: stable at any step",
+          "book_ref": "5.3.5 (166-168)",
+          "sections": ["5.3.5"],
+          "pages": [[166, 168]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_08_cn_boundaries",
+          "title": "Crank-Nicolson and sealed ends",
+          "book_ref": "5.3.5 CN, 5.3.6, 5.3.7 (168-172)",
+          "sections": ["5.3.5", "5.3.6", "5.3.7"],
+          "pages": [[168, 172]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_09_full_cable_solver",
+          "title": "A solver for the full cable",
+          "book_ref": "5.4, 5.4.1-5.4.3 (172-176)",
+          "sections": ["5.4", "5.4.1", "5.4.2", "5.4.3"],
+          "pages": [[172, 176]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_10_constant_input",
+          "title": "Two steady inputs on a real dendrite",
+          "book_ref": "5.4.4 (176-178)",
+          "sections": ["5.4.4"],
+          "pages": [[176, 178]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_11_alpha_input",
+          "title": "A brief input spreading along a cable",
+          "book_ref": "5.4.5 (178-179)",
+          "sections": ["5.4.5"],
+          "pages": [[178, 179]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_12_ap_propagation",
+          "title": "The action potential travels",
+          "book_ref": "5.5, 5.5.1-5.5.5 (179-186)",
+          "sections": ["5.5", "5.5.1", "5.5.2", "5.5.3", "5.5.4", "5.5.5"],
+          "pages": [[179, 186]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t05_13_tridiagonal",
+          "title": "Under the hood: tridiagonal solvers",
+          "book_ref": "5.6, 5.7, 5.8 (186-202)",
+          "sections": ["5.6", "5.7", "5.8"],
+          "pages": [[186, 202]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "dir": "u06_isolated_neuron",
+      "title": "An Isolated Biological Neuron",
+      "chapter_title": "Chapter 6: Modeling an Isolated Biological Neuron",
+      "pages": [203, 251],
+      "lane": "L-tutorial-u56",
+      "lessons": [
+        {
+          "id": "t06_01_myelin",
+          "title": "Myelin and the need for compartments",
+          "book_ref": "6.1, 6.1.1, 6.2 (203-207)",
+          "sections": ["6.1", "6.1.1", "6.2"],
+          "pages": [[203, 207]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_02_compartment_length",
+          "title": "How long should a compartment be?",
+          "book_ref": "6.2.1 (207-208)",
+          "sections": ["6.2.1"],
+          "pages": [[207, 208]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_03_compartment_equation",
+          "title": "The compartment equation",
+          "book_ref": "6.3, 6.3.1, 6.3.2, 6.12.1, 6.13 (208-214, 238-240)",
+          "sections": ["6.3", "6.3.1", "6.3.2", "6.12.1", "6.13"],
+          "pages": [[208, 214], [238, 240]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_04_active_compartments",
+          "title": "Active compartments",
+          "book_ref": "6.4, 6.4.1, 6.14 (214-218, 240-242)",
+          "sections": ["6.4", "6.4.1", "6.14"],
+          "pages": [[214, 218], [240, 242]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_05_compartment_accuracy",
+          "title": "One big compartment spoils the spike",
+          "book_ref": "6.4.2 (219-220)",
+          "sections": ["6.4.2"],
+          "pages": [[219, 220]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_06_myelinated_axon",
+          "title": "A myelinated axon",
+          "book_ref": "6.5, 6.5.1, 6.5.2 (220-225)",
+          "sections": ["6.5", "6.5.1", "6.5.2"],
+          "pages": [[220, 225]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_07_branching",
+          "title": "Branching cables and Hines numbering",
+          "book_ref": "6.6, 6.6.1, 6.6.2 (225-231)",
+          "sections": ["6.6", "6.6.1", "6.6.2"],
+          "pages": [[225, 231]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_08_branched_example",
+          "title": "A branched dendrite responds",
+          "book_ref": "6.7, 6.15 (231-233, 243-244)",
+          "sections": ["6.7", "6.15"],
+          "pages": [[231, 233], [243, 244]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_09_hines_algorithm",
+          "title": "Hines's algorithm",
+          "book_ref": "6.8, 6.9 (233-237)",
+          "sections": ["6.8", "6.9"],
+          "pages": [[233, 237]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        },
+        {
+          "id": "t06_10_whole_neuron",
+          "title": "Assembling a neuron",
+          "book_ref": "6.10, 6.11, 6.16 (237, 243-251)",
+          "sections": ["6.10", "6.11", "6.16"],
+          "pages": [[237, 237], [243, 251]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui."
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "dir": "u07_dynamical_systems",
+      "title": "Dynamical Systems Models of Spiking",
+      "chapter_title": "Chapter 7: Dynamical System Models of Neural Spiking",
+      "pages": [253, 280],
+      "lane": "L-tutorial-u47",
+      "lessons": [
+        {
+          "id": "t07_01_state_space",
+          "title": "State, phase space and trajectories",
+          "book_ref": "7.1 (253-255)",
+          "sections": ["7.1"],
+          "pages": [[253, 255]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane: L-instruments (display)"
+        },
+        {
+          "id": "t07_02_linear_oscillator",
+          "title": "A spring: the linear oscillator",
+          "book_ref": "7.2.1 (255-258)",
+          "sections": ["7.2.1"],
+          "pages": [[255, 258]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane: L-instruments (display)"
+        },
+        {
+          "id": "t07_03_van_der_pol",
+          "title": "Van der Pol: an oscillator that keeps its size",
+          "book_ref": "7.2.2 (258-260)",
+          "sections": ["7.2.2"],
+          "pages": [[258, 260]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane: L-instruments (display)"
+        },
+        {
+          "id": "t07_04_fhn_excitability",
+          "title": "FitzHugh-Nagumo: rest or fire",
+          "book_ref": "7.2.2 excitability (260-262)",
+          "sections": ["7.2.2"],
+          "pages": [[260, 262]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane: L-instruments (display)"
+        },
+        {
+          "id": "t07_05_other_systems",
+          "title": "Predators, prey and chaos",
+          "book_ref": "7.2.3 (262-263)",
+          "sections": ["7.2.3"],
+          "pages": [[262, 263]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane: L-instruments (display)"
+        },
+        {
+          "id": "t07_06_linear_systems",
+          "title": "Linear systems, eigenvalues and the trace-determinant map",
+          "book_ref": "7.3, 7.3.1, 7.7 (263-270, 278-280)",
+          "sections": ["7.3", "7.3.1", "7.7"],
+          "pages": [[263, 270], [278, 280]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "W-trace-det and W-matrix2 widgets need L-tutorial-ui (display only)"
+        },
+        {
+          "id": "t07_07_nullclines_vdp",
+          "title": "Nullclines, equilibria and the Jacobian",
+          "book_ref": "7.4, 7.4.1 (270-273)",
+          "sections": ["7.4", "7.4.1"],
+          "pages": [[270, 273]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "nullclines and fixed-point readout: L-instruments (display)"
+        },
+        {
+          "id": "t07_08_fhn_hopf",
+          "title": "Stability of FitzHugh-Nagumo and the Hopf bifurcation",
+          "book_ref": "7.4.2 (273-277)",
+          "sections": ["7.4.2"],
+          "pages": [[273, 277]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "no protocol needed (ramp is a component parameter); bifurcation panel: L-instruments"
+        },
+        {
+          "id": "t07_09_izhikevich_hybrid",
+          "title": "The Izhikevich model as a hybrid dynamical system",
+          "book_ref": "7.5, 7.6 (277-278)",
+          "sections": ["7.5", "7.6"],
+          "pages": [[277, 278]],
+          "tier": "R0j",
+          "needs": [],
+          "tier_note": "phase plane with reset lines: follow-up instruments lane (display)"
+        }
+      ]
+    }
+  ]
+}

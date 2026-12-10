@@ -1,0 +1,177 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_adapting_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "adapting",
+        "type": "state_probe"
+      },
+      "label": "Probe: Adapting v"
+    },
+    "probe_initial_burst_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "initial_burst",
+        "type": "state_probe"
+      },
+      "label": "Probe: Initial burst v"
+    },
+    "probe_regular_bursting_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "regular_bursting",
+        "type": "state_probe"
+      },
+      "label": "Probe: Regular bursting v"
+    },
+    "probe_tonic_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "tonic",
+        "type": "state_probe"
+      },
+      "label": "Probe: Tonic v"
+    },
+    "raster_adapting": {
+      "kind": {
+        "target": {
+          "node": "adapting",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Adapting"
+    },
+    "raster_initial_burst": {
+      "kind": {
+        "target": {
+          "node": "initial_burst",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Initial burst"
+    },
+    "raster_regular_bursting": {
+      "kind": {
+        "target": {
+          "node": "regular_bursting",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Regular bursting"
+    },
+    "raster_tonic": {
+      "kind": {
+        "target": {
+          "node": "tonic",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Tonic"
+    }
+  },
+  "meta": {
+    "description": "The same AdEx equations fire tonically, adapt, burst at the start or burst again and again, depending on their parameters.",
+    "title": "One model, many personalities: AdEx"
+  },
+  "populations": {
+    "adapting": {
+      "component": "bionet.adex",
+      "label": "Adapting",
+      "params": {
+        "a": 2.0,
+        "b": 60.0,
+        "c_m": 200.0,
+        "delta_t": 2.0,
+        "e_l": -70.0,
+        "g_l": 12.0,
+        "i_e": 500.0,
+        "tau_w": 300.0,
+        "v_peak": 0.0,
+        "v_reset": -58.0,
+        "v_t": -50.0
+      },
+      "size": 1
+    },
+    "initial_burst": {
+      "component": "bionet.adex",
+      "label": "Initial burst",
+      "params": {
+        "a": 4.0,
+        "b": 120.0,
+        "c_m": 130.0,
+        "delta_t": 2.0,
+        "e_l": -58.0,
+        "g_l": 18.0,
+        "i_e": 400.0,
+        "tau_w": 150.0,
+        "v_peak": 0.0,
+        "v_reset": -50.0,
+        "v_t": -50.0
+      },
+      "size": 1
+    },
+    "regular_bursting": {
+      "component": "bionet.adex",
+      "label": "Regular bursting",
+      "params": {
+        "a": 2.0,
+        "b": 100.0,
+        "c_m": 200.0,
+        "delta_t": 2.0,
+        "e_l": -58.0,
+        "g_l": 10.0,
+        "i_e": 210.0,
+        "tau_w": 120.0,
+        "v_peak": 0.0,
+        "v_reset": -46.0,
+        "v_t": -50.0
+      },
+      "size": 1
+    },
+    "tonic": {
+      "component": "bionet.adex",
+      "label": "Tonic",
+      "params": {
+        "a": 2.0,
+        "b": 0.0,
+        "c_m": 200.0,
+        "delta_t": 2.0,
+        "e_l": -70.0,
+        "g_l": 10.0,
+        "i_e": 500.0,
+        "tau_w": 30.0,
+        "v_peak": 0.0,
+        "v_reset": -58.0,
+        "v_t": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

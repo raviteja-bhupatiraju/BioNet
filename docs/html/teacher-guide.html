@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioNet teacher guide · BioNet</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#23232b;--muted:#63636f;--line:#e4e1d8;--accent:#3b5bdb;--accent-soft:#e8edff;--code:#f3f1ea;--note:#fff8e1;--note-line:#f2c94c;--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#17171d;--panel:#1f1f27;--ink:#e8e8ee;--muted:#a2a2b0;--line:#33333e;--accent:#8ea2ff;--accent-soft:#272a44;--code:#262630;--note:#2d2a1b;--note-line:#a3801f;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:14px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
+.doc{color:var(--muted);font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:flex;gap:40px;width:100%;margin:0;padding:28px 32px 80px;align-items:flex-start}
+.toc{position:sticky;top:76px;flex:0 0 250px;max-height:calc(100vh - 100px);overflow:auto;font-size:.88em;padding-right:6px}
+.toc-h{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:.78em;letter-spacing:.08em;margin-bottom:8px}
+.toc ul{list-style:none;margin:0;padding-left:12px;border-left:1px solid var(--line)}
+.toc>ul{padding-left:0;border:0}
+.toc a{display:block;padding:3px 8px;color:var(--muted);text-decoration:none;border-radius:6px;line-height:1.35}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+main{flex:1 1 auto;min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 44px;box-shadow:var(--shadow)}
+h1,h2,h3,h4{line-height:1.25;margin:1.7em 0 .5em;font-weight:650}
+h1{font-size:2.05em;margin-top:0;letter-spacing:-.01em}
+h2{font-size:1.45em;padding-top:.5em;border-top:1px solid var(--line)}
+h1+h2,h1+p+h2{border-top:0}
+h3{font-size:1.15em}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:2px}
+img{max-width:min(100%,1400px);height:auto;display:block;margin:1em auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+code{background:var(--code);padding:.12em .38em;border-radius:5px;font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto;border:1px solid var(--line);line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1.2em 0;padding:.6em 1.1em;background:var(--note);border-left:4px solid var(--note-line);border-radius:0 10px 10px 0}
+blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:1.2em 0}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;font:.85em ui-monospace,Consolas,monospace}
+footer{color:var(--muted);font-size:.82em;text-align:center;margin-top:22px}
+@media (max-width:900px){.toc{display:none}.wrap{padding:16px 12px 60px}article{padding:22px 18px;border-radius:10px}}
+@media print{.top,.toc,footer{display:none}body{background:#fff;color:#000}article{border:0;box-shadow:none;padding:0}.wrap{display:block;padding:0}}
+hr+h2{border-top:0;padding-top:0}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">BioNet</a><span class="doc">BioNet
+teacher guide</span></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><div class="toc-h">On this page</div>
+<ul>
+<li><a href="#bionet-teacher-guide" id="toc-bionet-teacher-guide">BioNet
+teacher guide</a>
+<ul>
+<li><a href="#1-a-nine-period-unit" id="toc-1-a-nine-period-unit">1. A
+nine-period unit</a></li>
+<li><a href="#2-what-students-learn-in-each-stage" id="toc-2-what-students-learn-in-each-stage">2. What students learn in
+each stage</a></li>
+<li><a href="#3-what-to-project" id="toc-3-what-to-project">3. What to
+project</a></li>
+<li><a href="#4-checking-understanding" id="toc-4-checking-understanding">4. Checking understanding</a></li>
+<li><a href="#4b-when-a-pair-is-stuck" id="toc-4b-when-a-pair-is-stuck">4b. When a pair is stuck</a></li>
+<li><a href="#5-grading-the-open-project" id="toc-5-grading-the-open-project">5. Grading the open project</a></li>
+<li><a href="#6-the-teacher-view" id="toc-6-the-teacher-view">6. The
+teacher view</a></li>
+<li><a href="#7-the-textbook-track-and-the-book" id="toc-7-the-textbook-track-and-the-book">7. The Textbook track and the
+book</a></li>
+<li><a href="#8-privacy" id="toc-8-privacy">8. Privacy</a></li>
+<li><a href="#9-appendix-classroom-setup" id="toc-9-appendix-classroom-setup">9. Appendix: classroom
+setup</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<article>
+<h1 id="bionet-teacher-guide">BioNet teacher guide</h1>
+<p>BioNet teaches how brains compute by letting students build small
+networks of model neurons. The main <strong>Path</strong> is written for
+a bright 14 to 18 year old with no neuroscience and no textbook: five
+short stages of four or five lessons each, then an open design project.
+The full 78-lesson course that follows the textbook <em>Brain
+Simulation</em> (A. S. Maida) is still there as the optional
+<strong>Textbook track</strong>.</p>
+<p>BioNet runs entirely on the local computer. It has no accounts, no
+server and no network traffic.</p>
+<p><strong>Contents</strong></p>
+<ol type="1">
+<li><a href="#1-a-nine-period-unit">A nine-period unit</a></li>
+<li><a href="#2-what-students-learn-in-each-stage">What students learn
+in each stage</a></li>
+<li><a href="#3-what-to-project">What to project</a></li>
+<li><a href="#4-checking-understanding">Checking understanding</a>
+<ul>
+<li><a href="#4b-when-a-pair-is-stuck">4b. When a pair is stuck</a></li>
+</ul></li>
+<li><a href="#5-grading-the-open-project">Grading the open
+project</a></li>
+<li><a href="#6-the-teacher-view">The teacher view</a></li>
+<li><a href="#7-the-textbook-track-and-the-book">The Textbook track and
+the book</a></li>
+<li><a href="#8-privacy">Privacy</a></li>
+<li><a href="#9-appendix-classroom-setup">Appendix: classroom
+setup</a></li>
+</ol>
+<hr />
+<h2 id="1-a-nine-period-unit">1. A nine-period unit</h2>
+<p>Students work in pairs: a <strong>driver</strong> at the mouse and a
+<strong>navigator</strong> who reads the card and asks &quot;what do we
+predict?&quot;. They swap at every lesson. Each period opens with a 5-minute
+warm-up (one wrong guess from last time, from the Misconceptions tab)
+and ends with a 5-minute exit ticket.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Lessons</th>
+<th>Close</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.1–1.3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.4–1.5</td>
+<td>Challenge <strong>Metronome</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>2.1–2.3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2.4–2.5</td>
+<td>Challenge <strong>Domino 4</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.1–3.4</td>
+<td><strong>Calm the crowd</strong> (homework or fast pairs)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.1–4.4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Challenge <strong>Remember the winner</strong>, then 5.1–5.2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5.3–5.4</td>
+<td>Challenge <strong>Pavlov&#39;s bell</strong>; project brief, <em>My
+circuit does</em>, <em>Plan it</em></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Project build, test, explain</td>
+<td>Gallery walk: each pair projects its bench and explains it in 60
+seconds; peers ask one &quot;what if?&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>With eight periods, set Remember the winner as homework after period
+6. With six, also make 1.5, 2.4, 3.2 and 4.2 optional, and say so to the
+class.</p>
+<p>Remember the winner is Stage 4&#39;s challenge on Home (the one the stage
+card shows and counts). It joins the referee of 4.1 and the memory of
+4.3 into one circuit: the template for most projects, and the rubric&#39;s
+Design level 3 (&quot;combines two circuits from the path&quot;).</p>
+<p>In period 1, project lesson 1.1&#39;s first step and let the class
+predict by show of fingers (1, 2 or 3) what the voltage line will
+do.</p>
+<p>Lessons take 5 to 10 minutes each; Home shows the minutes on each
+row. Fast pairs take the extra challenges on Home →
+<strong>Challenges</strong> (Exactly five, Late bloomer, Doorbell, Count
+to two, Fast drummer, Louder goes first, Walker, Veto, Attention gate,
+Knee-jerk, Heartbeat, Under pressure, Referee, Light switch, Underdog,
+Pattern detective).</p>
+<p><strong>Ground rules you can promise students</strong></p>
+<ul>
+<li>Predictions never cost anything. There are no stars, XP, ranks or
+streaks on the path.</li>
+<li>Hints and <strong>Show the answer</strong> are allowed. A lesson is
+done when its steps are done.</li>
+<li>Every build step has <strong>Complete the circuit</strong>
+(Ctrl+Shift+Enter), which builds the missing parts so the circuit runs
+(handy for demos and testing); a challenge or project completed this way
+says <strong>Completed by the app</strong> in the Teacher view and in
+the hand-in file (<code>completed_by_app</code>).</li>
+<li>Nothing is locked. A student who misses a period opens Home →
+<strong>Continue</strong>.</li>
+</ul>
+<h2 id="2-what-students-learn-in-each-stage">2. What students learn in
+each stage</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>By the end, a student can say</th>
+<th>Key moments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Spark</td>
+<td>&quot;A neuron fills up with charge, fires a spike at a firing line and
+resets. A stronger push makes it fire more often, not harder. It leaks,
+so a weak push never fires it. It has a speed limit. Random input makes
+it fire irregularly.&quot;</td>
+<td>Students add a neuron in 1.2, and add an input and draw a link in
+1.3.</td>
+</tr>
+<tr>
+<td>2 Connect</td>
+<td>&quot;A spike crosses a synapse and gives the next cell a small bump, up
+or down. One bump is too small, so many must arrive together. Timing
+matters. A volley can hop from group to group.&quot;</td>
+<td>Students draw every link themselves, and use the <strong>One
+spike</strong> and <strong>Steady beat</strong> parts in 2.4 and
+2.5.</td>
+</tr>
+<tr>
+<td>3 Circuits with a job</td>
+<td>&quot;A reflex is a short wire from sensor to muscle, with a brake on the
+opposite muscle. Excitation feeding itself runs away; inhibition keeps a
+crowd calm. Two tiring neurons that inhibit each other take turns, and
+that makes a rhythm.&quot;</td>
+<td>Students add the inhibitory neuron of the knee-jerk and the brakes
+of a runaway crowd.</td>
+</tr>
+<tr>
+<td>4 Decide and remember</td>
+<td>&quot;A shared inhibitory referee turns a small difference into a clear
+winner. A group that excites itself keeps firing after the cue is gone:
+a memory. Inhibition can switch it off.&quot;</td>
+<td>The sweets analogy in 4.2 is the one to discuss in class.</td>
+</tr>
+<tr>
+<td>5 Learn</td>
+<td>&quot;A synapse grows when the sender fires just before the receiver and
+shrinks when it fires just after. So a neuron learns which inputs
+predict its firing. With that I can teach a circuit a new reflex.&quot;</td>
+<td>Pavlov&#39;s bell, built and trained in 5.4.</td>
+</tr>
+</tbody>
+</table>
+<p>Every lesson follows the same template: <strong>hook → build or
+change → guess → run and see → explain → make it yours</strong>.
+Students always build the new part <em>before</em> they guess what it
+will do; the guess card then runs the circuit and shows what was
+measured, in words. Each card has at most 250 words and no equations.
+The maths is in a collapsed <strong>Under the hood</strong> box and in
+<strong>Go deeper</strong>, which links to the matching Textbook
+lessons. Each lesson names one typical misconception and is built to
+confront it.</p>
+<p>Every lesson, challenge and the project runs on BioNet&#39;s built-in
+engine, so the whole path works on any machine, with or without the full
+(Julia) engine.</p>
+<h2 id="3-what-to-project">3. What to project</h2>
+<ul>
+<li><p><strong>The hook and the guess of the lesson you start
+with.</strong> Open the lesson on the teacher machine, read the guess
+aloud, take a vote (A, B, C), then press Run.</p></li>
+<li><p><strong>Students&#39; benches</strong> during the gallery
+walk.</p></li>
+<li><p><strong>The Misconceptions tab</strong> of the teacher view
+(section 6): &quot;7 of you still think a stronger push makes a bigger
+spike.&quot; Re-run that lesson&#39;s key step on the projector.</p></li>
+<li><p><strong>The measuring tools</strong>, once, before the first free
+build (period 2&#39;s challenge). In every free build, challenge and the
+project:</p>
+<ul>
+<li>each group shows how often its cells fire, in spikes a second (&quot;12
+/s&quot;, over the last second of the run);</li>
+<li><strong>Random spikes</strong> has <strong>Starts at</strong> and
+<strong>Stops at</strong> in Details (a cue that starts and stops), and
+a <strong>One spike</strong> has its <strong>When</strong>;</li>
+<li><strong>Circuit not doing its job? A checklist</strong>, in the
+Coach&#39;s place on the canvas and on the card of every free build, opens
+<strong>When your circuit doesn&#39;t work</strong> (see 4b).</li>
+</ul></li>
+</ul>
+<p>For projection, turn on <strong>Projector mode</strong> (avatar menu
+on Home → For teachers → Projector mode): light theme and 1.35× text.
+Turn it off to restore your settings.</p>
+<h2 id="4-checking-understanding">4. Checking understanding</h2>
+<ul>
+<li><strong>Exit ticket</strong> each period: one predict-and-explain
+item. Example: &quot;Neuron X gets twice the push. Draw its voltage line next
+to the old one.&quot; Each lesson&#39;s &quot;In your own words&quot; step is a ready-made
+exit question.</li>
+<li><strong>Challenge log</strong>: did the pair solve the stage
+challenge, and what did they write in <strong>Explain it</strong>? Their
+two sentences are the best evidence of understanding; the app never
+grades them.</li>
+<li><strong>Never grade predictions.</strong> Use wrong guesses to
+diagnose. They feed the Misconceptions tab.</li>
+</ul>
+<p>Suggested weighting for a unit grade: challenges 30 % (solved, with
+an explanation), exit tickets 20 %, open project 50 %.</p>
+<h2 id="4b-when-a-pair-is-stuck">4b. When a pair is stuck</h2>
+<p>First send them to the hints (each challenge has three, and they lead
+to a pass) and to <strong>When your circuit doesn&#39;t work</strong>, the
+checklist card students open from the Coach&#39;s place or the challenge
+card:</p>
+<table>
+<thead>
+<tr>
+<th>What they see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing fires</td>
+<td>Give it a push, or a stronger link.</td>
+</tr>
+<tr>
+<td>Everything fires flat out</td>
+<td>Add brakes (Inhibit links).</td>
+</tr>
+<tr>
+<td>A link does nothing</td>
+<td>Make it stronger, or use more sender cells.</td>
+</tr>
+<tr>
+<td>A Learn link already works before training</td>
+<td>Start it weaker.</td>
+</tr>
+</tbody>
+</table>
+<p>&quot;Change one thing at a time and run again.&quot; If they are still stuck,
+this is the key move and the number for each path challenge (link
+strengths in nS, pushes in pA, as Details shows them):</p>
+<table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Key move</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metronome</td>
+<td>More push</td>
+<td>About 375 (355 to 395 passes)</td>
+</tr>
+<tr>
+<td>Exactly five</td>
+<td>Push for 25 a second</td>
+<td>About 235 (228 to 245)</td>
+</tr>
+<tr>
+<td>Late bloomer</td>
+<td>Just above the smallest push that fires (187.5)</td>
+<td>About 189</td>
+</tr>
+<tr>
+<td>Domino 4</td>
+<td>Two groups of 20 between Start and End, linked in a line</td>
+<td>Links about 1.5 to 2</td>
+</tr>
+<tr>
+<td>Doorbell</td>
+<td>Both buttons to the bell, each link weak, so one press alone is not
+enough</td>
+<td>About 6 on each link</td>
+</tr>
+<tr>
+<td>Count to two</td>
+<td>Tap → output, weak enough that one tap stays below the firing line,
+strong enough that two taps 20 ms apart add up</td>
+<td>About 18 (16 to 20 passes; the shelf&#39;s 25 fires on one tap)</td>
+</tr>
+<tr>
+<td>Fast drummer</td>
+<td>Drum → output, so weak that one beat does nothing; fast beats pile
+up, slow ones fade</td>
+<td>About 17 (14 to 20 passes)</td>
+</tr>
+<tr>
+<td>Louder goes first</td>
+<td>Loud drum to ear A, soft drum to ear B</td>
+<td>Shelf strengths work</td>
+</tr>
+<tr>
+<td>Calm the crowd</td>
+<td>100 brakes; crowd → brakes, brakes → crowd Inhibit; Input → brakes;
+brakes inhibit themselves</td>
+<td>Input → brakes about 1</td>
+</tr>
+<tr>
+<td>Walker</td>
+<td>Two Tiring neurons, each inhibits the other; one push a little
+smaller</td>
+<td>Pushes about 400 and 380</td>
+</tr>
+<tr>
+<td>Veto</td>
+<td>Veto → output, Inhibit</td>
+<td>Make it stronger if spikes get through</td>
+</tr>
+<tr>
+<td>Attention gate</td>
+<td>Message → output and attention → output; the message link weaker, so
+the message alone stays below the firing line</td>
+<td>Message link about 1 (0.5 to 1), attention at the shelf&#39;s 1.5</td>
+</tr>
+<tr>
+<td>Knee-jerk</td>
+<td>Sensors → front muscle; sensors → middle neuron → back muscle,
+Inhibit</td>
+<td>Shelf strengths work</td>
+</tr>
+<tr>
+<td>Heartbeat</td>
+<td>Vagus → heart, Inhibit, gentler than the shelf&#39;s (which almost stops
+the heart)</td>
+<td>About 3.5 (3 to 4 passes)</td>
+</tr>
+<tr>
+<td>Under pressure</td>
+<td>Stronger brakes (the input is fixed)</td>
+<td>Brake strength about 6</td>
+</tr>
+<tr>
+<td>Remember the winner</td>
+<td>A loop on each choice (drag from its dot onto its own input)</td>
+<td>Shelf loops work (0.15); 0.12 to 0.3 passes. A holds at about 45 a
+second</td>
+</tr>
+<tr>
+<td>Referee</td>
+<td>10 referee cells; each choice → referee, referee → each choice
+Inhibit</td>
+<td>Inhibit about 4 if C still fires</td>
+</tr>
+<tr>
+<td>Light switch</td>
+<td>A loop on the memory; an eraser of about 10 neurons: OFF → eraser,
+eraser → memory Inhibit (the brake is given)</td>
+<td>Shelf strengths work; the memory holds at about 45 a second</td>
+</tr>
+<tr>
+<td>Underdog</td>
+<td>A relay: a Neuron group of 20, Input C → relay → Choice C (the links
+already there stay as they are)</td>
+<td>Input C → relay about 10, relay → C about 4</td>
+</tr>
+<tr>
+<td>Pavlov&#39;s bell</td>
+<td>Food → drool, Excite; bell → drool, Learn</td>
+<td>Food link about 25; the Learn link starts at 0.3</td>
+</tr>
+<tr>
+<td>Pattern detective</td>
+<td>A Learn link from each input to the listener; nothing else, the hum
+trains them</td>
+<td>Shelf Learn links work (rated Hard: the thinking is in <em>Explain
+it</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>The path&#39;s memories hold on at about 45 spikes a second, as real
+memory cells do (20 to 50): a loop drawn on the canvas gets slow links
+(each push lasts about 80 ms, like the slow receptors memory cells use),
+and a brake holds the group down (the brake group in 4.3, 4.4 and Light
+switch, the referee in Remember the winner). In 4.3 the loop passes from
+about 0.12 (hint: 0.15); in 4.4 the eraser from about 0.5 (hint: 3). A
+loop with no brake still fires a few hundred times a second, for example
+in a project; the Coach says so in a neutral note (&quot;A memory loop keeps
+… firing very fast&quot;) and suggests a small brake group.</p>
+<h2 id="5-grading-the-open-project">5. Grading the open project</h2>
+<p>The brief: &quot;Design a small brain circuit that does one job you can
+describe in a sentence. Build it, test it, and explain it.&quot; Starting
+ideas are on the project card (a creature that turns toward light, a
+heartbeat that speeds up when scared, a two-note melody, a
+rock-paper-scissors chooser, a circuit that remembers the last of two
+buttons, a trainable reflex, a change detector).</p>
+<p>In <em>Plan it</em> the student picks what the circuit will do from a
+short list (take turns, fire only when two inputs arrive together, keep
+a rhythm with no beat coming in, remember a short cue, pass a wave down
+a chain, silence a group with a brake, learn a pairing), and the app
+tests their own circuit for exactly that behaviour; under the goal it
+says what is still missing. &quot;Something else&quot; is for a job outside the
+list: the app then only checks that two neurons are linked and something
+fires, and you judge the job from the design sheet. The app collects the
+design sheet: <em>My circuit does</em>, <em>Plan it</em> (the groups and
+links, before building), <em>How it works</em> (with at least three
+course words), <em>Test a prediction</em>, <em>What next</em>. <em>Test
+a prediction</em> has its own <strong>Run the experiment (4000
+ms)</strong> button: it runs the student&#39;s circuit for a fixed 4 seconds
+and then says each group&#39;s rate (&quot;Someone home: 333 times a second at
+the end of the run&quot;), so the number before and the number after a change
+come from the same experiment. The rubric is on the project&#39;s Go deeper
+page:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Works</strong></td>
+<td>Doesn&#39;t run or does nothing</td>
+<td>Runs; the job is unclear</td>
+<td>Clearly does the job</td>
+<td>Still works when the input changes by a quarter or the seed
+changes</td>
+</tr>
+<tr>
+<td><strong>Explains</strong></td>
+<td>Says what happens</td>
+<td>Names the parts</td>
+<td>Explains how, with the right words</td>
+<td>Explains why each part is needed</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>No test</td>
+<td>Changes something, no prediction</td>
+<td>Predicts, tests and compares</td>
+<td>Tests two predictions, one of which failed, and explains why</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>Copy of an example</td>
+<td>Example with a tweak</td>
+<td>Combines two circuits from the path</td>
+<td>A new idea, or an elegant minimal design</td>
+</tr>
+</tbody>
+</table>
+<p>16 points; 12 meets expectations. Students press <strong>Hand in my
+work</strong> on the project&#39;s end card (or on its card on Home). This
+writes one file to <code>Documents\BioNet\Hand-ins\</code> with their
+network as it was when their design last passed (and, if they changed it
+while testing a prediction, the changed one too), the behaviour they
+picked, the design sheet, checks and hints used. Collect that folder
+from each computer and open it in the teacher view&#39;s
+<strong>Hand-ins</strong> tab.</p>
+<h2 id="6-the-teacher-view">6. The teacher view</h2>
+<p>Open it from Home: <strong>I&#39;m a teacher</strong>, or the avatar menu
+→ <strong>Teacher view (class progress)</strong>. The first time, you
+choose a PIN of 4 to 8 digits. In BioNet&#39;s words: &quot;This PIN keeps
+students out of teacher settings by accident. It is not strong
+security.&quot;</p>
+<ul>
+<li><strong>Class</strong>: one row per profile on this computer, plus
+every imported student file. Type a class code to filter. A student who
+never added a name shows as &quot;Me (no name yet)&quot;: ask every student to
+press <strong>Add my name</strong> (avatar menu) on day 1, so their
+progress shows by name.</li>
+<li><strong>Misconceptions</strong>: per lesson, how many students still
+hold its misconception, with the correct view. A wrong guess puts the
+misconception into the student&#39;s review; it leaves once they get it
+right a few times.</li>
+<li><strong>Hand-ins</strong>: <strong>Open hand-in files…</strong>
+reads the <code>.handin.json</code> files students make with
+<strong>Hand in my work</strong> (challenges and the open project). The
+table shows each student, the work, the date, checks passed and answers
+written. Click a row to read the student&#39;s explanation and checks;
+<strong>Open the network</strong> puts the student&#39;s circuit on your
+bench, with their layout, ready to run on the projector. It is the
+design as it last passed its check. If the student changed it in
+<em>Test a prediction</em>, the changed circuit is in the same file too
+(<code>network_after_test</code>), and it is what the student sees when
+they reopen their own work.</li>
+<li><strong>Export / import</strong>: <strong>Choose student
+files…</strong> imports the
+<code>&lt;nickname&gt;-&lt;date&gt;.bionet-progress.json</code> files
+students make with <strong>Export my progress</strong> in their Profile.
+<strong>Export class CSV</strong>, <strong>Export summary CSV</strong>
+and <strong>Export class JSON</strong> write files to the folder shown.
+The CSV columns include <code>preds_right_first</code> /
+<code>preds_total</code> (diagnostic only),
+<code>review_right_30d</code> and <code>open_misconceptions</code>.
+<strong>Export path progress CSV</strong> writes one row per student and
+path lesson
+(<code>class_code, profile_id, nickname, stage, lesson_id, title, kind, done</code>).</li>
+<li><strong>Class settings</strong>: class-wide options for every
+profile on this computer, including <strong>Highlight stage</strong>,
+which marks one stage card &quot;Today in class&quot; on every student&#39;s
+Home.</li>
+</ul>
+<p><strong>Profiles on shared machines.</strong> The first start makes a
+profile silently; after lesson 1.1 the student may give it a nickname
+(not necessarily a real name) and a class code. Profiles are not
+password protected. <code>bionet-app.exe --profile &lt;id&gt;</code> on
+a desktop shortcut opens a given profile. To move a student between
+machines, they export their progress and you import it, or you copy
+their folder under <code>%APPDATA%\BioNet\profiles\</code>.</p>
+<h2 id="7-the-textbook-track-and-the-book">7. The Textbook track and the
+book</h2>
+<p>The Textbook track (Home → <strong>Textbook track</strong>) is the
+original course: 8 units and 78 lessons that follow <em>Brain
+Simulation</em> chapter by chapter, with book figures re-created live,
+equations, numerical methods and errata. Path lessons link to it from
+<strong>Go deeper</strong>. It suits a second unit, an advanced class,
+or students who finish the path early.</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Book part (pages)</th>
+<th>Lessons</th>
+<th>Full engine needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Welcome</td>
+<td>Preface (7–8)</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1 The Brain as Computer</td>
+<td>Ch. 1 (11–40)</td>
+<td>7</td>
+<td>1 of 7</td>
+</tr>
+<tr>
+<td>2 Idealized Spiking Neurons</td>
+<td>Ch. 2 (41–74)</td>
+<td>13</td>
+<td>7 of 13</td>
+</tr>
+<tr>
+<td>3 Idealized Synapses</td>
+<td>Ch. 3 (75–117)</td>
+<td>17</td>
+<td>11 of 17</td>
+</tr>
+<tr>
+<td>4 Conductance Models (Hodgkin-Huxley)</td>
+<td>Ch. 4 (119–143)</td>
+<td>8</td>
+<td>all</td>
+</tr>
+<tr>
+<td>5 Dendritic and Axonal Cables</td>
+<td>Ch. 5 (145–202)</td>
+<td>13</td>
+<td>all</td>
+</tr>
+<tr>
+<td>6 An Isolated Biological Neuron</td>
+<td>Ch. 6 (203–251)</td>
+<td>10</td>
+<td>all</td>
+</tr>
+<tr>
+<td>7 Dynamical Systems Models of Spiking</td>
+<td>Ch. 7 (253–280)</td>
+<td>9</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>The coverage table (<code>tutorial/coverage.json</code>) maps all 154
+book sections, 53 equation groups, 114 figures and 10 tables to lessons.
+A good bridge from the path into Units 4 to 7 is the lesson on the story
+of the action potential (Unit 4) and the FitzHugh-Nagumo excitability
+lesson (Unit 7).</p>
+<p><strong>Lab tools.</strong> Students who want more than the lessons
+offer (sweeps, phase planes, f-I curves, protocols, export) turn on the
+<strong>Lab tools</strong> switch in the bench bar. No path lesson needs
+it.</p>
+<h2 id="8-privacy">8. Privacy</h2>
+<ul>
+<li>BioNet makes <strong>no network connections</strong>: no telemetry,
+no account, no cloud storage.</li>
+<li>Data stays on the computer: <code>%APPDATA%\BioNet</code> (settings,
+profiles, imported student files) and <code>Documents\BioNet</code> (My
+networks, exports).</li>
+<li>Student exports contain only the nickname, avatar, class code and
+learning progress. Notes and reflections are included only if the
+student ticks <strong>Include my notes and reflections</strong>.</li>
+<li>To clear a machine completely, delete
+<code>%APPDATA%\BioNet</code>.</li>
+</ul>
+<h2 id="9-appendix-classroom-setup">9. Appendix: classroom setup</h2>
+<ol type="1">
+<li><strong>Install</strong>
+<code>BioNet-Setup-&lt;version&gt;.exe</code> on every machine. The
+whole path runs on the built-in engine. The standard installer also
+bundles the full (Julia) engine, which most Textbook-track lessons from
+Unit 2 onward need. See <a href="install-and-troubleshooting.html">Install and
+troubleshooting</a>.</li>
+<li><strong>Start BioNet once per machine</strong> before the first
+lesson. The full engine warms up in the background; path lessons never
+wait for it.</li>
+<li>Optional: choose a <strong>class code</strong> (up to 12 letters,
+digits or <code>-</code>, for example <code>7B-2026</code>). Students
+type it on the name card after lesson 1.1. It filters the class
+table.</li>
+<li>Hardware: any Windows 10/11 x64 PC. 1280 × 800 or larger is best;
+the bench adapts down to 900 pixels wide.</li>
+</ol>
+</article>
+<footer>BioNet documentation. This page is a self-contained file: it works offline and needs no extra software.</footer>
+</main>
+</div>
+</body>
+</html>

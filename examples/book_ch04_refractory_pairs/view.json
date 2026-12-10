@@ -1,0 +1,52 @@
+{
+  "nodes": {
+    "p_abs_4": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "p_rel_12_same": {
+      "collapsed": false,
+      "pos": [
+        940.0,
+        100.0
+      ]
+    },
+    "p_rel_20_same": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "p_rel_8_strong": {
+      "collapsed": false,
+      "pos": [
+        660.0,
+        100.0
+      ]
+    },
+    "p_rel_8_weak": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    },
+    "trigger": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        380.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

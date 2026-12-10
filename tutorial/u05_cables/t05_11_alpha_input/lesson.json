@@ -1,0 +1,872 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_11_alpha_input",
+ "title": "A brief input spreading along a cable",
+ "version": "0.1.0",
+ "summary": "A brief synaptic current enters a dendrite. You watch the voltage arrive later, smaller and broader with distance, and find out why brief inputs need small steps.",
+ "misconception": {
+  "statement": "A synaptic input arrives everywhere at once with the same shape.",
+  "why_plausible": "Wires carry signals almost instantly and unchanged.",
+  "correct_view": "Farther away the response is later, smaller and broader (Fig. 5.14). The cable filters brief inputs.",
+  "how_attacked": "predict_far asks when the 2 mm peak comes; fig514a measures the peaks and their timing at 0, 1 and 2 mm."
+ },
+ "learning_goals": [
+  "See delay and attenuation grow with distance.",
+  "See the voltage outlast the input.",
+  "Explain why time-varying input needs smaller steps."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 178-179."
+ ],
+ "network": {
+  "dt_ms": 0.05,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "cable",
+    "size": 241,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      241.0
+     ],
+     [
+      "seg1_len_um",
+      6025.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg1_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      120.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 10.0,
+  "probes": [
+   {
+    "pop": "cable",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "cable": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.13"
+  ],
+  "figures": [
+   "5.14"
+  ],
+  "pages": [
+   178,
+   179
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "A brief input",
+   "body": {
+    "type": "narrative",
+    "text": "So far the inputs were steady. A synapse gives a brief pulse of current instead. Here an alpha-shaped current enters the middle of a 6 mm dendrite. An alpha function rises quickly, peaks (here at 0.5 ms) and then fades more slowly.\n\nProbes sit at the input (0 mm), 1 mm and 2 mm away."
+   }
+  },
+  {
+   "id": "predict_far",
+   "title": "Guess: one millimetre away",
+   "body": {
+    "type": "prediction",
+    "prompt": "The input current peaks at 0.5 ms. When does the voltage 1 mm away reach its peak?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "At 0.5 ms",
+      "At about 1 ms",
+      "At about 7 ms"
+     ],
+     "correct": 2
+    },
+    "explanation": "The pulse must charge 1 mm of membrane on its way. The peak there comes many milliseconds later."
+   }
+  },
+  {
+   "id": "fig514a",
+   "title": "Later and smaller (Fig. 5.14)",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "The input site peaks at 8.9 mV at 1.1 ms. At 1 mm the voltage starts to move after about 1.6 ms and peaks near 7 ms at only 1 mV. At 2 mm it starts after 6 ms and is still rising at 10 ms. Farther means later, smaller and broader."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 8.93,
+      "tol": 0.1
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 7.0
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_time",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      },
+      "level": 0.05
+     },
+     "test": {
+      "op": "between",
+      "lo": 1.4,
+      "hi": 1.9
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_time",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      },
+      "level": 0.05
+     },
+     "test": {
+      "op": "between",
+      "lo": 5.5,
+      "hi": 6.5
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 7.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 4.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 7.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 9.9
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "t_ms": 9.9
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       200
+      ],
+      "t_ms": 8.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "cable",
+       "state": "v",
+       "neurons": [
+        120,
+        160,
+        200
+       ]
+      }
+     ],
+     "title": "Voltage at 0, 1 and 2 mm"
+    }
+   ]
+  },
+  {
+   "id": "fig514b",
+   "title": "Spreading out (Fig. 5.14)",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "At 2.5 ms the profile is a tall, narrow hill. By 10 ms it is low and wide: 1 mm away the voltage is now over half of the centre's."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "approx",
+      "value": 6.2,
+      "tol": 0.2
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "t_ms": 9.9
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.6,
+      "tol": 0.1
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 2.5
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.4
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "t_ms": 9.9
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "t_ms": 9.9
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "cable",
+     "state": "v",
+     "t_ms": [
+      2.5,
+      9.9
+     ],
+     "title": "Profiles at 2.5 and 10 ms"
+    }
+   ]
+  },
+  {
+   "id": "outlasts",
+   "title": "The voltage lingers",
+   "body": {
+    "type": "narrative",
+    "text": "The input current is nearly over by 2.5 ms, but the voltage lingers to 10 ms and beyond. The membrane capacitance stores the charge and releases it slowly."
+   }
+  },
+  {
+   "id": "predict_big_step",
+   "title": "Guess: a lazy step",
+   "body": {
+    "type": "prediction",
+    "prompt": "dt = 0.31 ms was fine for steady inputs. Will it also catch the 8.9 mV peak of this brief input?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Yes, Crank-Nicolson is accurate",
+      "No, the peak comes out clearly too low"
+     ],
+     "correct": 1
+    },
+    "explanation": "A step of 0.31 ms is too coarse for a current that rises and falls within about 2 ms."
+   }
+  },
+  {
+   "id": "big_step",
+   "title": "Too big a step for a fast input",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with dt = 0.31 ms.",
+    "explanation": "The peak comes out 8.69 instead of 8.93 mV, about 3% too low. Stable, yes. But a 0.31 ms step cannot follow an input that peaks at 0.5 ms."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "lt",
+      "value": 8.8
+     }
+    }
+   ],
+   "run_ms": 9.92,
+   "dt_ms": 0.31
+  },
+  {
+   "id": "reach_far",
+   "title": "Challenge: be felt 1 mm away",
+   "controls": {
+    "visible": [
+     {
+      "pop": "cable",
+      "name": "inj1_amp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "cable",
+      "name": "inj1_amp",
+      "min": 100.0,
+      "max": 3000.0,
+      "step": 50.0
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "Make the voltage 1 mm from the input peak at 2 mV or more within 10 ms. Change only the input amplitude.",
+    "conditions": [],
+    "hints": [
+     "The cable is linear: every voltage scales with the amplitude.",
+     "The 1 mm peak was about 1 mV at 552 pA, so you need about twice the current."
+    ],
+    "explanation": "About 1150 pA does it. A synapse 1 mm out must be strong to be noticed at all."
+   },
+   "solution": [
+    {
+     "pop": "cable",
+     "name": "inj1_amp",
+     "value": 1150.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "cable",
+      "neurons": [
+       160
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "ge",
+      "value": 2.0
+     }
+    }
+   ],
+   "run_ms": 10.0
+  },
+  {
+   "id": "dendrite_distance",
+   "title": "Far synapses",
+   "body": {
+    "type": "reflection",
+    "prompt": "What does this mean for a synapse far out on a dendrite?",
+    "model_answer": "Its effect at the soma is smaller, later and spread out in time. Distant inputs sum over a longer window but count less."
+   }
+  }
+ ],
+ "recap": [
+  "Attenuation and delay grow with distance from the input.",
+  "Responses broaden and outlast the input.",
+  "The time step must resolve the input: 0.05 ms here, not 0.31 ms."
+ ],
+ "quiz": [
+  {
+   "question": "1 mm from this input the peak is about...",
+   "options": [
+    "8.9 mV",
+    "1 mV",
+    "6 mV"
+   ],
+   "correct": 1,
+   "why": "It drops to about 1 mV, and comes near 7 ms."
+  },
+  {
+   "question": "Why does the voltage outlast the current?",
+   "options": [
+    "The capacitance stores charge",
+    "Channels stay open",
+    "The ends reflect it"
+   ],
+   "correct": 0,
+   "why": "The cable is passive: only the membrane capacitance can hold the charge."
+  }
+ ]
+}

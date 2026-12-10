@@ -1,0 +1,369 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.25",
+      "3.24"
+    ],
+    "pages": [
+      106,
+      107
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        5,
+        20
+      ],
+      "metric": "rate_hz",
+      "note": "balanced: the 10 Hz column fires in the 5-20 Hz band",
+      "pop": "post10",
+      "window_ms": [
+        350000.0,
+        400000.0
+      ]
+    },
+    {
+      "between": [
+        5,
+        20
+      ],
+      "metric": "rate_hz",
+      "note": "doubling the input rate keeps the output in the same band",
+      "pop": "post20",
+      "window_ms": [
+        350000.0,
+        400000.0
+      ]
+    },
+    {
+      "a": {
+        "metric": "rate_hz",
+        "pop": "post20",
+        "window_ms": [
+          350000.0,
+          400000.0
+        ]
+      },
+      "b": {
+        "metric": "rate_hz",
+        "pop": "post10",
+        "window_ms": [
+          350000.0,
+          400000.0
+        ]
+      },
+      "le": 1.9,
+      "metric": "ratio",
+      "note": "the output rate grows less than the input rate (ratio 2)"
+    },
+    {
+      "ge": 0.7,
+      "metric": "isi_cv",
+      "note": "irregular firing driven by fluctuations",
+      "pop": "post10",
+      "window_ms": [
+        350000.0,
+        400000.0
+      ]
+    },
+    {
+      "a": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120,
+          130,
+          140,
+          150,
+          160,
+          170,
+          180,
+          190,
+          200,
+          210,
+          220,
+          230,
+          240,
+          250,
+          260,
+          270,
+          280,
+          290,
+          300,
+          310,
+          320,
+          330,
+          340,
+          350,
+          360,
+          370,
+          380,
+          390,
+          400,
+          410,
+          420,
+          430,
+          440,
+          450,
+          460,
+          470,
+          480,
+          490,
+          500,
+          510,
+          520,
+          530,
+          540,
+          550,
+          560,
+          570,
+          580,
+          590,
+          600,
+          610,
+          620,
+          630,
+          640,
+          650,
+          660,
+          670,
+          680,
+          690,
+          700,
+          710,
+          720,
+          730,
+          740,
+          750,
+          760,
+          770,
+          780,
+          790,
+          800,
+          810,
+          820,
+          830,
+          840,
+          850,
+          860,
+          870,
+          880,
+          890,
+          900,
+          910,
+          920,
+          930,
+          940,
+          950,
+          960,
+          970,
+          980,
+          990
+        ],
+        "proj": "stdp20"
+      },
+      "b": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120,
+          130,
+          140,
+          150,
+          160,
+          170,
+          180,
+          190,
+          200,
+          210,
+          220,
+          230,
+          240,
+          250,
+          260,
+          270,
+          280,
+          290,
+          300,
+          310,
+          320,
+          330,
+          340,
+          350,
+          360,
+          370,
+          380,
+          390,
+          400,
+          410,
+          420,
+          430,
+          440,
+          450,
+          460,
+          470,
+          480,
+          490,
+          500,
+          510,
+          520,
+          530,
+          540,
+          550,
+          560,
+          570,
+          580,
+          590,
+          600,
+          610,
+          620,
+          630,
+          640,
+          650,
+          660,
+          670,
+          680,
+          690,
+          700,
+          710,
+          720,
+          730,
+          740,
+          750,
+          760,
+          770,
+          780,
+          790,
+          800,
+          810,
+          820,
+          830,
+          840,
+          850,
+          860,
+          870,
+          880,
+          890,
+          900,
+          910,
+          920,
+          930,
+          940,
+          950,
+          960,
+          970,
+          980,
+          990
+        ],
+        "proj": "stdp10"
+      },
+      "lt": 1.0,
+      "metric": "ratio",
+      "note": "STDP compensates the faster inputs with weaker synapses"
+    },
+    {
+      "between": [
+        2,
+        40
+      ],
+      "metric": "rate_hz",
+      "note": "the multiplicative column also settles",
+      "pop": "post_m",
+      "window_ms": [
+        350000.0,
+        400000.0
+      ]
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 400000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 4200000,
+        "count_min": 3800000,
+        "pop": "exc10"
+      },
+      {
+        "count_max": 8400000,
+        "count_min": 7600000,
+        "pop": "exc20"
+      },
+      {
+        "count_max": 4200000,
+        "count_min": 3800000,
+        "pop": "exc_m"
+      },
+      {
+        "count_max": 840000,
+        "count_min": 760000,
+        "pop": "inh10"
+      },
+      {
+        "count_max": 840000,
+        "count_min": 760000,
+        "pop": "inh20"
+      },
+      {
+        "count_max": 840000,
+        "count_min": 760000,
+        "pop": "inh_m"
+      },
+      {
+        "count_max": 10000,
+        "count_min": 800,
+        "pop": "post10"
+      },
+      {
+        "count_max": 10000,
+        "count_min": 800,
+        "pop": "post20"
+      },
+      {
+        "count_max": 10000,
+        "count_min": 800,
+        "pop": "post_m"
+      }
+    ]
+  },
+  "one_line": "A neuron with 1000 learning inputs settles just below threshold, whatever the input rate (book pp. 106-107).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "balance",
+    "learning",
+    "network"
+  ],
+  "title": "Song et al.: STDP balances a neuron",
+  "try_this": [
+    "Set a_minus equal to a_plus on stdp10. Does the output rate stay moderate?",
+    "Halve w_max on both additive columns and compare the output rates after learning.",
+    "Set soft to 0 on mult to use the book's own rule (strengthening proportional to K) and look at the weights again."
+  ],
+  "what_to_watch": "Three neurons learn from 1000 inputs each. Two use Song's additive STDP with inputs at 10 or 20 Hz. Their weights split into a strong and a weak group, and both settle at a moderate, irregular rate. The third uses the multiplicative rule: its weights crowd around one middle value instead."
+}

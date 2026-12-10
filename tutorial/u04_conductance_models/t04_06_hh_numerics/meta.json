@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_06_hh_numerics",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_05_gating_curves",
+    "t02_08_euler_methods"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "recipe": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "recipe",
+      "figures": [
+        "4.8",
+        "4.9"
+      ]
+    },
+    "zero_over_zero": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "limits",
+      "widgets": [
+        "w_limit"
+      ]
+    },
+    "stagger": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "stagger",
+      "widgets": [
+        "w_leapfrog"
+      ]
+    },
+    "predict_match": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "compare"
+    },
+    "book_vs_rk4": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "compare",
+      "note": "graded run needs nothing new; the difference trace waits for L-instruments",
+      "figures": [
+        "4.8",
+        "4.9",
+        "4.11",
+        "4.12"
+      ]
+    },
+    "predict_rheobase_book": {
+      "reader_anchor": "numbers"
+    },
+    "rheobase_book": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "numbers",
+      "figures": [
+        "4.10"
+      ]
+    },
+    "book_vs_matlab": {
+      "plan": [
+        "S5"
+      ],
+      "figures": [
+        "4.8",
+        "4.9",
+        "4.11",
+        "4.12"
+      ]
+    },
+    "shifted_zero": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "zero"
+    },
+    "verify": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "reference"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_match",
+      "condition": "v_max of book in [0, 25) ms",
+      "value": 39.43568
+    },
+    {
+      "step": "predict_match",
+      "condition": "v_max of rk4 in [0, 25) ms",
+      "value": 39.425922
+    },
+    {
+      "step": "book_vs_rk4",
+      "condition": "spike_count of book in [0, 25) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "book_vs_rk4",
+      "condition": "spike_count of rk4 in [0, 25) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "book_vs_rk4",
+      "condition": "v_max of book in [0, 25) ms = 39.4357 +/- 0.05",
+      "value": 39.43568
+    },
+    {
+      "step": "book_vs_rk4",
+      "condition": "(trace_max of book.v in [0, 25) ms) - (trace_max of rk4.v in [0, 25) ms) in [-1, 1]",
+      "value": 0.009758
+    },
+    {
+      "step": "book_vs_rk4",
+      "condition": "(crossing_time of book.v in [0, 25) ms) - (crossing_time of rk4.v in [0, 25) ms) in [-0.1, 0.1]",
+      "value": -6.2e-05
+    },
+    {
+      "step": "predict_rheobase_book",
+      "condition": "spike_count of b230 in [0, 100) ms",
+      "value": 1.0
+    },
+    {
+      "step": "predict_rheobase_book",
+      "condition": "spike_count of b630 in [0, 100) ms",
+      "value": 6.0
+    },
+    {
+      "step": "rheobase_book",
+      "condition": "spike_count of b230 in [0, 100) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "rheobase_book",
+      "condition": "first_spike_time of b230 in [0, 100) ms = 7.24 +/- 0.1",
+      "value": 7.24
+    },
+    {
+      "step": "rheobase_book",
+      "condition": "spike_count of b630 in [0, 100) ms = 6 +/- 0",
+      "value": 6.0
+    },
+    {
+      "step": "rheobase_book",
+      "condition": "first_spike_time of b630 in [0, 100) ms = 2.56 +/- 0.1",
+      "value": 2.56
+    },
+    {
+      "step": "book_vs_matlab",
+      "condition": "spike_count of b230 in [0, 100) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "book_vs_matlab",
+      "condition": "max abs difference of b230.v[0] vs book/reference/out/fig4_11.csv:v <= 0.0001",
+      "value": 4e-06
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b6_build_neuron",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_big_comp": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "m1_comp_length": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "predict_myelin": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m2_node_spacing": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "predict_site": {
+      "plan": [
+        "M3"
+      ]
+    },
+    "m3_site": {
+      "plan": [
+        "M3"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "m1_comp_length",
+      "condition": "(crossing_time of axon_big[24].v",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_node_spacing",
+      "condition": "(crossing_velocity of myelin[50, 138].v",
+      "value": 11.981551,
+      "tol": 0.01
+    },
+    {
+      "step": "proof",
+      "condition": "trace_max of neuron[40].v",
+      "value": -50.990227,
+      "tol": 0.001
+    }
+  ]
+}

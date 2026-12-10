@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_revised_circuit",
+  "title": "A quantal synapse circuit",
+  "caption": "Hover over the parts. A spike enters the quantal release box. It releases k quanta, and each adds K to the synaptic conductance.",
+  "svg": "assets/revised_circuit.svg",
+  "credit": "Original drawing for BioNet. It is BioNet's sketch of the circuit that Maida section 3.8.1 (p. 115) leaves undrawn, not the book's.",
+  "hotspots": [
+    {
+      "svg_id": "cap",
+      "label": "Membrane capacitance C",
+      "glossary": "capacitance"
+    },
+    {
+      "svg_id": "leak",
+      "label": "Leak conductance and its battery at rest",
+      "glossary": "resting potential"
+    },
+    {
+      "svg_id": "syn_g",
+      "label": "Synaptic conductance G_syn(t): opens after each released quantum",
+      "glossary": "synaptic conductance"
+    },
+    {
+      "svg_id": "syn_e",
+      "label": "Synaptic battery E_syn",
+      "glossary": "reversal potential"
+    },
+    {
+      "svg_id": "quantal",
+      "label": "N release sites, each releasing with probability s per spike",
+      "glossary": "quantal release"
+    },
+    {
+      "svg_id": "k_scale",
+      "label": "Each quantum adds K: mean efficacy E = N s K",
+      "glossary": "synaptic efficacy"
+    }
+  ]
+}

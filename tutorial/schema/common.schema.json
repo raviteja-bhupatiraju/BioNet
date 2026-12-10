@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/common.schema.json",
+  "title": "Shared definitions of the BioNet tutorial data files (schema 1)",
+  "description": "Authoritative rules live in crates/bionet-tutorial-check (serde structs with deny_unknown_fields). These JSON Schemas document the same shapes for editors and reviewers.",
+  "$defs": {
+    "schema_version": {"const": 1},
+    "unit_number": {"type": "integer", "minimum": 0, "maximum": 7},
+    "unit_dir": {"enum": ["u00_welcome", "u01_brain_as_computer", "u02_idealized_neurons", "u03_idealized_synapses", "u04_conductance_models", "u05_cables", "u06_isolated_neuron", "u07_dynamical_systems"]},
+    "lesson_short_id": {"type": "string", "pattern": "^t0[0-7]_[0-9]{2}_[a-z0-9]+(_[a-z0-9]+)*$", "description": "t<UU>_<LL>_<slug>; also the lesson directory name. The lesson JSON id is bionet.tutorial.<short id>."},
+    "lesson_full_id": {"type": "string", "pattern": "^bionet\\.tutorial\\.t0[0-7]_[0-9]{2}_[a-z0-9_]+$"},
+    "step_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "plan_step": {"type": "string", "pattern": "^S[0-9]+$", "description": "Step label of docs/plans/tutorial.md (S1 = first step of the lesson script)."},
+    "step_ref": {"oneOf": [{"$ref": "#/$defs/plan_step"}, {"$ref": "#/$defs/step_id"}], "description": "A plan label S<k> (resolved through meta.json steps.*.plan) or a real step id."},
+    "page": {"type": "integer", "minimum": 1, "maximum": 292},
+    "page_range": {"type": "array", "items": {"$ref": "#/$defs/page"}, "minItems": 2, "maxItems": 2, "description": "[first, last], first <= last; a single page is [p, p]."},
+    "figure_id": {"type": "string", "pattern": "^[1-7]\\.[0-9]{1,2}[a-z]?$"},
+    "table_id": {"type": "string", "pattern": "^[1-7]\\.[0-9]{1,2}$"},
+    "section_id": {"type": "string", "pattern": "^(Preface|Bibliography|Index|[1-7](\\.[0-9]{1,2}){0,2})$"},
+    "tier": {"enum": ["R0", "R0j", "needs"]},
+    "lane": {"type": "string", "pattern": "^L-[a-z0-9-]+$"},
+    "requirement": {"type": "string", "pattern": "^(component|instrument|widget|feature|lane):[A-Za-z0-9_.:-]+$", "description": "component:<id> (catalog id, e.g. component:book.poisson_ref), instrument:<lesson Instrument kind>, widget:<one of the five kinds>, feature:<bionet-lesson Feature name, e.g. feature:sweep>, lane:<lane id> (content not merged yet)."},
+    "widget_id": {"type": "string", "pattern": "^w_[a-z0-9_]+$"},
+    "words": {"type": "string", "minLength": 1}
+  }
+}

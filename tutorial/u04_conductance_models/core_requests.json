@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "unit": "u04_conductance_models",
+  "glossary_add": [
+    {
+      "term": "isopotential compartment",
+      "aliases": [],
+      "short": "A patch of membrane small enough that its voltage is the same everywhere inside it.",
+      "lessons": [
+        "t04_01_patch_model"
+      ],
+      "pages": [
+        120
+      ],
+      "see": [
+        "compartment"
+      ]
+    },
+    {
+      "term": "conductance model",
+      "short": "A neuron model built from ion channels and batteries, in which the spike emerges from voltage-gated conductances.",
+      "lessons": [
+        "t04_01_patch_model"
+      ],
+      "pages": [
+        119
+      ]
+    },
+    {
+      "term": "diffusion",
+      "short": "Net movement of particles from where they are crowded to where they are rare.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        122
+      ]
+    },
+    {
+      "term": "drift",
+      "short": "Movement of charged particles driven by an electric field.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        123
+      ]
+    },
+    {
+      "term": "sodium-potassium pump",
+      "aliases": [
+        "ion pump"
+      ],
+      "short": "A membrane protein that spends energy to move sodium out and potassium in, keeping the gradients.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        125
+      ]
+    },
+    {
+      "term": "depolarisation",
+      "aliases": [
+        "depolarization",
+        "depolarise"
+      ],
+      "short": "A change of the membrane potential toward zero (less negative).",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    },
+    {
+      "term": "hyperpolarisation",
+      "aliases": [
+        "hyperpolarization",
+        "hyperpolarise"
+      ],
+      "short": "A change of the membrane potential away from zero (more negative).",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    },
+    {
+      "term": "after-hyperpolarisation",
+      "aliases": [
+        "after-hyperpolarization",
+        "AHP"
+      ],
+      "short": "The dip below rest after a spike, caused by potassium channels that close slowly.",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        127
+      ]
+    },
+    {
+      "term": "inactivation",
+      "short": "Closing of a channel by its inactivation gate (h for sodium) while the voltage stays high.",
+      "lessons": [
+        "t04_03_ap_story",
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        126
+      ]
+    },
+    {
+      "term": "specific conductance",
+      "aliases": [
+        "specific capacitance"
+      ],
+      "short": "Conductance per unit area of membrane, for example 120 mS/cm² for sodium.",
+      "lessons": [
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        129
+      ]
+    },
+    {
+      "term": "Q10",
+      "aliases": [
+        "temperature factor"
+      ],
+      "short": "The factor by which a rate grows for a 10 °C rise in temperature; about 3 for channel gating.",
+      "lessons": [
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        132
+      ]
+    },
+    {
+      "term": "steady state",
+      "aliases": [
+        "x∞",
+        "m_inf"
+      ],
+      "short": "The value a gate or voltage would settle at if everything else stayed fixed, such as m∞.",
+      "lessons": [
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        134
+      ]
+    },
+    {
+      "term": "staggered update",
+      "aliases": [
+        "leapfrog"
+      ],
+      "short": "Updating gates and voltage half a step apart (leapfrog), which makes a method second-order accurate.",
+      "lessons": [
+        "t04_06_hh_numerics"
+      ],
+      "pages": [
+        138
+      ]
+    },
+    {
+      "term": "type I neuron",
+      "aliases": [
+        "type I excitability"
+      ],
+      "short": "A neuron whose firing starts at an arbitrarily low rate as the input grows.",
+      "lessons": [
+        "t04_07_fi_type2",
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        141
+      ],
+      "see": [
+        "type II neuron"
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "Nernst equation",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        123
+      ]
+    },
+    {
+      "term": "reversal potential",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        123
+      ]
+    },
+    {
+      "term": "resting potential",
+      "lessons": [
+        "t04_01_patch_model",
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        121
+      ]
+    },
+    {
+      "term": "Hodgkin-Huxley model",
+      "lessons": [
+        "t04_01_patch_model",
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        128
+      ]
+    },
+    {
+      "term": "gating variable",
+      "lessons": [
+        "t04_04_hh_circuit",
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        131
+      ]
+    },
+    {
+      "term": "ion channel",
+      "lessons": [
+        "t04_02_resting_nernst",
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        125
+      ]
+    },
+    {
+      "term": "voltage clamp",
+      "lessons": [
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        126
+      ]
+    },
+    {
+      "term": "exponential Euler",
+      "lessons": [
+        "t04_06_hh_numerics"
+      ],
+      "pages": [
+        137
+      ]
+    },
+    {
+      "term": "rheobase",
+      "lessons": [
+        "t04_06_hh_numerics",
+        "t04_07_fi_type2"
+      ],
+      "pages": [
+        140
+      ]
+    },
+    {
+      "term": "type II neuron",
+      "lessons": [
+        "t04_07_fi_type2",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        141
+      ]
+    },
+    {
+      "term": "f-I curve",
+      "lessons": [
+        "t04_07_fi_type2"
+      ],
+      "pages": [
+        141
+      ]
+    },
+    {
+      "term": "refractory period",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    },
+    {
+      "term": "time constant",
+      "lessons": [
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        135
+      ]
+    },
+    {
+      "term": "spike",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t04_02_resting_nernst",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.nernst (L-ch4) merged"
+    },
+    {
+      "id": "t04_03_ap_story",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.stim_step (L-stim) merged"
+    },
+    {
+      "id": "t04_05_gating_curves",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "W-rates and W-flow widgets need L-tutorial-ui (display only)"
+    },
+    {
+      "id": "t04_06_hh_numerics",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.hh_book and book.stim_step merged; overlays need L-instruments (display only)"
+    }
+  ],
+  "notes": "Manifest: All components exist in components/ (L-ch4, L-stim, L-ch7, L-ch2 merged); every graded step passes on the Julia engine. meta.json keeps the current manifest tier/needs so that manifest_consistent passes; after this request is merged, the u47 lane (or the core lane, same merge) sets meta.json tier/needs to the new values. Coverage rows need no change: meta.json maps steps to plan labels. Errata boxes added beyond plan §12.1: p. 126 'deactivated' for inactivated; p. 138 alpha_n limit 1.0 should be 0.1 (Fig 4.8 line 9); p. 141 '60 Hz' from 6 spikes in 100 ms is about 52 Hz."
+}

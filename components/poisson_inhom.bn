@@ -1,0 +1,40 @@
+// Inhomogeneous Poisson source, book section 2.5.2: the rate changes with time,
+// r(t) = max(0, r0 + r1 sin(2 pi freq t) + r_step H(t - t_step)), evaluated at the step midpoint.
+// Rule 1 stores r for the step (a monitor state); rule 2 is the book's Bernoulli trial u < r*dt (p. 72).
+// Random numbers: rand_uniform keyed by seed, instance, step (CONTRACT A1).
+component poisson_inhom : input {
+  id "book.poisson_inhom"; version "0.1.0"; rung 2; differentiable none;
+
+  param r0     : Hz = 30   [0 .. 1000]  live "Baseline rate.";
+  param r1     : Hz = 20   [0 .. 1000]  live "Amplitude of the sinusoidal rate modulation.";
+  param freq   : Hz = 2    [0 .. 500]   live "Frequency of the rate modulation.";
+  param r_step : Hz = 0    [-1000 .. 1000] live "Rate added from t_step on (a step change of the rate).";
+  param t_step : ms = 1e7  [0 .. 1e7]   live "Time at which r_step is added.";
+  param seed   : 1  = 1    [0 .. 1e9]   live "Random seed: the start number of this group's random numbers. Give every group its own value.";
+
+  state r : Hz = 0 Hz "Rate used in the last step, r(t) at the middle of that step.";
+
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on when t >= 0 ms { r = max(0 Hz, r0 + r1*sin(6.283185307179586*freq*(t - 0.5*dt)) + r_step*heaviside(t - 0.5*dt - t_step)); }
+  on when rand_uniform(seed) < r*dt { emit spikes; }
+
+  doc {
+    one "A Poisson spike source whose rate goes up and down in time, following a sine wave, a step, or both.";
+    paragraph "Neurons rarely fire at a constant rate: their rate follows a stimulus or a brain rhythm. An inhomogeneous Poisson process models this. At every moment the chance of a spike in a short interval dt is r(t) times dt, independently of earlier spikes, but r now depends on time. This source uses r(t) = r0 + r1 sin(2 pi freq t), plus r_step from t_step on, and never lets the rate drop below zero. In each step it computes r at the middle of the step, then fires if a random number between 0 and 1 is below r times dt, exactly the standard recipe for a constant rate. If you record many neurons, or many repetitions, and count spikes in short time bins (a peri-stimulus time histogram, PSTH), the counts trace out r(t).";
+    derivation "Rate: r(t) = max(0, r0 + r1 sin(2 pi f t) + r_step H(t - t_step)) with H the step function, evaluated at t_mid = t_n + dt/2 for the step [t_n, t_n + dt] (event rules see t = t_n + dt, so t_mid = t - dt/2). Spike if u < r(t_mid) dt, u uniform on [0, 1). The expected spike count in the step is r(t_mid) dt, the midpoint rule for the integral of r over the step, so the PSTH of N neurons in a bin of width B has expectation N times the integral of r over the bin and relative standard deviation 1/sqrt(expected count). Over whole periods the sine averages out and the mean rate is r0 (if r1 <= r0, so the rate is never clipped). The condition for this to work is that r changes little within one step: r1 2 pi f dt much smaller than r0, and r dt well below 1 (at most one spike per step).";
+    grounding "Established: rates of sensory neurons follow time-varying stimuli, and their spike counts across repeated trials are close to Poisson (Fano factor near 1) on short time scales (Dayan and Abbott 2001). Abstraction: the rate is given, not produced by a neuron; there is no refractoriness or adaptation. Engineering: one Bernoulli trial per step, the rate is sampled once per step at its midpoint, and the random numbers come from a counter-based SplitMix64 stream keyed by seed, neuron index and step.";
+    ref "Maida AS (2015) Brain Simulation, section 2.5.2, p. 73 (inhomogeneous Poisson process).";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, section 1.4.";
+    ref "Gabbiani F, Cox SJ (2010) Mathematics for Neuroscientists. Academic Press, chapter 16.";
+    elaborates "bionet.poisson";
+    misconception "A spike train that follows a stimulus must be regular. Each train is still random; only the average over many trains follows r(t).";
+    misconception "The rate of a single neuron can be read from a few spikes. A rate is an average, and short windows of one neuron give very noisy estimates.";
+    experiment "Record 500 neurons for 10 s with r0 = 30 Hz, r1 = 20 Hz, freq = 2 Hz and make a PSTH with 25 ms bins: it follows the sine.";
+    experiment "Set r1 = 0, r_step = 30 Hz and t_step = 1000 ms: the rate jumps from 30 to 60 Hz without any delay.";
+    experiment "Raise freq to 50 Hz and compare a single raster line with the PSTH of all neurons.";
+    status "useful abstraction";
+  }
+}

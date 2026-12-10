@@ -1,0 +1,51 @@
+// Conductance-based synapse: each presynaptic spike adds w to g, g decays exponentially, and the
+// current into the postsynaptic neuron is i_syn = g*(e_rev - v_post).
+// Builtin id: the engines run the native BNSS-1 kernel. The current is engine semantics because
+// contract v0 IR cannot bind a value to a continuous out-port; the dsl therefore warns W0703 for i_syn,
+// W0701 for e_rev and W0702 for pre and v_post. w is per-synapse state that the engine sets to
+// ProjSpec.weight at build (docs/NEEDS.md, item L4). Excitatory by default; e_rev = -80 mV is GABA-A-like.
+component exp_cond : synapse {
+  id "bionet.exp_cond"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_syn : ms = 5 [0.1 .. 100] live "Decay time constant of the synaptic conductance.";
+  param e_rev   : mV = 0 [-100 .. 50] live "Reversal potential of the synaptic channels.";
+
+  state g : nS = 0 nS "Summed synaptic conductance onto one postsynaptic neuron.";
+  state w : nS = 0 nS "Weight of each synapse (conductance jump per spike); set from the link's weight when the network is built.";
+
+  port in  pre    : Spikes;
+  port in  v_post : Voltage;
+  port out i_syn  : Current;
+
+  solver exact_linear; max_dt 0.5 ms;
+
+  dynamics {
+    d(g)/dt = -g/tau_syn;
+  }
+
+  on pre { g += w; }
+
+  doc {
+    one "Each presynaptic spike opens channels that add w nanosiemens of conductance, which then decays exponentially and drives current towards the synapse's reversal potential.";
+    paragraph "A presynaptic spike, arriving after the link's delay, increments the conductance g by the weight w; g then decays with time constant tau_syn. The current into the postsynaptic cell is i_syn = g*(e_rev - v_post), so it depends on the postsynaptic voltage. Excitation versus inhibition is set by e_rev, not by the sign of w, which is always a non-negative conductance. As the postsynaptic voltage approaches e_rev the current shrinks, and it reverses beyond it; while g is open it also lowers the cell's effective input resistance and time constant. An inhibitory synapse whose e_rev equals the resting potential produces no voltage change at rest yet divides the effect of other inputs (shunting inhibition). Because the dynamics are linear in g, all synapses of a link onto one neuron share one conductance, while every synapse keeps its own weight.";
+    derivation "Channel current: i = g*(e_rev - v), units nS*mV = pA. Kinetics: dg/dt = -g/tau_syn between spikes and g -> g + w at each arrival, so after one spike at t0, g(t) = w exp(-(t - t0)/tau_syn) and the conductance integral is w*tau_syn (nS*ms). Exact decay over a step: g(t+dt) = g(t) exp(-dt/tau_syn). Effect on a LIF with leak conductance g_L = c_m/tau_m: c_m dv/dt = -g_L (v - v_rest) + g (e_rev - v), so the effective time constant is c_m/(g_L + g), shorter while the synapse is open. Small-conductance limit (driving force about constant, e_rev - v_rest): I0 = w (e_rev - v_rest) and the PSP is u(t) = R I0 tau_syn/(tau_m - tau_syn) (exp(-t/tau_m) - exp(-t/tau_syn)), peaking at t* = tau_m tau_syn ln(tau_m/tau_syn)/(tau_m - tau_syn). With the default leaky integrate-and-fire neuron (R = 0.08 mV/pA, tau_m = 20 ms) and w = 1 nS: I0 = 65 pA and the current-based peak is 0.819 mV at 9.24 ms; the conductance-based peak is slightly smaller, 0.813 mV at 9.22 ms, because the driving force falls and the leak rises while g is open. BioNet computes the current once per step from g and v at the start of the step and hold it for the step, which is first-order accurate (0.821 mV peak at dt = 0.1 ms).";
+    grounding "Established: synaptic currents are carried by ligand-gated channels with a reversal potential set by their ion selectivity, roughly 0 mV for AMPA receptors and about -70 to -80 mV for GABA-A receptors (chloride; it depends on the chloride gradient); the reversal of synaptic potentials was shown at the neuromuscular junction by Fatt and Katz (1951). Abstraction: instantaneous rise (real AMPA conductances rise in a fraction of a millisecond, GABA-A and NMDA more slowly), a single exponential decay, no NMDA voltage dependence or magnesium block, no receptor saturation, no short-term depression or facilitation, no stochastic release, and the synapse sits at the soma. A tau_syn of 5 ms is a compromise: AMPA decays in about 2 to 5 ms, GABA-A in about 5 to 10 ms (verify per preparation). Engineering choice: the conductance jump is instantaneous so the decay is exact between spikes.";
+    ref "Fatt P, Katz B (1951) An analysis of the end-plate potential recorded with an intracellular electrode. J Physiol 115:320-370.";
+    ref "Destexhe A, Mainen ZF, Sejnowski TJ (1994) Synthesis of models for excitable membranes, synaptic transmission and neuromodulation using a common kinetic formalism. J Comput Neurosci 1:195-230.";
+    ref "Koch C, Poggio T, Torre V (1983) Nonlinear interactions in a dendritic tree: localization, timing, and role in information processing. Proc Natl Acad Sci USA 80:2799-2802.";
+    ref "Destexhe A, Rudolph M, Pare D (2003) The high-conductance state of neocortical neurons in vivo. Nat Rev Neurosci 4:739-751.";
+    ref "Kuhn A, Aertsen A, Rotter S (2004) Neuronal integration of synaptic input in the fluctuation-driven regime. J Neurosci 24:2345-2356.";
+    ref "Rotter S, Diesmann M (1999) Exact digital simulation of time-invariant linear systems with applications to neuronal modeling. Biol Cybern 81:381-402.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    simplifies "bionet.kinetic_synapse";
+    simplifies "bionet.cond_alpha";
+    elaborates "bionet.exp_curr";
+    misconception "Inhibitory synapses have negative weights. Here w is a conductance and always non-negative; whether a synapse excites or inhibits depends on e_rev relative to the membrane potential.";
+    misconception "Inhibition always hyperpolarises. With e_rev at the resting potential an inhibitory synapse causes no voltage change at rest but still divides the effect of excitation (shunting).";
+    misconception "A synapse injects a fixed current. The current depends on the postsynaptic voltage through the driving force and vanishes at the reversal potential.";
+    experiment "Set e_rev to -65 mV (the LIF resting potential) and deliver one spike: no PSP at rest. Now depolarise the cell with i_e = 100 pA and repeat: the same synapse now hyperpolarises.";
+    experiment "Compare the PSP peak for w = 1, 5 and 20 nS: it grows less than linearly (0.81, 3.94 and 14.1 mV) because the driving force shrinks and the effective time constant shortens.";
+    experiment "Swap in a current-based synapse with the same peak current and compare the responses when 100 inputs arrive together.";
+    status "useful abstraction";
+  }
+}

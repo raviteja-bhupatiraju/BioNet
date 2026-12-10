@@ -1,0 +1,174 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_burst_reader_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "burst_reader",
+        "type": "state_probe"
+      },
+      "label": "Probe: Reader of bursts v"
+    },
+    "probe_regular_reader_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "regular_reader",
+        "type": "state_probe"
+      },
+      "label": "Probe: Reader of regular spikes v"
+    },
+    "raster_burst_reader": {
+      "kind": {
+        "target": {
+          "node": "burst_reader",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Reader of bursts"
+    },
+    "raster_bursts": {
+      "kind": {
+        "target": {
+          "node": "bursts",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Bursts: 4 per second, 4 spikes each"
+    },
+    "raster_regular": {
+      "kind": {
+        "target": {
+          "node": "regular",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Regular: 16 spikes per second"
+    },
+    "raster_regular_reader": {
+      "kind": {
+        "target": {
+          "node": "regular_reader",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Reader of regular spikes"
+    }
+  },
+  "meta": {
+    "description": "The same number of input spikes per second drives a neuron when packed into bursts, but not when spread out.",
+    "title": "Bursts get through"
+  },
+  "populations": {
+    "burst_reader": {
+      "component": "bionet.lif_curr",
+      "label": "Reader of bursts",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "bursts": {
+      "component": "bionet.burst_input",
+      "label": "Bursts: 4 per second, 4 spikes each",
+      "params": {
+        "burst_rate": 0.004,
+        "intra_rate": 0.2,
+        "n_spikes": 4.0,
+        "phase0": 0.0
+      },
+      "size": 1
+    },
+    "regular": {
+      "component": "bionet.regular_input",
+      "label": "Regular: 16 spikes per second",
+      "params": {
+        "phase0": 0.0,
+        "rate": 0.016,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 1
+    },
+    "regular_reader": {
+      "component": "bionet.lif_curr",
+      "label": "Reader of regular spikes",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "bursts_to_reader": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Bursts to reader",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "burst_reader",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "bursts",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 450.0
+    },
+    "regular_to_reader": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Regular to reader",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "regular_reader",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "regular",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 450.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

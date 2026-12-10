@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "mg_seq_twin_b",
+  "kind": "sequence",
+  "title": "Twin derivations: the branches",
+  "book": {
+    "pages": [
+      248,
+      249,
+      250,
+      251
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_10_whole_neuron",
+  "prompt": "These steps are a second way to work out branching compartments. Put them in order.",
+  "cards": [
+    "Number the compartments of the tree.",
+    "Write one equation per compartment with its own membrane terms.",
+    "Add a coupling term for its parent.",
+    "Add a coupling term for each child.",
+    "Collect all rows into one matrix and solve it."
+  ],
+  "explain": "Again the result matches the first derivation. Two roads, one destination."
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_lambda",
+  "kind": "estimate",
+  "title": "How far does voltage spread?",
+  "book": {
+    "pages": [
+      154
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_03_length_constant",
+  "question": "On the model dendrite of lesson 5.3, a steady voltage falls to about a third every length constant. How long is that length constant?",
+  "answer": 1.0,
+  "unit": "mm",
+  "range": [
+    0.001,
+    1000
+  ],
+  "explain": "1 mm. Two length constants away only about a ninth is left.",
+  "page": 154
+}

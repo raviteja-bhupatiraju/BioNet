@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p95",
+  "kind": "spot_the_slip",
+  "title": "A missing factor",
+  "book": {
+    "pages": [
+      95
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_09_stable_integration",
+  "page": 95,
+  "claim": "The textbook's formula for the exact spike time between two steps has no time step in it.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What is missing from the spike-time formula?",
+    "options": [
+      "The time step dt as a factor",
+      "A minus sign",
+      "Nothing is missing"
+    ],
+    "correct": 0
+  },
+  "correction": "t_spike = t + dt (V_peak - V(t)) / (V(t + dt) - V(t)). Without dt the units do not match. With dt = 1 ms the numbers agree."
+}

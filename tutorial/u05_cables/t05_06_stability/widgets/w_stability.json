@@ -1,0 +1,67 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_stability",
+ "title": "Amplification of each wiggle",
+ "caption": "Each wiggle on the grid is multiplied by a factor every step. Above 1 in size, it grows.",
+ "vars": [
+  {
+   "name": "eta",
+   "label": "mesh ratio eta",
+   "min": 0.05,
+   "max": 1.0,
+   "step": 0.01,
+   "value": 0.48
+  }
+ ],
+ "outputs": [
+  {
+   "name": "worst",
+   "label": "factor of the zig-zag mode",
+   "expr": "1 - 4 * eta",
+   "digits": 3
+  },
+  {
+   "name": "grows",
+   "label": "zig-zag grows (1 = yes)",
+   "expr": "abs(1 - 4 * eta) > 1 ? 1 : 0",
+   "digits": 0
+  }
+ ],
+ "plot": {
+  "type": "line",
+  "x": {
+   "var": "k",
+   "from": 0,
+   "to": 1,
+   "n": 101
+  },
+  "series": [
+   {
+    "label": "factor",
+    "expr": "1 - 4 * eta * sin(pi * k / 2)^2"
+   },
+   {
+    "label": "-1 line",
+    "expr": "-1",
+    "style": "dashed"
+   }
+  ],
+  "x_label": "wiggle frequency (1 = zig-zag)",
+  "y_label": "factor per step",
+  "y_range": [
+   -3,
+   1
+  ]
+ },
+ "questions": [
+  {
+   "id": "edge",
+   "prompt": "Find the largest eta at which the zig-zag factor stays at or above -1.",
+   "answer": {
+    "value": 0.5,
+    "tol": 0.01
+   }
+  }
+ ]
+}

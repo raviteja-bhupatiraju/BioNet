@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_08_euler_methods",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_07_isi_fi"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "why_numeric": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "why-numeric"
+    },
+    "forward_euler": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "forward-euler",
+      "figures": [
+        "2.9"
+      ]
+    },
+    "explore_euler": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "forward-euler",
+      "widgets": [
+        "w_euler_geometry"
+      ],
+      "requires": [
+        "widget:stepper"
+      ],
+      "note": "Plan S2 widget W-euler-geometry; hidden until the tutorial UI has widgets."
+    },
+    "exp_euler": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "exp-euler",
+      "figures": [
+        "2.10"
+      ]
+    },
+    "predict_who_early": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "accuracy"
+    },
+    "spike_times": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "accuracy",
+      "figures": [
+        "2.11"
+      ]
+    },
+    "predict_smaller": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "accuracy"
+    },
+    "smaller_step": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "accuracy"
+    },
+    "real_units_step": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "exp-euler"
+    },
+    "when_fe": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "accuracy"
+    }
+  },
+  "pins": [
+    {
+      "step": "spike_times",
+      "condition": "first_spike_time of exact in [0, 5000) ms = 2320 +/- 0.5",
+      "value": 2320.0,
+      "tol": 0.001
+    },
+    {
+      "step": "spike_times",
+      "condition": "first_spike_time of ee in [0, 5000) ms = 2320 +/- 0.5",
+      "value": 2320.0,
+      "tol": 0.001
+    },
+    {
+      "step": "spike_times",
+      "condition": "first_spike_time of fe in [0, 5000) ms = 2280 +/- 0.5",
+      "value": 2280.0,
+      "tol": 0.001
+    },
+    {
+      "step": "spike_times",
+      "condition": "(trace_at of ee.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0 +/- 0.001",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "spike_times",
+      "condition": "(trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 3.66 +/- 0.05",
+      "value": 3.709778,
+      "tol": 0.001
+    },
+    {
+      "step": "smaller_step",
+      "condition": "first_spike_time of exact in [0, 5000) ms = 2304 +/- 0.5",
+      "value": 2304.0,
+      "tol": 0.001
+    },
+    {
+      "step": "smaller_step",
+      "condition": "first_spike_time of fe in [0, 5000) ms = 2302 +/- 0.5",
+      "value": 2302.0,
+      "tol": 0.001
+    },
+    {
+      "step": "smaller_step",
+      "condition": "(trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0.368 +/- 0.01",
+      "value": 0.368225,
+      "tol": 0.001
+    }
+  ]
+}

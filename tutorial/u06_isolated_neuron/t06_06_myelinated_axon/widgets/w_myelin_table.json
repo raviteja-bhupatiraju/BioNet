@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_myelin_table",
+ "title": "The axon's segments as numbers",
+ "caption": "Change the layout of the myelinated axon. See its length and number of compartments.",
+ "vars": [
+  {
+   "name": "nint",
+   "label": "internodes",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "value": 10
+  },
+  {
+   "name": "Lint",
+   "label": "internode length",
+   "unit": "mm",
+   "min": 0.2,
+   "max": 4,
+   "step": 0.1,
+   "value": 2
+  },
+  {
+   "name": "Lnode",
+   "label": "node length",
+   "unit": "um",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "value": 3
+  },
+  {
+   "name": "Lbare",
+   "label": "each bare end",
+   "unit": "mm",
+   "min": 0.4,
+   "max": 4,
+   "step": 0.4,
+   "value": 1.6
+  }
+ ],
+ "outputs": [
+  {
+   "name": "total",
+   "label": "total length",
+   "unit": "mm",
+   "expr": "2 * Lbare + nint * Lint + (nint - 1) * Lnode / 1000",
+   "digits": 3
+  },
+  {
+   "name": "ncomp",
+   "label": "compartments",
+   "expr": "2 * Lbare / 0.04 + nint * 10 + (nint - 1)",
+   "digits": 0
+  },
+  {
+   "name": "cmfac",
+   "label": "myelin capacitance factor, 1 / 200 wraps",
+   "expr": "1 / 200",
+   "digits": 3
+  }
+ ],
+ "questions": [
+  {
+   "id": "n",
+   "prompt": "With the starting values, how many compartments?",
+   "answer": {
+    "value": 189,
+    "tol": 0.5
+   }
+  }
+ ]
+}

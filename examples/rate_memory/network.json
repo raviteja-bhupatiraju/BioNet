@@ -1,0 +1,171 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_memory_r": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "r",
+        "target": "memory",
+        "type": "state_probe"
+      },
+      "label": "Probe: Two units with a loop r"
+    },
+    "probe_no_loop_r": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "r",
+        "target": "no_loop",
+        "type": "state_probe"
+      },
+      "label": "Probe: Two units without a loop r"
+    },
+    "raster_cue": {
+      "kind": {
+        "target": {
+          "node": "cue",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cue (100 Hz, 100-200 ms)"
+    },
+    "raster_memory": {
+      "kind": {
+        "target": {
+          "node": "memory",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Two units with a loop"
+    },
+    "raster_no_loop": {
+      "kind": {
+        "target": {
+          "node": "no_loop",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Two units without a loop"
+    }
+  },
+  "meta": {
+    "description": "Two pairs of rate units get the same short cue, and the pair that excite each other keep firing long after it.",
+    "title": "A memory made of a loop"
+  },
+  "populations": {
+    "cue": {
+      "component": "bionet.regular_input",
+      "label": "Cue (100 Hz, 100-200 ms)",
+      "params": {
+        "phase0": 0.0,
+        "rate": 0.1,
+        "t_start": 100.0,
+        "t_stop": 200.0
+      },
+      "size": 1
+    },
+    "memory": {
+      "component": "bionet.rate_unit",
+      "label": "Two units with a loop",
+      "params": {
+        "i_e": 0.0,
+        "i_half": 300.0,
+        "i_width": 30.0,
+        "phase0": 0.0,
+        "r_max": 0.1,
+        "tau_r": 10.0
+      },
+      "size": 2
+    },
+    "no_loop": {
+      "component": "bionet.rate_unit",
+      "label": "Two units without a loop",
+      "params": {
+        "i_e": 0.0,
+        "i_half": 300.0,
+        "i_width": 30.0,
+        "phase0": 0.0,
+        "r_max": 0.1,
+        "tau_r": 10.0
+      },
+      "size": 2
+    }
+  },
+  "projections": {
+    "cue_to_memory": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Cue to memory",
+      "params": {
+        "tau_syn": 20.0
+      },
+      "post": {
+        "node": "memory",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "cue",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 300.0
+    },
+    "cue_to_no_loop": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Cue to no-loop",
+      "params": {
+        "tau_syn": 20.0
+      },
+      "post": {
+        "node": "no_loop",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "cue",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 300.0
+    },
+    "memory_loop": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Memory loop",
+      "params": {
+        "tau_syn": 20.0
+      },
+      "post": {
+        "node": "memory",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "memory",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 400.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

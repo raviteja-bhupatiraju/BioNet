@@ -1,0 +1,58 @@
+// Leaky integrate-and-fire neuron with conductance inputs (book Chapter 3, eqs. 3.4-3.6 and 3.16-3.17).
+// Port convention (docs/plans/book-gap.md 7.3, docs/plans/l-ch3syn.md 2): In ports g_e and g_i carry
+// summed synaptic conductances, i_syn carries currents (electrodes, current synapses). The reversal
+// potentials e_e and e_i live in the neuron, so lumping many synapses per neuron is exact (idiom I1).
+// exact_linear with the conductances in the decay coefficient: exact while the inputs are held over
+// a step. g_e_obs and g_i_obs record the conductances used during the step (projection probes do not
+// exist yet); a probe frame at t_(n+1) shows g(t_n).
+component lif_cond : neuron {
+  id "book.lif_cond"; version "0.1.0"; rung 4; differentiable none;
+
+  param tau_m   : ms = 20  [1 .. 1000]      live "Membrane time constant tau_m = R*c_m (leak only, without synaptic conductance).";
+  param c_m     : pF = 250 [1 .. 10000]     live "Membrane capacitance.";
+  param v_rest  : mV = -65 [-100 .. 0]      live "Resting potential (reversal potential of the leak).";
+  param v_reset : mV = -70 [-100 .. 0]      live "Membrane potential right after a spike; must stay below v_th.";
+  param v_th    : mV = -50 [-100 .. 50]     live "Spike threshold.";
+  param t_ref   : ms = 2   [0 .. 50]        live "Absolute refractory period: v is held at v_reset.";
+  param i_e     : pA = 0   [-5000 .. 5000]  live "Constant injected (bias) current.";
+  param e_e     : mV = 0   [-100 .. 60]     live "Reversal potential of the excitatory conductance g_e (AMPA: about 0 mV).";
+  param e_i     : mV = -80 [-120 .. 0]      live "Reversal potential of the inhibitory conductance g_i (GABA_B about -90 mV, GABA_A near rest).";
+
+  state v       : mV = v_rest "Membrane potential.";
+  state g_e_obs : nS = 0 nS   "Excitatory conductance the cell used during the last step (recorded for plots).";
+  state g_i_obs : nS = 0 nS   "Inhibitory conductance the cell used during the last step (recorded for plots).";
+
+  port in  g_e    : Conductance;
+  port in  g_i    : Conductance;
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + (g_e*(e_e - v) + g_i*(e_i - v) + i_syn + i_e)/c_m;
+  }
+
+  on when v >= v_th { v = v_reset; emit spikes; refractory t_ref; }
+  on when t >= 0 ms { g_e_obs = g_e; g_i_obs = g_i; }
+
+  doc {
+    one "An integrate-and-fire neuron whose synapses open conductances: each input pulls the voltage towards its own reversal potential instead of adding a fixed current.";
+    paragraph "This is the standard conductance circuit: the RC membrane of an integrate-and-fire neuron with synaptic branches in parallel, each made of a conductance in series with a battery. When an excitatory synapse opens, current flows in through g_e and drives the voltage towards e_e, about 0 mV for AMPA channels; an inhibitory conductance g_i drives it towards e_i. Because the current is g times (E - v), the same synapse pushes harder when the voltage is far from its battery and not at all when the voltage sits on it, and every open conductance also makes the membrane leakier, so other inputs have less effect. Many synapses can target the same cell: their conductances simply add on the g_e and g_i inputs, and electrodes or current synapses add on i_syn. When v reaches v_th the cell fires, is reset to v_reset and held there for t_ref. The states g_e_obs and g_i_obs show the conductances the cell received, so the synaptic waveforms can be recorded.";
+    derivation "Charge balance: c_m dv/dt = -(v - v_rest)/R + g_e (e_e - v) + g_i (e_i - v) + i_syn + i_e with R = tau_m/c_m, i.e. dv/dt = a v + b with a = -1/tau_m - (g_e + g_i)/c_m and b = v_rest/tau_m + (g_e e_e + g_i e_i + i_syn + i_e)/c_m. The effective time constant is c_m/(g_L + g_e + g_i) with g_L = c_m/tau_m (12.5 nS for the defaults), and the voltage the cell relaxes to is the conductance-weighted mean of the batteries, v_inf = (g_L v_rest + g_e e_e + g_i e_i + i_syn + i_e)/(g_L + g_e + g_i). Example: g_e = 2 nS, g_i = 5 nS give v_inf = (12.5*(-65) + 2*0 + 5*(-80))/19.5 = -62.2 mV. Numerics: the inputs are held constant over a step (zero-order hold) and the step is the exact exponential v(t+dt) = e^{a dt} v + (e^{a dt} - 1)/a b, the exponential Euler method with the synaptic conductance included in the decay rate, so it is stable for any conductance. The standard leaky integrate-and-fire neuron, which is built into BioNet, instead holds the synaptic current fixed over the step; the two differ by O(dt). Threshold test at the end of each step; t_ref is rounded to whole steps. The recorded values are copied in the event pass, so a recording at frame time t_(n+1) shows the conductance of the step that started at t_n.";
+    grounding "Established: synaptic currents flow through ligand-gated channels with reversal potentials set by their ion selectivity, about 0 mV for AMPA and NMDA channels, about -70 mV for GABA_A (chloride, close to rest) and about -90 mV for GABA_B (potassium); the AMPA current is close to ohmic, which justifies g (E - v) (Roth and van Rossum 2009). Abstraction: one compartment (no dendritic location, so no spatial summation), a fixed threshold with reset and dead time instead of a spike, and conductances that do not depend on the voltage (no NMDA magnesium block). Engineering choice: the reversal potentials are neuron parameters shared by all synapses of a port, so each cell has one excitatory and one inhibitory battery.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 81-85 and 90-92 (Figure 3.2, eqs. 3.4-3.6, 3.16-3.17).";
+    ref "Koch C (1999) Biophysics of Computation. Oxford University Press, chapter 1.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    ref "Destexhe A, Rudolph M, Pare D (2003) The high-conductance state of neocortical neurons in vivo. Nat Rev Neurosci 4:739-751.";
+    elaborates "bionet.lif_curr";
+    simplifies "bionet.hh";
+    misconception "A synapse injects a fixed amount of current. A conductance synapse injects g (E - v): less and less as the voltage approaches its reversal potential, and the opposite sign beyond it.";
+    misconception "Inhibition always makes the voltage go down. An inhibitory conductance whose reversal potential equals the voltage moves nothing; it only makes the membrane leakier and so divides the effect of excitation (shunting inhibition).";
+    misconception "Adding more excitatory conductance can drive the voltage without limit. The voltage can never pass e_e however many synapses open; more conductance only brings it closer to e_e faster.";
+    experiment "Connect a single-spike source through the alpha conductance synapse and record g_e_obs and v: the conductance peaks at tau_alpha, the voltage a few milliseconds later.";
+    experiment "Set e_i equal to v_rest and add an inhibitory synapse: alone it leaves v unchanged, together with an excitatory input it shrinks the EPSP.";
+    experiment "Hold i_e at 150 pA and compare the same inhibitory synapse with e_i = -70 mV and e_i = -90 mV.";
+    status "useful abstraction";
+  }
+}

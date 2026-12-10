@@ -1,0 +1,35 @@
+// Exponential conductance trace integrated with forward Euler (book Fig. 3.5, middle panel): the same
+// kernel as book.exp_cond_gen but G(t+dt) = G(t)*(1 - dt/tau_syn) between spikes. A deliberately
+// inaccurate method kept for comparison. Out port g_e. Stable only for dt < 2*tau_syn.
+component exp_trace_euler : synapse {
+  id "book.exp_trace_euler"; version "0.1.0"; rung 2; differentiable none;
+
+  param tau_syn : ms = 2 [0.6 .. 500]  live "Decay time constant of the conductance (forward Euler needs dt < 2*tau_syn).";
+  param w       : nS = 1 [0 .. 10000]  live "Weight: conductance jump per presynaptic spike, K_syn (set by the link's weight).";
+
+  state g_e : nS = 0 nS "Summed conductance onto one postsynaptic neuron, integrated with forward Euler.";
+
+  port out g_e : Conductance;
+
+  solver euler; max_dt 1 ms;
+
+  dynamics {
+    d(g_e)/dt = -g_e/tau_syn;
+  }
+
+  on pre { g_e += w; }
+
+  doc {
+    one "The exponential conductance synapse computed with forward Euler, a simple but inaccurate method that decays too fast when the time step is coarse.";
+    paragraph "There are three common ways to compute the same summed exponential conductance: summing the waveform over remembered spike times (direct method), stepping the decay equation with forward Euler, and stepping it with exponential Euler. With a 1 ms step and a 2 ms time constant, forward Euler halves the conductance every step where the true decay keeps 61 percent, so its trace is visibly different. This component is that forward-Euler trace. It is here for teaching: put it next to the exponential synapse written out in equations (exponential Euler) and the alpha synapse that sums each recent spike directly, with kernel 1 (direct sum), and compare.";
+    derivation "ODE: tau dG/dt = -G, G -> G + w at a spike. Forward Euler: G(t + dt) = G(t) + dt (-G(t)/tau) = G(t)(1 - dt/tau). Exact: G(t + dt) = G(t) e^{-dt/tau}. At dt = 1 ms, tau = 2 ms the factors are 0.5 and 0.6065, so one step after an isolated spike the Euler value is 17.6 percent low and after k steps the ratio is (0.5/0.6065)^k. The local error per step is (dt/tau)^2/2 times G; the method is first-order accurate, and it is unstable (oscillating sign) for dt > 2 tau, which the parameter range forbids at max_dt = 1 ms.";
+    grounding "Engineering tool: no biological claim beyond those of the exponential synapse written out in equations. It demonstrates a numerical error, not a property of synapses.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 89-90 (eqs. 3.13-3.15, Fig. 3.5).";
+    ref "Hairer E, Norsett SP, Wanner G (1993) Solving Ordinary Differential Equations I: Nonstiff Problems. Springer, chapter II.";
+    ref "Rotter S, Diesmann M (1999) Exact digital simulation of time-invariant linear systems with applications to neuronal modeling. Biol Cybern 81:381-402.";
+    elaborates "book.exp_cond_gen";
+    misconception "A smaller error per step does not matter for a decay that is redrawn at every spike. Between spikes the Euler error compounds: after 3 steps at dt = 1 ms, tau = 2 ms the trace is 44 percent low.";
+    experiment "Run the same Poisson train through this synapse and the exponential synapse written out in equations at dt = 1 ms and compare the traces; then repeat at dt = 0.1 ms, where they almost agree.";
+    status "engineering trick";
+  }
+}

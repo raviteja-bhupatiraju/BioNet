@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_01_myelin",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_12_ap_propagation"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "wrapping": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "myelin",
+      "widgets": [
+        "w_myelin"
+      ],
+      "figures": [
+        "6.1"
+      ]
+    },
+    "jumping": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "saltatory",
+      "widgets": [
+        "w_saltatory"
+      ],
+      "figures": [
+        "6.2"
+      ]
+    },
+    "predict_speedup": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "saltatory"
+    },
+    "compare": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "race",
+      "requires": [
+        "instrument:space_time"
+      ],
+      "note": "Bare velocity from both the bare population and the myelin axon's own bare segment (0.8 mm between compartments 10 and 30)."
+    },
+    "demyelinate": {
+      "reader_anchor": "race",
+      "note": "Bonus lab (user mandate)."
+    },
+    "compartments_not_grid": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "compartments",
+      "figures": [
+        "6.3"
+      ]
+    },
+    "scaling": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "compartments"
+    },
+    "white_matter": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "compartments"
+    }
+  },
+  "pins": [
+    {
+      "step": "compare",
+      "condition": "(crossing_velocity of myelin[50, 138].v in [0, 8) ms) / (crossing_velocity of myelin[10, 30].v in [0, 8) ms)",
+      "value": 11.981551108995777,
+      "tol": 0.0023963102217991555
+    },
+    {
+      "step": "compare",
+      "condition": "crossing_velocity of bare[10, 30].v in [0, 8) ms",
+      "value": 0.7282645204555159,
+      "tol": 0.0001456529040911032
+    },
+    {
+      "step": "compare",
+      "condition": "crossing_time of myelin[188].v in [0, 8) ms",
+      "value": 7.678972002571057,
+      "tol": 0.0015357944005142115
+    }
+  ]
+}

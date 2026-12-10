@@ -1,0 +1,1033 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_07_isi_fi",
+  "title": "Interspike interval, rheobase and the f-I curve",
+  "version": "0.1.0",
+  "summary": "Derive the interval between spikes from the RC solution. Choose the threshold to make it one or two time constants. Then compare f-I curves with and without a refractory period.",
+  "misconception": {
+    "statement": "Firing rate is proportional to input current.",
+    "why_plausible": "Twice the push feels like it should give twice the output, and at high current the curve without a refractory period does look almost straight.",
+    "correct_view": "The rate is zero below the rheobase, rises steeply just above it and, with a refractory period, saturates toward 1/t_ref; without t_ref it grows roughly linearly only at high current (Fig. 2.7). Honest caveat: real f-I curves also show adaptation, which this model lacks.",
+    "how_attacked": "fi_two_curves and fi_sweep show the zero below 187.5 pA, the steep rise and the bend toward 500 Hz."
+  },
+  "learning_goals": [
+    "Derive the ISI formula T = tau ln(R I/(R I - V_th)).",
+    "Compute f(I) with and without t_ref.",
+    "Reproduce Fig. 2.8's ISI = tau and ISI = 2 tau by choosing the threshold.",
+    "Tell linear-like from saturating f-I growth."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.3.4, pp. 57-59.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, ch. 5."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -65.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "f300",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "i_e",
+            300.0
+          ]
+        ]
+      },
+      {
+        "id": "f1000",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "f5000",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "i_e",
+            5000.0
+          ]
+        ]
+      },
+      {
+        "id": "g300",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            300.0
+          ]
+        ]
+      },
+      {
+        "id": "g1000",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "g5000",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            5000.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "derive",
+      "title": "Solve for the interval",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Start at rest. Textbook formulas often measure every voltage from rest, so their V_th is the threshold height above rest. The controls show absolute values, so subtract rest first: -50 mV on a cell at -65 mV is a height of 15 mV. Above rest, the voltage grows as R x I x (1 - e^(-t/tau)). A spike happens when this reaches the threshold, measured from rest. Solve for t and you get the interval: T = tau x ln(R I / (R I - V_th))."
+      }
+    },
+    {
+      "id": "predict_tau",
+      "title": "A handy threshold",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_reset"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_th"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "v_th",
+          "value": -52.36
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Pick a threshold of (1 - 1/e) times R x I. Here R x I = 20 mV, so the threshold is 12.64 mV above rest, at -65 + 12.64 = -52.36 mV. What is the interval, in ms?",
+        "answer": {
+          "kind": "numeric",
+          "value": 20.0,
+          "tol": 1.0,
+          "unit": "ms"
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "T = tau x ln(1/(1/e)) = tau x ln(e) = tau = 20 ms (eq. 2.33)."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isi_tau",
+      "title": "Make the interval equal tau",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_reset"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_th"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "v_th",
+            "min": -60.0,
+            "max": -40.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set cell A's threshold to -52.36 mV, 12.64 mV above rest, and run.",
+        "expect_params": [
+          {
+            "pop": "cell_a",
+            "name": "v_th",
+            "value": -52.36,
+            "tol": 0.02
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 20.1,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 48.0,
+              "hi": 51.0
+            }
+          }
+        ],
+        "explanation": "The cell fires every 20.1 ms: tau, plus up to one 0.1 ms step to notice the crossing. This is published Fig. 2.8a, with tau = 20 ms instead of 1 s."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "v_th",
+          "value": -52.36
+        }
+      ]
+    },
+    {
+      "id": "isi_2tau",
+      "title": "Make the interval 2 tau",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_reset"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_th"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "v_th",
+            "min": -60.0,
+            "max": -40.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "body": {
+        "type": "challenge",
+        "goal": "Choose the threshold so that the cell fires every 40 ms, twice tau.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 24.0,
+              "hi": 26.0
+            }
+          }
+        ],
+        "hints": [
+          "Each tau shrinks the gap to R x I by a factor e. For T = 2 tau the gap left at threshold must be R I / e^2.",
+          "V_th = R I (1 - 1/e^2) = 20 x 0.865 = 17.29 mV above rest. So set the threshold to -65 + 17.29 = -47.71 mV."
+        ],
+        "explanation": "A threshold of -47.71 mV gives T = 40 ms, so 25 spikes per second. This is published Fig. 2.8b."
+      },
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "v_th",
+          "value": -47.71
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add_tref",
+      "title": "Add a refractory period",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "v_th"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "cell_a",
+          "name": "v_th",
+          "value": -52.36
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Keep the interval at tau and set the refractory time to 2 ms.",
+        "expect_params": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref",
+            "value": 2.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 44.0,
+              "hi": 46.3
+            }
+          }
+        ],
+        "explanation": "Now every interval is t_ref + tau = 22.1 ms, about 45 spikes per second."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "t_ref",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "predict_fi_shape",
+      "title": "Two f-I curves",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Six standard cells get 300, 1000 or 5000 pA. Three have no refractory period, three have 2 ms. How does the rate of the 2 ms cells grow at high current?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Like the others, almost in a straight line.",
+            "It bends and stays below 500 Hz.",
+            "It falls."
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "f5000",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          {
+            "metric": "mean_rate",
+            "pop": "g5000",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "With t_ref the curve bends: the rate can never pass 1/t_ref = 500 Hz.",
+        "option_why": [
+          "Without a rest, the rate grows almost in proportion to the current. With a 2 ms rest, there is a hard limit.",
+          "",
+          "More current never slows this model cell. The rest only caps how fast it can go."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "f300",
+            "f1000",
+            "f5000",
+            "g300",
+            "g1000",
+            "g5000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi_two_curves",
+      "title": "Six points on two curves",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "f300",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 42.5,
+              "tol": 1.5
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "f1000",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 185.0,
+              "tol": 2.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "f5000",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 908.75,
+              "tol": 5.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "g300",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 38.75,
+              "tol": 1.5
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "g1000",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 135.0,
+              "tol": 2.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "g5000",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 322.5,
+              "tol": 3.0
+            }
+          }
+        ],
+        "on_fail": "Without t_ref: about 43, 185 and 909 Hz. With 2 ms: about 39, 135 and 323 Hz.",
+        "explanation": "Without t_ref the rate keeps climbing, almost in a straight line at high current. With t_ref it bends and can never pass 500 Hz."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "f300",
+            "f1000",
+            "f5000",
+            "g300",
+            "g1000",
+            "g5000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi_sweep",
+      "title": "A whole f-I curve",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "The curve should be zero up to 175 pA, start at 200 pA, rise steadily, and reach about 323 Hz at 5000 pA.",
+        "explanation": "Both curves start at the rheobase, 187.5 pA. Just above it the rate shoots up. Far above it, the rate bends toward 500 Hz."
+      },
+      "sweep": {
+        "pop": "cell_b",
+        "name": "i_e",
+        "values": [
+          150.0,
+          175.0,
+          200.0,
+          250.0,
+          300.0,
+          400.0,
+          600.0,
+          1000.0,
+          2000.0,
+          5000.0
+        ],
+        "y": {
+          "metric": "mean_rate",
+          "pop": "cell_b",
+          "window": {
+            "t_start_ms": 200.0,
+            "t_end_ms": 1000.0
+          }
+        },
+        "label": "f-I curve, t_ref = 2 ms",
+        "conditions": [
+          {
+            "kind": "first_above",
+            "level": 0.0,
+            "test": {
+              "op": "approx",
+              "value": 200.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "kind": "monotonic",
+            "direction": "increasing",
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "kind": "y_at",
+            "x": 5000.0,
+            "test": {
+              "op": "approx",
+              "value": 322.5,
+              "tol": 3.0
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "f-I curve"
+        }
+      ]
+    },
+    {
+      "id": "fig27_note",
+      "title": "How short is the refractory time?",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Fig. 2.7 shows the same two shapes. Its 'realistic' curve fires hundreds of spikes per second. That needs a refractory time near 0.2 ms. A rest of 0.2 s would cap the rate at 5 Hz."
+      }
+    },
+    {
+      "id": "irregular",
+      "title": "Real neurons are not clocks",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "With a constant input the integrate-and-fire cell is a perfect clock. Real neurons in a living brain fire irregularly. The irregularity seems to come from the inputs, not from noise inside the cell. Lesson 2.12 makes such irregular inputs."
+      }
+    },
+    {
+      "id": "invert",
+      "title": "Reading a rate backwards",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "A downstream cell sees 40 spikes per second. What must it 'know' to tell the input current?",
+        "model_answer": "It needs the f-I curve, which maps the rate back to a current. The curve is steep near the rheobase and flat near saturation, so the precision varies."
+      }
+    }
+  ],
+  "recap": [
+    "T = tau ln(R I/(R I - (V_th - E_rest))); the rheobase is (V_th - E_rest)/R.",
+    "f = 1/(t_ref + T).",
+    "With t_ref the f-I curve saturates at 1/t_ref."
+  ],
+  "quiz": [
+    {
+      "question": "V_th = (1 - 1/e) R I gives T = ...",
+      "options": [
+        "1/tau",
+        "tau",
+        "e tau"
+      ],
+      "correct": 1,
+      "why": "ln(e) = 1, so T = tau.",
+      "option_why": [
+        "That has the wrong units. A time must come out as a time, not one over a time.",
+        "",
+        "The e cancels inside the logarithm. Taking ln of e gives one, not e."
+      ]
+    },
+    {
+      "question": "With t_ref = 2 ms the f-I curve approaches...",
+      "options": [
+        "infinity",
+        "500 Hz",
+        "50 Hz"
+      ],
+      "correct": 1,
+      "why": "1/(2 ms) = 500 Hz.",
+      "option_why": [
+        "Only a cell with no rest could speed up forever. A 2 ms rest sets a ceiling.",
+        "",
+        "That is a factor of ten too low. One spike every 2 ms is far more than 50 per second."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ],
+    "cell_b": [
+      0.0,
+      120.0
+    ],
+    "f300": [
+      220.0,
+      0.0
+    ],
+    "f1000": [
+      220.0,
+      80.0
+    ],
+    "f5000": [
+      220.0,
+      160.0
+    ],
+    "g300": [
+      400.0,
+      0.0
+    ],
+    "g1000": [
+      400.0,
+      80.0
+    ],
+    "g5000": [
+      400.0,
+      160.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.7",
+      "2.8"
+    ],
+    "pages": [
+      57,
+      59
+    ]
+  }
+}

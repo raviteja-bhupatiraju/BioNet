@@ -1,0 +1,536 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_04_active_compartments",
+ "title": "Active compartments",
+ "version": "0.1.0",
+ "summary": "Give each compartment Hodgkin-Huxley channels. You rebuild Unit 5's axon from segments, check the speed, and poison one stretch with TTX.",
+ "misconception": {
+  "statement": "Every variable of every compartment is coupled to every other.",
+  "why_plausible": "Everything in a neuron seems to influence everything else.",
+  "correct_view": "Only voltages couple to neighbours; gates are local, which is why they can be updated in parallel (Fig. 6.7).",
+  "how_attacked": "predict_ttx and ttx block sodium channels in one segment: the neighbours cannot carry the spike through it."
+ },
+ "learning_goals": [
+  "Extend compartments with Hodgkin-Huxley currents.",
+  "Explain which variables couple across compartments.",
+  "Reproduce the Unit 5 propagation with compartments."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 214-218 and 240-242."
+ ],
+ "network": {
+  "dt_ms": 0.02,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "axon",
+    "size": 101,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      25.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      26.0
+     ],
+     [
+      "seg2_len_um",
+      1040.0
+     ],
+     [
+      "seg2_radius_um",
+      1.0
+     ],
+     [
+      "seg3_parent",
+      2.0
+     ],
+     [
+      "seg3_ncomp",
+      25.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      1.0
+     ],
+     [
+      "seg4_parent",
+      3.0
+     ],
+     [
+      "seg4_ncomp",
+      25.0
+     ],
+     [
+      "seg4_len_um",
+      1000.0
+     ],
+     [
+      "seg4_radius_um",
+      1.0
+     ],
+     [
+      "seg4_bc1",
+      3.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 8.0,
+  "probes": [
+   {
+    "pop": "axon",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "axon": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.5"
+  ],
+  "figures": [
+   "6.6",
+   "6.7",
+   "6.20"
+  ],
+  "pages": [
+   214,
+   218,
+   240,
+   242
+  ]
+ },
+ "steps": [
+  {
+   "id": "backbone",
+   "title": "The backbone",
+   "body": {
+    "type": "narrative",
+    "text": "Each compartment has a voltage and three gates. Voltages talk to their neighbours: that is the backbone. Gates talk only to their own compartment's voltage.\n\nThe lab axon is Unit 5's 4 mm axon, now built from four segments of 40 um compartments. Both ends are driven by changing the end rows of the matrix, so spikes start at both ends."
+   }
+  },
+  {
+   "id": "predict_same",
+   "title": "Guess: same answer?",
+   "body": {
+    "type": "prediction",
+    "prompt": "We rebuilt Unit 5's axon from four segments of compartments. Will the spike travel at the same speed?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Yes",
+      "No, the segment joins slow it down"
+     ],
+     "correct": 0
+    },
+    "explanation": "Equal compartments across a join are just neighbours. The physics has not changed."
+   }
+  },
+  {
+   "id": "same_speed",
+   "title": "Same speed (Fig. 6.20)",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "0.473 mm per ms and a 37.9 mV peak, the numbers of Unit 5. The two spikes still annihilate in the middle."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_velocity",
+      "pop": "axon",
+      "neurons": [
+       12,
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 1.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.4726,
+      "tol": 0.005
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "axon",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 37.9,
+      "tol": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "instruments": [
+    {
+     "kind": "space_time",
+     "pop": "axon",
+     "state": "v",
+     "title": "Two spikes on the compartment axon"
+    }
+   ]
+  },
+  {
+   "id": "parallel_gates",
+   "title": "Parallel gates",
+   "body": {
+    "type": "narrative",
+    "text": "Because gates are local, a computer can update all of them at once, for example on a graphics card. Only the voltage solve links the compartments."
+   }
+  },
+  {
+   "id": "predict_ttx",
+   "title": "Guess: poison one segment",
+   "body": {
+    "type": "prediction",
+    "prompt": "Tetrodotoxin (TTX), a puffer-fish poison, blocks sodium channels. We block them in segment 3 only (2 to 3 mm). What happens?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Nothing: the neighbours carry the spike through",
+      "Both spikes stop at the edges of the poisoned stretch",
+      "The whole axon goes silent"
+     ],
+     "correct": 1
+    },
+    "explanation": "Gates are local. Without sodium channels, segment 3 cannot regenerate a spike."
+   }
+  },
+  {
+   "id": "ttx",
+   "title": "Try: apply TTX",
+   "controls": {
+    "visible": [
+     {
+      "pop": "axon",
+      "name": "seg3_gna_scale"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "axon",
+      "name": "seg3_gna_scale",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Set seg3_gna_scale to 0 to block the sodium channels of segment 3.",
+    "expect_params": [
+     {
+      "pop": "axon",
+      "name": "seg3_gna_scale",
+      "value": 0.0,
+      "tol": 0.001
+     }
+    ],
+    "conditions": [],
+    "explanation": "The spike from the left travels through segments 1 and 2 and dies at the poisoned stretch. The spike from the right stops at its other edge. Voltage still leaks in a little, but without local sodium channels nothing regenerates it."
+   },
+   "solution": [
+    {
+     "pop": "axon",
+     "name": "seg3_gna_scale",
+     "value": 0.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       63
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       88
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0
+  },
+  {
+   "id": "code_bugs",
+   "title": "Reading code critically",
+   "body": {
+    "type": "reflection",
+    "prompt": "Code written from a textbook often has small index slips. Why is a trusted reference output useful when you check your own code?",
+    "model_answer": "You can compare your program's output with trusted curves. Matching numbers catch bugs that reading alone misses."
+   }
+  }
+ ],
+ "recap": [
+  "Each compartment: i_m = sigma_1 V - sigma_2, with its own gates.",
+  "Voltages couple neighbours; gates are local and can be updated in parallel.",
+  "Equal compartments reproduce the grid model's 0.47 mm per ms."
+ ],
+ "quiz": [
+  {
+   "question": "Which variables couple neighbouring compartments?",
+   "options": [
+    "m, h and n",
+    "V",
+    "All of them"
+   ],
+   "correct": 1,
+   "why": "Gates only see their own compartment's voltage."
+  },
+  {
+   "question": "Gate updates can be done...",
+   "options": [
+    "In parallel",
+    "Only one after another"
+   ],
+   "correct": 0,
+   "why": "Each depends only on its own compartment."
+  }
+ ]
+}

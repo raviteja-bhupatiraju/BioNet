@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_07_nullclines_vdp",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Nullclines, equilibria and the Jacobian",
+  "summary": "Analyse the van der Pol system without solving it. Nullclines locate the equilibrium, the Jacobian classifies it as an unstable node, and a trapped flow forces a limit cycle.",
+  "misconception": {
+    "statement": "An unstable equilibrium means the system blows up.",
+    "why_plausible": "In everyday language 'unstable' suggests a collapse or an explosion.",
+    "correct_view": "Trajectories leave the unstable point but stay bounded and settle on a limit cycle. Honest caveat: in a linear system an unstable equilibrium does mean unbounded growth; the nonlinearity is what catches the trajectory.",
+    "how_attacked": "classify measures the exponential escape from the origin and then the bounded cycle in the same run."
+  },
+  "learning_goals": [
+    "Draw nullclines and find equilibria at their crossings.",
+    "Compute a Jacobian and classify the van der Pol equilibrium.",
+    "Explain why an unstable node inside a trapping flow gives a limit cycle."
+  ],
+  "components": [
+    "book.vanderpol"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 270-273.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "vdp",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            0.01
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_eq",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            0.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_top",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            0.0
+          ],
+          [
+            "x2_0",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "vdp_tiny",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            1e-06
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 40.0,
+    "probes": [
+      {
+        "pop": "vdp",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_eq",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_eq",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_top",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_top",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_tiny",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_tiny",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "nullclines",
+      "title": "Lines of no change",
+      "body": {
+        "type": "narrative",
+        "text": "On a nullcline one of the two variables stops changing. On the x1-nullcline the flow is purely vertical; on the x2-nullcline it is purely horizontal.\n\nWhere the two nullclines cross, nothing changes at all. That crossing is an equilibrium."
+      }
+    },
+    {
+      "id": "predict_nullclines",
+      "title": "Van der Pol's nullclines",
+      "body": {
+        "type": "prediction",
+        "prompt": "For dx1/dt = 3(x1 - x1³/3 + x2) and dx2/dt = -x1/3, which curve is the x1-nullcline? (Set dx1/dt = 0 and solve for x2.)",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "x2 = x1³/3 - x1, a cubic",
+            "x1 = 0",
+            "x2 = 0"
+          ],
+          "correct": 0
+        },
+        "explanation": "Set dx1/dt = 0 and solve for x2: x2 = x1³/3 - x1. The x2-nullcline is the vertical line x1 = 0. They cross only at the origin."
+      },
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.5 re-created",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, limit cycle",
+              "figure": "7.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "title": "The only equilibrium",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_eq",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 1e-09
+            }
+          }
+        ],
+        "on_fail": "vdp_eq must start exactly at (0, 0). Reload the lesson to restore it.",
+        "explanation": "Started exactly at the crossing, the state never moves: both rates are zero there. The nullclines cross only once, so (0, 0) is the only equilibrium."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "vdp_eq",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-09
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "vdp_eq",
+            "state": "x2",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-09
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.5 re-created",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, limit cycle",
+              "figure": "7.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predict_direction",
+      "title": "Which way round?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Start at (0, 0.5), above the cubic nullcline. Is dx1/dt positive or negative there, and which way does the cycle turn?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Positive: the state moves right, and the cycle turns clockwise",
+            "Negative: the state moves left, and the cycle turns counter-clockwise"
+          ],
+          "correct": 0
+        },
+        "explanation": "dx1/dt = 3(0 - 0 + 0.5) = 1.5 > 0, so the state moves right. On the right half dx2/dt = -x1/3 < 0, so it then moves down: clockwise."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "vdp_top",
+          "state": "x1",
+          "t_ms": 0.1
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "title": "Clockwise",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "vdp_top",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 3.0
+            }
+          }
+        ],
+        "on_fail": "vdp_top must start at (0, 0.5). Reload the lesson to restore it.",
+        "explanation": "Right first, then down: the van der Pol cycle runs clockwise, like the spring."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "vdp_top",
+            "state": "x1",
+            "t_ms": 0.1
+          },
+          "test": {
+            "op": "gt",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "vdp_top",
+            "state": "x2",
+            "t_ms": 2.0
+          },
+          "test": {
+            "op": "lt",
+            "value": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_jacobian",
+      "title": "Linearise at the origin",
+      "body": {
+        "type": "prediction",
+        "prompt": "The Jacobian at (0, 0) is [[3, 3], [-1/3, 0]], so τ = 3 and Δ = 1. Use last lesson's map: τ² - 4Δ = 5. What kind of point is it?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A stable spiral",
+            "An unstable node",
+            "A saddle"
+          ],
+          "correct": 1
+        },
+        "explanation": "τ² - 4Δ = 5 > 0, so λ = (3 ± √5)/2 = 2.62 and 0.38: both real and positive. Trajectories leave in every direction."
+      }
+    },
+    {
+      "id": "classify",
+      "title": "Measure the growth",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.0233,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "vdp must start at (0.01, 0) and vdp_tiny at (0.000001, 0). Reload the lesson to restore them.",
+        "explanation": "Near the origin a tiny deviation grows about 13.7 times per time unit: e^2.62, the larger eigenvalue. Then the state settles on the limit cycle with period 8.86."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "vdp_tiny",
+            "state": "x1",
+            "t_ms": 4.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "vdp_tiny",
+            "state": "x1",
+            "t_ms": 3.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 13.706,
+            "tol": 0.3
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "vdp",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 20.0,
+              "t_end_ms": 40.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 8.8591,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.5 re-created",
+          "nullclines": true,
+          "vector_field": true,
+          "fixed_points": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, limit cycle",
+              "figure": "7.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bounded",
+      "title": "Pushed out, but caught",
+      "body": {
+        "type": "narrative",
+        "text": "Near the origin everything is pushed away. Far out, the flow points back in.\n\nCaught in between, trajectories circle forever on the limit cycle. A theorem for Liénard systems guarantees exactly one stable cycle."
+      }
+    },
+    {
+      "id": "hartman",
+      "title": "When does linearising work?",
+      "body": {
+        "type": "reflection",
+        "prompt": "When can we trust the linear picture near an equilibrium?",
+        "model_answer": "When both eigenvalues have non-zero real parts (the Hartman-Grobman theorem). Then the nonlinear terms are too small near the point to change its type. At a centre, with zero real parts, the linear test is not enough."
+      }
+    }
+  ],
+  "recap": [
+    "Nullclines are curves where one rate is zero; equilibria sit at their crossings.",
+    "The Jacobian linearises the system at an equilibrium.",
+    "Van der Pol's origin is an unstable node (2.62 and 0.38).",
+    "Escape near the origin plus inward flow far out gives a limit cycle."
+  ],
+  "quiz": [
+    {
+      "question": "Equilibria lie...",
+      "options": [
+        "On one nullcline",
+        "Where nullclines cross"
+      ],
+      "correct": 1,
+      "why": "Both rates must be zero, so the point must be on both nullclines."
+    },
+    {
+      "question": "Linearisation is valid when the eigenvalues have...",
+      "options": [
+        "Non-zero real parts",
+        "Zero real parts"
+      ],
+      "correct": 0,
+      "why": "That is the condition of the Hartman-Grobman theorem."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.9",
+      "7.10"
+    ],
+    "figures": [
+      "7.5"
+    ],
+    "pages": [
+      270,
+      271,
+      272,
+      273
+    ]
+  }
+}

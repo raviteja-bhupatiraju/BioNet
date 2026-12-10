@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/common.schema.json",
+  "title": "Shared parts of the five widget kinds (explorer, field2d, stepper, diagram, sim_mini)",
+  "description": "A widget lives in <lesson dir>/widgets/<id>.json; id equals the file stem. Expressions use the grammar in docs/plans/l-tutorial-core.md §5 (the bionet IR expression language: + - * / ^, unary -, parentheses, calls exp ln sqrt abs min max pow tanh sigmoid heaviside clamp sin cos, comparisons < <= > >= combined with && || ! inside c ? a : b, the constant pi). The checker parses every expression to a bionet_core::ir::Expr and evaluates it with bionet_analysis::eval.",
+  "$defs": {
+    "header": {
+      "type": "object",
+      "required": ["schema", "kind", "id", "title"],
+      "properties": {
+        "schema": {"const": 1},
+        "kind": {"enum": ["explorer", "field2d", "stepper", "diagram", "sim_mini"]},
+        "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+        "title": {"type": "string"},
+        "caption": {"type": "string", "description": "Learner-facing; writing-level lint applies."}
+      }
+    },
+    "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "not": {"enum": ["pi", "t", "dt"]}},
+    "expr": {"type": "string", "minLength": 1},
+    "slider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "label", "min", "max", "step", "value"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "label": {"type": "string"},
+        "unit": {"type": "string"},
+        "min": {"type": "number"}, "max": {"type": "number"},
+        "step": {"type": "number", "exclusiveMinimum": 0},
+        "value": {"type": "number", "description": "Default; min <= value <= max."},
+        "log": {"type": "boolean", "description": "Logarithmic slider (min > 0)."},
+        "glossary": {"type": "string", "description": "Glossary term (must exist)."},
+        "bind": {
+          "type": "object", "additionalProperties": false, "required": ["pop", "name"],
+          "description": "Lesson parameter this slider mirrors when the step lists it as changeable; otherwise the slider is a local sandbox copy.",
+          "properties": {"pop": {"type": "string"}, "name": {"type": "string"}}
+        }
+      }
+    },
+    "const": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {"name": {"$ref": "#/$defs/name"}, "value": {"type": "number"}, "unit": {"type": "string"}, "label": {"type": "string"}}
+    },
+    "question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "prompt", "answer"],
+      "description": "A graded in-widget question (shown after the learner played; ungraded by bionet-lesson).",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "prompt": {"type": "string"},
+        "answer": {
+          "oneOf": [
+            {"type": "object", "additionalProperties": false, "required": ["value", "tol"], "properties": {"value": {"type": "number"}, "tol": {"type": "number", "minimum": 0}, "unit": {"type": "string"}}},
+            {"type": "object", "additionalProperties": false, "required": ["expr", "tol"], "properties": {"expr": {"$ref": "#/$defs/expr"}, "tol": {"type": "number", "minimum": 0}, "unit": {"type": "string"}}, "description": "Evaluated at the slider values when the learner answers."},
+            {"type": "object", "additionalProperties": false, "required": ["options", "correct"], "properties": {"options": {"type": "array", "minItems": 2, "items": {"type": "string"}}, "correct": {"type": "integer", "minimum": 0}}}
+          ]
+        },
+        "explanation": {"type": "string"}
+      }
+    }
+  }
+}

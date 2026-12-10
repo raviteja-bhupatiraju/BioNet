@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_02_linear_oscillator",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_01_state_space"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "two_first_order": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "first-order"
+    },
+    "predict_period": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "period"
+    },
+    "fig71": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "period",
+      "figures": [
+        "7.1"
+      ]
+    },
+    "fig71_overlay": {
+      "plan": [
+        "S3"
+      ],
+      "figures": [
+        "7.1"
+      ]
+    },
+    "centre": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "centre"
+    },
+    "predict_push": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "centre"
+    },
+    "damping": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "friction"
+    },
+    "neuron_link": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "neurons"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_period",
+      "condition": "crossing_period of osc_a.x1 in [0, 20) ms",
+      "value": 4.442883
+    },
+    {
+      "step": "fig71",
+      "condition": "v_max of osc_b in [0, 20) ms = 1.22474 +/- 0.001",
+      "value": 1.224744
+    },
+    {
+      "step": "fig71",
+      "condition": "crossing_period of osc_a.x1 in [0, 20) ms = 4.44288 +/- 0.01",
+      "value": 4.442883
+    },
+    {
+      "step": "fig71",
+      "condition": "trace_at of osc_a.x1 at 2.5 ms = -0.923403 +/- 0.0001",
+      "value": -0.923403
+    },
+    {
+      "step": "fig71",
+      "condition": "trace_at of osc_a.x1 at 10 ms = -0.0049687 +/- 0.0001",
+      "value": -0.004969
+    },
+    {
+      "step": "fig71_overlay",
+      "condition": "v_max of osc_a in [0, 20) ms = 1 +/- 0.0001",
+      "value": 0.999998
+    },
+    {
+      "step": "fig71_overlay",
+      "condition": "max abs difference of osc_a.x1[0] vs book/reference/out/fig7_1.csv:x1_ic0 <= 0.00001",
+      "value": 0.0
+    },
+    {
+      "step": "damping",
+      "condition": "v_max of spring in [15, 20) ms < 0.12",
+      "value": 0.068504
+    },
+    {
+      "step": "damping",
+      "condition": "trace_min of spring.x1 in [15, 20) ms > -0.12",
+      "value": -0.095775
+    }
+  ]
+}

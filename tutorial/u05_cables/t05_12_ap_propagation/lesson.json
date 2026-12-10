@@ -1,0 +1,780 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_12_ap_propagation",
+ "title": "The action potential travels",
+ "version": "0.1.0",
+ "summary": "Put Hodgkin-Huxley channels on the cable and the spike travels by itself. You measure its speed, crash two spikes into each other, and race a thicker axon.",
+ "misconception": {
+  "statement": "Two spikes meeting head-on pass through each other like waves.",
+  "why_plausible": "Water waves and sound waves pass through each other.",
+  "correct_view": "They annihilate: behind each spike the membrane is refractory because sodium channels are inactivated.",
+  "how_attacked": "predict_collision asks what happens; annihilation counts exactly one crossing in every compartment."
+ },
+ "learning_goals": [
+  "Combine the cable with Hodgkin-Huxley channels.",
+  "Measure constant speed and shape, and see two spikes annihilate.",
+  "Check robustness to the step size, and speed up the spike with a thicker axon."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 179-186."
+ ],
+ "network": {
+  "dt_ms": 0.02,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "axon",
+    "size": 101,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      101.0
+     ],
+     [
+      "seg1_len_um",
+      4040.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      2.0
+     ],
+     [
+      "seg1_bc1",
+      2.0
+     ],
+     [
+      "inj1_comp",
+      0.0
+     ],
+     [
+      "inj1_kind",
+      3.0
+     ],
+     [
+      "inj1_amp",
+      2000.0
+     ],
+     [
+      "inj1_t0",
+      0.0
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ],
+     [
+      "inj2_comp",
+      100.0
+     ],
+     [
+      "inj2_kind",
+      3.0
+     ],
+     [
+      "inj2_amp",
+      2000.0
+     ],
+     [
+      "inj2_t0",
+      0.0
+     ],
+     [
+      "inj2_tau",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 8.0,
+  "probes": [
+   {
+    "pop": "axon",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "axon": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.14",
+   "5.15"
+  ],
+  "figures": [
+   "5.15",
+   "5.16",
+   "5.17"
+  ],
+  "pages": [
+   179,
+   186
+  ]
+ },
+ "steps": [
+  {
+   "id": "active_cable",
+   "title": "Add the channels",
+   "body": {
+    "type": "narrative",
+    "text": "Replace the passive leak with the full Hodgkin-Huxley currents at every point. Each point gets its own gates m, h and n.\n\nThe equation becomes nonlinear: the conductances depend on the voltage itself. So the matrices change every step. BioNet updates the gates first and then solves the cable with Crank-Nicolson.\n\nThe lab axon: 4 mm, radius 1 um, 101 compartments, with a short kick at both ends at t = 0."
+   }
+  },
+  {
+   "id": "predict_decouple",
+   "title": "Guess: cut the core",
+   "body": {
+    "type": "prediction",
+    "prompt": "Make the core resistance enormous so neighbours cannot talk. The two end compartments still get a kick. What happens?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "The spike still travels",
+      "Only the two kicked compartments fire; the rest stay at rest",
+      "Nothing fires at all"
+     ],
+     "correct": 1
+    },
+    "explanation": "With no coupling every compartment is a separate Unit 4 patch. Only kicked patches fire."
+   }
+  },
+  {
+   "id": "decouple",
+   "title": "A sanity check: 101 separate patches",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with r_L = 1,000,000 ohm cm and gentle 200 pA kicks (the step sets these).",
+    "explanation": "The end compartments fire on their own and nothing else moves. Setting the coupling to zero is a handy test of any cable code."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       0
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       1
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "setup": [
+    {
+     "pop": "axon",
+     "name": "rL",
+     "value": 1000000.0
+    },
+    {
+     "pop": "axon",
+     "name": "inj1_amp",
+     "value": 200.0
+    },
+    {
+     "pop": "axon",
+     "name": "inj2_amp",
+     "value": 200.0
+    }
+   ]
+  },
+  {
+   "id": "predict_collision",
+   "title": "Guess: head-on",
+   "body": {
+    "type": "prediction",
+    "prompt": "Back to the normal axon. Spikes start at both ends and run toward the middle. When they meet, what happens?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "They pass through each other",
+      "They annihilate",
+      "They bounce back"
+     ],
+     "correct": 1
+    },
+    "explanation": "Behind each spike the sodium channels are inactivated. Neither spike can enter the stretch the other just used."
+   }
+  },
+  {
+   "id": "propagation",
+   "title": "Speed and shape",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "0.47 mm per ms between 0.5 and 1.5 mm, with the same peak (about 38 mV) everywhere: constant speed and shape. Behind the spike the voltage undershoots to about -76 mV."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_velocity",
+      "pop": "axon",
+      "neurons": [
+       12,
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 1.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.473,
+      "tol": 0.01
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "axon",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "axon",
+      "neurons": [
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 2.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_min",
+      "pop": "axon",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 3.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "between",
+      "lo": -78.0,
+      "hi": -72.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "instruments": [
+    {
+     "kind": "space_time",
+     "pop": "axon",
+     "state": "v",
+     "title": "Two spikes on a collision course"
+    },
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "axon",
+       "state": "v",
+       "neurons": [
+        25,
+        50
+       ]
+      }
+     ],
+     "title": "Voltage at 1 and 2 mm"
+    }
+   ]
+  },
+  {
+   "id": "annihilation",
+   "title": "They vanish",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "The spikes meet in the middle at about 4.4 ms and both disappear. Every compartment fires exactly once. The collision point peaks a little higher, because it is charged from both sides."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       0
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       100
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "axon",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_time",
+      "pop": "axon",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 4.0,
+      "hi": 5.0
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "axon",
+      "neurons": [
+       50
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "axon",
+      "neurons": [
+       25
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "axon",
+     "state": "v",
+     "t_ms": [
+      3.0,
+      4.5
+     ],
+     "title": "Profiles at 3 and 4.5 ms"
+    }
+   ]
+  },
+  {
+   "id": "bigger_step",
+   "title": "A bigger step: dt = 0.1 ms",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with dt = 0.1 ms.",
+    "explanation": "The speed changes by about 2%. A spike's upstroke takes about 0.5 ms, so 0.1 ms steps still resolve it. Much larger steps would not."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_velocity",
+      "pop": "axon",
+      "neurons": [
+       12,
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 1.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.425,
+      "hi": 0.52
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "dt_ms": 0.1
+  },
+  {
+   "id": "thicker_faster",
+   "title": "Challenge: thicker is faster",
+   "controls": {
+    "visible": [
+     {
+      "pop": "axon",
+      "name": "seg1_radius_um"
+     },
+     {
+      "pop": "axon",
+      "name": "inj1_amp"
+     },
+     {
+      "pop": "axon",
+      "name": "inj2_amp"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "axon",
+      "name": "seg1_radius_um",
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.25
+     },
+     {
+      "pop": "axon",
+      "name": "inj1_amp",
+      "min": 500.0,
+      "max": 8000.0,
+      "step": 250.0
+     },
+     {
+      "pop": "axon",
+      "name": "inj2_amp",
+      "min": 500.0,
+      "max": 8000.0,
+      "step": 250.0
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "Make the spike travel at 0.55 mm per ms or faster. You may change the radius and the kicks.",
+    "conditions": [],
+    "hints": [
+     "Speed grows roughly with the square root of the radius (standard cable theory). 0.55 / 0.47 is about 1.17, and 1.17 squared is about 1.37, so try a radius near 1.4 um or a bit more.",
+     "A thicker axon has more membrane to charge: if nothing fires, give it a bigger kick."
+    ],
+    "explanation": "A radius of 1.5 um gives about 0.58 mm per ms. The squid's giant axon is half a millimetre thick for exactly this reason."
+   },
+   "solution": [
+    {
+     "pop": "axon",
+     "name": "seg1_radius_um",
+     "value": 1.5
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_velocity",
+      "pop": "axon",
+      "neurons": [
+       12,
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 1.0
+     },
+     "test": {
+      "op": "ge",
+      "value": 0.55
+     }
+    }
+   ],
+   "run_ms": 8.0
+  },
+  {
+   "id": "one_way",
+   "title": "One way only",
+   "body": {
+    "type": "reflection",
+    "prompt": "Spikes can travel both ways along an axon. Why do they normally go only one way?",
+    "model_answer": "They start at the axon's initial segment, and the membrane just behind a moving spike is refractory, so it cannot re-ignite backwards."
+   }
+  }
+ ],
+ "recap": [
+  "Hodgkin-Huxley channels plus the cable give a travelling spike.",
+  "It keeps constant speed (0.47 mm per ms here) and shape.",
+  "Refractoriness makes colliding spikes annihilate; thicker axons conduct faster."
+ ],
+ "quiz": [
+  {
+   "question": "Colliding spikes...",
+   "options": [
+    "Annihilate",
+    "Double in size",
+    "Pass through"
+   ],
+   "correct": 0,
+   "why": "Each one runs into membrane the other has just made refractory."
+  },
+  {
+   "question": "On this axon the speed is about...",
+   "options": [
+    "0.47 mm per ms, about 0.5 m/s",
+    "40 m/s",
+    "0.005 mm per ms"
+   ],
+   "correct": 0,
+   "why": "Measured between 0.5 and 1.5 mm."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.14"
+    ],
+    "pages": [
+      92
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        -66.0,
+        -65.2
+      ],
+      "metric": "probe_min",
+      "note": "GABA_A near rest: a small dip only (e_i = -70 mV)",
+      "probe": "a_rest.v",
+      "window_ms": [
+        150,
+        700
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "a_dep.v",
+        "t_ms": 150.0
+      },
+      "b": {
+        "metric": "probe_min",
+        "probe": "a_dep.v",
+        "window_ms": [
+          150,
+          700
+        ]
+      },
+      "between": [
+        1.2,
+        2.2
+      ],
+      "metric": "difference",
+      "note": "GABA_A IPSP in the depolarised cell"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "b_dep.v",
+        "t_ms": 150.0
+      },
+      "b": {
+        "metric": "probe_min",
+        "probe": "b_dep.v",
+        "window_ms": [
+          150,
+          700
+        ]
+      },
+      "ge": 4.0,
+      "metric": "difference",
+      "note": "GABA_B: deeper hyperpolarisation towards E_K"
+    },
+    {
+      "le": -68.0,
+      "metric": "probe_min",
+      "note": "GABA_B hyperpolarises even at rest",
+      "probe": "b_rest.v",
+      "window_ms": [
+        150,
+        700
+      ]
+    },
+    {
+      "approx": -65.0,
+      "metric": "probe_at",
+      "note": "GABA_A is over after 300 ms",
+      "probe": "a_rest.v",
+      "t_ms": 450.0,
+      "tol": 0.01
+    },
+    {
+      "le": -65.8,
+      "metric": "probe_at",
+      "note": "GABA_B still acts 300 ms after the spike",
+      "probe": "b_rest.v",
+      "t_ms": 450.0
+    },
+    {
+      "approx": 0,
+      "metric": "spike_count",
+      "pop": "a_dep",
+      "tol": 0
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 700.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "a_dep"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "a_rest"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "b_dep"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "b_rest"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk"
+      }
+    ]
+  },
+  "one_line": "Fast GABA-A inhibition near rest barely moves a resting cell; slow GABA-B inhibition hyperpolarises it for hundreds of ms.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "inhibition"
+  ],
+  "title": "GABA-A versus GABA-B inhibition",
+  "try_this": [
+    "Set e_i of the GABA-A cells to -65 mV, the resting potential. What happens to the resting cell?",
+    "Make the GABA-B tau_alpha 20 ms. Is it still slow inhibition?",
+    "Raise i_e of the depolarised cells to 200 pA so they fire, and see which inhibition stops more spikes."
+  ],
+  "what_to_watch": "Compare the four voltage probes after the spike at 150 ms. GABA-A gives a brief dip of 0.5 mV at rest and 1.7 mV in the depolarised cell. GABA-B gives slow dips of 3.4 and 5 mV that peak 100 ms after the spike and last hundreds of ms."
+}

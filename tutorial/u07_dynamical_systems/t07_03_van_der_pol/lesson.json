@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_03_van_der_pol",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Van der Pol: an oscillator that keeps its size",
+  "summary": "Replace the spring's friction with friction that changes sign. Trajectories from inside and outside join one loop of fixed size and period: a stable limit cycle, the first nonlinear oscillator of the unit.",
+  "misconception": {
+    "statement": "Oscillations need an outside push to keep going.",
+    "why_plausible": "Swings, pendulums and springs all stop unless someone keeps pushing them.",
+    "correct_view": "The van der Pol system oscillates by itself (an intrinsic oscillator) and returns to the same cycle after any disturbance. Honest caveat: a real circuit needs a power supply; the model hides it in the negative friction.",
+    "how_attacked": "predict_converge and limit_cycle run the oscillator without any input; kick starts it far away and it comes back to the same cycle."
+  },
+  "learning_goals": [
+    "See a limit cycle attract trajectories from inside and outside.",
+    "Contrast a limit cycle with the linear centre.",
+    "Describe the relaxation shape: slow drifts and fast jumps."
+  ],
+  "components": [
+    "book.vanderpol"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 258-260.",
+    "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "vdp_in",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_out",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            -1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_far",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            0.5
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 40.0,
+    "probes": [
+      {
+        "pop": "vdp_in",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_in",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_out",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_out",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_far",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_far",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "negative_damping",
+      "title": "Damping that changes sign",
+      "body": {
+        "type": "narrative",
+        "text": "Van der Pol replaced the spring's friction by c(x² - 1). For small swings, with |x| below 1, the friction is negative: it pushes instead of braking, and the swing grows.\n\nFor big swings the friction is positive and the swing shrinks. Growth and shrinking meet at one size."
+      },
+      "equations": [
+        {
+          "component": "book.vanderpol",
+          "ode": 0,
+          "caption": "eq 7.10a"
+        },
+        {
+          "component": "book.vanderpol",
+          "ode": 1,
+          "caption": "eq 7.10b"
+        }
+      ]
+    },
+    {
+      "id": "predict_converge",
+      "title": "Inside and outside",
+      "body": {
+        "type": "prediction",
+        "prompt": "One trajectory starts at (1, 0), another at (-1, 0). Where do they end up?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "On two different loops",
+            "On the same loop",
+            "At the origin"
+          ],
+          "correct": 1
+        },
+        "explanation": "Both join one loop, with the same period and the same size."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_max",
+          "pop": "vdp_in",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 15.0,
+            "t_end_ms": 40.0
+          }
+        },
+        {
+          "metric": "trace_max",
+          "pop": "vdp_out",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 15.0,
+            "t_end_ms": 40.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp_in",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp_in",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.2a re-created",
+          "vector_field": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, from (1, 0)",
+              "figure": "7.2"
+            },
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic1",
+              "y_col": "x2_ic1",
+              "label": "published curve, from (-1, 0)",
+              "figure": "7.2"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp_out",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp_out",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "From (-1, 0)"
+        },
+        {
+          "kind": "trace",
+          "title": "Fig 7.2b re-created",
+          "traces": [
+            {
+              "pop": "vdp_in",
+              "state": "x1"
+            },
+            {
+              "pop": "vdp_in",
+              "state": "x2"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "t",
+              "y_col": "x1_ic0",
+              "label": "published curve, x1",
+              "figure": "7.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limit_cycle",
+      "title": "One cycle",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_in",
+              "window": {
+                "t_start_ms": 15.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.0233,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "Both oscillators need c = 3, starting at (1, 0) and (-1, 0). Reload the lesson to restore them.",
+        "explanation": "Both settle on the same loop: period 8.86 and peak x1 = 2.02. The time course is not a sine. It drifts slowly, then jumps fast."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "vdp_in",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 8.8591,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "vdp_out",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 8.8591,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "vdp_out",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 2.0233,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "vdp_in",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "vdp_out",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -0.01,
+            "hi": 0.01
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp_in",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp_in",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Fig 7.2a re-created",
+          "vector_field": true,
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic0",
+              "y_col": "x2_ic0",
+              "label": "published curve, from (1, 0)",
+              "figure": "7.2"
+            },
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "x1_ic1",
+              "y_col": "x2_ic1",
+              "label": "published curve, from (-1, 0)",
+              "figure": "7.2"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp_out",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp_out",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "From (-1, 0)"
+        },
+        {
+          "kind": "trace",
+          "title": "Fig 7.2b re-created",
+          "traces": [
+            {
+              "pop": "vdp_in",
+              "state": "x1"
+            },
+            {
+              "pop": "vdp_in",
+              "state": "x2"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig7_2.csv",
+              "x_col": "t",
+              "y_col": "x1_ic0",
+              "label": "published curve, x1",
+              "figure": "7.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attractor",
+      "title": "A stable attractor",
+      "body": {
+        "type": "narrative",
+        "text": "This loop is a limit cycle. Nearby trajectories are pulled onto it, from inside and from outside, so it is a stable attractor.\n\nLimit cycles exist only in nonlinear systems. The linear spring could never do this."
+      }
+    },
+    {
+      "id": "kick",
+      "title": "Kick it",
+      "controls": {
+        "visible": [
+          {
+            "pop": "vdp_far",
+            "name": "x1_0"
+          },
+          {
+            "pop": "vdp_far",
+            "name": "x2_0"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "vdp_far",
+            "name": "x1_0",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.5
+          },
+          {
+            "pop": "vdp_far",
+            "name": "x2_0",
+            "min": -2.0,
+            "max": 2.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Move the third oscillator's start far outside the loop: set x1_0 = 3 and x2_0 = 1, then run.",
+        "expect_params": [
+          {
+            "pop": "vdp_far",
+            "name": "x1_0",
+            "value": 3.0,
+            "tol": 0.01
+          },
+          {
+            "pop": "vdp_far",
+            "name": "x2_0",
+            "value": 1.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_far",
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.0233,
+              "tol": 0.02
+            }
+          }
+        ],
+        "explanation": "From far outside it falls onto the same loop within two cycles: the same period, the same peak. A limit cycle forgets where you started."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "vdp_far",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 40.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 8.8591,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "vdp_far",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "vdp_far",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "From far outside",
+          "vector_field": true
+        }
+      ],
+      "solution": [
+        {
+          "pop": "vdp_far",
+          "name": "x1_0",
+          "value": 3.0
+        },
+        {
+          "pop": "vdp_far",
+          "name": "x2_0",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "title": "Hearts and circuits",
+      "body": {
+        "type": "reflection",
+        "prompt": "Van der Pol's equation has modelled heartbeats and electronic circuits. What property makes it suitable?",
+        "model_answer": "It keeps a self-sustained rhythm with a fixed size, and it returns to that rhythm after a disturbance."
+      }
+    }
+  ],
+  "recap": [
+    "Negative friction for small swings, positive for large ones.",
+    "One stable limit cycle: period 8.86 for c = 3, peak x1 about 2.",
+    "The time course is a relaxation oscillation, not a sine."
+  ],
+  "quiz": [
+    {
+      "question": "A limit cycle is...",
+      "options": [
+        "A family of nested loops",
+        "An isolated loop that attracts nearby trajectories"
+      ],
+      "correct": 1,
+      "why": "Nested loops are a centre; a limit cycle is alone and attracting."
+    },
+    {
+      "question": "For |x| < 1 the van der Pol friction is...",
+      "options": [
+        "Positive",
+        "Negative"
+      ],
+      "correct": 1,
+      "why": "c(x² - 1) is negative there, so small swings grow."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.4"
+    ],
+    "figures": [
+      "7.2"
+    ],
+    "pages": [
+      258,
+      259,
+      260
+    ]
+  }
+}

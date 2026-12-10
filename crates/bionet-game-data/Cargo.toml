@@ -1,0 +1,11 @@
+[package]
+name = "bionet-game-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "BioNet game layer: types of game/** data, validation and the pure game logic (stars, XP, ranks, badges, review deck, detectors, profiles, exports). No GUI."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+bionet-lesson = { path = "../bionet-lesson" }

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_13_linear_ode",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_04_rc_battery"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "simple_form": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "one-form"
+    },
+    "solution": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "solution"
+    },
+    "explore_linear": {
+      "reader_anchor": "solution",
+      "widgets": [
+        "w_linear_ode"
+      ],
+      "requires": [
+        "widget:explorer"
+      ],
+      "note": "Plan S2 widget W-linear-ode; hidden until the tutorial UI has widgets."
+    },
+    "predict_ab": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fixed-point"
+    },
+    "formula_check": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "fixed-point"
+    },
+    "further_reading": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "further"
+    },
+    "positive_a": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "solution"
+    }
+  },
+  "pins": [
+    {
+      "step": "formula_check",
+      "condition": "v_max of cell_a in [0, 10.05) ms = -57.131 +/- 0.02",
+      "value": -57.130611
+    },
+    {
+      "step": "formula_check",
+      "condition": "v_max of cell_a in [0, 20.05) ms = -52.358 +/- 0.02",
+      "value": -52.35759
+    }
+  ]
+}

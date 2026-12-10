@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_06_reset_refractory",
+  "title": "Reset and the refractory period",
+  "version": "0.1.0",
+  "summary": "After each spike the integrate-and-fire neuron resets and rests. Watch the voltage clamp during the refractory period and see how the rest time adds to every interspike interval.",
+  "misconception": {
+    "statement": "During the refractory period the neuron ignores input because it is 'off'.",
+    "why_plausible": "The word 'refractory' and the flat trace both suggest a switched-off cell.",
+    "correct_view": "In the standard model the voltage is clamped at reset; in a real cell input still charges the membrane, but sodium channels cannot reopen yet. Both versions are modelling choices. Honest caveat: real refractoriness is gradual, with a relative refractory period after the absolute one.",
+    "how_attacked": "clamp shows the 2 ms flat stretch at -70 mV despite 1000 pA; two_ways contrasts the clamp with blocking the threshold."
+  },
+  "learning_goals": [
+    "Explain reset-and-restart, with time measured from the last spike t_f.",
+    "See the voltage clamp during t_ref.",
+    "Measure how t_ref changes the rate.",
+    "Compare the two refractory implementations."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.3.2 and 2.3.3, p. 56."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "reset",
+      "title": "Fire, reset, repeat",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "After a spike the voltage jumps back to a reset value and the climb starts again. How long is one climb? The gap to the target voltage shrinks by e^(-t/tau). So the time is t = tau ln(gap at the start / gap at threshold). For example, a gap that shrinks from 40 to 25 mV with tau = 20 ms takes 20 ln(1.6) = 9.4 ms. The formula measures time from the last spike, t_f. With a steady input the cell fires like a clock."
+      }
+    },
+    {
+      "id": "predict_first",
+      "title": "How soon?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A gets a big current, 1000 pA, so it heads for +15 mV. The threshold is -50 mV and tau is 20 ms. When does it first fire, in ms? Hint: the gap to +15 mV starts at 80 mV and is 65 mV at threshold. Use t = tau ln(gap at the start / gap at threshold).",
+        "answer": {
+          "kind": "numeric",
+          "value": 4.2,
+          "tol": 0.5,
+          "unit": "ms"
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "Solve the charging curve for the moment it hits -50 mV. The gap to +15 mV must shrink from 80 to 65 mV, so T = tau ln((V_inf - E_rest)/(V_inf - V_th)) = 20 ln(80/65) = 4.15 ms. The model checks the threshold at the end of each 0.1 ms step, so it fires at 4.2 ms."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clamp",
+      "title": "Watch the clamp",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 4.2,
+              "tol": 0.15
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 4.25,
+                "t_end_ms": 6.15
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -70.0,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "The first spike should come at 4.2 ms, followed by 2 ms flat at -70 mV.",
+        "explanation": "For 2 ms the voltage sits flat at -70 mV, even with a huge input. BioNet uses the standard approach: during the refractory period the voltage is clamped."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predict_tref0",
+      "title": "No rest at all",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "At 1000 pA the cell fires 135 times per second with t_ref = 2 ms. If t_ref were 0, how fast would it fire, in Hz?",
+        "answer": {
+          "kind": "numeric",
+          "value": 185.0,
+          "tol": 15.0,
+          "unit": "Hz"
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "Each interval loses its 2 ms rest. 7.4 ms becomes 5.4 ms, so 135 Hz becomes 185 Hz."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tref_sweep",
+      "title": "Change the rest",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref",
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the refractory time to 0 ms and run. Then set it to 5 ms and run again. Note the rate each time.",
+        "expect_params": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref",
+            "value": 5.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 96.25,
+              "tol": 2.0
+            }
+          }
+        ],
+        "explanation": "0 ms gives 185 Hz, 2 ms gives 135 Hz and 5 ms gives 96 Hz. Each interval is the climb time plus t_ref."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ],
+          "title": "Cell A voltage"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "t_ref",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "id": "two_ways",
+      "title": "Two ways to be refractory",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "There are two common methods. One clamps the voltage at reset: simple and standard. The other keeps integrating but blocks the threshold. That is closer to biology, because an experimenter can still push the voltage up. The two give different voltage traces. Their rates are close for weak input and drift apart for strong input."
+      }
+    },
+    {
+      "id": "explore_refractory",
+      "title": "Compare the two methods",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The explorer computes the firing rate both ways for the same cell. Move the current and the refractory period. With the threshold blocked, the voltage keeps climbing during the rest, so the next spike comes sooner. The difference is largest for strong currents."
+      }
+    },
+    {
+      "id": "which_method",
+      "title": "Which would you pick?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "When would the 'block the threshold' method matter more than the clamp?",
+        "model_answer": "When input during the refractory period carries information. Think of strong synaptic input right after a spike. With the threshold blocked, that charge is kept, and the next spike comes sooner."
+      }
+    }
+  ],
+  "recap": [
+    "After a spike the voltage resets and the climb restarts: clock-like firing.",
+    "t_ref adds to every interval.",
+    "BioNet clamps the voltage at the reset voltage during the refractory time: the standard approach."
+  ],
+  "quiz": [
+    {
+      "question": "The climb takes 5.4 ms and t_ref = 2 ms. The rate is...",
+      "options": [
+        "185 Hz",
+        "135 Hz",
+        "500 Hz"
+      ],
+      "correct": 1,
+      "why": "1/(7.4 ms) = 135 Hz.",
+      "option_why": [
+        "This leaves out the 2 ms rest. The full cycle is the climb plus the rest.",
+        "",
+        "That is the ceiling set by the rest alone. The climb adds time to every cycle."
+      ]
+    },
+    {
+      "question": "During t_ref, BioNet's integrate-and-fire voltage...",
+      "options": [
+        "keeps integrating",
+        "is held at v_reset",
+        "jumps to threshold"
+      ],
+      "correct": 1,
+      "why": "BioNet clamps the voltage at v_reset.",
+      "option_why": [
+        "Some models keep integrating, but BioNet's does not. During the rest the input is ignored.",
+        "",
+        "The voltage has just come down from threshold. It stays at its reset value until the rest is over."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ]
+  },
+  "book": {
+    "pages": [
+      56
+    ]
+  }
+}

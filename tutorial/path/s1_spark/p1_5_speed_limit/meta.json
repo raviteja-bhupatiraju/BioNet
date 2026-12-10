@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "lesson": "bionet.path.p1_5_speed_limit",
+  "tier": "R0",
+  "pins": [
+    {"step": "ceiling", "condition": "mean_rate of cell_a in [200, 1000)", "value": 455.0, "tol": 3.0},
+    {"step": "move_ceiling", "condition": "mean_rate of cell_a in [200, 1000)", "value": 192.5, "tol": 1.0}
+  ]
+}

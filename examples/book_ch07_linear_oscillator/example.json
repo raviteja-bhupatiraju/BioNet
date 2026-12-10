@@ -1,0 +1,155 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "7.1"
+    ],
+    "items": [
+      "7.3"
+    ],
+    "pages": [
+      256,
+      257
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": -0.923403,
+      "metric": "probe_at",
+      "probe": "inner.x1",
+      "t_ms": 2.5,
+      "tol": 0.00001
+    },
+    {
+      "approx": 0.542819,
+      "metric": "probe_at",
+      "probe": "inner.x2",
+      "t_ms": 2.5,
+      "tol": 0.00001
+    },
+    {
+      "approx": 0.705348,
+      "metric": "probe_at",
+      "probe": "inner.x1",
+      "t_ms": 5.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -1.00248,
+      "metric": "probe_at",
+      "probe": "inner.x2",
+      "t_ms": 5.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -0.00496866,
+      "metric": "probe_at",
+      "probe": "inner.x1",
+      "t_ms": 10.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -1.4142,
+      "metric": "probe_at",
+      "probe": "inner.x2",
+      "t_ms": 10.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -0.712357,
+      "metric": "probe_at",
+      "probe": "inner.x1",
+      "t_ms": 15.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -0.992519,
+      "metric": "probe_at",
+      "probe": "inner.x2",
+      "t_ms": 15.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": -0.766663,
+      "metric": "probe_at",
+      "probe": "inner.x1",
+      "t_ms": 19.5,
+      "tol": 0.00001
+    },
+    {
+      "approx": -0.907996,
+      "metric": "probe_at",
+      "probe": "inner.x2",
+      "t_ms": 19.5,
+      "tol": 0.00001
+    },
+    {
+      "approx": 1.20659,
+      "metric": "probe_at",
+      "probe": "outer.x1",
+      "t_ms": 5.0,
+      "tol": 0.00001
+    },
+    {
+      "approx": 0.702129,
+      "metric": "probe_at",
+      "probe": "outer.x1",
+      "t_ms": 10.0,
+      "tol": 0.00001
+    },
+    {
+      "between": [
+        0.9999,
+        1.0001
+      ],
+      "metric": "probe_max",
+      "probe": "inner.x1",
+      "window_ms": [
+        0,
+        20
+      ]
+    },
+    {
+      "between": [
+        1.2246,
+        1.2248
+      ],
+      "metric": "probe_max",
+      "probe": "outer.x1",
+      "window_ms": [
+        0,
+        20
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 20.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "inner"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "outer"
+      }
+    ]
+  },
+  "one_line": "Two starting points give two separate closed orbits: sinusoidal swings that never grow and never fade.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics"
+  ],
+  "title": "The undamped linear oscillator",
+  "try_this": [
+    "Set m22 to -0.5 on the inner orbit: the swings now fade and the orbit spirals inwards.",
+    "Set m21 to +2 and describe what happens: the origin turns from a centre into a saddle.",
+    "Give b1 a value of 1 and find the new centre of the swing: it moves to the equilibrium -M^-1 b."
+  ],
+  "what_to_watch": "Both x1 and x2 swing like sine waves with a period of 4.44 ms, and x2 is a quarter period ahead of x1. A different start gives a different swing size, never the same loop. Plot x2 against x1 to see the ellipse."
+}

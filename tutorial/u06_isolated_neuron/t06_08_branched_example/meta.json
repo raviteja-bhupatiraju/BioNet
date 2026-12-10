@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_08_branched_example",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_07_branching",
+    "t05_11_alpha_input"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "tree"
+    },
+    "predict_sealed_higher": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "tree"
+    },
+    "fig615": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "tree",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "6.15",
+        "6.21",
+        "6.22",
+        "6.23",
+        "6.24"
+      ]
+    },
+    "reading_plot": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "plot"
+    },
+    "continuity": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "plot"
+    },
+    "move_input": {
+      "reader_anchor": "plot",
+      "note": "Bonus lab (user mandate)."
+    },
+    "tips_biology": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "tree"
+    }
+  },
+  "pins": [
+    {
+      "step": "fig615",
+      "condition": "(trace_at of sealed[60].v at 2.5 ms) - (trace_at of dirichlet[60].v at 2.5 ms)",
+      "value": 0.5025424957275391,
+      "tol": 0.00010050849914550781
+    },
+    {
+      "step": "fig615",
+      "condition": "trace_at of dirichlet[60].v at 2.5 ms",
+      "value": 5.735751628875732,
+      "tol": 0.0011471503257751464
+    },
+    {
+      "step": "fig615",
+      "condition": "trace_at of sealed[60].v at 9.9 ms",
+      "value": 2.132007360458374,
+      "tol": 0.0004264014720916748
+    },
+    {
+      "step": "continuity",
+      "condition": "(trace_at of dirichlet[39].v at 2.5 ms) - (trace_at of dirichlet[80].v at 2.5 ms)",
+      "value": -0.11577165126800537,
+      "tol": 2.3154330253601077e-05
+    },
+    {
+      "step": "continuity",
+      "condition": "(trace_at of dirichlet[79].v at 2.5 ms) - (trace_at of dirichlet[80].v at 2.5 ms)",
+      "value": 0.23690509796142578,
+      "tol": 4.738101959228516e-05
+    },
+    {
+      "step": "continuity",
+      "condition": "(trace_at of dirichlet[39].v at 2.5 ms) - (trace_at of dirichlet[40].v at 2.5 ms)",
+      "value": 1.3538727760314941,
+      "tol": 0.00027077455520629884
+    },
+    {
+      "step": "move_input",
+      "condition": "trace_max of sealed[140].v in [0, 9.9) ms",
+      "value": 8.943624496459961,
+      "tol": 0.0017887248992919922
+    },
+    {
+      "step": "move_input",
+      "condition": "trace_max of sealed[20].v in [0, 9.9) ms",
+      "value": 0.12874101102352142,
+      "tol": 2.5748202204704286e-05
+    }
+  ]
+}

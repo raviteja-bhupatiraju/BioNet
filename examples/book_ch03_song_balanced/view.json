@@ -1,0 +1,73 @@
+{
+  "nodes": {
+    "exc10": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        60.0
+      ]
+    },
+    "exc20": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        260.0
+      ]
+    },
+    "exc_m": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        460.0
+      ]
+    },
+    "inh10": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        160.0
+      ]
+    },
+    "inh20": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        360.0
+      ]
+    },
+    "inh_m": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        560.0
+      ]
+    },
+    "post10": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        110.0
+      ]
+    },
+    "post20": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        310.0
+      ]
+    },
+    "post_m": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        510.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_08_rs_with_synapses",
+  "title": "A cortical cell listening to three synapses",
+  "version": "0.1.0",
+  "summary": "An Izhikevich regular-spiking cell rides on a wavy background current. You will add three weak synapses with random input and see them move its spikes.",
+  "misconception": {
+    "statement": "A few synapses among thousands cannot change anything.",
+    "why_plausible": "One synapse gives well under 1 mV, and a cortical cell has about 10,000 of them.",
+    "correct_view": "On a depolarised, rhythmically driven cell a few inputs shift spike times and add spikes (Fig. 3.7). Honest caveat: the exact shifts depend on the random trains; the effect on a resting cell would be much smaller.",
+    "how_attacked": "predict_shift asks for a guess; baseline and synapses_shift compare the two rasters; zero_weight shows the change disappears without the synapses."
+  },
+  "learning_goals": [
+    "Combine an Izhikevich neuron, an injected current and conductance synapses.",
+    "Explain why a depolarised cell is sensitive to a few synaptic inputs.",
+    "Compare spike trains with and without synaptic input."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "bionet.poisson",
+    "book.stim_sine",
+    "book.alpha_direct",
+    "book.izh2007_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press."
+  ],
+  "network": {
+    "dt_ms": 1.0,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "electrode",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "inputs",
+        "size": 3,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.03
+          ]
+        ]
+      },
+      {
+        "id": "rs_only",
+        "size": 1,
+        "component": "book.izh2007_cond",
+        "params": []
+      },
+      {
+        "id": "rs_syn",
+        "size": 1,
+        "component": "book.izh2007_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "sine_only",
+        "pre": "electrode",
+        "post": "rs_only",
+        "synapse": "book.stim_sine",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "dc",
+            115.0
+          ],
+          [
+            "freq",
+            0.025
+          ],
+          [
+            "t_on",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "sine_syn",
+        "pre": "electrode",
+        "post": "rs_syn",
+        "synapse": "book.stim_sine",
+        "conn": "AllToAll",
+        "weight": 30.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "dc",
+            115.0
+          ],
+          [
+            "freq",
+            0.025
+          ],
+          [
+            "t_on",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "syn",
+        "pre": "inputs",
+        "post": "rs_syn",
+        "synapse": "book.alpha_direct",
+        "conn": "AllToAll",
+        "weight": 1.4715177646857693,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "kernel",
+            0.0
+          ],
+          [
+            "tau",
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 400.0,
+    "probes": [
+      {
+        "pop": "rs_only",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs_only",
+        "state": "i_tot",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs_syn",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs_syn",
+        "state": "i_tot",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "setup",
+      "title": "The experiment",
+      "body": {
+        "type": "narrative",
+        "text": "Now we put the pieces together, as in Figs. 3.6 and 3.7. The cell is Izhikevich's regular-spiking (RS) neuron from unit 2, the most common cell type in the cortex.\n\nIt gets a wavy current: 115 pA steady (the DC part) plus 30 pA swinging up and down 25 times per second (25 Hz). The current stands for the background of thousands of other inputs. It keeps the cell depolarised, that is, raised above rest and close to firing.\n\nA twin cell gets the same current plus three alpha synapses (K = 2 nS/ms, tau_alpha = 2 ms, battery 0 mV). Each synapse is driven by its own random train of 30 spikes per second. Both cells are simulated with forward Euler and a 1 ms step."
+      }
+    },
+    {
+      "id": "predict_shift",
+      "title": "Guess first: will the spikes move?",
+      "body": {
+        "type": "prediction",
+        "prompt": "The twin gets three extra synapses among the thousands a real cell has. What happens to its spikes compared with the cell without them?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "No change",
+            "Some spikes come earlier, and there may be extra ones",
+            "The cell stops firing"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Each synaptic current is small. But the cell sits near threshold, so a small push changes when it crosses."
+      }
+    },
+    {
+      "id": "baseline",
+      "title": "Watch: the sine-only cell",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs_only",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 7.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "rs_only",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 36.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "The cell without synapses should fire 7 times, first at 36 ms. If not, please report it.",
+        "explanation": "Seven spikes in 400 ms, about 18 per second. The cell fires at its own pace. The 25 Hz wave only nudges the spike times."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "rs_only",
+            "state": "i_tot",
+            "window": {
+              "t_start_ms": 1.0,
+              "t_end_ms": 400.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 85.0,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "rs_only",
+            "state": "i_tot",
+            "window": {
+              "t_start_ms": 1.0,
+              "t_end_ms": 400.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 145.0,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "rs_only",
+            "rs_syn"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs_only",
+              "state": "v"
+            },
+            {
+              "pop": "rs_syn",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.15"
+        ],
+        "figures": [
+          "3.7"
+        ],
+        "pages": [
+          93
+        ]
+      }
+    },
+    {
+      "id": "synapses_shift",
+      "title": "Watch: synapses shift spikes",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "inputs",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 20.0,
+              "hi": 55.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs_syn",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 8.0,
+              "hi": 12.0
+            }
+          }
+        ],
+        "on_fail": "The twin should fire a few more spikes, at shifted times. This depends on the random trains, so small differences are normal.",
+        "explanation": "The twin fires more often, 9 or 10 spikes instead of 7, and most of its spikes come at different moments. Three weak synapses could not fire a resting cell, but they move the spikes of a cell that is already close to threshold."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "spike_count",
+            "pop": "rs_syn",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 400.0
+            }
+          },
+          "b": {
+            "metric": "spike_count",
+            "pop": "rs_only",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 400.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "inputs",
+            "rs_only",
+            "rs_syn"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs_syn",
+              "state": "i_tot"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.15"
+        ],
+        "figures": [
+          "3.7"
+        ],
+        "pages": [
+          93
+        ]
+      }
+    },
+    {
+      "id": "predict_zero",
+      "title": "Guess first: switch the synapses off",
+      "body": {
+        "type": "prediction",
+        "prompt": "If the three synapses get a weight of 0, what will the twin do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Fire exactly like the sine-only cell",
+            "Still fire more",
+            "Stop firing"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "With zero weight the synapses add nothing, so the twin is identical to the first cell."
+      }
+    },
+    {
+      "id": "zero_weight",
+      "title": "Try it: silence the synapses",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the synapses' weight to 0. Run and compare the two rasters (one row per cell, one tick per spike).",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs_syn",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 7.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "rs_syn",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 36.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "explanation": "The rasters are now identical. Every extra and shifted spike before came from just three synapses."
+      },
+      "expect_proj": [
+        {
+          "proj": "syn",
+          "name": "weight",
+          "value": 0.0,
+          "tol": 1e-06
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "syn",
+          "name": "weight",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "syn",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "syn",
+            "name": "weight",
+            "min": 0.0,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What this example lacks",
+      "body": {
+        "type": "narrative",
+        "text": "This example has two limits. There is no learning: the synapses never change. And the inputs are random, so there would be nothing to learn anyway. Lesson 3.10 starts on learning, driven by patterned input."
+      }
+    },
+    {
+      "id": "background",
+      "title": "Think about it: why a sine wave?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why drive the cell with a 25 Hz sine-wave current on top of a steady 115 pA?",
+        "model_answer": "The current stands for the summed background of many synchronised inputs, a rhythm at the low end of the gamma band. Gamma rhythms run at roughly 25 to 100 Hz. The steady part keeps the cell partly depolarised, so a few synapses can matter."
+      }
+    }
+  ],
+  "recap": [
+    "The total input is I_inj + I_syn.",
+    "A depolarised cell near threshold is sensitive to small inputs.",
+    "Three weak synapses shifted spike times and added spikes.",
+    "Random input gives nothing to learn; learning needs patterned input."
+  ],
+  "quiz": [
+    {
+      "question": "The steady (DC) part of the injected current keeps the cell...",
+      "options": [
+        "hyperpolarised",
+        "partly depolarised"
+      ],
+      "correct": 1,
+      "why": "It holds the cell near threshold."
+    },
+    {
+      "question": "Why can the cell not learn anything here?",
+      "options": [
+        "The inputs are random and the synapses fixed",
+        "It does not spike"
+      ],
+      "correct": 0,
+      "why": "There is no pattern and no plasticity."
+    },
+    {
+      "question": "What did the 25 Hz current stand for?",
+      "options": [
+        "A single synapse",
+        "The background of many synchronised inputs",
+        "A drug"
+      ],
+      "correct": 1,
+      "why": "It mimics a gamma-band rhythm."
+    }
+  ],
+  "layout": {
+    "electrode": [
+      40,
+      0
+    ],
+    "inputs": [
+      40,
+      140
+    ],
+    "rs_only": [
+      300,
+      -80
+    ],
+    "rs_syn": [
+      300,
+      80
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.15"
+    ],
+    "figures": [
+      "3.6",
+      "3.7"
+    ],
+    "pages": [
+      92,
+      93,
+      94
+    ]
+  }
+}

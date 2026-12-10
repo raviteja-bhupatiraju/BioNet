@@ -1,0 +1,1801 @@
+{
+  "book": {
+    "figures": [
+      "6.8",
+      "6.10",
+      "6.13",
+      "6.15",
+      "6.16"
+    ],
+    "items": [
+      "6.1",
+      "6.2",
+      "6.6",
+      "6.7",
+      "6.8",
+      "6.9",
+      "6.10",
+      "6.12"
+    ],
+    "pages": [
+      204,
+      207,
+      219,
+      220,
+      225,
+      231,
+      233,
+      237
+    ]
+  },
+  "components": [
+    "bionet.cable_hh",
+    "bionet.cable_passive"
+  ],
+  "engine": "julia",
+  "id": "bionet.lesson.15_book_ch6_compartments",
+  "layout": {
+    "axon_big": [
+      100.0,
+      120.0
+    ],
+    "myelin": [
+      400.0,
+      120.0
+    ],
+    "neuron": [
+      400.0,
+      380.0
+    ],
+    "tree": [
+      100.0,
+      380.0
+    ]
+  },
+  "learning_goals": [
+    "Choose compartment lengths with the d-lambda rule (40 um for a 1 um axon) and recognise the error of an oversized compartment.",
+    "Explain saltatory conduction and measure the speed-up of a myelinated axon (about 12 times here).",
+    "Describe the Hines numbering and why it keeps the solve O(n) on a branched tree.",
+    "Assemble a neuron from soma, dendrites and axon and find its firing threshold."
+  ],
+  "misconception": {
+    "correct_view": "Myelin speeds conduction about tenfold and losing it can block conduction completely; in a branched dendrite the place of an input decides how much of it reaches the rest of the cell.",
+    "how_attacked": "You measure saltatory conduction, strip the myelin from one internode and watch the spike die, and move an input between branches.",
+    "statement": "A spike travels down any axon at the same speed, and the shape of the neuron does not matter for what it computes.",
+    "why_plausible": "Network models usually replace axons by a fixed delay and neurons by points, and that is often good enough."
+  },
+  "network": {
+    "dt_ms": 0.025,
+    "pops": [
+      {
+        "component": "bionet.cable_hh",
+        "id": "axon_big",
+        "params": [
+          [
+            "active",
+            1.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "nseg",
+            3.0
+          ],
+          [
+            "seg1_ncomp",
+            24.0
+          ],
+          [
+            "seg1_len_um",
+            960.0
+          ],
+          [
+            "seg1_radius_um",
+            1.0
+          ],
+          [
+            "seg1_bc0",
+            3.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_ncomp",
+            1.0
+          ],
+          [
+            "seg2_len_um",
+            200.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "seg3_parent",
+            2.0
+          ],
+          [
+            "seg3_ncomp",
+            75.0
+          ],
+          [
+            "seg3_len_um",
+            3000.0
+          ],
+          [
+            "seg3_radius_um",
+            1.0
+          ],
+          [
+            "seg3_bc1",
+            3.0
+          ]
+        ],
+        "size": 100
+      },
+      {
+        "component": "bionet.cable_hh",
+        "id": "myelin",
+        "params": [
+          [
+            "active",
+            1.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "nseg",
+            21.0
+          ],
+          [
+            "seg1_ncomp",
+            40.0
+          ],
+          [
+            "seg1_len_um",
+            1600.0
+          ],
+          [
+            "seg1_radius_um",
+            2.0
+          ],
+          [
+            "seg1_gna_scale",
+            2.0
+          ],
+          [
+            "seg1_gk_scale",
+            2.0
+          ],
+          [
+            "seg1_gl_scale",
+            2.0
+          ],
+          [
+            "seg1_bc0",
+            3.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_ncomp",
+            10.0
+          ],
+          [
+            "seg2_len_um",
+            2000.0
+          ],
+          [
+            "seg2_radius_um",
+            2.0
+          ],
+          [
+            "seg2_cm_scale",
+            0.005
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ],
+          [
+            "seg2_gl_scale",
+            0.005
+          ],
+          [
+            "seg3_parent",
+            2.0
+          ],
+          [
+            "seg3_ncomp",
+            1.0
+          ],
+          [
+            "seg3_len_um",
+            3.0
+          ],
+          [
+            "seg3_radius_um",
+            2.0
+          ],
+          [
+            "seg3_gna_scale",
+            10.0
+          ],
+          [
+            "seg3_gk_scale",
+            10.0
+          ],
+          [
+            "seg3_gl_scale",
+            10.0
+          ],
+          [
+            "seg4_parent",
+            3.0
+          ],
+          [
+            "seg4_ncomp",
+            10.0
+          ],
+          [
+            "seg4_len_um",
+            2000.0
+          ],
+          [
+            "seg4_radius_um",
+            2.0
+          ],
+          [
+            "seg4_cm_scale",
+            0.005
+          ],
+          [
+            "seg4_gna_scale",
+            0.0
+          ],
+          [
+            "seg4_gk_scale",
+            0.0
+          ],
+          [
+            "seg4_gl_scale",
+            0.005
+          ],
+          [
+            "seg5_parent",
+            4.0
+          ],
+          [
+            "seg5_ncomp",
+            1.0
+          ],
+          [
+            "seg5_len_um",
+            3.0
+          ],
+          [
+            "seg5_radius_um",
+            2.0
+          ],
+          [
+            "seg5_gna_scale",
+            10.0
+          ],
+          [
+            "seg5_gk_scale",
+            10.0
+          ],
+          [
+            "seg5_gl_scale",
+            10.0
+          ],
+          [
+            "seg6_parent",
+            5.0
+          ],
+          [
+            "seg6_ncomp",
+            10.0
+          ],
+          [
+            "seg6_len_um",
+            2000.0
+          ],
+          [
+            "seg6_radius_um",
+            2.0
+          ],
+          [
+            "seg6_cm_scale",
+            0.005
+          ],
+          [
+            "seg6_gna_scale",
+            0.0
+          ],
+          [
+            "seg6_gk_scale",
+            0.0
+          ],
+          [
+            "seg6_gl_scale",
+            0.005
+          ],
+          [
+            "seg7_parent",
+            6.0
+          ],
+          [
+            "seg7_ncomp",
+            1.0
+          ],
+          [
+            "seg7_len_um",
+            3.0
+          ],
+          [
+            "seg7_radius_um",
+            2.0
+          ],
+          [
+            "seg7_gna_scale",
+            10.0
+          ],
+          [
+            "seg7_gk_scale",
+            10.0
+          ],
+          [
+            "seg7_gl_scale",
+            10.0
+          ],
+          [
+            "seg8_parent",
+            7.0
+          ],
+          [
+            "seg8_ncomp",
+            10.0
+          ],
+          [
+            "seg8_len_um",
+            2000.0
+          ],
+          [
+            "seg8_radius_um",
+            2.0
+          ],
+          [
+            "seg8_cm_scale",
+            0.005
+          ],
+          [
+            "seg8_gna_scale",
+            0.0
+          ],
+          [
+            "seg8_gk_scale",
+            0.0
+          ],
+          [
+            "seg8_gl_scale",
+            0.005
+          ],
+          [
+            "seg9_parent",
+            8.0
+          ],
+          [
+            "seg9_ncomp",
+            1.0
+          ],
+          [
+            "seg9_len_um",
+            3.0
+          ],
+          [
+            "seg9_radius_um",
+            2.0
+          ],
+          [
+            "seg9_gna_scale",
+            10.0
+          ],
+          [
+            "seg9_gk_scale",
+            10.0
+          ],
+          [
+            "seg9_gl_scale",
+            10.0
+          ],
+          [
+            "seg10_parent",
+            9.0
+          ],
+          [
+            "seg10_ncomp",
+            10.0
+          ],
+          [
+            "seg10_len_um",
+            2000.0
+          ],
+          [
+            "seg10_radius_um",
+            2.0
+          ],
+          [
+            "seg10_cm_scale",
+            0.005
+          ],
+          [
+            "seg10_gna_scale",
+            0.0
+          ],
+          [
+            "seg10_gk_scale",
+            0.0
+          ],
+          [
+            "seg10_gl_scale",
+            0.005
+          ],
+          [
+            "seg11_parent",
+            10.0
+          ],
+          [
+            "seg11_ncomp",
+            1.0
+          ],
+          [
+            "seg11_len_um",
+            3.0
+          ],
+          [
+            "seg11_radius_um",
+            2.0
+          ],
+          [
+            "seg11_gna_scale",
+            10.0
+          ],
+          [
+            "seg11_gk_scale",
+            10.0
+          ],
+          [
+            "seg11_gl_scale",
+            10.0
+          ],
+          [
+            "seg12_parent",
+            11.0
+          ],
+          [
+            "seg12_ncomp",
+            10.0
+          ],
+          [
+            "seg12_len_um",
+            2000.0
+          ],
+          [
+            "seg12_radius_um",
+            2.0
+          ],
+          [
+            "seg12_cm_scale",
+            0.005
+          ],
+          [
+            "seg12_gna_scale",
+            0.0
+          ],
+          [
+            "seg12_gk_scale",
+            0.0
+          ],
+          [
+            "seg12_gl_scale",
+            0.005
+          ],
+          [
+            "seg13_parent",
+            12.0
+          ],
+          [
+            "seg13_ncomp",
+            1.0
+          ],
+          [
+            "seg13_len_um",
+            3.0
+          ],
+          [
+            "seg13_radius_um",
+            2.0
+          ],
+          [
+            "seg13_gna_scale",
+            10.0
+          ],
+          [
+            "seg13_gk_scale",
+            10.0
+          ],
+          [
+            "seg13_gl_scale",
+            10.0
+          ],
+          [
+            "seg14_parent",
+            13.0
+          ],
+          [
+            "seg14_ncomp",
+            10.0
+          ],
+          [
+            "seg14_len_um",
+            2000.0
+          ],
+          [
+            "seg14_radius_um",
+            2.0
+          ],
+          [
+            "seg14_cm_scale",
+            0.005
+          ],
+          [
+            "seg14_gna_scale",
+            0.0
+          ],
+          [
+            "seg14_gk_scale",
+            0.0
+          ],
+          [
+            "seg14_gl_scale",
+            0.005
+          ],
+          [
+            "seg15_parent",
+            14.0
+          ],
+          [
+            "seg15_ncomp",
+            1.0
+          ],
+          [
+            "seg15_len_um",
+            3.0
+          ],
+          [
+            "seg15_radius_um",
+            2.0
+          ],
+          [
+            "seg15_gna_scale",
+            10.0
+          ],
+          [
+            "seg15_gk_scale",
+            10.0
+          ],
+          [
+            "seg15_gl_scale",
+            10.0
+          ],
+          [
+            "seg16_parent",
+            15.0
+          ],
+          [
+            "seg16_ncomp",
+            10.0
+          ],
+          [
+            "seg16_len_um",
+            2000.0
+          ],
+          [
+            "seg16_radius_um",
+            2.0
+          ],
+          [
+            "seg16_cm_scale",
+            0.005
+          ],
+          [
+            "seg16_gna_scale",
+            0.0
+          ],
+          [
+            "seg16_gk_scale",
+            0.0
+          ],
+          [
+            "seg16_gl_scale",
+            0.005
+          ],
+          [
+            "seg17_parent",
+            16.0
+          ],
+          [
+            "seg17_ncomp",
+            1.0
+          ],
+          [
+            "seg17_len_um",
+            3.0
+          ],
+          [
+            "seg17_radius_um",
+            2.0
+          ],
+          [
+            "seg17_gna_scale",
+            10.0
+          ],
+          [
+            "seg17_gk_scale",
+            10.0
+          ],
+          [
+            "seg17_gl_scale",
+            10.0
+          ],
+          [
+            "seg18_parent",
+            17.0
+          ],
+          [
+            "seg18_ncomp",
+            10.0
+          ],
+          [
+            "seg18_len_um",
+            2000.0
+          ],
+          [
+            "seg18_radius_um",
+            2.0
+          ],
+          [
+            "seg18_cm_scale",
+            0.005
+          ],
+          [
+            "seg18_gna_scale",
+            0.0
+          ],
+          [
+            "seg18_gk_scale",
+            0.0
+          ],
+          [
+            "seg18_gl_scale",
+            0.005
+          ],
+          [
+            "seg19_parent",
+            18.0
+          ],
+          [
+            "seg19_ncomp",
+            1.0
+          ],
+          [
+            "seg19_len_um",
+            3.0
+          ],
+          [
+            "seg19_radius_um",
+            2.0
+          ],
+          [
+            "seg19_gna_scale",
+            10.0
+          ],
+          [
+            "seg19_gk_scale",
+            10.0
+          ],
+          [
+            "seg19_gl_scale",
+            10.0
+          ],
+          [
+            "seg20_parent",
+            19.0
+          ],
+          [
+            "seg20_ncomp",
+            10.0
+          ],
+          [
+            "seg20_len_um",
+            2000.0
+          ],
+          [
+            "seg20_radius_um",
+            2.0
+          ],
+          [
+            "seg20_cm_scale",
+            0.005
+          ],
+          [
+            "seg20_gna_scale",
+            0.0
+          ],
+          [
+            "seg20_gk_scale",
+            0.0
+          ],
+          [
+            "seg20_gl_scale",
+            0.005
+          ],
+          [
+            "seg21_parent",
+            20.0
+          ],
+          [
+            "seg21_ncomp",
+            40.0
+          ],
+          [
+            "seg21_len_um",
+            1600.0
+          ],
+          [
+            "seg21_radius_um",
+            2.0
+          ],
+          [
+            "seg21_gna_scale",
+            2.0
+          ],
+          [
+            "seg21_gk_scale",
+            2.0
+          ],
+          [
+            "seg21_gl_scale",
+            2.0
+          ]
+        ],
+        "size": 189
+      },
+      {
+        "component": "bionet.cable_passive",
+        "id": "tree",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "nseg",
+            4.0
+          ],
+          [
+            "seg1_ncomp",
+            40.0
+          ],
+          [
+            "seg1_len_um",
+            1000.0
+          ],
+          [
+            "seg1_radius_um",
+            2.0
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg2_parent",
+            3.0
+          ],
+          [
+            "seg2_attach",
+            0.0
+          ],
+          [
+            "seg2_rev",
+            1.0
+          ],
+          [
+            "seg2_ncomp",
+            40.0
+          ],
+          [
+            "seg2_len_um",
+            1000.0
+          ],
+          [
+            "seg2_radius_um",
+            2.0
+          ],
+          [
+            "seg2_bc1",
+            1.0
+          ],
+          [
+            "seg3_parent",
+            1.0
+          ],
+          [
+            "seg3_attach",
+            1.0
+          ],
+          [
+            "seg3_ncomp",
+            40.0
+          ],
+          [
+            "seg3_len_um",
+            1000.0
+          ],
+          [
+            "seg3_radius_um",
+            2.0
+          ],
+          [
+            "seg4_parent",
+            3.0
+          ],
+          [
+            "seg4_attach",
+            1.0
+          ],
+          [
+            "seg4_ncomp",
+            40.0
+          ],
+          [
+            "seg4_len_um",
+            1000.0
+          ],
+          [
+            "seg4_radius_um",
+            2.0
+          ],
+          [
+            "seg4_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            60.0
+          ],
+          [
+            "inj1_kind",
+            1.0
+          ],
+          [
+            "inj1_amp",
+            551.8192
+          ],
+          [
+            "inj1_tau",
+            0.5
+          ]
+        ],
+        "size": 160
+      },
+      {
+        "component": "bionet.cable_hh",
+        "id": "neuron",
+        "params": [
+          [
+            "active",
+            1.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "nseg",
+            4.0
+          ],
+          [
+            "seg1_ncomp",
+            1.0
+          ],
+          [
+            "seg1_len_um",
+            20.0
+          ],
+          [
+            "seg1_radius_um",
+            10.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_attach",
+            0.0
+          ],
+          [
+            "seg2_ncomp",
+            40.0
+          ],
+          [
+            "seg2_len_um",
+            1000.0
+          ],
+          [
+            "seg2_radius_um",
+            1.0
+          ],
+          [
+            "seg2_gna_scale",
+            0.0
+          ],
+          [
+            "seg2_gk_scale",
+            0.0
+          ],
+          [
+            "seg3_parent",
+            1.0
+          ],
+          [
+            "seg3_attach",
+            0.0
+          ],
+          [
+            "seg3_ncomp",
+            40.0
+          ],
+          [
+            "seg3_len_um",
+            1000.0
+          ],
+          [
+            "seg3_radius_um",
+            1.0
+          ],
+          [
+            "seg3_gna_scale",
+            0.0
+          ],
+          [
+            "seg3_gk_scale",
+            0.0
+          ],
+          [
+            "seg4_parent",
+            1.0
+          ],
+          [
+            "seg4_attach",
+            1.0
+          ],
+          [
+            "seg4_ncomp",
+            100.0
+          ],
+          [
+            "seg4_len_um",
+            4000.0
+          ],
+          [
+            "seg4_radius_um",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            0.0
+          ],
+          [
+            "inj1_kind",
+            3.0
+          ],
+          [
+            "inj1_amp",
+            2000.0
+          ],
+          [
+            "inj1_t0",
+            1.0
+          ],
+          [
+            "inj1_tau",
+            2.0
+          ]
+        ],
+        "size": 181
+      }
+    ],
+    "projs": [],
+    "seed": 1
+  },
+  "quiz": [
+    {
+      "correct": 1,
+      "options": [
+        "It adds sodium channels",
+        "It lowers capacitance and leak",
+        "It raises the axial resistance",
+        "It shortens the axon"
+      ],
+      "question": "What does myelin change in the membrane of an internode?",
+      "why": "Many wrapped layers act like capacitors and resistors in series: capacitance and leak drop about 200-fold."
+    },
+    {
+      "correct": 1,
+      "options": [
+        "None",
+        "At most one",
+        "Exactly two",
+        "As many as the compartment has children"
+      ],
+      "question": "In a Hines-numbered tree, how many entries right of the diagonal does a row have?",
+      "why": "Children are numbered before their parent, and every compartment has at most one parent."
+    },
+    {
+      "correct": 1,
+      "options": [
+        "The axon has fewer channels",
+        "Current leaks into the dendrites and axon",
+        "The soma is too small",
+        "The electrode is too slow"
+      ],
+      "question": "Why does the compartmental neuron need more current to fire than its soma alone would?",
+      "why": "The soma is coupled to the dendrites and axon, which draw part of the injected current."
+    }
+  ],
+  "recap": [
+    "Compartments should be at most a tenth of lambda_100; one 200 um compartment visibly distorts a spike.",
+    "Myelin makes the spike jump from node to node, about 12 times faster here; losing it from one internode blocks conduction.",
+    "The Hines numbering keeps the implicit solve O(n) on any tree.",
+    "A neuron is soma plus dendrites plus axon; current leaking into them raises the soma's threshold."
+  ],
+  "record": {
+    "duration_ms": 15.0,
+    "probes": [
+      {
+        "neurons": [
+          12,
+          24,
+          73,
+          87
+        ],
+        "pop": "axon_big",
+        "state": "v"
+      },
+      {
+        "neurons": [
+          10,
+          30,
+          50,
+          61,
+          72,
+          83,
+          138,
+          188
+        ],
+        "pop": "myelin",
+        "state": "v"
+      },
+      {
+        "neurons": [
+          0,
+          20,
+          39,
+          60,
+          80,
+          140,
+          159
+        ],
+        "pop": "tree",
+        "state": "v"
+      },
+      {
+        "neurons": [
+          0,
+          40,
+          106,
+          156,
+          180
+        ],
+        "pop": "neuron",
+        "state": "v"
+      }
+    ]
+  },
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 203-251.",
+    "Hines M (1984) Efficient computation of branched nerve equations. Int J Biomed Comput 15:69-76.",
+    "Moore JW, Joyner RW, Brill MH, Waxman SD, Najar-Joa M (1978) Simulations of conduction in uniform myelinated fibers. Biophys J 21:147-160.",
+    "Carnevale NT, Hines ML (2006) The NEURON Book. Cambridge University Press."
+  ],
+  "schema": 1,
+  "steps": [
+    {
+      "body": {
+        "text": "This lab changes the point of view. Instead of grid points spaced dx apart, a neuron is cut into compartments: short cylinders, each with its own length, radius and membrane, and each with one voltage at its centre. Neighbours are coupled through the axial resistance between their centres. Compartments of different size are allowed, and so are branches.\n\nHow long may a compartment be? The d-lambda rule computes the length constant for a 100 Hz signal, lambda_100 = 0.399 mm for a 1 um axon, and asks for compartments of at most a tenth of it: 40 um.\n\nThis lesson has four populations: axon_big (a 4 mm axon with one oversized compartment), myelin (a partially myelinated axon), tree (a branched dendrite) and neuron (soma, dendrites and axon together).",
+        "type": "narrative"
+      },
+      "id": "intro",
+      "title": "From grid points to compartments"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "Action potentials start at both ends of axon_big and collide, as in unit 5. Compartment 24 is 200 um long instead of 40 um. Its voltage should equal that of its mirror image at 3.10 mm, but it is off by up to 15 mV and its spike comes 0.06 ms late. One coarse compartment is enough to distort the wave locally.",
+        "on_fail": "The 200 um compartment (index 24) and its mirror image (index 73) should differ by more than 5 mV at some moment.",
+        "type": "checkpoint"
+      },
+      "extra_conditions": [
+        {
+          "a": {
+            "level": 0.0,
+            "metric": "crossing_time",
+            "neurons": [
+              24
+            ],
+            "pop": "axon_big",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "b": {
+            "level": 0.0,
+            "metric": "crossing_time",
+            "neurons": [
+              73
+            ],
+            "pop": "axon_big",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "kind": "difference",
+          "test": {
+            "hi": 0.1,
+            "lo": 0.03,
+            "op": "between"
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              24
+            ],
+            "pop": "axon_big",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        }
+      ],
+      "id": "big_check",
+      "run_ms": 8.0,
+      "title": "Check: one oversized compartment"
+    },
+    {
+      "body": {
+        "text": "Fast long-distance axons are wrapped in myelin, many layers of glial membrane. Myelin cuts the membrane capacitance and leak about 200-fold, so voltage spreads quickly and far along the wrapped stretch. Every 2 mm or so the myelin has a gap, a node of Ranvier, packed with sodium channels that regenerate the spike.\n\nThe population myelin is the course's myelinated axon: 1.6 mm of bare axon, ten 2 mm myelinated stretches (capacitance and leak times 0.005, no channels) with nine 3 um nodes (ten times the channel density) between them, and 1.6 mm of bare axon. An action potential is started at the left end.",
+        "type": "narrative"
+      },
+      "id": "myelin_intro",
+      "title": "Myelin: insulation with booster stations"
+    },
+    {
+      "body": {
+        "answer": {
+          "correct": 2,
+          "kind": "choice",
+          "options": [
+            "About the same",
+            "About 2 times",
+            "About 12 times",
+            "About 1000 times"
+          ]
+        },
+        "explanation": "About 12 times: 8.7 mm/ms across the nodes against 0.73 mm/ms in the bare part. Real myelinated fibres reach up to 100 m/s, that is 100 mm/ms.",
+        "prompt": "The bare axon conducts at about 0.73 mm/ms. Across the myelinated part the spike jumps from node to node. How many times faster is it there?",
+        "type": "prediction"
+      },
+      "extra_observe": [
+        {
+          "distance": 16.024,
+          "level": 0.0,
+          "metric": "crossing_velocity",
+          "neurons": [
+            50,
+            138
+          ],
+          "pop": "myelin",
+          "window": {
+            "t_end_ms": 8.0,
+            "t_start_ms": 0.0
+          }
+        },
+        {
+          "distance": 0.8,
+          "level": 0.0,
+          "metric": "crossing_velocity",
+          "neurons": [
+            10,
+            30
+          ],
+          "pop": "myelin",
+          "window": {
+            "t_end_ms": 8.0,
+            "t_start_ms": 0.0
+          }
+        }
+      ],
+      "id": "predict_myelin",
+      "run_ms": 8.0,
+      "title": "Predict: how much faster?"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "The ratio is about 12. The spike also re-enters the bare end and reaches compartment 188, which is why the model doubles the channel density in the bare parts.",
+        "on_fail": "With the lab's parameters the myelinated part should conduct at least 5 times faster than the bare part, and the spike should reach the far end.",
+        "type": "checkpoint"
+      },
+      "extra_conditions": [
+        {
+          "den": {
+            "distance": 0.8,
+            "level": 0.0,
+            "metric": "crossing_velocity",
+            "neurons": [
+              10,
+              30
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "kind": "ratio",
+          "num": {
+            "distance": 16.024,
+            "level": 0.0,
+            "metric": "crossing_velocity",
+            "neurons": [
+              50,
+              138
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 5.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              188
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        }
+      ],
+      "id": "myelin_check",
+      "run_ms": 8.0,
+      "title": "Check: saltatory conduction"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "expect_params": [
+          {
+            "name": "seg8_cm_scale",
+            "pop": "myelin",
+            "tol": 0.001,
+            "value": 1.0
+          }
+        ],
+        "explanation": "The spike dies. The third node (compartment 72) now has to charge 2 mm of full-capacitance membrane and cannot reach threshold, so nothing beyond it fires. Loss of myelin blocks conduction, as in demyelinating diseases such as multiple sclerosis.",
+        "instruction": "Segment 8 is the fourth myelinated stretch. Set its capacitance scale seg8_cm_scale from 0.005 to 1, as if the myelin there were lost, and run.",
+        "type": "manipulation"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 1.0,
+            "min": 0.005,
+            "name": "seg8_cm_scale",
+            "pop": "myelin",
+            "step": 0.005
+          }
+        ],
+        "visible": [
+          {
+            "name": "seg8_cm_scale",
+            "pop": "myelin"
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              61
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              83
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              188
+            ],
+            "pop": "myelin",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 0.0
+          }
+        }
+      ],
+      "id": "demyelinate",
+      "run_ms": 8.0,
+      "solution": [
+        {
+          "name": "seg8_cm_scale",
+          "pop": "myelin",
+          "value": 1.0
+        }
+      ],
+      "title": "Try: strip the myelin from one internode"
+    },
+    {
+      "body": {
+        "text": "The population tree is a branched dendrite: four 1 mm segments of 40 compartments, with segments 1 and 2 meeting segment 3 at a branch point and segment 4 continuing it. Its free ends are clamped at 0.\n\nWith branches the matrix of the implicit step is no longer tridiagonal. Hines found that if you number the compartments by a depth-first walk that numbers every child before its parent, each row has at most one entry to the right of the diagonal, its parent. One elimination pass from the leaves to the root and one back substitution then solve it, still in O(n) operations. The engine does this numbering for you; the population index stays in the order of your segment table.",
+        "type": "narrative"
+      },
+      "id": "hines",
+      "title": "Branches and the Hines numbering"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "Compartments 39 (end of segment 1) and 80 (start of segment 3) meet at the branch point and carry the same voltage within 1 percent. The clamped end, compartment 0, stays at 0 mV.",
+        "on_fail": "With the alpha current in compartment 60 the branch point should be continuous and the clamped ends at 0.",
+        "type": "checkpoint"
+      },
+      "extra_conditions": [
+        {
+          "den": {
+            "metric": "trace_at",
+            "neurons": [
+              80
+            ],
+            "pop": "tree",
+            "t_ms": 10.0
+          },
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "neurons": [
+              39
+            ],
+            "pop": "tree",
+            "t_ms": 10.0
+          },
+          "test": {
+            "hi": 1.02,
+            "lo": 0.98,
+            "op": "between"
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              0
+            ],
+            "pop": "tree",
+            "window": {
+              "t_end_ms": 10.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              60
+            ],
+            "pop": "tree",
+            "window": {
+              "t_end_ms": 10.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.05,
+            "value": 8.93
+          }
+        }
+      ],
+      "id": "tree_check",
+      "run_ms": 10.0,
+      "title": "Check: across the branch point"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "expect_params": [
+          {
+            "name": "inj1_comp",
+            "pop": "tree",
+            "tol": 0.1,
+            "value": 140.0
+          }
+        ],
+        "explanation": "The peak at the new site is the same 8.93 mV, but only a tenth of a millivolt reaches the middle of segments 1 and 2. In a branched dendrite the place of a synapse decides how much of it the rest of the cell sees.",
+        "instruction": "Move the injection from compartment 60 (segment 2) to compartment 140 (segment 4) and run.",
+        "type": "manipulation"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 159.0,
+            "min": 0.0,
+            "name": "inj1_comp",
+            "pop": "tree",
+            "step": 1.0
+          }
+        ],
+        "visible": [
+          {
+            "name": "inj1_comp",
+            "pop": "tree"
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              140
+            ],
+            "pop": "tree",
+            "window": {
+              "t_end_ms": 10.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.05,
+            "value": 8.93
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              20
+            ],
+            "pop": "tree",
+            "window": {
+              "t_end_ms": 10.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.2
+          }
+        }
+      ],
+      "id": "move_input",
+      "run_ms": 10.0,
+      "solution": [
+        {
+          "name": "inj1_comp",
+          "pop": "tree",
+          "value": 140.0
+        }
+      ],
+      "title": "Try: inject on the far branch"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "The population neuron puts it together: a soma, a 20 um cylinder with the area of a 20 um sphere, two passive 1 mm dendrites and a 4 mm Hodgkin-Huxley axon. A 2 nA pulse into the soma fires it; the spike runs down the axon and reaches the end (compartment 180) about 8 ms later. The passive dendrites only feel a small echo.",
+        "on_fail": "With 2000 pA for 2 ms into the soma the neuron should fire one spike that reaches the end of the axon.",
+        "type": "checkpoint"
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              0
+            ],
+            "pop": "neuron",
+            "window": {
+              "t_end_ms": 15.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              180
+            ],
+            "pop": "neuron",
+            "window": {
+              "t_end_ms": 15.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              40
+            ],
+            "pop": "neuron",
+            "window": {
+              "t_end_ms": 15.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": -40.0
+          }
+        }
+      ],
+      "id": "neuron_check",
+      "run_ms": 15.0,
+      "title": "Check: a whole neuron"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "Somewhere between 100 and 200 pA the 2 ms pulse stops being enough. Part of the current flows away into the dendrites and the axon, so a compartmental neuron needs more current than an isolated soma of the same size.",
+        "goal": "Lower the soma current inj1_amp until the neuron no longer fires.",
+        "hints": [
+          "The soma also has to charge the dendrites and the axon next to it.",
+          "Try 100 pA."
+        ],
+        "type": "challenge"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 3000.0,
+            "min": 0.0,
+            "name": "inj1_amp",
+            "pop": "neuron",
+            "step": 50.0
+          }
+        ],
+        "visible": [
+          {
+            "name": "inj1_amp",
+            "pop": "neuron"
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              0
+            ],
+            "pop": "neuron",
+            "window": {
+              "t_end_ms": 15.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 0.0
+          }
+        }
+      ],
+      "id": "threshold",
+      "run_ms": 15.0,
+      "solution": [
+        {
+          "name": "inj1_amp",
+          "pop": "neuron",
+          "value": 100.0
+        }
+      ],
+      "title": "Challenge: find a current too weak to fire"
+    },
+    {
+      "body": {
+        "model_answer": "Nodes and internodes have different membranes: nodes are short and packed with channels, internodes are long, passive and have tiny capacitance. A compartment assumes one voltage, but over a 2 mm internode the voltage changes a lot while the spike passes, so one compartment cannot represent the spread from node to node. So the model cuts each internode into ten 0.2 mm compartments and uses a single 3 um compartment per node.",
+        "prompt": "Why does a myelinated axon need two kinds of compartment, and what goes wrong if you model each myelinated stretch as a single compartment?",
+        "type": "reflection"
+      },
+      "id": "wrap_up",
+      "title": "Reflect: why compartments?"
+    }
+  ],
+  "summary": "Build neurons from compartments of different size and membrane: see how one coarse compartment distorts a spike, how myelin makes spikes jump from node to node, how branches are solved with the Hines numbering, and fire a neuron made of soma, dendrites and axon.",
+  "title": "Compartments: myelin, branches and a whole neuron",
+  "version": "0.1.0"
+}

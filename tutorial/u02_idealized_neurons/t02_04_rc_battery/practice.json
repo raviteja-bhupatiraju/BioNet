@@ -1,0 +1,634 @@
+{
+  "about": "Practice version of t02 for the built-in engine (bionet-ref, builtin components only). The app plays it instead of lesson.json when the full (Julia) engine is not running. Same step ids as lesson.json, so the reader anchors and meta.json apply; the RC circuit of predict_above and start_above is a bionet.lif cell (v_th 20 mV, never fires) that starts at -65 mV and relaxes to -75 mV. Pins measured on bionet-ref (app test tutorial::practice::tests::practice_variants_play_on_ref). Made from lesson.json by tutorial/schema/tools/backlog3.py (backlog 3).",
+  "note": "What differs: at the end a model neuron that never fires plays the RC circuit, and it starts above its target at -65 mV.",
+  "lesson": {
+    "schema": 1,
+    "id": "bionet.tutorial.t02_04_rc_battery",
+    "title": "Charging toward a battery",
+    "version": "0.1.0",
+    "summary": "Add a battery to the RC circuit and the capacitor charges toward it. Predict the 63 percent point, give a slower cell the same destination, and start above the battery.",
+    "misconception": {
+      "statement": "The resistor decides where the voltage ends up.",
+      "why_plausible": "The resistor is the part that 'resists', so it seems to set the final level; and in V = I R it does set the voltage.",
+      "correct_view": "The battery, the steady value, decides where the voltage ends; R times C decides only how fast. In the model cell the steady value is v_rest + I R, so R matters through the injected current, not through tau. Honest caveat: in a real cell the 'battery' is the resting potential plus synaptic and channel reversal potentials.",
+      "how_attacked": "same_end_slower gives a cell with a different tau the same end point; start_above starts above the battery."
+    },
+    "learning_goals": [
+      "Solve tau dV/dt = E - V.",
+      "Explain that the battery shifts the end value and tau sets the speed.",
+      "Handle any start value, such as V(0) = 0 or 2E."
+    ],
+    "components": [
+      "bionet.lif"
+    ],
+    "references": [
+      "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.2 (voltage source) and 2.2.2, pp. 52-53."
+    ],
+    "network": {
+      "dt_ms": 0.1,
+      "seed": 1,
+      "pops": [
+        {
+          "id": "cell_a",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              3.6
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              20.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              694.4444
+            ]
+          ]
+        },
+        {
+          "id": "cell_b",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              20.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "rc",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              3.6
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              20.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              -694.4444
+            ]
+          ]
+        }
+      ],
+      "projs": []
+    },
+    "record": {
+      "duration_ms": 25.0,
+      "probes": [
+        {
+          "pop": "cell_a",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "cell_b",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "rc",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "battery",
+        "title": "An ideal battery",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "An ideal battery keeps a fixed voltage E, whatever is connected to it. Put one in series with the resistor. Now the capacitor charges toward E instead of draining to 0."
+        }
+      },
+      {
+        "id": "predict_63",
+        "title": "After one time constant",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell_a",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell_a",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "prediction",
+          "prompt": "Cell A starts at -65 mV. Its input acts like a battery that pulls it toward -55 mV. Its time constant is 3.6 ms. Where is it after 3.6 ms, in mV?",
+          "answer": {
+            "kind": "numeric",
+            "value": -58.7,
+            "tol": 0.3,
+            "unit": "mV"
+          },
+          "observe": [
+            {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3.65
+              },
+              "state": "v"
+            }
+          ],
+          "explanation": "It covers 1 - 1/e = 63 percent of the 10 mV gap. So it is at -65 + 6.32 = -58.68 mV."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell_a",
+                "state": "v"
+              },
+              {
+                "pop": "cell_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          }
+        ]
+      },
+      {
+        "id": "charge_curve",
+        "title": "The charging curve",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell_a",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell_a",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3.65
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "approx",
+                "value": -58.679,
+                "tol": 0.02
+              }
+            },
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 18.05
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "approx",
+                "value": -55.067,
+                "tol": 0.02
+              }
+            }
+          ],
+          "on_fail": "After 3.6 ms cell A should be at -58.68 mV, and after 18 ms at -55.07 mV.",
+          "explanation": "After five time constants, 18 ms, the cell has covered 99.3 percent of the way to -55 mV."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell_a",
+                "state": "v"
+              },
+              {
+                "pop": "cell_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          }
+        ]
+      },
+      {
+        "id": "same_end_slower",
+        "title": "Same end, slower",
+        "controls": {
+          "visible": [
+            {
+              "pop": "cell_b",
+              "name": "tau_m"
+            },
+            {
+              "pop": "cell_b",
+              "name": "i_e"
+            }
+          ],
+          "changeable": [
+            {
+              "pop": "cell_b",
+              "name": "i_e",
+              "min": 0.0,
+              "max": 300.0,
+              "step": 0.5
+            }
+          ]
+        },
+        "body": {
+          "type": "challenge",
+          "goal": "Cell B has a time constant of 20 ms. Choose its current so that it heads for the same -55 mV.",
+          "conditions": [
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell_b",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 20.05
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "approx",
+                "value": -58.679,
+                "tol": 0.05
+              }
+            },
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "cell_b",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3.65
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "lt",
+                "value": -63.0
+              }
+            }
+          ],
+          "hints": [
+            "The end point is the resting voltage + I x R. So you need I x R = 10 mV.",
+            "Cell B has R = 20 ms / 250 pF = 0.08 mV per pA, and you need 10 mV."
+          ],
+          "explanation": "125 pA gives 125 x 0.08 = 10 mV. Same destination, different speed. Cell B needs 20 ms to cover 63 percent of the way, where cell A needed 3.6 ms."
+        },
+        "solution": [
+          {
+            "pop": "cell_b",
+            "name": "i_e",
+            "value": 125.0
+          }
+        ],
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "cell_a",
+                "state": "v"
+              },
+              {
+                "pop": "cell_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          }
+        ]
+      },
+      {
+        "id": "shift_only",
+        "title": "The battery only shifts",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Compare this with the discharge. The curve has the same exponential shape. It is just centred on E instead of 0. A battery shifts the resting value. It does not change the speed."
+        }
+      },
+      {
+        "id": "predict_above",
+        "title": "Starting above the battery",
+        "controls": {},
+        "body": {
+          "type": "prediction",
+          "prompt": "Back to the battery idea, with the cell called rc. Its time constant is 3.6 ms. It starts at -65 mV, but a negative input pulls it toward -75 mV. So it starts above its target. Where is it after 3.6 ms, in mV?",
+          "answer": {
+            "kind": "numeric",
+            "value": -71.32,
+            "tol": 0.3,
+            "unit": "mV"
+          },
+          "observe": [],
+          "explanation": "It falls toward -75 mV and covers 63 percent of the 10 mV gap. V = -75 + 10 x e^-1 = -71.32 mV."
+        },
+        "extra_observe": [
+          {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 3.6
+          }
+        ],
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "rc",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "start_above",
+        "title": "Falling toward the battery",
+        "controls": {
+          "visible": [
+            {
+              "pop": "rc",
+              "name": "tau_m"
+            },
+            {
+              "pop": "rc",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "rc",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 20.0
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "between",
+                "lo": -65.5,
+                "hi": -64.9
+              }
+            }
+          ],
+          "on_fail": "Starting at -65 mV and heading for -75 mV, the voltage at 3.6 ms should be -71.32 mV.",
+          "explanation": "The voltage falls from -65 toward -75 mV. The same rule holds from any start: it covers 63 percent of the remaining gap each tau."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "rc",
+                "state": "v"
+              }
+            ]
+          }
+        ],
+        "extra_conditions": [
+          {
+            "kind": "metric",
+            "query": {
+              "metric": "trace_at",
+              "pop": "rc",
+              "t_ms": 3.6
+            },
+            "test": {
+              "op": "approx",
+              "value": -71.321,
+              "tol": 0.01
+            }
+          },
+          {
+            "kind": "metric",
+            "query": {
+              "metric": "trace_at",
+              "pop": "rc",
+              "t_ms": 18.0
+            },
+            "test": {
+              "op": "approx",
+              "value": -74.933,
+              "tol": 0.005
+            }
+          }
+        ]
+      },
+      {
+        "id": "two_roles",
+        "title": "Two jobs",
+        "controls": {},
+        "body": {
+          "type": "reflection",
+          "prompt": "In one sentence each: what does the battery do, and what does tau do?",
+          "model_answer": "The battery sets the value the voltage settles at. Tau = R C sets how fast it gets there."
+        }
+      }
+    ],
+    "recap": [
+      "tau dV/dt = E - V has the solution V = E + (V0 - E) exp(-t/tau).",
+      "63 percent of the gap is covered in each tau.",
+      "The battery sets the end point; tau sets the pace."
+    ],
+    "quiz": [
+      {
+        "question": "From 0 toward E = 10 mV, after one tau the voltage is...",
+        "options": [
+          "3.7 mV",
+          "6.3 mV",
+          "10 mV"
+        ],
+        "correct": 1,
+        "why": "63 percent of 10 mV.",
+        "option_why": [
+          "That is the share left in a discharge. When charging, the voltage has covered the larger part of the gap.",
+          "",
+          "That is the end point, not the value after one time constant. The voltage only gets close after several."
+        ]
+      },
+      {
+        "question": "Doubling R in an RC circuit with a battery changes...",
+        "options": [
+          "the end value",
+          "only the speed",
+          "nothing"
+        ],
+        "correct": 1,
+        "why": "The battery still sets the end; tau = R C doubles.",
+        "option_why": [
+          "The battery sets where the voltage ends, and R does not move it. R changes tau and so how fast it gets there.",
+          "",
+          "R is part of tau, since tau = R x C. A bigger R makes the circuit slower."
+        ]
+      }
+    ],
+    "layout": {
+      "cell_a": [
+        0.0,
+        0.0
+      ],
+      "cell_b": [
+        0.0,
+        140.0
+      ],
+      "rc": [
+        220.0,
+        70.0
+      ]
+    },
+    "book": {
+      "figures": [
+        "2.5"
+      ],
+      "pages": [
+        52,
+        53
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "charge_curve",
+      "condition": "v_max of cell_a in [0, 3.65) ms = -58.679 +/- 0.02",
+      "value": -58.678795,
+      "tol": 0.001
+    },
+    {
+      "step": "charge_curve",
+      "condition": "v_max of cell_a in [0, 18.05) ms = -55.067 +/- 0.02",
+      "value": -55.067379,
+      "tol": 0.001
+    },
+    {
+      "step": "same_end_slower",
+      "condition": "control cell_b.i_e in [0, 300]",
+      "value": 125.0,
+      "tol": 0.001
+    },
+    {
+      "step": "same_end_slower",
+      "condition": "v_max of cell_b in [0, 20.05) ms = -58.679 +/- 0.05",
+      "value": -58.678795,
+      "tol": 0.001
+    },
+    {
+      "step": "same_end_slower",
+      "condition": "v_max of cell_b in [0, 3.65) ms < -63",
+      "value": -63.352703,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "v_max of rc in [0, 20) ms in [-65.5, -64.9]",
+      "value": -65.273956,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "trace_at of rc.v at 3.6 ms = -71.321 +/- 0.01",
+      "value": -71.321205,
+      "tol": 0.001
+    },
+    {
+      "step": "start_above",
+      "condition": "trace_at of rc.v at 18 ms = -74.933 +/- 0.005",
+      "value": -74.932617,
+      "tol": 0.001
+    }
+  ]
+}

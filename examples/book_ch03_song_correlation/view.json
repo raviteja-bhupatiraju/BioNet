@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "corr": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        60.0
+      ]
+    },
+    "indep": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        200.0
+      ]
+    },
+    "inh": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        340.0
+      ]
+    },
+    "post": {
+      "collapsed": false,
+      "pos": [
+        340.0,
+        200.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/coverage_game.schema.json",
+  "title": "game/coverage_game.json: every book-gap Appendix A item (125) -> playable nodes and badges (§9.2, §13.7)",
+  "type": "object", "additionalProperties": false, "required": ["schema", "items"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "items": {"type": "array", "minItems": 125, "maxItems": 125, "items": {
+      "type": "object", "additionalProperties": false, "required": ["item", "nodes"],
+      "properties": {
+        "item": {"type": "string", "pattern": "^[1-7]\\.[0-9]+$"},
+        "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/node_id"}},
+        "badges": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/badge_id"}},
+        "steps": {"type": "array", "items": {"type": "string", "description": "<boss or lab lesson id>#<step id prefix>: the step(s) of an authored boss/lab that cover the item."}},
+        "note": {"type": "string"}
+      }}}
+  }
+}

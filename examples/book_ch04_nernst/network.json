@@ -1,0 +1,65 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_k_e_ion": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "e_ion",
+        "target": "k",
+        "type": "state_probe"
+      },
+      "label": "Probe: Potassium E"
+    },
+    "probe_na_e_ion": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "e_ion",
+        "target": "na",
+        "type": "state_probe"
+      },
+      "label": "Probe: Sodium E"
+    }
+  },
+  "meta": {
+    "description": "Two ions with different concentration ratios give two batteries: sodium near +55 mV and potassium near -76 mV.",
+    "title": "Nernst potentials of the squid axon"
+  },
+  "populations": {
+    "k": {
+      "component": "book.nernst",
+      "label": "Potassium (squid axon)",
+      "params": {
+        "c_in": 400.0,
+        "c_out": 20.0,
+        "temp": 293.0,
+        "z": 1.0
+      },
+      "size": 1
+    },
+    "na": {
+      "component": "book.nernst",
+      "label": "Sodium (squid axon)",
+      "params": {
+        "c_in": 50.0,
+        "c_out": 440.0,
+        "temp": 293.0,
+        "z": 1.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 10.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.5,
+    "seed": 1
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.3"
+    ],
+    "items": [
+      "5.3"
+    ],
+    "overlay": "book/reference/out/fig5_12.csv",
+    "pages": [
+      155,
+      156
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 7.957123487,
+      "metric": "probe_at",
+      "note": "oracle: left_only at x = -1.0 mm",
+      "probe": "left_only.v[360]",
+      "t_ms": 300.0,
+      "tol": 0.00008157123487
+    },
+    {
+      "approx": 2.927337187,
+      "metric": "probe_at",
+      "note": "oracle: left_only at x = 0.0 mm",
+      "probe": "left_only.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.00003127337187
+    },
+    {
+      "approx": 1.076934116,
+      "metric": "probe_at",
+      "note": "oracle: left_only at x = 1.0 mm",
+      "probe": "left_only.v[440]",
+      "t_ms": 300.0,
+      "tol": 0.00001276934116
+    },
+    {
+      "approx": 1.076934116,
+      "metric": "probe_at",
+      "note": "oracle: right_only at x = -1.0 mm",
+      "probe": "right_only.v[360]",
+      "t_ms": 300.0,
+      "tol": 0.00001276934116
+    },
+    {
+      "approx": 2.927337187,
+      "metric": "probe_at",
+      "note": "oracle: right_only at x = 0.0 mm",
+      "probe": "right_only.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.00003127337187
+    },
+    {
+      "approx": 7.957123487,
+      "metric": "probe_at",
+      "note": "oracle: right_only at x = 1.0 mm",
+      "probe": "right_only.v[440]",
+      "t_ms": 300.0,
+      "tol": 0.00008157123487
+    },
+    {
+      "approx": 9.034057603,
+      "metric": "probe_at",
+      "note": "oracle: both at x = -1.0 mm",
+      "probe": "both.v[360]",
+      "t_ms": 300.0,
+      "tol": 0.00009234057603
+    },
+    {
+      "approx": 5.854674373,
+      "metric": "probe_at",
+      "note": "oracle: both at x = 0.0 mm",
+      "probe": "both.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.00006054674373
+    },
+    {
+      "approx": 9.034057603,
+      "metric": "probe_at",
+      "note": "oracle: both at x = 1.0 mm",
+      "probe": "both.v[440]",
+      "t_ms": 300.0,
+      "tol": 0.00009234057603
+    },
+    {
+      "approx": 5.854983152,
+      "metric": "probe_at",
+      "note": "eq. 5.37 at x = 0 (book Fig 5.3: 5.86 mV)",
+      "probe": "both.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.05854983152
+    },
+    {
+      "approx": 9.03471112,
+      "metric": "probe_at",
+      "note": "eq. 5.37 at x = -1 mm (9.03 mV)",
+      "probe": "both.v[360]",
+      "t_ms": 300.0,
+      "tol": 0.0903471112
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "both.v[400]",
+        "t_ms": 300.0
+      },
+      "approx": 2.0,
+      "b": {
+        "metric": "probe_at",
+        "probe": "left_only.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "superposition at x = 0: both = left + right = 2 left",
+      "tol": 0.0002
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "both.v[360]",
+        "t_ms": 300.0
+      },
+      "approx": 1.13534,
+      "b": {
+        "metric": "probe_at",
+        "probe": "left_only.v[360]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "superposition at x = -1 mm: both/left = 1 + right/left",
+      "tol": 0.0002
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "both.v[360]",
+        "t_ms": 300.0
+      },
+      "approx": 1.13534,
+      "b": {
+        "metric": "probe_at",
+        "probe": "left_only.v[360]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "1 + exp(-2) within 1 %",
+      "rel_tol": 0.01
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "both"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "left_only"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "right_only"
+      }
+    ]
+  },
+  "one_line": "Two 100 pA inputs 2 mm apart add up exactly: the passive cable is linear, so voltages superpose.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "biophysics"
+  ],
+  "title": "Superposition of two point sources",
+  "try_this": [
+    "Move the right input to +2 mm and predict the voltage in the middle from the exponential decay before running.",
+    "Make one input negative (-100 pA). The profile becomes antisymmetric and crosses zero exactly in the middle.",
+    "Open the cable_hh version in chapter 5's AP example: with active channels superposition fails."
+  ],
+  "what_to_watch": "Three identical 20 mm dendrites. The first gets 100 pA at -1 mm, the second 100 pA at +1 mm, the third both. Compare their steady voltage profiles. The third is the sum of the other two everywhere: 9.03 mV under each input and 5.86 mV in the middle, as in book Fig 5.3. This works because nothing in a passive cable depends on the voltage itself."
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p3_4_beat_from_a_pair",
+  "title": "A beat from a pair",
+  "version": "0.1.0",
+  "summary": "Two tiring neurons that inhibit each other take turns: a rhythm from a pair.",
+  "misconception": {
+    "statement": "A rhythm needs a clock: some neuron that ticks by itself.",
+    "why_plausible": "Clocks and metronomes tick, so rhythm seems to need a ticking part.",
+    "correct_view": "Mutual inhibition plus adaptation produces alternating bursts with no pacemaker neuron: the rhythm is a property of the circuit.",
+    "how_attacked": "alone shows two steadily firing neurons; predict_turns asks what mutual inhibition does; build_pair shows alternating bursts; slower sets the period through adaptation."
+  },
+  "learning_goals": ["Build a two-neuron rhythm from tiring neurons and Inhibit links.", "Explain why the pair takes turns."],
+  "components": ["bionet.adaptive_lif", "bionet.exp_cond"],
+  "references": [
+    "Brown TG (1911) The intrinsic factors in the act of progression in the mammal. Proc R Soc Lond B 84:308-319.",
+    "Marder E, Bucher D (2001) Central pattern generators and the control of rhythmic movements. Curr Biol 11:R986-R996."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "left",
+        "size": 1,
+        "component": "bionet.adaptive_lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 400.0],
+          ["tau_a", 300.0],
+          ["b_a", 30.0]
+        ]
+      },
+      {
+        "id": "right",
+        "size": 1,
+        "component": "bionet.adaptive_lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 380.0],
+          ["tau_a", 300.0],
+          ["b_a", 30.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "left_to_right",
+        "pre": "left",
+        "post": "right",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "right_to_left",
+        "pre": "right",
+        "post": "left",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [{"pop": "left", "state": "v", "neurons": [0]}, {"pop": "right", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"left": [0.0, 0.0], "right": [364.0, 0.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["left", "right"]},
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [{"pop": "left", "state": "v", "neurons": [0]}, {"pop": "right", "state": "v", "neurons": [0]}]
+    }
+  ],
+  "steps": [
+    {
+      "id": "alone",
+      "title": "Two tiring neurons",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "left", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 15.0},
+            "say": "Left keeps firing"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "right", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 15.0},
+            "say": "Right keeps firing"
+          },
+          {
+            "query": {"metric": "isi_cv", "pop": "left", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 0.3},
+            "say": "Left fires evenly"
+          },
+          {
+            "query": {"metric": "isi_cv", "pop": "right", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 0.3},
+            "say": "Right fires evenly"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "These are tiring neurons. Each spike makes them a little tired, so they start fast and then slow down. On their own, both keep firing.",
+        "watch": "Two tiring neurons, not linked yet. Run them and watch each spike row."
+      },
+      "proj_setup": [
+        {"proj": "left_to_right", "name": "weight", "value": 0.0},
+        {"proj": "right_to_left", "name": "weight", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_pair",
+      "title": "Link the pair",
+      "body": {
+        "type": "narrative",
+        "text": "Link left to right, and right to left. While one neuron fires, it should hold the other one down. Which kind of link does that?"
+      },
+      "build": [{"proj": "left_to_right"}, {"proj": "right_to_left"}]
+    },
+    {
+      "id": "predict_turns",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now each one inhibits the other. What will they do?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Both go quiet", "One wins and keeps firing; the other stays quiet", "They take turns"],
+          "correct": 2
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "left", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+          {"metric": "mean_rate", "pop": "right", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+          {"metric": "isi_cv", "pop": "left", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}}
+        ],
+        "explanation": "They take turns: left, right, left, right. Look at the spike rows: groups of spikes that take turns.",
+        "option_why": [
+          "Each one is only quiet while the other fires. Somebody fires.",
+          "That happens with untiring neurons. Watch what tiredness does to the winner.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Taking turns",
+      "body": {
+        "type": "narrative",
+        "text": "While left fires, it holds right down. But every spike makes left more tired. Soon it can't keep going, right escapes, and now right holds left down.\n\nNeither neuron is a clock. The rhythm comes from the pair. Circuits like this help drive walking and swimming."
+      },
+      "under_the_hood": "Each spike adds a small outward current that fades over about 300 ms: the tiredness. A burst ends when the tiredness outweighs the push. The pair is called a **half-centre oscillator**.\n\n**Go deeper:** the Explore example \"Half-centre oscillator\" and Textbook lesson 2.10."
+    },
+    {
+      "id": "slower",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Make each turn last longer: right's first spike must come after 200 ms. Change how tired each spike makes the neurons.",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "right", "window": {"t_start_ms": 0.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 200.0},
+            "say": "Right's first spike comes after 200 ms"
+          }
+        ],
+        "hints": [
+          "Less tiring per spike means left can keep going longer.",
+          "Try lowering it on both neurons.",
+          "Try 10 on both."
+        ],
+        "explanation": "Less tiredness per spike means longer turns, so the rhythm slows. Tiredness sets the beat."
+      },
+      "controls": {
+        "visible": [{"pop": "left", "name": "b_a"}, {"pop": "right", "name": "b_a"}],
+        "changeable": [
+          {"pop": "left", "name": "b_a", "min": 5.0, "max": 60.0, "step": 5.0},
+          {"pop": "right", "name": "b_a", "min": 5.0, "max": 60.0, "step": 5.0}
+        ]
+      },
+      "solution": [{"pop": "left", "name": "b_a", "value": 10.0}, {"pop": "right", "name": "b_a", "value": 10.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why do the two neurons take turns instead of one winning for ever?",
+        "model_answer": "The one that fires gets tired, so its brake on the other weakens; the other escapes and takes over, then tires in turn."
+      }
+    }
+  ],
+  "remember": "Two tiring neurons that brake each other take turns. No clock needed: the rhythm comes from the pair.",
+  "recap": [
+    "Tiring neurons slow down as they fire.",
+    "Two tiring neurons that inhibit each other take turns.",
+    "The rhythm comes from the circuit, not from a clock."
+  ],
+  "labels": {
+    "left": {"text": "Left"},
+    "right": {"text": "Right"},
+    "left.b_a": {"text": "Tiring per spike", "unit": "pA"},
+    "right.b_a": {"text": "Tiring per spike", "unit": "pA"},
+    "left.i_e": {"text": "Push", "unit": "pA"},
+    "right.i_e": {"text": "Push", "unit": "pA"}
+  }
+}

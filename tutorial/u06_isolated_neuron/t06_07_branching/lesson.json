@@ -1,0 +1,485 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_07_branching",
+ "title": "Branching cables and Hines numbering",
+ "version": "0.1.0",
+ "summary": "Dendrites branch. You number a tree so that it stays cheap to solve, then check Kirchhoff's law at a real branch point.",
+ "misconception": {
+  "statement": "Branches need a completely different solver.",
+  "why_plausible": "A tree looks much more complicated than a chain, and its matrix is no longer tridiagonal.",
+  "correct_view": "With Hines numbering, a branched tree gives a matrix almost as easy to solve as a chain.",
+  "how_attacked": "predict_pattern asks about the matrix pattern; the w_hines_numbering widget lets the learner build it, and kirchhoff_branch solves a real tree."
+ },
+ "learning_goals": [
+  "Number a tree so every compartment's parent has a higher number.",
+  "See the 'one entry right of the diagonal' pattern of a Hines matrix.",
+  "Check that voltage is continuous and current splits at a branch point."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 225-231."
+ ],
+ "network": {
+  "dt_ms": 5.0,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "tree",
+    "size": 120,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "nseg",
+      3.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_attach",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg3_parent",
+      1.0
+     ],
+     [
+      "seg3_attach",
+      1.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "inj1_comp",
+      60.0
+     ],
+     [
+      "inj1_amp",
+      100.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 300.0,
+  "probes": [
+   {
+    "pop": "tree",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "tree": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.8"
+  ],
+  "figures": [
+   "6.11",
+   "6.12",
+   "6.13",
+   "6.14"
+  ],
+  "pages": [
+   225,
+   231
+  ]
+ },
+ "steps": [
+  {
+   "id": "tree",
+   "title": "A tree of cylinders",
+   "body": {
+    "type": "narrative",
+    "text": "Dendrites branch. Treat each piece as a compartment. At a branch point the currents from all neighbours must add up to zero: Kirchhoff's law.\n\nOn the canvas: a Y-shaped dendrite. A 1 mm parent branch splits into two 1 mm children. A steady input enters the middle of child 1."
+   }
+  },
+  {
+   "id": "number_it",
+   "title": "Number the tree",
+   "body": {
+    "type": "narrative",
+    "text": "Number the compartments so each one's parent has a higher number. Start at the leaves and finish at the root. This is Hines numbering: a depth-first walk that numbers children before their parent."
+   }
+  },
+  {
+   "id": "predict_pattern",
+   "title": "Guess: the matrix pattern",
+   "body": {
+    "type": "prediction",
+    "prompt": "With Hines numbering, how many non-zero entries can a row of the matrix have to the right of the diagonal?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "At most one: the parent",
+      "Two",
+      "Any number"
+     ],
+     "correct": 0
+    },
+    "explanation": "Each compartment has exactly one parent, and the parent always has the higher number."
+   }
+  },
+  {
+   "id": "erratum",
+   "title": "Which compartment is the root?",
+   "body": {
+    "type": "narrative",
+    "text": "Any compartment can be the root. Here it is compartment 6, and the matrix follows from that choice. Number the tree another way and the answer stays the same."
+   }
+  },
+  {
+   "id": "kirchhoff_branch",
+   "title": "Current splits at a branch",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the Y tree to its steady state.",
+    "explanation": "Across the branch point the voltage is continuous. Current from child 1 splits: some flows down the parent, some out into child 2, where the voltage decays toward its tip."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       39
+      ],
+      "t_ms": 300.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       40
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.3,
+      "hi": 0.3
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       39
+      ],
+      "t_ms": 300.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       80
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.3,
+      "hi": 0.3
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       80
+      ],
+      "t_ms": 300.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       119
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.0
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       60
+      ],
+      "t_ms": 300.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree",
+      "neurons": [
+       100
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 1.0
+     }
+    }
+   ],
+   "run_ms": 300.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "tree",
+     "state": "v",
+     "t_ms": [
+      300.0
+     ],
+     "title": "Steady voltage, compartment by compartment"
+    }
+   ]
+  },
+  {
+   "id": "why_post_order",
+   "title": "Why leaves first?",
+   "body": {
+    "type": "reflection",
+    "prompt": "Why must children get smaller numbers than their parent?",
+    "model_answer": "Elimination then works from the leaves toward the root, folding each child into its single parent without creating new non-zero entries."
+   }
+  }
+ ],
+ "recap": [
+  "A tree of compartments obeys Kirchhoff's law at each branch point.",
+  "Hines numbering: depth-first, children before parents, root last.",
+  "Each row then has at most one entry right of the diagonal: its parent."
+ ],
+ "quiz": [
+  {
+   "question": "In Hines numbering the root gets...",
+   "options": [
+    "Number 1",
+    "Number N, the highest",
+    "Any number"
+   ],
+   "correct": 1,
+   "why": "Children always come before parents."
+  },
+  {
+   "question": "Each row of a Hines matrix has at most how many entries right of the diagonal?",
+   "options": [
+    "1",
+    "3",
+    "N"
+   ],
+   "correct": 0,
+   "why": "One parent per compartment."
+  }
+ ]
+}

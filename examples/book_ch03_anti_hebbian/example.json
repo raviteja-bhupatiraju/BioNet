@@ -1,0 +1,198 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.28"
+    ],
+    "pages": [
+      107,
+      108
+    ]
+  },
+  "book_checks": [
+    {
+      "a": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "proj": "early_hebb"
+      },
+      "b": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "proj": "late_hebb"
+      },
+      "ge": 3.0,
+      "metric": "ratio",
+      "note": "Hebbian: inputs that predict the spike win"
+    },
+    {
+      "a": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "proj": "late_anti"
+      },
+      "b": {
+        "metric": "weight_mean",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "proj": "early_anti"
+      },
+      "ge": 3.0,
+      "metric": "ratio",
+      "note": "anti-Hebbian: inputs that follow the spike win"
+    },
+    {
+      "approx": 0.6,
+      "metric": "weight_mean",
+      "neurons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "note": "early inputs reach K_max",
+      "proj": "early_hebb",
+      "tol": 0.01
+    },
+    {
+      "approx": 0.6,
+      "metric": "weight_mean",
+      "neurons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "note": "late inputs reach K_max",
+      "proj": "late_anti",
+      "tol": 0.01
+    },
+    {
+      "between": [
+        100,
+        100
+      ],
+      "metric": "spike_count",
+      "note": "both cells fire only with the teacher",
+      "pop": "hebb_cell",
+      "window_ms": [
+        0,
+        20000.0
+      ]
+    },
+    {
+      "between": [
+        100,
+        100
+      ],
+      "metric": "spike_count",
+      "note": "so the timing stays fixed",
+      "pop": "anti_cell",
+      "window_ms": [
+        0,
+        20000.0
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 20000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 100,
+        "count_min": 100,
+        "pop": "anti_cell"
+      },
+      {
+        "count_max": 1000,
+        "count_min": 1000,
+        "pop": "early"
+      },
+      {
+        "count_max": 100,
+        "count_min": 100,
+        "pop": "hebb_cell"
+      },
+      {
+        "count_max": 1000,
+        "count_min": 990,
+        "pop": "late"
+      },
+      {
+        "count_max": 100,
+        "count_min": 100,
+        "pop": "teacher"
+      }
+    ]
+  },
+  "one_line": "The same inputs, two rules: the book's STDP rewards inputs before the spike, the inverted window rewards inputs after it (p. 108).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "timing",
+    "learning"
+  ],
+  "title": "Hebbian and anti-Hebbian STDP side by side",
+  "try_this": [
+    "Move the late inputs to 1 ms after the teacher (phase0 0.4950001 on late). How fast do they change now?",
+    "Set a_ltd to 0 on the inverted projections. Which synapses still change?",
+    "Give early and late the same phase as the teacher. What happens to pairs with no time difference?"
+  ],
+  "what_to_watch": "A teacher fires both cells every 200 ms. Early inputs fire 10 ms before it, late inputs 10 ms after. With the book's rule the early synapses grow to K_max and the late ones fade. With the inverted rule it is the other way round: the cell learns a negative image of what predicts its firing."
+}

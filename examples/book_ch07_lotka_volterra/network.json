@@ -1,0 +1,113 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cycle_inv": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "inv",
+        "target": "cycle",
+        "type": "state_probe"
+      },
+      "label": "Probe: Large loop from (10, 5) inv"
+    },
+    "probe_cycle_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "cycle",
+        "type": "state_probe"
+      },
+      "label": "Probe: Large loop from (10, 5) x1"
+    },
+    "probe_cycle_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "cycle",
+        "type": "state_probe"
+      },
+      "label": "Probe: Large loop from (10, 5) x2"
+    },
+    "probe_small_inv": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "inv",
+        "target": "small",
+        "type": "state_probe"
+      },
+      "label": "Probe: Small loop from (18, 9) inv"
+    },
+    "probe_small_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "small",
+        "type": "state_probe"
+      },
+      "label": "Probe: Small loop from (18, 9) x1"
+    },
+    "probe_small_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "small",
+        "type": "state_probe"
+      },
+      "label": "Probe: Small loop from (18, 9) x2"
+    }
+  },
+  "meta": {
+    "description": "Prey and predators rise and fall in a repeating cycle, predators lagging behind, on loops that depend on the start.",
+    "title": "Rabbits and foxes: predator-prey cycles"
+  },
+  "populations": {
+    "cycle": {
+      "component": "book.lotka_volterra",
+      "label": "Large loop from (10, 5)",
+      "params": {
+        "a": 1.0,
+        "alpha": 0.1,
+        "c": 1.5,
+        "gamma": 0.075,
+        "x1_0": 10.0,
+        "x2_0": 5.0
+      },
+      "size": 1
+    },
+    "small": {
+      "component": "book.lotka_volterra",
+      "label": "Small loop from (18, 9)",
+      "params": {
+        "a": 1.0,
+        "alpha": 0.1,
+        "c": 1.5,
+        "gamma": 0.075,
+        "x1_0": 18.0,
+        "x2_0": 9.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 30.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "mg_seq_stdp_direct",
+  "kind": "sequence",
+  "title": "STDP, the direct way",
+  "book": {
+    "pages": [
+      102,
+      103
+    ],
+    "figures": [
+      "3.9"
+    ],
+    "equations": [
+      "3.28",
+      "3.29"
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_13_stdp_implementation",
+  "prompt": "These steps apply spike-timing learning by looking at spike pairs. Put them in order.",
+  "cards": [
+    "Keep a list of recent pre and post spike times.",
+    "When a post spike arrives, look at each earlier pre spike.",
+    "For each pair, compute the time gap.",
+    "Strengthen the weight by the LTP window for that gap.",
+    "When a pre spike arrives, look at each earlier post spike.",
+    "Weaken the weight by the LTD window for that gap.",
+    "Keep the weight between its two bounds."
+  ],
+  "explain": "Pre before post makes the synapse stronger. Post before pre makes it weaker."
+}

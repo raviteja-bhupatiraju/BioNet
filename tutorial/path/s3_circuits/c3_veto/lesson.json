@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_veto",
+  "title": "Veto",
+  "version": "0.1.0",
+  "summary": "Build challenge: wire a veto that silences an output.",
+  "misconception": {
+    "statement": "To stop a signal you must cut the wire.",
+    "why_plausible": "Switches cut wires.",
+    "correct_view": "An inhibitory input can veto excitation without touching it.",
+    "how_attacked": "The learner adds an inhibitory link from the veto neuron."
+  },
+  "learning_goals": ["Use inhibition to veto a signal."],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 32 (spinal reflexes). McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "input",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {
+        "id": "veto",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "input_to_output",
+        "pre": "input",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "output", "state": "v", "neurons": [0]}]},
+  "layout": {"input": [0.0, -112.0], "veto": [0.0, 140.0], "output": [364.0, 0.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["input", "veto", "output"]},
+    {
+      "kind": "trace",
+      "title": "Output's voltage",
+      "traces": [{"pop": "output", "state": "v", "neurons": [0]}]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Veto",
+      "body": {
+        "type": "challenge",
+        "goal": "The output copies every spike of the input. At 500 ms the veto neuron switches on. Wire it so the output goes silent from then on.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "output", "window": {"t_start_ms": 100.0, "t_end_ms": 500.0}},
+            "test": {"op": "ge", "value": 20.0},
+            "say": "Before 500 ms the output copies the input"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "output", "window": {"t_start_ms": 600.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 1.0},
+            "say": "After the veto switches on, the output is silent"
+          }
+        ],
+        "hints": [
+          "The veto must push the output down.",
+          "Link the veto to the output with an Inhibit link.",
+          "If spikes still get through, make that link stronger."
+        ],
+        "explanation": "The veto's brake is stronger than the input's push, so the output stays below the firing line while the veto fires."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 6},
+      "protocol": [{"at_ms": 500.0, "pop": "veto", "name": "i_e", "value": 400.0}],
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": {"component": "bionet.lif", "exclude": ["input", "output"]},
+          "post": "output",
+          "sign": "inh",
+          "say": "Something inhibits the output"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how does your veto silence the output?",
+        "model_answer": "The veto fires from 500 ms on and inhibits the output. Its brake outweighs the input's push, so the output never reaches the firing line."
+      }
+    }
+  ],
+  "remember": "A brake stronger than the push silences a neuron.",
+  "recap": ["You used a brake to silence a signal."],
+  "labels": {"input": {"text": "Input"}, "veto": {"text": "Veto"}, "output": {"text": "Output"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "input",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {
+        "id": "veto",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "input_to_output",
+        "pre": "input",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "veto_to_output",
+        "pre": "veto",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 50.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", -80.0]]
+      }
+    ]
+  }
+}

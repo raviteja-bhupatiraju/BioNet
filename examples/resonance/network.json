@@ -1,0 +1,241 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_resonator_10hz_y": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "y",
+        "target": "resonator_10hz",
+        "type": "state_probe"
+      },
+      "label": "Probe: Resonator driven at 10 Hz y"
+    },
+    "probe_resonator_20hz_y": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "y",
+        "target": "resonator_20hz",
+        "type": "state_probe"
+      },
+      "label": "Probe: Resonator driven at 20 Hz y"
+    },
+    "probe_resonator_40hz_y": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "y",
+        "target": "resonator_40hz",
+        "type": "state_probe"
+      },
+      "label": "Probe: Resonator driven at 40 Hz y"
+    },
+    "raster_clock_10hz": {
+      "kind": {
+        "target": {
+          "node": "clock_10hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input clock 10 Hz"
+    },
+    "raster_clock_20hz": {
+      "kind": {
+        "target": {
+          "node": "clock_20hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input clock 20 Hz"
+    },
+    "raster_clock_40hz": {
+      "kind": {
+        "target": {
+          "node": "clock_40hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input clock 40 Hz"
+    },
+    "raster_resonator_10hz": {
+      "kind": {
+        "target": {
+          "node": "resonator_10hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Resonator driven at 10 Hz"
+    },
+    "raster_resonator_20hz": {
+      "kind": {
+        "target": {
+          "node": "resonator_20hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Resonator driven at 20 Hz"
+    },
+    "raster_resonator_40hz": {
+      "kind": {
+        "target": {
+          "node": "resonator_40hz",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Resonator driven at 40 Hz"
+    }
+  },
+  "meta": {
+    "description": "Three neurons that ring at 20 Hz get kicks at 10, 20 and 40 Hz, and only the matching rhythm makes one fire.",
+    "title": "Resonance: the right rhythm wins"
+  },
+  "populations": {
+    "clock_10hz": {
+      "component": "bionet.regular_input",
+      "label": "Input clock 10 Hz",
+      "params": {
+        "phase0": 0.0,
+        "rate": 0.01,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 1
+    },
+    "clock_20hz": {
+      "component": "bionet.regular_input",
+      "label": "Input clock 20 Hz",
+      "params": {
+        "phase0": 0.0,
+        "rate": 0.02,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 1
+    },
+    "clock_40hz": {
+      "component": "bionet.regular_input",
+      "label": "Input clock 40 Hz",
+      "params": {
+        "phase0": 0.0,
+        "rate": 0.04,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 1
+    },
+    "resonator_10hz": {
+      "component": "bionet.resonate_fire",
+      "label": "Resonator driven at 10 Hz",
+      "params": {
+        "c_m": 250.0,
+        "f0": 0.02,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_d": 100.0,
+        "y_th": 1.0
+      },
+      "size": 1
+    },
+    "resonator_20hz": {
+      "component": "bionet.resonate_fire",
+      "label": "Resonator driven at 20 Hz",
+      "params": {
+        "c_m": 250.0,
+        "f0": 0.02,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_d": 100.0,
+        "y_th": 1.0
+      },
+      "size": 1
+    },
+    "resonator_40hz": {
+      "component": "bionet.resonate_fire",
+      "label": "Resonator driven at 40 Hz",
+      "params": {
+        "c_m": 250.0,
+        "f0": 0.02,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_d": 100.0,
+        "y_th": 1.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "clock_10hz_to_resonator": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "10 Hz input",
+      "params": {},
+      "post": {
+        "node": "resonator_10hz",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "clock_10hz",
+        "port": "spikes"
+      },
+      "synapse": "bionet.delta_curr",
+      "weight": 150.0
+    },
+    "clock_20hz_to_resonator": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "20 Hz input",
+      "params": {},
+      "post": {
+        "node": "resonator_20hz",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "clock_20hz",
+        "port": "spikes"
+      },
+      "synapse": "bionet.delta_curr",
+      "weight": 150.0
+    },
+    "clock_40hz_to_resonator": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "40 Hz input",
+      "params": {},
+      "post": {
+        "node": "resonator_40hz",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "clock_40hz",
+        "port": "spikes"
+      },
+      "synapse": "bionet.delta_curr",
+      "weight": 150.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

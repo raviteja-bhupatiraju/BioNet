@@ -1,0 +1,1128 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b3_learning_synapse",
+  "title": "The Learning Synapse",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "Boss of Synapse Straits. A thousand inputs talk to one neuron, and every synapse learns from spike timing. Balance the cell by hand, then let STDP balance it for you, and watch the synapses split into winners and losers.",
+  "misconception": {
+    "statement": "STDP makes every active synapse stronger, so a learning neuron fires faster and faster.",
+    "why_plausible": "Hebb's slogan says that cells that fire together wire together. Every input spike that helps the cell fire gets stronger, so it seems the weights and the rate can only climb.",
+    "correct_view": "In the model of Song, Miller and Abbott, LTD wins slightly on average because its side of the window has the larger area. So random inputs weaken, and only inputs that reliably come before the output, like a correlated group, grow. The cell settles at a moderate rate and the weights split into strong and weak. Honest caveat: this boss speeds the story up, with 100 s of simulated time and a 0.5 ms step, and the balance point depends on the exact size of the LTD excess.",
+    "how_attacked": "predict_drift asks which way unrelated spikes push the weights. m2_correlation starts with LTD equal to LTP: the cell races at hundreds of spikes per second until LTD wins a little."
+  },
+  "learning_goals": [
+    "Explain why random spike timing makes STDP weights drift down when the LTD side has the larger area.",
+    "Show that STDP can hold a neuron at a moderate rate without hand-tuned inhibition.",
+    "Show that correlated inputs win and that additive STDP splits the weights into strong and weak."
+  ],
+  "components": [
+    "bionet.exp_cond",
+    "bionet.exp_cond_stdp",
+    "bionet.lif",
+    "bionet.poisson",
+    "book.poisson_corr"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 3, pp. 99-102 and 106-107.",
+    "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926."
+  ],
+  "network": {
+    "dt_ms": 0.5,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            1.0
+          ],
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "v_reset",
+            -60.0
+          ],
+          [
+            "v_rest",
+            -70.0
+          ],
+          [
+            "v_th",
+            -54.0
+          ]
+        ]
+      },
+      {
+        "id": "gang",
+        "size": 100,
+        "component": "book.poisson_corr",
+        "params": [
+          [
+            "c",
+            0.1
+          ],
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "seed",
+            11.0
+          ],
+          [
+            "seed_mother",
+            21.0
+          ]
+        ]
+      },
+      {
+        "id": "crowd",
+        "size": 900,
+        "component": "book.poisson_corr",
+        "params": [
+          [
+            "c",
+            0.0
+          ],
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "seed",
+            12.0
+          ],
+          [
+            "seed_mother",
+            22.0
+          ]
+        ]
+      },
+      {
+        "id": "inh",
+        "size": 200,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "syn_corr",
+        "pre": "gang",
+        "post": "cell",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.16874999999999998,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "a_minus",
+            0.00624375
+          ],
+          [
+            "a_plus",
+            0.005625
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "w_max",
+            0.5625
+          ],
+          [
+            "w_min",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_indep",
+        "pre": "crowd",
+        "post": "cell",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.16874999999999998,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "a_minus",
+            0.00624375
+          ],
+          [
+            "a_plus",
+            0.005625
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "w_max",
+            0.5625
+          ],
+          [
+            "w_min",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "gaba",
+        "pre": "inh",
+        "post": "cell",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.625,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "e_rev",
+            -70.0
+          ],
+          [
+            "tau_syn",
+            5.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 100000.0,
+    "probes": [],
+    "proj_probes": [
+      {
+        "proj": "syn_corr",
+        "state": "w",
+        "synapses": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          96,
+          98
+        ],
+        "sample_every_ms": 100.0
+      },
+      {
+        "proj": "syn_indep",
+        "state": "w",
+        "synapses": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90,
+          99,
+          108,
+          117,
+          126,
+          135,
+          144,
+          153,
+          162,
+          171,
+          180,
+          189,
+          198,
+          207,
+          216,
+          225,
+          234,
+          243,
+          252,
+          261,
+          270,
+          279,
+          288,
+          297,
+          306,
+          315,
+          324,
+          333,
+          342,
+          351,
+          360,
+          369,
+          378,
+          387,
+          396,
+          405,
+          414,
+          423,
+          432,
+          441,
+          450,
+          459,
+          468,
+          477,
+          486,
+          495,
+          504,
+          513,
+          522,
+          531,
+          540,
+          549,
+          558,
+          567,
+          576,
+          585,
+          594,
+          603,
+          612,
+          621,
+          630,
+          639,
+          648,
+          657,
+          666,
+          675,
+          684,
+          693,
+          702,
+          711,
+          720,
+          729,
+          738,
+          747,
+          756,
+          765,
+          774,
+          783,
+          792,
+          801,
+          810,
+          819,
+          828,
+          837,
+          846,
+          855,
+          864,
+          873,
+          882,
+          891
+        ],
+        "sample_every_ms": 100.0
+      }
+    ]
+  },
+  "layout": {
+    "gang": [
+      40.0,
+      -120.0
+    ],
+    "crowd": [
+      40.0,
+      0.0
+    ],
+    "inh": [
+      40.0,
+      120.0
+    ],
+    "cell": [
+      320.0,
+      0.0
+    ]
+  },
+  "book": {
+    "items": [
+      "3.13",
+      "3.24",
+      "3.25",
+      "3.27"
+    ],
+    "figures": [],
+    "pages": [
+      101,
+      102,
+      106,
+      107
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Output spikes",
+      "pops": [
+        "cell"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the boss of Synapse Straits!\n\nOne neuron listens to 1000 excitatory inputs and 200 inhibitory ones. Every excitatory synapse learns by STDP, with the window of Song, Miller and Abbott. One hundred inputs form a gang: they often fire together. The other 900 are a crowd of loners.\n\nYour missions: balance the cell by hand, let the synapses balance it for you, and split the synapses into winners and losers. Each learning run covers 100 seconds of brain time, so give it a moment."
+      }
+    },
+    {
+      "id": "predict_drift",
+      "title": "Predict: which way do they drift?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Both sides of the window are 20 ms wide, but the LTD side is 11 percent taller (a_minus = 1.11 x a_plus). Pre and post spikes are unrelated. On average, which way do the weights drift?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Up",
+            "Down",
+            "They stay where they are"
+          ],
+          "correct": 1
+        },
+        "explanation": "Down. With random timing a pair is just as likely to land on the LTD side as on the LTP side, and the LTD side has the bigger area: height x width, 1.11 x 20 against 1 x 20. Only inputs that come before the output more often than chance can grow."
+      }
+    },
+    {
+      "id": "predict_gang",
+      "title": "Predict: who wins?",
+      "body": {
+        "type": "prediction",
+        "prompt": "After learning, whose synapses will be strongest?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The gang of 100 that often fire together",
+            "The crowd of 900 loners",
+            "Everyone ends up the same"
+          ],
+          "correct": 0
+        },
+        "explanation": "The gang. When the gang fires together it often makes the cell fire a few ms later. So gang spikes land on the LTP side more often than chance, and their synapses grow. Song and colleagues found exactly this."
+      }
+    },
+    {
+      "id": "m1_balance",
+      "title": "Mission 1: balance by hand",
+      "run_ms": 10000.0,
+      "proj_setup": [
+        {
+          "proj": "gaba",
+          "name": "weight",
+          "value": 0.625
+        },
+        {
+          "proj": "syn_corr",
+          "name": "a_plus",
+          "value": 0.0
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_plus",
+          "value": 0.0
+        },
+        {
+          "proj": "syn_corr",
+          "name": "a_minus",
+          "value": 0.0
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_minus",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "gaba",
+            "name": "weight"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_plus"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "gaba",
+            "name": "weight",
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05
+          }
+        ]
+      },
+      "proj_solution": [
+        {
+          "proj": "gaba",
+          "name": "weight",
+          "value": 2.2
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "title": "Output spikes",
+          "pops": [
+            "cell"
+          ]
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Learning is switched off for this mission (a_plus = a_minus = 0). With weak inhibition the cell races at over 100 spikes per second. Set the inhibitory weight so that the cell fires between 5 and 20 spikes per second.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 1000.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 20.0
+            }
+          }
+        ],
+        "hints": [
+          "The rate drops very steeply with the inhibitory weight. Try values between 2 and 3 nS.",
+          "2 nS gives about 21 spikes per second, and 3 nS almost silences the cell."
+        ],
+        "explanation": "Balanced! But notice how touchy it was: a tenth of a nS moves the rate by several spikes per second. Next, the synapses will find a balance on their own."
+      }
+    },
+    {
+      "id": "m2_correlation",
+      "title": "Mission 2: let LTD win a little",
+      "run_ms": 100000.0,
+      "proj_setup": [
+        {
+          "proj": "syn_corr",
+          "name": "a_minus",
+          "value": 0.005625
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_minus",
+          "value": 0.005625
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "gaba",
+            "name": "weight"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_minus"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "syn_corr",
+            "name": "a_minus",
+            "min": 0.005,
+            "max": 0.008,
+            "step": 0.0001
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_minus",
+            "min": 0.005,
+            "max": 0.008,
+            "step": 0.0001
+          }
+        ]
+      },
+      "proj_solution": [
+        {
+          "proj": "syn_corr",
+          "name": "a_minus",
+          "value": 0.0065
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_minus",
+          "value": 0.0065
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "rate",
+          "title": "Output rate",
+          "pops": [
+            "cell"
+          ],
+          "bin_ms": 1000.0
+        },
+        {
+          "kind": "histogram",
+          "title": "Crowd weights at the end",
+          "source": "trace_last",
+          "proj": "syn_indep",
+          "bins": 20
+        },
+        {
+          "kind": "histogram",
+          "title": "Gang weights at the end",
+          "source": "trace_last",
+          "proj": "syn_corr",
+          "bins": 20
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_last",
+            "proj": "syn_corr",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "den": {
+            "metric": "trace_last",
+            "proj": "syn_indep",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Learning is on, and the inhibition is back at Song's weak 0.625 nS. Right now LTD and LTP are equal (a_minus = a_plus), and the cell runs away. Make LTD a little stronger, on both groups, so that after 100 s the cell fires 5 to 20 spikes per second and the gang's synapses are at least twice as strong as the crowd's.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 80000.0,
+                "t_end_ms": 100000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 20.0
+            }
+          }
+        ],
+        "hints": [
+          "Use the same a_minus on both groups: the rule is the same at every synapse.",
+          "LTD has to win by about 15 percent: try a_minus near 1.15 x a_plus = 0.0065 nS."
+        ],
+        "explanation": "STDP balanced the cell by itself, with no help from you. The loners drifted down, while the gang kept landing just before the output and climbed to the top. This is Song, Miller and Abbott's result."
+      }
+    },
+    {
+      "id": "m3_bimodal",
+      "title": "Mission 3: split the crowd",
+      "run_ms": 100000.0,
+      "proj_setup": [
+        {
+          "proj": "syn_corr",
+          "name": "a_minus",
+          "value": 0.005625
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_minus",
+          "value": 0.005625
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "gaba",
+            "name": "weight"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_minus"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "syn_corr",
+            "name": "tau_minus",
+            "min": 20.0,
+            "max": 30.0,
+            "step": 0.5
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_minus",
+            "min": 20.0,
+            "max": 30.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "proj_solution": [
+        {
+          "proj": "syn_corr",
+          "name": "tau_minus",
+          "value": 24.0
+        },
+        {
+          "proj": "syn_indep",
+          "name": "tau_minus",
+          "value": 24.0
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "rate",
+          "title": "Output rate",
+          "pops": [
+            "cell"
+          ],
+          "bin_ms": 1000.0
+        },
+        {
+          "kind": "histogram",
+          "title": "Crowd weights at the end",
+          "source": "trace_last",
+          "proj": "syn_indep",
+          "bins": 20
+        },
+        {
+          "kind": "histogram",
+          "title": "Gang weights at the end",
+          "source": "trace_last",
+          "proj": "syn_corr",
+          "bins": 20
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "frac_in",
+            "proj": "syn_indep",
+            "ranges": [
+              [
+                0.0,
+                0.05625
+              ],
+              [
+                0.50625,
+                0.5625
+              ]
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.7
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "a_minus equals a_plus again. This time, let LTD win by making its window wider instead of taller. Choose tau_minus (on both groups) so that after 100 s the cell fires 5 to 20 spikes per second and at least 70 percent of the crowd's synapses end near a bound: below 10 percent of w_max, or above 90 percent.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 80000.0,
+                "t_end_ms": 100000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 20.0
+            }
+          }
+        ],
+        "hints": [
+          "Area = height x width. With equal heights, a wider LTD side wins.",
+          "About 20 percent wider than tau_plus = 20 ms works well. Much wider, and LTD wins so hard that the cell goes quiet."
+        ],
+        "explanation": "The crowd split in two: most loners sank to zero, a few climbed to the ceiling, and almost none stayed in the middle. Additive STDP with hard bounds makes this two-humped shape. Width and height trade off: only the area matters for random timing."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: a cell that tamed itself",
+      "run_ms": 100000.0,
+      "proj_setup": [
+        {
+          "proj": "syn_corr",
+          "name": "a_minus",
+          "value": 0.0065
+        },
+        {
+          "proj": "syn_indep",
+          "name": "a_minus",
+          "value": 0.0065
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "gaba",
+            "name": "weight"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_corr",
+            "name": "tau_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "a_minus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_plus"
+          },
+          {
+            "proj": "syn_indep",
+            "name": "tau_minus"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "rate",
+          "title": "Output rate",
+          "pops": [
+            "cell"
+          ],
+          "bin_ms": 1000.0
+        },
+        {
+          "kind": "histogram",
+          "title": "Crowd weights at the end",
+          "source": "trace_last",
+          "proj": "syn_indep",
+          "bins": 20
+        },
+        {
+          "kind": "histogram",
+          "title": "Gang weights at the end",
+          "source": "trace_last",
+          "proj": "syn_corr",
+          "bins": 20
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "frac_in",
+            "proj": "syn_indep",
+            "ranges": [
+              [
+                0.0,
+                0.05625
+              ],
+              [
+                0.50625,
+                0.5625
+              ]
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.7
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_last",
+            "proj": "syn_corr",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "den": {
+            "metric": "trace_last",
+            "proj": "syn_indep",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 40.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 80000.0,
+                "t_end_ms": 100000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 20.0
+            }
+          }
+        ],
+        "on_fail": "With a_minus = 0.0065 nS on both groups the cell should start fast and settle between 5 and 20 spikes per second. Reload the boss and try again.",
+        "explanation": "In the first 10 seconds the cell fired about 50 times per second. By the end it settled near 16, with weak inhibition and no hand tuning. The synapses did the balancing, and the gang won."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "In one or two sentences: why did the gang's synapses grow, even though LTD was stronger than LTP?",
+        "model_answer": "Gang spikes often arrive together and make the cell fire a few ms later, so they land on the LTP side more often than chance. The loners land on both sides equally, and the bigger LTD side pulls them down."
+      }
+    }
+  ],
+  "recap": [
+    "When pre and post spikes are unrelated, the bigger LTD side makes the weights drift down.",
+    "Inputs that often fire just before the output grow, so a correlated group wins.",
+    "With LTD a little stronger than LTP, STDP holds the cell at a moderate rate by itself.",
+    "Additive STDP with hard bounds splits the weights into strong and weak."
+  ],
+  "quiz": [
+    {
+      "question": "LTD and LTP were exactly equal. What did the cell do?",
+      "options": [
+        "It fired gently",
+        "It ran away to hundreds of spikes per second",
+        "It went silent"
+      ],
+      "correct": 1,
+      "why": "Every input that helps the cell fire gets stronger, and nothing pulls the weights back. So the rate keeps climbing."
+    },
+    {
+      "question": "Both sides of a window are equally tall. LTP is 20 ms wide and LTD is 24 ms wide. Which side wins for random timing?",
+      "options": [
+        "LTP",
+        "LTD",
+        "Neither"
+      ],
+      "correct": 1,
+      "why": "Area = height x width, so the wider LTD side has the larger area."
+    },
+    {
+      "question": "Why is a hand-tuned inhibitory weight a fragile way to balance a cell?",
+      "options": [
+        "A tiny change moves the rate a lot, and it fits only one input level",
+        "Inhibition cannot lower the rate",
+        "It makes the synapses learn"
+      ],
+      "correct": 0,
+      "why": "In Mission 1 a tenth of a nS moved the rate by several spikes per second. STDP keeps adjusting as the input changes."
+    }
+  ]
+}

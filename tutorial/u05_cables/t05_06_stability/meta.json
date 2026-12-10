@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_06_stability",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_05_fe_heat"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "cliff"
+    },
+    "predict_0013": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "cliff"
+    },
+    "unstable": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "cliff",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.5"
+      ]
+    },
+    "why": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "why",
+      "widgets": [
+        "w_stability"
+      ],
+      "figures": [
+        "5.8"
+      ]
+    },
+    "predict_limit": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "edge"
+    },
+    "find_limit": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "edge",
+      "requires": [
+        "instrument:sweep_curve"
+      ],
+      "note": "The learner cannot change dt in this lesson format, so the edge is found by an in-lesson sweep over dt."
+    },
+    "predict_cost": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cost",
+      "figures": [
+        "5.8"
+      ]
+    },
+    "fine_unstable": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cost"
+    },
+    "fine_stable": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cost"
+    },
+    "trust": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "cost"
+    }
+  },
+  "pins": [
+    {
+      "step": "unstable",
+      "condition": "trace_max of rod[10].v in [0, 0.104) ms",
+      "value": 0.5503042340278625,
+      "tol": 0.00011006084680557252
+    },
+    {
+      "step": "unstable",
+      "condition": "trace_min of rod.v in [0, 0.104) ms",
+      "value": -0.28190699219703674,
+      "tol": 5.638139843940735e-05
+    },
+    {
+      "step": "fine_unstable",
+      "condition": "trace_max of fine.v in [0, 0.024) ms",
+      "value": 46673581572096.0,
+      "tol": 9334716314.4192
+    },
+    {
+      "step": "fine_stable",
+      "condition": "trace_at of fine[20].v at 0.048 ms",
+      "value": 0.2529852092266083,
+      "tol": 5.059704184532166e-05
+    }
+  ]
+}

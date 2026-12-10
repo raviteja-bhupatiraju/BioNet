@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/tutorial.schema.json",
+  "title": "tutorial/tutorial.json: the course manifest (owner L-tutorial-core)",
+  "description": "Units in book order and every planned lesson, authored or not. A lesson whose directory exists must match its entry; a planned lesson without a directory is shown as 'coming in a later update'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "title", "book", "units"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "title": {"type": "string"},
+    "book": {
+      "type": "object", "additionalProperties": false,
+      "required": ["author", "title", "draft", "pages"],
+      "properties": {
+        "author": {"type": "string"}, "title": {"type": "string"},
+        "draft": {"type": "string"}, "pages": {"type": "integer"}
+      }
+    },
+    "units": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/unit"}}
+  },
+  "$defs": {
+    "unit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["unit", "dir", "title", "chapter_title", "pages", "lessons"],
+      "properties": {
+        "unit": {"$ref": "common.schema.json#/$defs/unit_number"},
+        "dir": {"$ref": "common.schema.json#/$defs/unit_dir"},
+        "title": {"type": "string"},
+        "chapter_title": {"type": "string", "description": "Book part, e.g. 'Chapter 2: Idealized Spiking Neurons' or 'Preface'."},
+        "pages": {"$ref": "common.schema.json#/$defs/page_range"},
+        "lane": {"$ref": "common.schema.json#/$defs/lane", "description": "Lane that owns the unit folder."},
+        "lessons": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/lesson"}}
+      }
+    },
+    "lesson": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "book_ref", "sections", "pages", "tier"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/lesson_short_id"},
+        "title": {"type": "string"},
+        "book_ref": {"type": "string", "description": "Display text of the book part, e.g. '2.3.4 (57-59)'."},
+        "sections": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/section_id"}},
+        "pages": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/page_range"}, "description": "Page ranges inside the unit's range."},
+        "also_pages": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/page_range"}, "description": "Cross-references outside the unit (t04_08 cites p. 69)."},
+        "tier": {"$ref": "common.schema.json#/$defs/tier"},
+        "needs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lane"}, "description": "Lanes the lesson or some of its steps need (plan §2.4)."},
+        "tier_note": {"type": "string", "description": "e.g. '1 step needs L-ch2'."}
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.4"
+    ],
+    "items": [
+      "4.6",
+      "4.4"
+    ],
+    "pages": [
+      127,
+      132
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        38.0,
+        41.0
+      ],
+      "metric": "probe_max",
+      "probe": "cold.v",
+      "window_ms": [
+        0,
+        10
+      ]
+    },
+    {
+      "between": [
+        26.0,
+        30.0
+      ],
+      "metric": "probe_max",
+      "probe": "warm.v",
+      "window_ms": [
+        0,
+        10
+      ]
+    },
+    {
+      "approx": 1.82,
+      "level": -40.0,
+      "metric": "crossing_time",
+      "probe": "cold.v",
+      "tol": 0.1
+    },
+    {
+      "approx": 1.13,
+      "level": -40.0,
+      "metric": "crossing_time",
+      "probe": "warm.v",
+      "tol": 0.1
+    },
+    {
+      "approx": 36.0,
+      "metric": "probe_at",
+      "probe": "cold.v",
+      "t_ms": 2.5,
+      "tol": 3.0
+    },
+    {
+      "approx": -75.4,
+      "metric": "probe_at",
+      "probe": "warm.v",
+      "t_ms": 2.5,
+      "tol": 1.5
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "cold"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "electrode"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "warm"
+      }
+    ]
+  },
+  "one_line": "The same pulse gives a spike about 2.3 ms wide at 6.3 C and about 0.65 ms wide at 18.5 C.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "Temperature: a warm spike is a narrow spike",
+  "try_this": [
+    "Measure the width of each spike where the voltage crosses -40 mV. You should find about 2.3 ms and 0.65 ms.",
+    "Set phi of the warm neuron to 1.9 and see that the width falls between the two spikes.",
+    "Probe the sodium conductance of both neurons. Which one is larger at its peak, and why?"
+  ],
+  "what_to_watch": "Both neurons get the same 10 nA pulse. The warm one has all gate rates multiplied by 3.82 (phi). Its spike is about three times narrower and slightly smaller, because the potassium channels open before sodium reaches its maximum."
+}

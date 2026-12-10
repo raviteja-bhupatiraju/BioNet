@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_08_cn_boundaries",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_07_backward_euler"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "theta": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "theta",
+      "widgets": [
+        "w_theta"
+      ]
+    },
+    "sealed": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "sealed",
+      "widgets": [
+        "w_ghost"
+      ],
+      "figures": [
+        "5.11"
+      ]
+    },
+    "predict_sealed_slope": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "sealed"
+    },
+    "cn_sealed": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "sealed",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.10"
+      ]
+    },
+    "cn_big": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "sealed",
+      "figures": [
+        "5.10"
+      ]
+    },
+    "predict_order": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "orders"
+    },
+    "orders_a": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "orders",
+      "note": "Table 5.1 measured against the semi-discrete exact solution (matrix exponential), 0.225152 at t = 0.06."
+    },
+    "orders_b": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "orders"
+    },
+    "stiffness": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "quality"
+    },
+    "cn_wiggles": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "quality",
+      "note": "Plan narrative turned into a lab (user mandate)."
+    },
+    "theta_hunt": {
+      "reader_anchor": "theta",
+      "note": "Bonus lab (user mandate): the theta-method stability bound."
+    },
+    "choose_solver": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "quality"
+    }
+  },
+  "pins": [
+    {
+      "step": "cn_sealed",
+      "condition": "(trace_at of rod[1].v at 0.12 ms) - (trace_at of rod[0].v at 0.12 ms)",
+      "value": -0.0003409385681152344,
+      "tol": 1e-06
+    },
+    {
+      "step": "cn_sealed",
+      "condition": "(trace_at of rod[1].v at 0.6 ms) - (trace_at of rod[0].v at 0.6 ms)",
+      "value": -0.0002357885241508484,
+      "tol": 1e-06
+    },
+    {
+      "step": "cn_sealed",
+      "condition": "trace_at of rod[0].v at 0.12 ms",
+      "value": 0.23442479968070984,
+      "tol": 4.688495993614197e-05
+    },
+    {
+      "step": "cn_big",
+      "condition": "trace_at of rod[0].v at 0.25 ms",
+      "value": 0.1804657131433487,
+      "tol": 3.609314262866974e-05
+    },
+    {
+      "step": "orders_a",
+      "condition": "trace_at of fe[10].v at 0.06 ms",
+      "value": 0.22431978583335876,
+      "tol": 4.4863957166671756e-05
+    },
+    {
+      "step": "orders_a",
+      "condition": "trace_at of be[10].v at 0.06 ms",
+      "value": 0.22600440680980682,
+      "tol": 4.520088136196137e-05
+    },
+    {
+      "step": "orders_a",
+      "condition": "trace_at of cn[10].v at 0.06 ms",
+      "value": 0.22514943778514862,
+      "tol": 4.502988755702973e-05
+    },
+    {
+      "step": "orders_b",
+      "condition": "trace_at of fe[10].v at 0.06 ms",
+      "value": 0.22472578287124634,
+      "tol": 4.494515657424927e-05
+    },
+    {
+      "step": "orders_b",
+      "condition": "trace_at of be[10].v at 0.06 ms",
+      "value": 0.22557836771011353,
+      "tol": 4.511567354202271e-05
+    },
+    {
+      "step": "orders_b",
+      "condition": "trace_at of cn[10].v at 0.06 ms",
+      "value": 0.22515146434307098,
+      "tol": 4.50302928686142e-05
+    },
+    {
+      "step": "cn_wiggles",
+      "condition": "(trace_at of cn[10].v at 0.025 ms) - (trace_at of cn[9].v at 0.025 ms)",
+      "value": -0.028184324502944946,
+      "tol": 5.63686490058899e-06
+    }
+  ]
+}

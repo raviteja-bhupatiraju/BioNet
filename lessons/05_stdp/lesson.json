@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.05_stdp",
+  "title": "Learning from timing: spike-timing-dependent plasticity",
+  "version": "0.1.0",
+  "summary": "Synapses can change their strength. You will watch two students learn from a teacher. Two groups of helpers fire exactly as often, one just before the teacher and one just after. Only the early helpers' synapses grow, and in the end student A fires before the teacher: it has learned to predict.",
+  "misconception": {
+    "statement": "A synapse gets stronger just because it is used a lot.",
+    "why_plausible": "Practice makes perfect, and 'use it or lose it' is a popular saying about the brain. Hebb's famous idea, often told as 'cells that fire together wire together', also sounds like it is about how often cells are active.",
+    "correct_view": "With spike-timing-dependent plasticity (STDP) what counts is order and timing, not how often a synapse is used. A synapse whose spike arrives a few milliseconds before the listener fires gets stronger; one whose spike comes just after gets weaker (Markram et al. 1997; Bi and Poo 1998). Synapses used equally often can therefore go in opposite directions, and a synapse never strengthens if the listener never fires. Honest caveat: real plasticity also depends on firing rate, voltage, chemistry and many repeats over minutes to hours. Here learning is made about five times faster than the usual model values so you can watch it in three seconds.",
+    "how_attacked": "In predict_who the learner guesses which helpers' synapses grow, although both are used equally often. learn shows student A ending up firing before the teacher while student B never does. no_teacher shows that helpers firing 60 times each change nothing when the students never fire."
+  },
+  "learning_goals": [
+    "State the STDP rule: before strengthens, after weakens, and the effect fades over about 20 ms.",
+    "Explain why two synapses used equally often can change in opposite directions.",
+    "Read learning from spike times: student A moves from firing after the teacher to firing before it.",
+    "Explain that a synapse cannot strengthen if the listening neuron never fires.",
+    "Describe how STDP lets a neuron learn to predict an event from an earlier cue."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond",
+    "bionet.exp_cond_stdp"
+  ],
+  "references": [
+    "Hebb DO (1949) The Organization of Behavior. Wiley, New York.",
+    "Markram H, Lubke J, Frotscher M, Sakmann B (1997) Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs. Science 275:213-215.",
+    "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 18:10464-10472.",
+    "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926.",
+    "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "teacher",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            212.5
+          ]
+        ]
+      },
+      {
+        "id": "early",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -62.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            175.0
+          ]
+        ]
+      },
+      {
+        "id": "late",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -73.4
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            317.5
+          ]
+        ]
+      },
+      {
+        "id": "student_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "student_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            100.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "teacher_to_a",
+        "pre": "teacher",
+        "post": "student_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "teacher_to_b",
+        "pre": "teacher",
+        "post": "student_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "early_to_a",
+        "pre": "early",
+        "post": "student_a",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.05
+          ],
+          [
+            "a_minus",
+            0.06
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "late_to_b",
+        "pre": "late",
+        "post": "student_b",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.05
+          ],
+          [
+            "a_minus",
+            0.06
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 3000.0,
+    "probes": [
+      {
+        "pop": "student_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "student_b",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "A teacher, two students and their helpers",
+      "controls": {
+        "visible": [
+          {
+            "pop": "teacher",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Meet the cast.\n\nThe teacher fires like a clock, 20 times per second. It has strong synapses onto two students, A and B, so each student fires about 2 to 3 ms after every teacher spike.\n\nStudent A also listens to 10 early helpers. They fire 20 times per second too, always 4 ms before the teacher.\n\nStudent B listens to 10 late helpers. They also fire 20 times per second, always 8 ms after the teacher.\n\nAll helper synapses start weak (0.3 nS each), far too weak to make a student fire on their own. And here is the new thing: these helper synapses can change their strength while the simulation runs."
+      }
+    },
+    {
+      "id": "rule",
+      "title": "The timing rule",
+      "body": {
+        "type": "narrative",
+        "text": "How does a synapse decide whether to grow or shrink? In real neurons, scientists found a simple timing rule. It is called STDP, spike-timing-dependent plasticity.\n\nIf the helper's spike comes just before the student fires, the synapse grows a little. The helper 'helped' the student fire.\n\nIf the helper's spike comes just after the student fired, the synapse shrinks a little. That spike came too late to help.\n\nThe closer the two spikes are in time, the bigger the change. After about 20 ms apart, the change fades away. In this lesson the changes are made extra big, so you can watch learning happen in 3 seconds instead of many minutes."
+      }
+    },
+    {
+      "id": "predict_who",
+      "title": "Guess first: whose synapses grow?",
+      "body": {
+        "type": "prediction",
+        "prompt": "The early helpers and the late helpers fire exactly as often: 60 spikes each in 3 seconds. Which helpers' synapses will get stronger?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both, because both are used just as often",
+            "Only the early helpers' synapses",
+            "Only the late helpers' synapses",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "explanation": "The early helpers always fire just before student A fires, so their synapses grow every time. The late helpers always fire just after student B fired, so their synapses shrink. Being used often is not enough. What counts is the order."
+      }
+    },
+    {
+      "id": "learn",
+      "title": "Watch: student A learns to predict",
+      "controls": {
+        "visible": [
+          {
+            "pop": "teacher",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "teacher",
+          "name": "i_e",
+          "value": 212.5
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "teacher",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 50.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 42.9,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 50.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 45.5,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "teacher",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 2550.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2542.9,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 2550.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2541.3,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "student_b",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 2550.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2545.9,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 15.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_b",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The students did not learn the way the lesson expects. Check that the teacher's push is 212.5 pA and that the helpers and students have their lesson settings. If so, please report it.",
+        "explanation": "At the start, the teacher fires at 42.9 ms and student A follows at 45.5 ms. By 2.5 seconds everything has changed: student A fires at 2541.3 ms, 1.6 ms before the teacher (2542.9 ms)! Its early-helper synapses have grown to the maximum, 3 nS each, so the helpers alone now make it fire. Student A has learned that the helpers' signal means 'the teacher is coming' and fires ahead of time. It still fires again with the teacher, so it fires about 20 times in the last half second instead of 10. Student B still fires only after the teacher (2545.9 ms), 10 times: its late-helper synapses shrank to almost 0."
+      }
+    },
+    {
+      "id": "predict_no_teacher",
+      "title": "Guess first: no teacher",
+      "controls": {
+        "visible": [
+          {
+            "pop": "teacher",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Now we switch the teacher off. The early helpers still fire 60 times each, just like before. Will student A still learn to fire with them?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, the helpers are used just as much as before",
+            "No: student A never fires, so its synapses never grow",
+            "Yes, and even faster than before"
+          ],
+          "correct": 1
+        },
+        "explanation": "The rule needs both sides: a helper spike and then a student spike. The weak helpers alone cannot make student A fire, so there is never a 'before'. The synapses stay exactly as weak as they started."
+      }
+    },
+    {
+      "id": "no_teacher",
+      "title": "Try it: switch the teacher off",
+      "controls": {
+        "visible": [
+          {
+            "pop": "teacher",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "teacher",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 400.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the teacher's input current to 0 pA, so the teacher never fires. Run for the full 3 seconds.",
+        "expect_params": [
+          {
+            "pop": "teacher",
+            "name": "i_e",
+            "value": 0.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "teacher",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "early",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 600.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "explanation": "The 10 early helpers fired 600 spikes in total, 60 each, and student A did not fire even once. Its synapses stayed at 0.3 nS the whole time. Lots of use, no learning. Learning needs the listener to answer."
+      },
+      "solution": [
+        {
+          "pop": "teacher",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'A synapse gets stronger the more it is used.' Think of the early helpers, the late helpers and the missing teacher. What really decides whether a synapse grows?",
+        "model_answer": "The early and late helpers were used exactly as often, 60 spikes each, but only the early helpers' synapses grew: their spikes came just before the student fired. The late helpers' synapses shrank because their spikes came just after. Without the teacher, the students never fired and nothing changed at all, even though the helpers were still used. So it is the timing and order of the spikes on both sides that decides. Because of this rule, student A learned to fire before the teacher: it learned that the early helpers predict the teacher."
+      }
+    }
+  ],
+  "recap": [
+    "Synapses can change their strength. STDP is a timing rule for that.",
+    "A spike just before the listener fires makes the synapse stronger. A spike just after makes it weaker.",
+    "Two synapses used equally often can change in opposite directions.",
+    "If the listener never fires, its synapses do not grow, however often they are used.",
+    "With STDP, student A learned to fire before the teacher: it learned to predict."
+  ],
+  "quiz": [
+    {
+      "question": "A helper's spike arrives 5 ms before the student fires, again and again. What happens to the synapse?",
+      "options": [
+        "It grows",
+        "It shrinks",
+        "Nothing"
+      ],
+      "correct": 0,
+      "why": "Before the listener's spike means 'it helped', so STDP makes the synapse stronger."
+    },
+    {
+      "question": "Two synapses are used exactly as often. Can one grow while the other shrinks?",
+      "options": [
+        "No, use decides everything",
+        "Yes, if their spikes come at different times relative to the listener's spikes",
+        "Only if their weights are different"
+      ],
+      "correct": 1,
+      "why": "STDP looks at the order and timing of spikes, not at how often a synapse is used."
+    },
+    {
+      "question": "Why did student A end up firing before the teacher?",
+      "options": [
+        "The teacher got slower",
+        "The early helpers' synapses grew until they could make A fire on their own",
+        "Student A got a bigger push"
+      ],
+      "correct": 1,
+      "why": "The early helpers always fired just before A, so their synapses grew to the maximum. Then their spikes alone were enough."
+    }
+  ],
+  "layout": {
+    "early": [
+      40.0,
+      -140.0
+    ],
+    "teacher": [
+      40.0,
+      0.0
+    ],
+    "late": [
+      40.0,
+      140.0
+    ],
+    "student_a": [
+      300.0,
+      -70.0
+    ],
+    "student_b": [
+      300.0,
+      70.0
+    ]
+  }
+}

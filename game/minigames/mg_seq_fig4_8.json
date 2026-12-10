@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig4_8",
+  "kind": "sequence",
+  "title": "Staggered gates",
+  "book": {
+    "pages": [
+      138,
+      139
+    ],
+    "figures": [
+      "4.8",
+      "4.9"
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_06_hh_numerics",
+  "prompt": "These steps update a Hodgkin-Huxley cell with staggered steps. Put them in order.",
+  "cards": [
+    "Start V and the gates m, h, n at rest.",
+    "Move the gates half a step ahead of the voltage.",
+    "Each step: compute the conductances from the gates.",
+    "Update V with an exponential Euler step, gates held still.",
+    "Update each gate with an exponential Euler step, V held still.",
+    "Repeat, keeping gates and voltage half a step apart."
+  ],
+  "explain": "Each half uses the freshest value of the other half. That is why the method is accurate."
+}

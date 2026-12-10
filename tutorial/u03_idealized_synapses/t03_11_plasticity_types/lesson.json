@@ -1,0 +1,1011 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_11_plasticity_types",
+  "title": "Short-term, long-term and homeostatic plasticity",
+  "version": "0.1.0",
+  "summary": "Synapses change on three time scales. You will sort them, and see why a learning rule that only looks at one synapse needs a brake.",
+  "misconception": {
+    "statement": "All plasticity is learning.",
+    "why_plausible": "The word 'plasticity' is used for every change in a synapse, and learning is the most famous one.",
+    "correct_view": "Short-term plasticity fades within a second and homeostatic plasticity stabilises circuits rather than storing memories (Morrison et al. 2008). Honest caveat: the categories overlap in real synapses, and some homeostatic changes may also matter for memory.",
+    "how_attacked": "three_kinds and short_term sort the kinds; paired_pulse shows short-term depression and facilitation fading within a second; predict_homeostasis asks what a purely local rule would do; bounds_as_brake and lower_ceiling show a hard bound acting as the brake."
+  },
+  "learning_goals": [
+    "Classify plasticity as short-term, long-term or homeostatic by how long it lasts and how it is caused.",
+    "Explain why local learning rules need a stabilising partner.",
+    "Show that a hard weight bound decides where runaway learning stops.",
+    "Measure the paired-pulse ratio of a depressing and a facilitating synapse."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond",
+    "bionet.exp_cond_stdp",
+    "bionet.burst_input",
+    "book.lif_cond",
+    "book.stp_tm"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Tsodyks M, Pawelzik K, Markram H (1998) Neural networks with dynamic synapses. Neural Comput 10:821-835.",
+    "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478.",
+    "Abbott LF, Nelson SB (2000) Synaptic plasticity: taming the beast. Nat Neurosci 3:1178-1183."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "teacher",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            212.5
+          ]
+        ]
+      },
+      {
+        "id": "early",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -62.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            175.0
+          ]
+        ]
+      },
+      {
+        "id": "late",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -73.4
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            317.5
+          ]
+        ]
+      },
+      {
+        "id": "student_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "student_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "pair",
+        "size": 1,
+        "component": "bionet.burst_input",
+        "params": [
+          [
+            "burst_rate",
+            0.001
+          ],
+          [
+            "n_spikes",
+            5.0
+          ],
+          [
+            "intra_rate",
+            0.05
+          ],
+          [
+            "phase0",
+            0.98
+          ]
+        ]
+      },
+      {
+        "id": "dep_cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "v_th",
+            50.0
+          ]
+        ]
+      },
+      {
+        "id": "fac_cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "v_th",
+            50.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "teacher_to_a",
+        "pre": "teacher",
+        "post": "student_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "teacher_to_b",
+        "pre": "teacher",
+        "post": "student_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "early_to_a",
+        "pre": "early",
+        "post": "student_a",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.05
+          ],
+          [
+            "a_minus",
+            0.06
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "late_to_b",
+        "pre": "late",
+        "post": "student_b",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.05
+          ],
+          [
+            "a_minus",
+            0.06
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "dep",
+        "pre": "pair",
+        "post": "dep_cell",
+        "synapse": "book.stp_tm",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "u_se",
+            0.5
+          ],
+          [
+            "tau_rec",
+            800.0
+          ],
+          [
+            "tau_fac",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "fac",
+        "pre": "pair",
+        "post": "fac_cell",
+        "synapse": "book.stp_tm",
+        "conn": "AllToAll",
+        "weight": 10.0,
+        "delay_ms": 0.1,
+        "params": [
+          [
+            "u_se",
+            0.1
+          ],
+          [
+            "tau_rec",
+            100.0
+          ],
+          [
+            "tau_fac",
+            1000.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 3000.0,
+    "probes": [
+      {
+        "pop": "student_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "dep_cell",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fac_cell",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ],
+    "proj_probes": [
+      {
+        "proj": "dep",
+        "state": "amp",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "fac",
+        "state": "amp",
+        "synapses": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "three_kinds",
+      "title": "Three time scales",
+      "body": {
+        "type": "narrative",
+        "text": "Synapses change, but not all changes are alike. We can sort them by how long they last and how they are caused.\n\nShort-term plasticity lasts a few hundred milliseconds after a burst of spikes. Long-term plasticity, LTP and LTD, lasts hours to months. Homeostatic plasticity slowly turns all the synapses of a neuron up or down together, over minutes to hours. It keeps the neuron's activity in a healthy range."
+      }
+    },
+    {
+      "id": "short_term",
+      "title": "Facilitation and depression",
+      "body": {
+        "type": "narrative",
+        "text": "Some synapses respond more to the second spike of a quick pair. That is short-term facilitation. Others respond less, often because their ready vesicles run out. That is short-term depression. Either way the synapse is back to normal within about a second. The paired-pulse ratio measures it: the second response divided by the first. Above 1 means facilitation, below 1 depression.\n\nBecause it fades so fast, short-term plasticity is not thought to store memories. It shapes how a synapse filters a spike train."
+      }
+    },
+    {
+      "id": "predict_ppr",
+      "title": "Guess first: the second spike of a pair",
+      "body": {
+        "type": "prediction",
+        "prompt": "A synapse releases half of its ready vesicles at each spike, and they take almost a second to refill. Two spikes arrive 20 ms apart. How large is the second response?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About as large as the first",
+            "About half the first",
+            "About twice the first"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "The first spike uses half of the ready vesicles. In 20 ms almost none come back, so the second spike can release only half of the remaining half. That is a quarter of the original stock, half as much as the first spike released."
+      }
+    },
+    {
+      "id": "paired_pulse",
+      "title": "Watch: depression and facilitation",
+      "run_ms": 1200.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pair",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 5.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The depressing synapse should give about half the response to the second spike, the facilitating one about 1.7 times. If not, please report it.",
+        "explanation": "A burst of five spikes, 20 ms apart, reaches two synapses. The amp trace shows the size of each response. Compare the second response with the first. The depressing synapse releases half its vesicles at once, so its second response is 0.51 of the first, and by the fifth spike little is left. The facilitating synapse starts with a small release fraction, 0.1. Each spike raises it, so its second response is 1.73 times the first, and it keeps growing. One second later the next burst finds both synapses almost rested again."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 50.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 30.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.5123,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "proj": "fac",
+            "state": "amp",
+            "t_ms": 50.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "proj": "fac",
+            "state": "amp",
+            "t_ms": 30.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.728,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 1030.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 30.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.65,
+            "hi": 0.75
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "dep",
+              "state": "amp"
+            },
+            {
+              "proj": "fac",
+              "state": "amp"
+            }
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "dep_cell",
+              "state": "v"
+            },
+            {
+              "pop": "fac_cell",
+              "state": "v"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "pair"
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.20"
+        ],
+        "pages": [
+          99,
+          108,
+          109
+        ]
+      }
+    },
+    {
+      "id": "turn_around",
+      "title": "Challenge: make depression facilitate",
+      "run_ms": 200.0,
+      "body": {
+        "type": "challenge",
+        "goal": "Change the depressing synapse (dep) so that its second response is larger than its first. You may change two knobs. u_se is the release fraction: the share of ready vesicles one spike releases, from 0 to 1. tau_fac is the facilitation time: how long, in ms, the boost from one spike lasts.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pair",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 5.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "hints": [
+          "A large release fraction empties the stock at once. Try a small one.",
+          "Facilitation needs the boost of the first spike to last until the second: tau_fac must be much longer than 20 ms."
+        ],
+        "explanation": "With u_se = 0.1 and tau_fac = 1000 ms the first spike releases little and leaves the release fraction raised, so the second spike releases more. Depression or facilitation is not fixed by the transmitter; it depends on these few numbers."
+      },
+      "proj_solution": [
+        {
+          "proj": "dep",
+          "name": "u_se",
+          "value": 0.1
+        },
+        {
+          "proj": "dep",
+          "name": "tau_fac",
+          "value": 1000.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "dep",
+            "name": "u_se"
+          },
+          {
+            "proj": "dep",
+            "name": "tau_fac"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "dep",
+            "name": "u_se",
+            "min": 0.05,
+            "max": 0.9,
+            "step": 0.05
+          },
+          {
+            "proj": "dep",
+            "name": "tau_fac",
+            "min": 1.0,
+            "max": 2000.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 50.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "proj": "dep",
+            "state": "amp",
+            "t_ms": 30.0
+          },
+          "test": {
+            "op": "gt",
+            "value": 1.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "dep",
+              "state": "amp"
+            },
+            {
+              "proj": "fac",
+              "state": "amp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predict_homeostasis",
+      "title": "Guess first: why a thermostat?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Each synapse only knows about its own two neurons. Suppose every synapse grew whenever both of its neurons were active. What could go wrong?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Nothing",
+            "Activity could run away until every synapse is at its maximum",
+            "All synapses would vanish"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Stronger synapses make the receiver fire more, which makes the synapses grow more. Without a brake the loop runs away."
+      }
+    },
+    {
+      "id": "bounds_as_brake",
+      "title": "Watch: a simple brake",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 20.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_b",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Student A should fire 20 times in the last half second, student B 10 times. If not, please report it.",
+        "explanation": "This is the teacher-student network of lesson 1.7. A teacher cell makes both students fire 20 times per second. Ten early helpers fire just before the teacher and connect to student A. Ten late helpers fire just after it and connect to student B. These helper synapses learn by spike timing (STDP, lesson 3.12): an input that fires just before the receiver grows. So the early helpers' synapses onto student A grow. After 2.5 s student A fires twice per teacher cycle: once on the helpers' cue and once with the teacher. Then growth stops. Each weight has a hard ceiling, w_max = 3 nS, and it has reached it. The ceiling is the brake."
+      },
+      "proj_setup": [
+        {
+          "proj": "early_to_a",
+          "name": "w_max",
+          "value": 3.0
+        }
+      ]
+    },
+    {
+      "id": "predict_ceiling",
+      "title": "Guess first: lower the ceiling",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the ceiling of the helper synapses is lowered from 3 nS to 1 nS. How often does student A fire in the last half second?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "20 times, as before",
+            "Only 10 times, with the teacher",
+            "Not at all"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "With a ceiling of 1 nS the helper synapses stop growing too early. Their cue alone can no longer make student A fire."
+      }
+    },
+    {
+      "id": "lower_ceiling",
+      "title": "Try it: a lower ceiling",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the ceiling w_max of the helper synapses (early_to_a) to 1 nS. Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "teacher",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "Student A now fires only with the teacher, 10 times. The learning rule was the same. The bound decided how far learning could go. (Raising the ceiling above 3 nS changes nothing here: student A already fires on every cue.) Real neurons need a gentler, smarter brake. Homeostatic plasticity is one."
+      },
+      "expect_proj": [
+        {
+          "proj": "early_to_a",
+          "name": "w_max",
+          "value": 1.0,
+          "tol": 0.01
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "early_to_a",
+          "name": "w_max",
+          "value": 1.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "early_to_a",
+            "name": "w_max"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "early_to_a",
+            "name": "w_max",
+            "min": 1.0,
+            "max": 10.0,
+            "step": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "memory_vs_stability",
+      "title": "Think about it: memory or stability?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Which kind of plasticity most likely stores your memory of today? Which keeps your neurons from running wild?",
+        "model_answer": "Long-term potentiation and depression store memories. Homeostatic plasticity keeps overall activity in range. Short-term plasticity filters spike trains from moment to moment."
+      }
+    }
+  ],
+  "recap": [
+    "Short-term plasticity: facilitation or depression for under a second (paired-pulse ratio above or below 1).",
+    "Long-term plasticity (LTP, LTD): hours to months, the likely store of memories.",
+    "Homeostatic plasticity: slow, acts on all synapses of a neuron, keeps activity in range.",
+    "A local rule alone can run away; bounds or homeostasis act as the brake."
+  ],
+  "quiz": [
+    {
+      "question": "Short-term depression is often caused by...",
+      "options": [
+        "vesicle depletion",
+        "new proteins"
+      ],
+      "correct": 0,
+      "why": "Ready vesicles run out during a burst."
+    },
+    {
+      "question": "Homeostatic plasticity acts on...",
+      "options": [
+        "one synapse",
+        "all synapses of a neuron"
+      ],
+      "correct": 1,
+      "why": "It scales the synapses converging onto one neuron together."
+    },
+    {
+      "question": "How long does LTP last?",
+      "options": [
+        "Under a second",
+        "Hours to months",
+        "Exactly one day"
+      ],
+      "correct": 1,
+      "why": "LTP is long-term plasticity."
+    },
+    {
+      "question": "Two spikes 20 ms apart reach a synapse that releases half its vesicles per spike. The second response is...",
+      "options": [
+        "larger",
+        "about half as large",
+        "the same"
+      ],
+      "correct": 1,
+      "why": "Half of the ready vesicles were used and they refill slowly."
+    }
+  ],
+  "layout": {
+    "teacher": [
+      40,
+      0
+    ],
+    "early": [
+      40,
+      -140
+    ],
+    "late": [
+      40,
+      140
+    ],
+    "student_a": [
+      300,
+      -80
+    ],
+    "student_b": [
+      300,
+      80
+    ],
+    "pair": [
+      40,
+      320
+    ],
+    "dep_cell": [
+      300,
+      260
+    ],
+    "fac_cell": [
+      300,
+      380
+    ]
+  },
+  "book": {
+    "items": [
+      "3.20",
+      "3.21"
+    ],
+    "pages": [
+      99,
+      108,
+      109
+    ]
+  },
+  "engine": "julia"
+}

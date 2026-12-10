@@ -1,0 +1,24 @@
+// Codegen test fixture (CONTRACT A1): every new name, events only. Not a library component.
+component rng_events : input {
+  id "bionet.test.rng_events"; version "0.1.0"; rung 1; differentiable none;
+
+  param seed : 1  = 7  [0 .. 1e9]  live "Random seed.";
+  param rate : Hz = 50 [0 .. 1000] live "Spike rate of the Bernoulli source.";
+  param freq : Hz = 25 [0 .. 1000] recompile "Angular frequency of the sin/cos probes (rad/ms after scaling).";
+
+  state ix : 1 = idx "Instance index (init).";
+  state np : 1 = pop_size "Population size (init).";
+  state u0 : 1 = rand_uniform(seed) "Uniform draw at init (step -1).";
+  state u  : 1 = 0 "Uniform draw of the last step.";
+  state z  : 1 = 0 "Normal draw of the last step.";
+  state sh : 1 = 0 "Shared draw of the last step.";
+  state sn : 1 = 0 "sin(freq t) at the end of the last step.";
+  state cs : 1 = 0 "cos(freq t) at the end of the last step.";
+
+  port out spikes : Spikes;
+
+  solver euler; max_dt 1 ms;
+
+  on when t >= 0 ms { u = rand_uniform(seed); z = rand_normal(seed); sh = rand_shared(seed); sn = sin(freq * t); cs = cos(freq * t); }
+  on when rand_uniform(seed) < rate * dt { emit spikes; }
+}

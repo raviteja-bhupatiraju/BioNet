@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_12_stdp_rule",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_10_hebb_ltp"
+  ],
+  "requires": [],
+  "labs": [
+    "16_book_ch3_plasticity"
+  ],
+  "steps": {
+    "causality": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "causal"
+    },
+    "predict_window": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "window_sweep": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "window",
+      "figures": [
+        "3.8"
+      ],
+      "widgets": [
+        "w_window"
+      ],
+      "note": "deviation: the sweep moves the teacher spike (199 + lag ms) instead of the lag itself; the cell fires 1 ms after the teacher and the plastic delay is one step (0.5 ms), so the pairing lag is exact. y = K after the pairing (K starts at 1), so the book's percent is 100 (y - 1). overlay: none (no fig3_8 CSV in book/reference/out yet)"
+    },
+    "predict_ltd_area": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "multiplicative": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "multiplicative",
+      "note": "erratum: p101"
+    },
+    "bounded": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "multiplicative",
+      "note": "deviation: one pairing at +5 ms instead of 20; the bound clips K the moment it would pass k_max"
+    },
+    "anti_hebb_preview": {
+      "plan": [
+        "S7"
+      ]
+    },
+    "predict_bounded": {
+      "plan": [
+        "S6"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "window_sweep",
+      "condition": "max absolute deviation from the expected points",
+      "value": 4.8e-07,
+      "tol": 1e-05
+    },
+    {
+      "step": "bounded",
+      "condition": "trace_last of plastic.w",
+      "value": 1.5,
+      "tol": 1e-06
+    },
+    {
+      "step": "bounded",
+      "condition": "spike_count of post",
+      "value": 1.0,
+      "tol": 0.0
+    }
+  ]
+}

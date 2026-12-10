@@ -1,0 +1,90 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_charge_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "charge",
+        "type": "state_probe"
+      },
+      "label": "Probe: Switch at c from the start, V(0) = 0 v"
+    },
+    "probe_from_2e_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "from_2e",
+        "type": "state_probe"
+      },
+      "label": "Probe: Battery with V(0) = 2E v"
+    },
+    "probe_late_switch_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "late_switch",
+        "type": "state_probe"
+      },
+      "label": "Probe: Discharge, battery connected at 7.2 ms v"
+    }
+  },
+  "meta": {
+    "description": "A battery charges the capacitor towards its own voltage, whether the capacitor starts empty or twice as full.",
+    "title": "RC circuit: charging from a battery"
+  },
+  "populations": {
+    "charge": {
+      "component": "book.rc_circuit",
+      "label": "Switch at c from the start, V(0) = 0",
+      "params": {
+        "C": 3000.0,
+        "E": 10.0,
+        "R": 0.0012,
+        "V0": 0.0,
+        "t_switch": 0.0
+      },
+      "size": 1
+    },
+    "from_2e": {
+      "component": "book.rc_circuit",
+      "label": "Battery with V(0) = 2E",
+      "params": {
+        "C": 3000.0,
+        "E": 10.0,
+        "R": 0.0012,
+        "V0": 20.0,
+        "t_switch": 0.0
+      },
+      "size": 1
+    },
+    "late_switch": {
+      "component": "book.rc_circuit",
+      "label": "Discharge, battery connected at 7.2 ms",
+      "params": {
+        "C": 3000.0,
+        "E": 10.0,
+        "R": 0.0012,
+        "V0": 10.0,
+        "t_switch": 7.2
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

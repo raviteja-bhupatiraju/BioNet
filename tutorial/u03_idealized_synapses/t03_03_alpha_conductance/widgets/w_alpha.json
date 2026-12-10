@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_alpha",
+  "title": "Shape the synaptic conductance",
+  "caption": "Move K and tau. The peak conductance is K x tau / e. The alpha function always peaks at t = tau. The exponential with the same peak jumps up at once.",
+  "vars": [
+    {
+      "name": "K",
+      "label": "strength K",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "value": 2.0,
+      "unit": "nS/ms"
+    },
+    {
+      "name": "tau",
+      "label": "tau_alpha",
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "value": 1.0,
+      "unit": "ms",
+      "glossary": "time constant"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "t_peak",
+      "label": "peak time",
+      "expr": "tau",
+      "unit": "ms",
+      "digits": 2
+    },
+    {
+      "name": "g_peak",
+      "label": "peak conductance",
+      "expr": "K*tau/exp(1)",
+      "unit": "nS",
+      "digits": 3
+    },
+    {
+      "name": "t_1pc",
+      "label": "falls to 1 percent at",
+      "expr": "7.64*tau",
+      "unit": "ms",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "time",
+      "from": 0,
+      "to": 10,
+      "n": 401
+    },
+    "series": [
+      {
+        "label": "alpha",
+        "unit": "nS",
+        "expr": "K*time*exp(-time/tau)"
+      },
+      {
+        "label": "exponential, same peak",
+        "unit": "nS",
+        "expr": "K*tau/exp(1)*exp(-time/tau)",
+        "style": "dashed"
+      }
+    ],
+    "x_label": "time after arrival (ms)",
+    "y_label": "conductance (nS)"
+  },
+  "questions": [
+    {
+      "id": "k_for_1ns",
+      "prompt": "Which K gives a 2 nS peak when tau = 2 ms?",
+      "answer": {
+        "value": 2.72,
+        "tol": 0.1,
+        "unit": "nS/ms"
+      },
+      "explanation": "K = e x G_peak / tau = 2.718 x 2 / 2 = 2.72 nS/ms. Set K and tau to check: the peak readout shows 2 nS."
+    }
+  ]
+}

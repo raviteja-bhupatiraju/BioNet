@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_05_columns_maps",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t01_04_cortex_map"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "columns": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "columns",
+      "figures": [
+        "1.11"
+      ],
+      "widgets": [
+        "w_cortex_layers"
+      ]
+    },
+    "minicolumns": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "minicolumns",
+      "figures": [
+        "1.12",
+        "1.13"
+      ],
+      "widgets": [
+        "w_cortex_layers"
+      ]
+    },
+    "predict_no_brakes": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "inhibition"
+    },
+    "balanced": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "inhibition"
+    },
+    "no_brakes": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "inhibition"
+    },
+    "maps": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "maps",
+      "figures": [
+        "1.14"
+      ]
+    },
+    "center_surround": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "receptive-fields",
+      "figures": [
+        "1.15"
+      ]
+    },
+    "explore_rf": {
+      "reader_anchor": "receptive-fields",
+      "widgets": [
+        "w_receptive_field"
+      ],
+      "requires": [
+        "widget:explorer"
+      ],
+      "note": "Plan S7 widget W-receptive-field as an explorer step; hidden until the tutorial UI has widgets."
+    },
+    "why_columns": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "columns"
+    },
+    "predict_rf": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "receptive-fields"
+    },
+    "rf_spot": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "receptive-fields",
+      "figures": [
+        "1.15"
+      ],
+      "note": "design: a 1-D row x1..x5 (20 Poisson inputs each, 50 Hz when lit) and cells r2..r4 (bionet.lif, i_e 195 pA, about 15 Hz at rest); each cell: +1 nS from the input above it (e_rev 0), +1 nS inhibitory (e_rev -80) from its two neighbours, a two-point difference of Gaussians"
+    },
+    "rf_ring": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "receptive-fields",
+      "figures": [
+        "1.15"
+      ]
+    },
+    "rf_flood": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "receptive-fields",
+      "figures": [
+        "1.15"
+      ]
+    },
+    "big_column": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "minicolumns",
+      "note": "Traub column (p. 33) scaled to 3,560 bionet.lif cells in layers; the thalamus (200 Poisson inputs) switches on at 50 ms by protocol. Runs on Julia because bionet-ref is too slow for 4,000 cells over 20 seeds; badge tie-in: big_network (sandbox, >= 10,000 cells for >= 1 s)."
+    }
+  },
+  "pins": [
+    {
+      "step": "balanced",
+      "condition": "mean_rate of exc in [200, 1000) ms in [6, 14]",
+      "value": 9.73125
+    },
+    {
+      "step": "balanced",
+      "condition": "mean_rate of inh in [200, 1000) ms in [6, 14]",
+      "value": 10.1125
+    },
+    {
+      "step": "balanced",
+      "condition": "isi_cv of exc in [200, 1000) ms in [0.45, 0.8]",
+      "value": 0.617808
+    },
+    {
+      "step": "no_brakes",
+      "condition": "spike_count of inh in [0, 1000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "no_brakes",
+      "condition": "mean_rate of exc in [200, 1000) ms >= 100",
+      "value": 143.296875
+    },
+    {
+      "step": "no_brakes",
+      "condition": "isi_cv of exc in [200, 1000) ms <= 0.15",
+      "value": 0.055122
+    },
+    {
+      "step": "big_column",
+      "condition": "spike_count of l4 in [0, 50) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "big_column",
+      "condition": "mean_rate of l4 in [100, 300) ms",
+      "value": 15.76,
+      "tol": 0.01576
+    },
+    {
+      "step": "big_column",
+      "condition": "mean_rate of l23 in [100, 300) ms",
+      "value": 18.425,
+      "tol": 0.018425
+    },
+    {
+      "step": "big_column",
+      "condition": "mean_rate of l5 in [100, 300) ms",
+      "value": 19.98125,
+      "tol": 0.019981
+    },
+    {
+      "step": "big_column",
+      "condition": "(first_spike_time of l23 in [50, 300) ms) - (first_spike_time of l4 in [50, 300) ms)",
+      "value": 13.2,
+      "tol": 0.0132
+    },
+    {
+      "step": "big_column",
+      "condition": "(first_spike_time of l5 in [50, 300) ms) - (first_spike_time of l23 in [50, 300) ms)",
+      "value": 9.1,
+      "tol": 0.0091
+    },
+    {
+      "step": "big_column",
+      "condition": "active_fraction of l5 in [50, 300) ms",
+      "value": 1.0,
+      "tol": 0.001
+    },
+    {
+      "step": "big_column",
+      "condition": "mean_rate of col_inh in [100, 300) ms",
+      "value": 20.0,
+      "tol": 0.02
+    },
+    {
+      "step": "rf_spot",
+      "condition": "mean_rate of r3 in [100, 1000) ms",
+      "value": 70.0,
+      "tol": 0.07
+    },
+    {
+      "step": "rf_spot",
+      "condition": "mean_rate of r2 in [100, 1000) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "rf_spot",
+      "condition": "mean_rate of r4 in [100, 1000) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "rf_ring",
+      "condition": "mean_rate of r3 in [100, 1000) ms",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "rf_ring",
+      "condition": "mean_rate of r2 in [100, 1000) ms",
+      "value": 70.0,
+      "tol": 0.07
+    },
+    {
+      "step": "rf_ring",
+      "condition": "mean_rate of r4 in [100, 1000) ms",
+      "value": 68.888889,
+      "tol": 0.068889
+    },
+    {
+      "step": "rf_flood",
+      "condition": "mean_rate of r3 in [100, 1000) ms",
+      "value": 14.444444,
+      "tol": 0.014444
+    }
+  ],
+  "seed_count": 10
+}

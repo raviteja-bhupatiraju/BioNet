@@ -1,0 +1,94 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.14"
+    ],
+    "items": [
+      "2.16"
+    ],
+    "pages": [
+      69,
+      70
+    ],
+    "runs": [
+      {
+        "dt_ms": 1.0
+      },
+      {
+        "dt_ms": 0.01
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "expect": [
+        203.0,
+        350.0,
+        499.0,
+        649.0,
+        796.0,
+        943.0
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "pop": "rs",
+      "run": 0,
+      "tol_ms": 1.5,
+      "window_ms": [
+        0,
+        1000
+      ]
+    },
+    {
+      "expect": [
+        200.05,
+        347.85,
+        495.7,
+        643.55,
+        791.4,
+        939.26
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "pop": "rs",
+      "run": 1,
+      "tol_ms": 0.02,
+      "window_ms": [
+        0,
+        1000
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 7,
+        "count_min": 5,
+        "pop": "rs"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "A regular-spiking neuron fires almost at the same times whether it is stepped at 1 ms or at 0.01 ms.",
+  "schema": 1,
+  "tags": [
+    "firing_patterns",
+    "single_neuron",
+    "timing"
+  ],
+  "title": "Izhikevich spike times at 1 ms and 0.01 ms steps",
+  "try_this": [
+    "Run it with a step of 0.1 ms and place its six spike times between the two published rows of Table 2.2.",
+    "Raise the current from 70 pA to 300 pA and repeat the 1 ms run. Do the spike times still agree with a fine-step run?",
+    "Estimate how much longer the 0.01 ms run takes: it needs 100 times as many steps."
+  ],
+  "what_to_watch": "This example runs at a 1 ms step and again at 0.01 ms, 100 times as many steps. Open the voltage probe and the raster of each run. The six spikes appear at 203, 350, 499, 649, 796 and 943 ms with the coarse step and at 200.05, 347.85, 495.70, 643.55, 791.40 and 939.26 ms with the fine step. The largest gap is under 5 ms in 1000 ms."
+}

@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_13_stdp_implementation",
+  "title": "Implementing STDP: direct and trace methods",
+  "version": "0.1.0",
+  "summary": "STDP can be computed from a list of spike times or from two running traces. You will watch K step up and down at spikes, then check that both methods agree.",
+  "misconception": {
+    "statement": "STDP needs a memory of all past spike times.",
+    "why_plausible": "The pair rule is written in terms of spike-time differences, which suggests storing every spike.",
+    "correct_view": "Two decaying traces per synapse carry exactly the history the rule needs (Morrison et al. 2008). Honest caveat: this holds for exponential windows and all-to-all pairing; other pairing schemes need slightly different traces.",
+    "how_attacked": "predict_same asks whether direct and trace methods agree; direct_equals_trace shows identical K curves."
+  },
+  "learning_goals": [
+    "Implement STDP as events: LTP at post spikes, LTD at pre spikes.",
+    "Explain the trace version with a Dirac-delta increment.",
+    "Show that the direct and trace methods give the same weights."
+  ],
+  "components": [
+    "bionet.regular_input",
+    "book.exp_cond_gen",
+    "book.lif_cond",
+    "book.stdp_mult_direct",
+    "book.stdp_mult_alpha"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478."
+  ],
+  "network": {
+    "dt_ms": 0.5,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "pre",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.0345
+          ],
+          [
+            "phase0",
+            0.66
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "teacher",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.0271
+          ],
+          [
+            "phase0",
+            0.649
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "post_direct",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "post_trace",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "drive_d",
+        "pre": "teacher",
+        "post": "post_direct",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 100.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "drive_t",
+        "pre": "teacher",
+        "post": "post_trace",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 100.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "k_direct",
+        "pre": "pre",
+        "post": "post_direct",
+        "synapse": "book.stdp_mult_direct",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ],
+          [
+            "a_ltp",
+            103.0
+          ],
+          [
+            "a_ltd",
+            51.0
+          ],
+          [
+            "tau_ltp",
+            14.0
+          ],
+          [
+            "tau_ltd",
+            34.0
+          ],
+          [
+            "k_min",
+            0.0
+          ],
+          [
+            "k_max",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "k_trace",
+        "pre": "pre",
+        "post": "post_trace",
+        "synapse": "book.stdp_mult_alpha",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ],
+          [
+            "a_ltp",
+            103.0
+          ],
+          [
+            "a_ltd",
+            51.0
+          ],
+          [
+            "tau_ltp",
+            14.0
+          ],
+          [
+            "tau_ltd",
+            34.0
+          ],
+          [
+            "k_min",
+            0.0
+          ],
+          [
+            "k_max",
+            20.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {
+        "pop": "post_trace",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ],
+    "proj_probes": [
+      {
+        "proj": "k_direct",
+        "state": "w",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "k_direct",
+        "state": "g_e",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "k_trace",
+        "state": "w",
+        "synapses": [
+          0
+        ]
+      },
+      {
+        "proj": "k_trace",
+        "state": "g_e",
+        "synapses": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "events",
+      "title": "Updates happen at spikes",
+      "body": {
+        "type": "narrative",
+        "text": "Nothing changes between spikes. When the post cell fires, look back at recent pre spikes and strengthen the synapse (LTP). When the pre cell fires, look back at recent post spikes and weaken it (LTD). Each event sums the window over the recent past.\n\nThis is the direct method. It needs a list of recent spike times, 50 to 100 ms long."
+      }
+    },
+    {
+      "id": "predict_peak",
+      "title": "Guess first: the starting strength",
+      "body": {
+        "type": "prediction",
+        "prompt": "K starts at 2 nS/ms with tau_alpha = 2 ms. What is the first conductance peak, K x tau_alpha / e?",
+        "answer": {
+          "kind": "numeric",
+          "value": 1.47,
+          "tol": 0.02,
+          "unit": "nS"
+        },
+        "observe": [],
+        "explanation": "2 x 2 / 2.718 = 1.47 nS, as in Fig. 3.9."
+      }
+    },
+    {
+      "id": "fig39",
+      "title": "Watch: LTP at post spikes, LTD at pre spikes",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 6.0,
+              "hi": 8.0
+            }
+          }
+        ],
+        "on_fail": "The first peak should be 1.47 nS, and K should step up at post spikes and down at pre spikes. Check that k_direct starts at weight 2 with tau_alpha = 2 ms.",
+        "explanation": "Watch K: it rises at post spikes and falls at pre spikes, except at the very first pre spike, which has no earlier post spike to pair with. K can even jump in the middle of a conductance waveform, which real synapses would not do instantly."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "proj": "k_direct",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 13.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.4715,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "proj": "k_direct",
+            "t_ms": 12.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 2.0,
+            "tol": 1e-06
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "proj": "k_direct",
+            "t_ms": 14.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "proj": "k_direct",
+            "t_ms": 13.0
+          },
+          "test": {
+            "op": "gt",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "proj": "k_direct",
+            "t_ms": 40.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "proj": "k_direct",
+            "t_ms": 39.0
+          },
+          "test": {
+            "op": "lt",
+            "value": 0.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "pre",
+            "teacher",
+            "post_direct"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "k_direct",
+              "state": "g_e"
+            }
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "k_direct",
+              "state": "w"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.24"
+        ],
+        "figures": [
+          "3.9"
+        ],
+        "pages": [
+          103,
+          104
+        ]
+      }
+    },
+    {
+      "id": "delta",
+      "title": "A spike as an impulse",
+      "body": {
+        "type": "narrative",
+        "text": "The trace method writes each spike as a Dirac delta: an infinitely tall, infinitely thin pulse whose area is exactly 1. Its only job is to make a trace jump by a fixed amount at the spike. In code you never build the pulse: you just write trace += 1 at the spike.\n\nEach synapse keeps two traces. The LTP trace jumps at every pre spike and decays with tau_ltp; it is read when the post cell fires. The LTD trace jumps at every post spike and decays with tau_ltd; it is read when the pre cell fires. Between spikes both simply decay, like the conductance traces of lesson 3.6.\n\nAs code, per synapse: on a pre spike, K -= K x (A_ltd/100) x ltd_trace, then ltp_trace += 1. On a post spike, K += K x (A_ltp/100) x ltp_trace, then ltd_trace += 1. Every step, both traces are multiplied by their decay factors."
+      }
+    },
+    {
+      "id": "predict_same",
+      "title": "Guess first: direct or trace?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two copies of the synapse get the same spikes. One uses the direct method, one the trace method. Will their strengths K agree?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Exactly",
+            "Roughly",
+            "Not at all"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "Both compute the same sums of exponentials; the traces just keep the running total."
+      }
+    },
+    {
+      "id": "direct_equals_trace",
+      "title": "Watch: the same weights",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post_trace",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 3.0
+            }
+          }
+        ],
+        "on_fail": "The two K traces should be identical. If not, please report it.",
+        "explanation": "The two curves of K lie on top of each other. The trace method gives the same answer with two numbers per synapse instead of a list."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_last",
+            "proj": "k_direct",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "b": {
+            "metric": "trace_last",
+            "proj": "k_trace",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-05
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_mean",
+            "proj": "k_direct",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "b": {
+            "metric": "trace_mean",
+            "proj": "k_trace",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-05
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "proj": "k_direct",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "proj": "k_trace",
+            "state": "g_e",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "k_direct",
+              "state": "w"
+            },
+            {
+              "proj": "k_trace",
+              "state": "w"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "title": "Think about it: a million synapses",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why do large simulators prefer the trace method for STDP?",
+        "model_answer": "It needs two numbers per synapse and the same small amount of work every step, instead of storing and scanning a list of recent spike times."
+      }
+    }
+  ],
+  "recap": [
+    "STDP updates happen only at spikes: LTP at post spikes, LTD at pre spikes.",
+    "Direct method: sum the window over recent spike pairs.",
+    "Trace method: two decaying traces per synapse, bumped at spikes (Dirac deltas).",
+    "Both give the same K; the trace method needs no spike list."
+  ],
+  "quiz": [
+    {
+      "question": "In the trace method, the LTP trace jumps when...",
+      "options": [
+        "the pre cell fires",
+        "the post cell fires"
+      ],
+      "correct": 0,
+      "why": "It is bumped by pre spikes and read at post spikes."
+    },
+    {
+      "question": "The integral (area under the curve) of the Dirac delta over all time is...",
+      "options": [
+        "0",
+        "1",
+        "infinite"
+      ],
+      "correct": 1,
+      "why": "That is its defining property (eq. 3.32)."
+    },
+    {
+      "question": "Which method needs a list of spike times?",
+      "options": [
+        "Direct",
+        "Trace"
+      ],
+      "correct": 0,
+      "why": "The trace keeps a running total instead."
+    }
+  ],
+  "layout": {
+    "pre": [
+      40,
+      -80
+    ],
+    "teacher": [
+      40,
+      80
+    ],
+    "post_direct": [
+      300,
+      -60
+    ],
+    "post_trace": [
+      300,
+      60
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.24",
+      "3.25",
+      "3.26"
+    ],
+    "figures": [
+      "3.9"
+    ],
+    "pages": [
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  }
+}

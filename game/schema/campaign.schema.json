@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/campaign.schema.json",
+  "title": "game/campaign.json: worlds in order, the map graph, the Summit and the scoring defaults (§13.4)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "worlds", "edges", "summit", "defaults"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "worlds": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "common.schema.json#/$defs/world_id"}},
+    "edges": {"type": "array", "items": {"type": "array", "prefixItems": [{"$ref": "common.schema.json#/$defs/world_or_summit"}, {"$ref": "common.schema.json#/$defs/world_or_summit"}], "minItems": 2, "maxItems": 2}, "description": "Suggested order (soft locks only, G-D3); acyclic; the Summit must be reachable from w0."},
+    "summit": {
+      "type": "object", "additionalProperties": false, "required": ["node", "title", "tagline", "suggest_after"],
+      "properties": {
+        "node": {"$ref": "common.schema.json#/$defs/lesson_id"},
+        "title": {"$ref": "common.schema.json#/$defs/learner_text"},
+        "tagline": {"$ref": "common.schema.json#/$defs/learner_text"},
+        "suggest_after": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/boss_short"}}
+      }
+    },
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scientist_ratio", "hint_allowance", "boss_hint_allowance", "review_daily", "review_intervals", "freeze_every", "freeze_max", "xp"],
+      "properties": {
+        "scientist_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "hint_allowance": {"type": "integer", "minimum": 0, "maximum": 3},
+        "boss_hint_allowance": {"type": "integer", "minimum": 0, "maximum": 3},
+        "review_daily": {"type": "integer", "minimum": 3, "maximum": 10},
+        "review_intervals": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "integer", "minimum": 1}},
+        "freeze_every": {"type": "integer", "minimum": 1},
+        "freeze_max": {"type": "integer", "minimum": 0},
+        "xp": {
+          "type": "object", "additionalProperties": false,
+          "required": ["star", "prediction", "quiz", "boss", "mg_first", "mg_later", "review", "review_daily_cap", "daily_experiment", "medal", "figure", "equation", "glossary"],
+          "properties": {
+            "star": {"type": "integer", "minimum": 0}, "prediction": {"type": "integer", "minimum": 0}, "quiz": {"type": "integer", "minimum": 0},
+            "boss": {"type": "integer", "minimum": 0}, "mg_first": {"type": "integer", "minimum": 0}, "mg_later": {"type": "integer", "minimum": 0},
+            "review": {"type": "integer", "minimum": 0}, "review_daily_cap": {"type": "integer", "minimum": 0}, "daily_experiment": {"type": "integer", "minimum": 0},
+            "medal": {"type": "object", "additionalProperties": false, "required": ["bronze", "silver", "gold"],
+                      "properties": {"bronze": {"type": "integer", "minimum": 0}, "silver": {"type": "integer", "minimum": 0}, "gold": {"type": "integer", "minimum": 0}}},
+            "figure": {"type": "integer", "minimum": 0}, "equation": {"type": "integer", "minimum": 0}, "glossary": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1007 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.06_wta",
+  "title": "A circuit that decides: winner takes all",
+  "version": "0.1.0",
+  "summary": "Three groups of neurons get inputs of slightly different strength. On their own they answer with slightly different rates. Add one shared group of inhibitory neurons, a referee, and the circuit makes a decision: the strongest group keeps firing and the weakest falls almost silent. You will then flip the decision yourself.",
+  "misconception": {
+    "statement": "A slightly stronger input always gives a slightly stronger output, so small differences stay small.",
+    "why_plausible": "Many simple machines work in proportion: press a pedal a bit harder and the car goes a bit faster. A single neuron's rate also grows smoothly with its input.",
+    "correct_view": "A circuit can turn small differences into big ones. When groups compete through shared inhibition, every group pushes the referee, and the referee holds every group down by about the same amount. The weakest group loses most of its drive and falls nearly silent, while the strongest keeps firing: the circuit makes a decision (winner-take-all; Amari and Arbib 1977; Coultrip, Granger and Lynch 1992). Honest caveat: this circuit is a soft winner-take-all. The runner-up is weakened but not fully silenced, and with random input the exact rates change from run to run. Real decisions in the brain involve far larger circuits, but competition through shared inhibition is a common building block.",
+    "how_attacked": "no_referee shows rates of roughly 65, 48 and 27 spikes per second for inputs of 12, 10 and 8 spikes per second (a close race). referee shows the same inputs giving roughly 21, 9 and 2 spikes per second, the weakest almost silent. flip_winner lets the learner change the decision with one input."
+  },
+  "learning_goals": [
+    "Describe a winner-take-all circuit: groups that compete through a shared group of inhibitory neurons.",
+    "Measure that without competition the outputs differ about as much as the inputs.",
+    "Measure that with competition the weakest group falls nearly silent while the strongest keeps firing.",
+    "Explain why shared inhibition hurts the weakest group most.",
+    "Change the winner by changing one input."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Amari S, Arbib MA (1977) Competition and cooperation in neural nets. In: Metzler J (ed) Systems Neuroscience. Academic Press, pp 119-165. (verify)",
+    "Coultrip R, Granger R, Lynch G (1992) A cortical model of winner-take-all competition via lateral inhibition. Neural Netw 5:47-54.",
+    "Wang XJ (2002) Probabilistic decision making by slow reverberation in cortical circuits. Neuron 36:955-968.",
+    "Douglas RJ, Martin KAC (2004) Neuronal circuits of the neocortex. Annu Rev Neurosci 27:419-451.",
+    "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 16."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inhibitors",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            10.0
+          ],
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "input_a",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.012
+          ]
+        ]
+      },
+      {
+        "id": "input_b",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.01
+          ]
+        ]
+      },
+      {
+        "id": "input_c",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.008
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_a_to_itself",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b_to_itself",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c_to_itself",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_a_to_inhibitors",
+        "pre": "choice_a",
+        "post": "inhibitors",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_b_to_inhibitors",
+        "pre": "choice_b",
+        "post": "inhibitors",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "choice_c_to_inhibitors",
+        "pre": "choice_c",
+        "post": "inhibitors",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inhibitors_to_choice_a",
+        "pre": "inhibitors",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "inhibitors_to_choice_b",
+        "pre": "inhibitors",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "inhibitors_to_choice_c",
+        "pre": "inhibitors",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "choice_c",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Three choices and a referee",
+      "controls": {
+        "visible": [
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "input_c",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Imagine your brain must choose between three things: A, B or C. Each choice has its own group of 20 neurons.\n\nEach group listens to its own random input. Input A is a little stronger than B, and B a little stronger than C: 12, 10 and 8 spikes per second per input neuron. The neurons in each group also excite each other a little.\n\nThen there is the referee: 10 inhibitory neurons. Every choice group excites the referee, and the referee inhibits every choice group, all of them equally.\n\nFirst we will look at the groups without a referee."
+      }
+    },
+    {
+      "id": "predict_no_referee",
+      "title": "Guess first: no referee",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          },
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "input_c",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "We switch the referee off. How will the three groups fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Only group A fires",
+            "All three fire: A a bit more than B, and B a bit more than C",
+            "All three fire exactly the same",
+            "None of them fires"
+          ],
+          "correct": 1
+        },
+        "explanation": "Without a referee each group just follows its own input. All three fire a lot, and the order matches the inputs: A first, then B, then C. It is a close race."
+      }
+    },
+    {
+      "id": "no_referee",
+      "title": "Try it: switch the referee off",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          },
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "input_c",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th",
+            "min": -50.0,
+            "max": 20.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "input_a",
+          "name": "rate",
+          "value": 0.012
+        },
+        {
+          "pop": "input_b",
+          "name": "rate",
+          "value": 0.01
+        },
+        {
+          "pop": "input_c",
+          "name": "rate",
+          "value": 0.008
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the referee's firing threshold to 20 mV. Its voltage can never get that high, so it can never fire. Run.",
+        "expect_params": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th",
+            "value": 20.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "inhibitors",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 50.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_b",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 35.0,
+              "hi": 60.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_c",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 15.0,
+              "hi": 40.0
+            }
+          }
+        ],
+        "explanation": "All three groups fire a lot: about 65, 48 and 27 spikes per second. A is ahead, but B and C are not far behind. Nobody has really won."
+      },
+      "solution": [
+        {
+          "pop": "inhibitors",
+          "name": "v_th",
+          "value": 20.0
+        }
+      ]
+    },
+    {
+      "id": "predict_referee",
+      "title": "Guess first: with the referee",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          },
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "input_c",
+            "name": "rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the referee is back. It holds all three groups down equally. What will happen?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "All three drop by the same fraction, so the race stays just as close",
+            "A keeps firing, and C becomes almost silent",
+            "C wins, because it was held down the least",
+            "All three go completely silent"
+          ],
+          "correct": 1
+        },
+        "explanation": "The referee takes about the same amount away from every group. For A, which has the most drive, that is a small part. For C, which has the least, it is almost everything. So the differences grow: A keeps firing and C almost stops."
+      }
+    },
+    {
+      "id": "referee",
+      "title": "Watch: the circuit decides",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          },
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "input_c",
+            "name": "rate"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "inhibitors",
+          "name": "v_th",
+          "value": -50.0
+        },
+        {
+          "pop": "input_a",
+          "name": "rate",
+          "value": 0.012
+        },
+        {
+          "pop": "input_b",
+          "name": "rate",
+          "value": 0.01
+        },
+        {
+          "pop": "input_c",
+          "name": "rate",
+          "value": 0.008
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 14.0,
+              "hi": 30.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_b",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 3.0,
+              "hi": 15.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_c",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 5.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "inhibitors",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 8.0
+            }
+          }
+        ],
+        "on_fail": "The groups do not compete the way the lesson expects. Check that the referee's threshold is -50 mV and the input rates are 0.012, 0.010 and 0.008 per ms. If so, please report it.",
+        "explanation": "Now the rates are about 21, 9 and 2 spikes per second. Without the referee, C fired about 40 percent as much as A. Now it fires about 10 percent as much: its voltage line (on the right) mostly wobbles below the threshold. The inputs did not change at all. The circuit took a small difference and made it big. It decided: A."
+      }
+    },
+    {
+      "id": "why",
+      "title": "Why the weakest loses most",
+      "controls": {
+        "visible": [
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Think of three friends with 10, 8 and 6 sweets. A rule says: everybody must give 5 sweets to the referee. Now they have 5, 3 and 1. Before, the first friend had less than twice as many as the last. Now he has five times as many!\n\nThe referee does the same with spikes. The busier the groups are, the more the referee fires, and it holds everybody down by about the same amount. The group with the weakest input is pushed down below its threshold and falls almost silent.\n\nThe little bit of self-excitation inside each group helps too. A group that is firing keeps itself going, and a group that is quiet stays quiet."
+      }
+    },
+    {
+      "id": "flip_winner",
+      "title": "Challenge: let C win",
+      "controls": {
+        "visible": [
+          {
+            "pop": "input_c",
+            "name": "rate"
+          },
+          {
+            "pop": "input_a",
+            "name": "rate"
+          },
+          {
+            "pop": "input_b",
+            "name": "rate"
+          },
+          {
+            "pop": "inhibitors",
+            "name": "v_th"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "input_c",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.03,
+            "step": 0.001
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "inhibitors",
+          "name": "v_th",
+          "value": -50.0
+        },
+        {
+          "pop": "input_a",
+          "name": "rate",
+          "value": 0.012
+        },
+        {
+          "pop": "input_b",
+          "name": "rate",
+          "value": 0.01
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Change only input C so that group C becomes the clear winner. C must fire at least 20 times per second, and A at most 8 times per second.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_c",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 20.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "choice_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 8.0
+            }
+          }
+        ],
+        "hints": [
+          "Group C needs the strongest input. Input A fires 12 times per second (0.012 per ms).",
+          "Just a little more than A is not enough for a clear win. Give C a clear lead.",
+          "Try 0.02 per ms."
+        ],
+        "explanation": "From about 0.02 per ms on, C wins clearly every time: it fires about 38 times per second and A drops to about 4. At 0.016 per ms it depends on the luck of the random input. The same circuit made the opposite decision, only because one input changed. The circuit does not care which group wins. It just makes sure that one of them does."
+      },
+      "solution": [
+        {
+          "pop": "input_c",
+          "name": "rate",
+          "value": 0.02
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'Input A is only a bit stronger than input C. So group A can only fire a bit more than group C.' Use your measurements to explain why this is not true in this circuit.",
+        "model_answer": "Without the referee the groups fired about 65, 48 and 27 times per second: a close race that matched the inputs. With the referee the same inputs gave about 21, 9 and 2 spikes per second. The referee is excited by all groups and holds them all down by about the same amount. That is a small part of A's drive, but almost all of C's. So C fell nearly silent and the small difference in the inputs became a big difference in the outputs. When I gave input C the strongest drive, C won instead. The circuit turns small differences into a decision."
+      }
+    }
+  ],
+  "recap": [
+    "In a winner-take-all circuit, groups compete through a shared group of inhibitory neurons, the referee.",
+    "Without the referee, the outputs differ about as much as the inputs: a close race.",
+    "With the referee, the strongest group keeps firing and the weakest falls almost silent.",
+    "Shared inhibition takes about the same amount from everybody, which hurts the weakest most.",
+    "Change one input and the circuit makes the opposite decision."
+  ],
+  "quiz": [
+    {
+      "question": "What does the referee in this circuit do?",
+      "options": [
+        "It excites the strongest group",
+        "It is excited by all groups and inhibits all groups",
+        "It counts spikes"
+      ],
+      "correct": 1,
+      "why": "The referee is a shared group of inhibitory neurons. Every group pushes it, and it holds every group down."
+    },
+    {
+      "question": "Why does the weakest group lose most when the referee is on?",
+      "options": [
+        "The referee inhibits it more strongly than the others",
+        "The same amount of inhibition is a bigger part of its small drive",
+        "Its neurons are different"
+      ],
+      "correct": 1,
+      "why": "Like taking 5 sweets from everybody: the friend with the fewest sweets is left with almost nothing."
+    },
+    {
+      "question": "How can you make group C win?",
+      "options": [
+        "Switch off the referee",
+        "Give input C a clearly stronger rate than the others",
+        "Make all inputs equal"
+      ],
+      "correct": 1,
+      "why": "The circuit lets the group with the strongest input win, whichever group that is."
+    }
+  ],
+  "layout": {
+    "input_a": [
+      40.0,
+      -160.0
+    ],
+    "input_b": [
+      40.0,
+      0.0
+    ],
+    "input_c": [
+      40.0,
+      160.0
+    ],
+    "choice_a": [
+      280.0,
+      -160.0
+    ],
+    "choice_b": [
+      280.0,
+      0.0
+    ],
+    "choice_c": [
+      280.0,
+      160.0
+    ],
+    "inhibitors": [
+      500.0,
+      0.0
+    ]
+  }
+}

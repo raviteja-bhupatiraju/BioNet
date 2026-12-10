@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_13_tridiagonal",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_07_backward_euler"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "three_diagonals": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "three",
+      "widgets": [
+        "w_thomas"
+      ]
+    },
+    "thomas_by_hand": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "thomas",
+      "requires": [
+        "widget:stepper"
+      ],
+      "widgets": [
+        "w_thomas"
+      ],
+      "figures": [
+        "5.25",
+        "5.26"
+      ],
+      "note": "Plan manipulation graded by the widget; the lesson format has no widget-graded metric, so it is a narrative plus widget predictions."
+    },
+    "predict_cost": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "big-o",
+      "widgets": [
+        "w_big_o"
+      ]
+    },
+    "dominance": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "dominance"
+    },
+    "huge_step": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "dominance",
+      "note": "Added lab (user mandate): diagonal dominance in action."
+    },
+    "scaling": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "big-o",
+      "requires": [
+        "lane:L-tutorial-ui"
+      ],
+      "note": "Needs per-population engine statistics shown by the app; skipped by the checker."
+    },
+    "appendix_code": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "code",
+      "figures": [
+        "5.18",
+        "5.19"
+      ]
+    },
+    "gpu": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "code"
+    }
+  },
+  "pins": [
+    {
+      "step": "huge_step",
+      "condition": "trace_at of rod[10].v at 1 ms",
+      "value": 0.038068123161792755,
+      "tol": 7.613624632358551e-06
+    }
+  ]
+}

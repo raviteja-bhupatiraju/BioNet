@@ -1,0 +1,131 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.4"
+    ],
+    "items": [
+      "5.4"
+    ],
+    "pages": [
+      155,
+      156,
+      157
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 10.0603548,
+      "metric": "probe_at",
+      "note": "oracle at x = -0.0125 mm",
+      "probe": "cable.v[399]",
+      "t_ms": 300.0,
+      "tol": 0.000102603548
+    },
+    {
+      "approx": 10.06005373,
+      "metric": "probe_at",
+      "note": "eq. 5.42-5.44 at x = -0.0125 mm (1 % of the peak)",
+      "probe": "cable.v[399]",
+      "t_ms": 300.0,
+      "tol": 0.1006051116
+    },
+    {
+      "approx": 9.274992705,
+      "metric": "probe_at",
+      "note": "oracle at x = 0.5125 mm",
+      "probe": "cable.v[420]",
+      "t_ms": 300.0,
+      "tol": 0.00009474992705
+    },
+    {
+      "approx": 9.274608929,
+      "metric": "probe_at",
+      "note": "eq. 5.42-5.44 at x = 0.5125 mm (1 % of the peak)",
+      "probe": "cable.v[420]",
+      "t_ms": 300.0,
+      "tol": 0.1006051116
+    },
+    {
+      "approx": 6.794720869,
+      "metric": "probe_at",
+      "note": "oracle at x = 1.0125 mm",
+      "probe": "cable.v[440]",
+      "t_ms": 300.0,
+      "tol": 0.00006994720869
+    },
+    {
+      "approx": 6.795308728,
+      "metric": "probe_at",
+      "note": "eq. 5.42-5.44 at x = 1.0125 mm (1 % of the peak)",
+      "probe": "cable.v[440]",
+      "t_ms": 300.0,
+      "tol": 0.1006051116
+    },
+    {
+      "approx": 2.499700808,
+      "metric": "probe_at",
+      "note": "oracle at x = 2.0125 mm",
+      "probe": "cable.v[480]",
+      "t_ms": 300.0,
+      "tol": 0.00002699700808
+    },
+    {
+      "approx": 2.499854377,
+      "metric": "probe_at",
+      "note": "eq. 5.42-5.44 at x = 2.0125 mm (1 % of the peak)",
+      "probe": "cable.v[480]",
+      "t_ms": 300.0,
+      "tol": 0.1006051116
+    },
+    {
+      "approx": 0.9196099002,
+      "metric": "probe_at",
+      "note": "oracle at x = 3.0125 mm",
+      "probe": "cable.v[520]",
+      "t_ms": 300.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.9196450314,
+      "metric": "probe_at",
+      "note": "eq. 5.42-5.44 at x = 3.0125 mm (1 % of the peak)",
+      "probe": "cable.v[520]",
+      "t_ms": 300.0,
+      "tol": 0.1006051116
+    },
+    {
+      "approx": 10.06,
+      "metric": "probe_at",
+      "note": "book Fig 5.4 peak, about 10 mV",
+      "probe": "cable.v[399]",
+      "t_ms": 300.0,
+      "tol": 0.1
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cable"
+      }
+    ]
+  },
+  "one_line": "Current spread evenly over 2 mm of dendrite gives a flat-topped bump: an inverted cosh inside, exponential tails outside.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "biophysics"
+  ],
+  "title": "Uniform input over a stretch of cable",
+  "try_this": [
+    "Double the input stretch to 4 mm (segment 2 with 160 compartments, outer segments 8 mm each). The top flattens.",
+    "Shrink it to 0.2 mm while keeping the total current (iline 1.0). The result approaches the point-source profile of book Fig 5.2.",
+    "Compare the peak with a single point source of the same total current, 200 pA."
+  ],
+  "what_to_watch": "The dendrite is three segments: 9 mm, then 2 mm that receive 0.1 pA per micrometre, then 9 mm. The steady profile peaks at about 10 mV in the middle. Inside the input stretch it follows 1 - cosh(x)/e (book eq. 5.43); outside it decays as exp(-|x|) (eq. 5.42 and 5.44). It looks like a Gaussian but is not one."
+}

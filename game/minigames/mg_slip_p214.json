@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p214",
+  "kind": "spot_the_slip",
+  "title": "Resistance or conductance?",
+  "book": {
+    "pages": [
+      210,
+      214,
+      244
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_03_compartment_equation",
+  "page": 214,
+  "claim": "The textbook calls the link between two compartments a resistance density. Its unit and its use say otherwise.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What is that quantity really?",
+    "options": [
+      "A resistance density",
+      "A conductance density",
+      "A capacitance"
+    ],
+    "correct": 1
+  },
+  "correction": "It is a conductance density. Bigger values let more current flow between neighbours."
+}

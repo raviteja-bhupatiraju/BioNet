@@ -1,0 +1,427 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_post_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "post",
+        "type": "state_probe"
+      },
+      "label": "Probe: Learning neuron v"
+    },
+    "raster_lat0": {
+      "kind": {
+        "target": {
+          "node": "lat0",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Earliest inputs"
+    },
+    "raster_post": {
+      "kind": {
+        "target": {
+          "node": "post",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Learning neuron"
+    }
+  },
+  "meta": {
+    "description": "Repeated input volleys teach a neuron to fire earlier: STDP favours the inputs that arrive first (book p. 107).",
+    "title": "Song et al.: learning to fire early"
+  },
+  "populations": {
+    "lat0": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 0 ms after volley onset",
+      "params": {
+        "phase0": 0.6000001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat1": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 3 ms after volley onset",
+      "params": {
+        "phase0": 0.5880001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat2": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 6 ms after volley onset",
+      "params": {
+        "phase0": 0.5760001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat3": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 9 ms after volley onset",
+      "params": {
+        "phase0": 0.5640001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat4": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 12 ms after volley onset",
+      "params": {
+        "phase0": 0.5520001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat5": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 15 ms after volley onset",
+      "params": {
+        "phase0": 0.5400001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat6": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 18 ms after volley onset",
+      "params": {
+        "phase0": 0.5280001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat7": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 21 ms after volley onset",
+      "params": {
+        "phase0": 0.5160001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat8": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 24 ms after volley onset",
+      "params": {
+        "phase0": 0.5040001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "lat9": {
+      "component": "bionet.regular_input",
+      "label": "Inputs firing 27 ms after volley onset",
+      "params": {
+        "phase0": 0.4920001,
+        "rate": 0.004
+      },
+      "size": 20
+    },
+    "post": {
+      "component": "bionet.lif",
+      "label": "Neuron that learns to fire early",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -60.0,
+        "v_rest": -70.0,
+        "v_th": -54.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "stdp0": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 0",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat0",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp1": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 1",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat1",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp2": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 2",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat2",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp3": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 3",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat3",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp4": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 4",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat4",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp5": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 5",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat5",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp6": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 6",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat6",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp7": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 7",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat7",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp8": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 8",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat8",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    },
+    "stdp9": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "STDP from group 9",
+      "params": {
+        "a_minus": 0.0021,
+        "a_plus": 0.002,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.4,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "lat9",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.22
+    }
+  },
+  "protocol": {
+    "duration_ms": 50000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

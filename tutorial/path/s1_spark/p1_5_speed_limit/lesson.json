@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p1_5_speed_limit",
+  "title": "The speed limit",
+  "version": "0.1.0",
+  "summary": "However hard you push, a neuron can't fire faster than its rest after each spike allows.",
+  "misconception": {
+    "statement": "A stronger push always makes a neuron fire faster, without limit.",
+    "why_plausible": "In the lesson Louder means faster, more push always meant more spikes per second.",
+    "correct_view": "After every spike the neuron is refractory for a fixed time, so its rate has a ceiling (about 455 spikes per second with a 2 ms rest).",
+    "how_attacked": "predict_limit asks for the rate at an enormous push; ceiling measures it; move_ceiling sets the ceiling through the refractory time."
+  },
+  "learning_goals": ["Explain why a neuron has a top speed.", "Set the top speed by changing the rest after a spike."],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 25.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 5000.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "cell_a", "state": "v", "neurons": [0]}]},
+  "layout": {"cell_a": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["cell_a"]},
+    {"kind": "trace", "title": "Voltage", "traces": [{"pop": "cell_a", "state": "v", "neurons": [0]}]}
+  ],
+  "steps": [
+    {
+      "id": "predict_limit",
+      "title": "An enormous push",
+      "body": {
+        "type": "prediction",
+        "prompt": "This neuron gets an enormous push, far more than it ever needs. How fast can it fire?",
+        "answer": {
+          "kind": "choice",
+          "options": ["As fast as you like", "About 450 times a second, never more", "About 45 times a second"],
+          "correct": 1
+        },
+        "observe": [{"metric": "mean_rate", "pop": "cell_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}}],
+        "explanation": "It hits a ceiling of about 450 spikes a second.",
+        "option_why": [
+          "Something must stop it. Watch the gaps between spikes.",
+          "",
+          "That's what a modest push gives. This push is huge."
+        ]
+      }
+    },
+    {
+      "id": "ceiling",
+      "title": "The ceiling",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "cell_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "approx", "value": 455.0, "tol": 3.0},
+            "say": "The neuron fires about 455 times a second"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "cell_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "lt", "value": 500.0},
+            "say": "Never 500 or more"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Look at the spike row: spikes about every 2 ms, and never closer.",
+        "watch": "Run it and see how close together the spikes come."
+      }
+    },
+    {
+      "id": "explain",
+      "title": "A rest after every spike",
+      "body": {
+        "type": "narrative",
+        "text": "After every spike, the neuron needs a short rest of about 2 ms before it can fire again. However hard you push, it can't skip the rest.\n\nSo every neuron has a speed limit. Real neurons rest too."
+      },
+      "under_the_hood": "The rest is called the **refractory period**. With a 2 ms rest, plus a tiny moment to climb, the neuron fires about every 2.2 ms. That is 1000 / 2.2, about 455 spikes a second.\n\n**Go deeper:** Textbook lessons 1.3 and 2.6."
+    },
+    {
+      "id": "move_ceiling",
+      "title": "Make it yours",
+      "live": {"window_ms": 1000.0},
+      "body": {
+        "type": "challenge",
+        "goal": "Change the rest after a spike so the ceiling drops to 180 to 200 spikes a second.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "cell_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "between", "lo": 180.0, "hi": 200.0},
+            "say": "The neuron fires 180 to 200 times a second"
+          }
+        ],
+        "hints": ["A longer rest means fewer spikes per second.", "You need about 5 ms between spikes.", "Try 5."],
+        "explanation": "With a 5 ms rest, the neuron fires about every 5.2 ms: about 192 spikes a second. The rest sets the speed limit."
+      },
+      "controls": {
+        "visible": [{"pop": "cell_a", "name": "t_ref"}],
+        "changeable": [{"pop": "cell_a", "name": "t_ref", "min": 0.5, "max": 10.0, "step": 0.5}]
+      },
+      "solution": [{"pop": "cell_a", "name": "t_ref", "value": 5.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why can't a neuron fire 1000 times a second, however hard you push it?",
+        "model_answer": "After every spike it must rest for a few milliseconds before it can fire again."
+      }
+    }
+  ],
+  "remember": "After each spike a neuron rests, so it has a top speed.",
+  "recap": [
+    "After every spike a neuron rests for a short time.",
+    "That rest sets a speed limit.",
+    "A longer rest means a lower speed limit."
+  ],
+  "labels": {
+    "cell_a": {"text": "Neuron"},
+    "cell_a.i_e": {"text": "Push", "unit": "pA"},
+    "cell_a.t_ref": {"text": "Rest after a spike", "unit": "ms"}
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/world.schema.json",
+  "title": "game/worlds/<file>.json: one world (a book part) or the Summit, with its path of nodes (§3, §13.3)",
+  "description": "Rules beyond the schema (bionet-game-check): every tutorial lesson of the unit appears exactly once as a level node, in tutorial order; exactly one boss per W1-W7 and it is last; attach_to names a level of the same world; stars/bonus/time_trial steps exist in the lesson and are run steps.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "id", "title", "tagline", "story", "color", "icon", "pages", "nodes"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "id": {"$ref": "common.schema.json#/$defs/world_or_summit"},
+    "unit": {"type": "integer", "minimum": 0, "maximum": 7, "description": "Tutorial unit number (absent for the Summit)."},
+    "title": {"$ref": "common.schema.json#/$defs/learner_text"},
+    "tagline": {"$ref": "common.schema.json#/$defs/learner_text"},
+    "story": {"$ref": "common.schema.json#/$defs/learner_text"},
+    "color": {"$ref": "common.schema.json#/$defs/color"},
+    "icon": {"$ref": "common.schema.json#/$defs/icon"},
+    "pages": {"type": "array", "prefixItems": [{"$ref": "common.schema.json#/$defs/page"}, {"$ref": "common.schema.json#/$defs/page"}], "minItems": 2, "maxItems": 2, "description": "Equals unit.json pages for W0-W7."},
+    "badge_title": {"$ref": "common.schema.json#/$defs/learner_text", "description": "Title of the generated world:<id> badge (default '{title} Cleared')."},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "reading_card": {
+      "type": "object", "additionalProperties": false, "required": ["title", "entries"],
+      "properties": {
+        "title": {"$ref": "common.schema.json#/$defs/learner_text"},
+        "entries": {"type": "array", "minItems": 1, "maxItems": 8, "items": {
+          "type": "object", "additionalProperties": false, "required": ["author", "year", "title"],
+          "properties": {"author": {"type": "string", "minLength": 1}, "year": {"type": "integer", "minimum": 1800, "maximum": 2030}, "title": {"type": "string", "minLength": 1}}}}
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/node_id"},
+        "kind": {"type": "string", "enum": ["level", "boss", "lab", "minigame"]},
+        "attach_to": {"$ref": "common.schema.json#/$defs/lesson_id", "description": "Optional nodes only: the level they hang off."},
+        "prerequisites": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/node_id"}, "description": "Soft-lock suggestions for optional nodes."},
+        "stars": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "scientist_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "hint_allowance": {"type": "integer", "minimum": 0, "maximum": 3},
+            "master_extra": {"type": "array", "items": {"oneOf": [
+              {"type": "object", "additionalProperties": false, "required": ["kind", "step", "n"], "properties": {"kind": {"const": "max_runs"}, "step": {"$ref": "common.schema.json#/$defs/step_id"}, "n": {"type": "integer", "minimum": 1}}},
+              {"type": "object", "additionalProperties": false, "required": ["kind", "n"], "properties": {"kind": {"const": "max_total_runs"}, "n": {"type": "integer", "minimum": 1}}},
+              {"type": "object", "additionalProperties": false, "required": ["kind", "id"], "properties": {"kind": {"const": "bonus"}, "id": {"$ref": "common.schema.json#/$defs/step_id"}}}
+            ]}}
+          }
+        },
+        "bonus": {"type": "array", "items": {"$ref": "#/$defs/bonus"}},
+        "time_trial": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["step", "gold_s", "silver_s", "bronze_s"],
+          "properties": {"step": {"$ref": "common.schema.json#/$defs/step_id"}, "gold_s": {"type": "number", "exclusiveMinimum": 0}, "silver_s": {"type": "number", "exclusiveMinimum": 0}, "bronze_s": {"type": "number", "exclusiveMinimum": 0}}}}
+      }
+    },
+    "bonus_text": {"type": "string", "minLength": 1, "maxLength": 60},
+    "bonus": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["id", "kind", "step", "n", "medal", "text"],
+       "properties": {"id": {"$ref": "common.schema.json#/$defs/step_id"}, "kind": {"const": "max_runs"}, "step": {"$ref": "common.schema.json#/$defs/step_id"}, "n": {"type": "integer", "minimum": 1}, "medal": {"$ref": "common.schema.json#/$defs/medal"}, "text": {"$ref": "#/$defs/bonus_text"}}},
+      {"type": "object", "additionalProperties": false, "required": ["id", "kind", "n", "medal", "text"],
+       "properties": {"id": {"$ref": "common.schema.json#/$defs/step_id"}, "kind": {"const": "max_total_runs"}, "n": {"type": "integer", "minimum": 1}, "medal": {"$ref": "common.schema.json#/$defs/medal"}, "text": {"$ref": "#/$defs/bonus_text"}}},
+      {"type": "object", "additionalProperties": false, "required": ["id", "kind", "medal", "text"],
+       "properties": {"id": {"$ref": "common.schema.json#/$defs/step_id"}, "kind": {"enum": ["no_hints", "predict_all", "first_try_all"]}, "medal": {"$ref": "common.schema.json#/$defs/medal"}, "text": {"$ref": "#/$defs/bonus_text"}}},
+      {"type": "object", "additionalProperties": false, "required": ["id", "kind", "step", "condition", "tol_factor", "medal", "text"],
+       "properties": {"id": {"$ref": "common.schema.json#/$defs/step_id"}, "kind": {"const": "tight"}, "step": {"$ref": "common.schema.json#/$defs/step_id"}, "condition": {"type": "integer", "minimum": 0}, "tol_factor": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}, "medal": {"$ref": "common.schema.json#/$defs/medal"}, "text": {"$ref": "#/$defs/bonus_text"}}}
+    ]}
+  }
+}

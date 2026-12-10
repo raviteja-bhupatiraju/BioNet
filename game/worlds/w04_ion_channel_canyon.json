@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "w4",
+  "unit": 4,
+  "title": "Ion Channel Canyon",
+  "tagline": "Open the gates and watch the spike rise.",
+  "story": "Deep in the canyon, tiny gates open and close. Get their timing right and a spike roars up.",
+  "color": "kind_input",
+  "icon": "gate",
+  "pages": [
+    119,
+    143
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t04_01_patch_model",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t04_02_resting_nernst",
+      "kind": "level"
+    },
+    {
+      "id": "mg_slip_p123",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_02_resting_nernst"
+    },
+    {
+      "id": "mg_slip_p124",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_02_resting_nernst"
+    },
+    {
+      "id": "bionet.tutorial.t04_03_ap_story",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t04_04_hh_circuit",
+      "kind": "level"
+    },
+    {
+      "id": "mg_hot_hh_circuit",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_04_hh_circuit"
+    },
+    {
+      "id": "bionet.tutorial.t04_05_gating_curves",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t04_06_hh_numerics",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig4_11",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_06_hh_numerics"
+    },
+    {
+      "id": "mg_seq_fig4_8",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_06_hh_numerics"
+    },
+    {
+      "id": "bionet.tutorial.t04_07_fi_type2",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.12_book_ch4_hh",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t04_07_fi_type2"
+    },
+    {
+      "id": "bionet.tutorial.t04_08_hh_review",
+      "kind": "level"
+    },
+    {
+      "id": "mg_est_flops_hh",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_08_hh_review"
+    },
+    {
+      "id": "mg_est_flops_if",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_08_hh_review"
+    },
+    {
+      "id": "mg_est_flops_izh",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t04_08_hh_review"
+    },
+    {
+      "id": "bionet.game.boss.b4_squid_axon",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_runs",
+            "step": "m2_sixty_hz",
+            "n": 4
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "tight_rheobase",
+          "kind": "tight",
+          "step": "m1_rheobase",
+          "condition": 0,
+          "tol_factor": 0.5,
+          "medal": "gold",
+          "text": "Pin the rheobase to half the tolerance"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 4",
+    "entries": [
+      {
+        "author": "Hodgkin and Huxley",
+        "year": 1952,
+        "title": "A Quantitative Description of Membrane Current"
+      },
+      {
+        "author": "Hille",
+        "year": 2001,
+        "title": "Ion Channels of Excitable Membranes"
+      },
+      {
+        "author": "Johnston and Wu",
+        "year": 1995,
+        "title": "Foundations of Cellular Neurophysiology"
+      },
+      {
+        "author": "Sterratt, Graham, Gillies and Willshaw",
+        "year": 2011,
+        "title": "Principles of Computational Modelling in Neuroscience"
+      },
+      {
+        "author": "Schiff",
+        "year": 2012,
+        "title": "Neural Control Engineering"
+      }
+    ]
+  }
+}

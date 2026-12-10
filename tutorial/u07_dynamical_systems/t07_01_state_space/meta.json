@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_01_state_space",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_05_gating_curves",
+    "t02_10_izhikevich_model"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "state": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "state"
+    },
+    "field": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "field",
+      "widgets": [
+        "w_field"
+      ]
+    },
+    "predict_path": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "field"
+    },
+    "trajectory": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "trajectory",
+      "note": "the graded run needs nothing new; only the phase-plane view waits for L-instruments"
+    },
+    "no_crossing": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "no-crossing"
+    },
+    "why_2d": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "why-2d"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_path",
+      "condition": "trace_at of osc.x2 at 0.1 ms",
+      "value": -0.199334
+    },
+    {
+      "step": "trajectory",
+      "condition": "v_max of osc in [0, 10) ms = 1 +/- 0.0001",
+      "value": 0.999992
+    },
+    {
+      "step": "trajectory",
+      "condition": "trace_at of osc.x2 at 0.1 ms < 0",
+      "value": -0.199334
+    },
+    {
+      "step": "trajectory",
+      "condition": "trace_at of osc.x1 at 4.443 ms = 1 +/- 0.001",
+      "value": 0.999979
+    },
+    {
+      "step": "trajectory",
+      "condition": "trace_at of osc.x2 at 4.443 ms = 0 +/- 0.001",
+      "value": -0.000234
+    }
+  ]
+}

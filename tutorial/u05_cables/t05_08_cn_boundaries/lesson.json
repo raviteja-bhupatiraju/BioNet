@@ -1,0 +1,946 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_08_cn_boundaries",
+ "title": "Crank-Nicolson and sealed ends",
+ "version": "0.1.0",
+ "summary": "Blend forward and backward Euler into Crank-Nicolson, seal one end of the rod, and measure how fast each solver's error shrinks.",
+ "misconception": {
+  "statement": "Halving the step always halves the error.",
+  "why_plausible": "That is what happens with forward Euler, the first method everyone learns.",
+  "correct_view": "For Crank-Nicolson the time error falls 4 times when the step halves (second order); for forward and backward Euler only 2 times.",
+  "how_attacked": "predict_order asks how the errors scale; orders_a and orders_b measure all three at two step sizes."
+ },
+ "learning_goals": [
+  "Blend forward and backward Euler with theta; theta = 0.5 is Crank-Nicolson.",
+  "Model a sealed end with a ghost point.",
+  "Measure first- versus second-order error and know what stiffness means."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 168-172."
+ ],
+ "network": {
+  "dt_ms": 0.0012,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "rod",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      2.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "fe",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "be",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "cn",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 0.6,
+  "probes": [
+   {
+    "pop": "rod",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "pop": "fe",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "pop": "be",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "pop": "cn",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "rod": [
+   300.0,
+   0.0
+  ],
+  "fe": [
+   560.0,
+   0.0
+  ],
+  "be": [
+   560.0,
+   140.0
+  ],
+  "cn": [
+   560.0,
+   280.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.9",
+   "5.10"
+  ],
+  "figures": [
+   "5.10",
+   "5.11"
+  ],
+  "pages": [
+   168,
+   172
+  ]
+ },
+ "steps": [
+  {
+   "id": "theta",
+   "title": "Mix the two",
+   "body": {
+    "type": "narrative",
+    "text": "Take a weighted average of the forward and the backward update, with weight theta. theta = 0 is forward Euler, theta = 1 is backward Euler, theta = 0.5 is Crank-Nicolson.\n\nThe update becomes A V(new) = D V(old), with theta in A and 1 - theta in D."
+   }
+  },
+  {
+   "id": "sealed",
+   "title": "A sealed end",
+   "body": {
+    "type": "narrative",
+    "text": "Real dendrite tips are sealed: no current leaks out, so the slope there is zero.\n\nThe trick: pretend there is a ghost point beyond the end, equal to the point just inside. Then the end point's curvature stencil sees its inside neighbour twice. In the matrix this doubles the off-diagonal entry of the end row."
+   }
+  },
+  {
+   "id": "predict_sealed_slope",
+   "title": "Guess: the slope at the tip",
+   "body": {
+    "type": "prediction",
+    "prompt": "The rod's left end is sealed and its right end is clamped at 0. After a while, what is the slope of the profile at the left end?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "About zero",
+      "Steep",
+      "It depends on dt"
+     ],
+     "correct": 0
+    },
+    "explanation": "No current may leave, so the profile meets the sealed end flat."
+   }
+  },
+  {
+   "id": "cn_sealed",
+   "title": "Crank-Nicolson with a sealed end",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is: 500 Crank-Nicolson steps of 0.0012.",
+    "explanation": "The left end flattens out and keeps its charge longest. The right end stays at 0. The profiles after 15, 100 and 500 steps match Fig. 5.10a."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       1
+      ],
+      "t_ms": 0.12
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       0
+      ],
+      "t_ms": 0.12
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.002,
+      "hi": 0.002
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       1
+      ],
+      "t_ms": 0.6
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       0
+      ],
+      "t_ms": 0.6
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.002,
+      "hi": 0.002
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       0
+      ],
+      "t_ms": 0.12
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.2344,
+      "tol": 0.001
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "neurons": [
+       20
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.6
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-09
+     }
+    }
+   ],
+   "run_ms": 0.6,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "rod",
+     "state": "v",
+     "t_ms": [
+      0.0,
+      0.018,
+      0.12,
+      0.6
+     ],
+     "title": "Sealed left, clamped right"
+    }
+   ]
+  },
+  {
+   "id": "cn_big",
+   "title": "Twice the forward-Euler limit",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with dt = 0.0025 for 500 steps.",
+    "explanation": "At eta = 1 Crank-Nicolson stays calm and still matches the exact answer at the sealed end to 4 digits (Fig. 5.10)."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 1.25
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "rod",
+      "neurons": [
+       0
+      ],
+      "t_ms": 0.25
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.1805,
+      "tol": 0.001
+     }
+    }
+   ],
+   "run_ms": 1.25,
+   "dt_ms": 0.0025,
+   "setup": [
+    {
+     "pop": "fe",
+     "name": "theta",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "predict_order",
+   "title": "Guess: halve the step",
+   "body": {
+    "type": "prediction",
+    "prompt": "You halve dt. By how much does the error shrink for forward Euler, and for Crank-Nicolson?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Both by 2",
+      "Forward Euler by 2, Crank-Nicolson by 4",
+      "Both by 4"
+     ],
+     "correct": 1
+    },
+    "explanation": "Forward and backward Euler are first order. Crank-Nicolson is second order."
+   }
+  },
+  {
+   "id": "orders_a",
+   "title": "Errors at dt = 0.0012",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the three clamped rods at dt = 0.0012 to t = 0.06.",
+    "explanation": "The exact answer is 0.225152. Forward Euler is 0.00083 low, backward Euler 0.00085 high, Crank-Nicolson only 0.0000027 low."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "fe",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22432014915162074,
+      "tol": 8e-05
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "be",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22600414915162073,
+      "tol": 8e-05
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cn",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22514944915162075,
+      "tol": 6e-07
+     }
+    }
+   ],
+   "run_ms": 0.06,
+   "dt_ms": 0.0012
+  },
+  {
+   "id": "orders_b",
+   "title": "Errors at dt = 0.0006",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the three clamped rods at dt = 0.0006 to t = 0.06.",
+    "explanation": "Half the step: forward and backward Euler errors halve (0.00043). Crank-Nicolson's error drops four times, to 0.0000007."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "fe",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22472614915162073,
+      "tol": 4e-05
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "be",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22557814915162075,
+      "tol": 4e-05
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "cn",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.06
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.22515146915162074,
+      "tol": 2.5e-07
+     }
+    }
+   ],
+   "run_ms": 0.06,
+   "dt_ms": 0.0006
+  },
+  {
+   "id": "stiffness",
+   "title": "Stiff problems",
+   "body": {
+    "type": "narrative",
+    "text": "A problem is stiff when things happen on very different time scales. A spike's fast upstroke and its slow recovery are an example.\n\nStable methods let you start with a big step for a rough look, then refine where it matters."
+   }
+  },
+  {
+   "id": "cn_wiggles",
+   "title": "A caveat: Crank-Nicolson wiggles",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the clamped Crank-Nicolson rod for one giant step, dt = 0.025.",
+    "explanation": "At eta = 10 the tip of the triangle dips below its neighbours after one step. Crank-Nicolson stays stable, but sharp corners ring at huge steps."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "cn",
+      "neurons": [
+       10
+      ],
+      "t_ms": 0.025
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "cn",
+      "neurons": [
+       9
+      ],
+      "t_ms": 0.025
+     },
+     "test": {
+      "op": "lt",
+      "value": 0.0
+     }
+    }
+   ],
+   "run_ms": 0.025,
+   "dt_ms": 0.025,
+   "setup": [
+    {
+     "pop": "fe",
+     "name": "theta",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "theta_hunt",
+   "title": "Challenge: just enough theta",
+   "controls": {
+    "visible": [
+     {
+      "pop": "fe",
+      "name": "theta"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "fe",
+      "name": "theta",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "Run the fe rod at eta = 1 (dt = 0.0025) for 500 steps without exploding. Use as little theta as you can.",
+    "conditions": [],
+    "hints": [
+     "Below theta = 1/2 the method is stable only if eta <= 1 / (2 (1 - 2 theta)).",
+     "With eta = 1 that means theta >= 0.25."
+    ],
+    "explanation": "theta = 0.3 is enough. Any theta of 0.5 or more is stable for every step size."
+   },
+   "solution": [
+    {
+     "pop": "fe",
+     "name": "theta",
+     "value": 0.3
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "fe",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 1.25
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 1.25,
+   "dt_ms": 0.0025
+  },
+  {
+   "id": "choose_solver",
+   "title": "Which solver?",
+   "body": {
+    "type": "reflection",
+    "prompt": "The rest of the course uses Crank-Nicolson. Why?",
+    "model_answer": "It is stable at any step like backward Euler and second-order accurate in time, so it allows large steps with small error."
+   }
+  }
+ ],
+ "recap": [
+  "theta-method: theta = 0 forward Euler, 1 backward Euler, 0.5 Crank-Nicolson.",
+  "A sealed end is a ghost point: the end row's off-diagonal doubles.",
+  "Crank-Nicolson is second order: halve dt, quarter the error."
+ ],
+ "quiz": [
+  {
+   "question": "theta = 1 is...",
+   "options": [
+    "Forward Euler",
+    "Backward Euler",
+    "Crank-Nicolson"
+   ],
+   "correct": 1,
+   "why": "theta weights the new time level fully."
+  },
+  {
+   "question": "Halving dt in Crank-Nicolson reduces the time error by...",
+   "options": [
+    "2",
+    "4",
+    "8"
+   ],
+   "correct": 1,
+   "why": "Second order: error proportional to dt squared."
+  }
+ ]
+}

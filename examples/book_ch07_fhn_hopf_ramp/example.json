@@ -1,0 +1,122 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "7.7a"
+    ],
+    "items": [
+      "7.12"
+    ],
+    "pages": [
+      276,
+      277
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": -0.33,
+      "metric": "probe_at",
+      "probe": "ramp.i_in",
+      "t_ms": 13.25,
+      "tol": 0.0001
+    },
+    {
+      "approx": -1.6,
+      "metric": "probe_at",
+      "probe": "ramp.i_in",
+      "t_ms": 45.0,
+      "tol": 0.0001
+    },
+    {
+      "between": [
+        1.19,
+        1.21
+      ],
+      "metric": "probe_max",
+      "probe": "ramp.x1",
+      "window_ms": [
+        0,
+        13.25
+      ]
+    },
+    {
+      "between": [
+        1.7,
+        2.1
+      ],
+      "metric": "probe_max",
+      "probe": "ramp.x1",
+      "window_ms": [
+        16.25,
+        23
+      ]
+    },
+    {
+      "between": [
+        1,
+        4
+      ],
+      "metric": "spike_count",
+      "pop": "ramp",
+      "window_ms": [
+        0,
+        45
+      ]
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "fixed",
+      "window_ms": [
+        0,
+        45
+      ]
+    },
+    {
+      "between": [
+        1.19,
+        1.21
+      ],
+      "metric": "probe_max",
+      "probe": "fixed.x1",
+      "window_ms": [
+        0,
+        45
+      ]
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 45.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "fixed"
+      },
+      {
+        "count_max": 4,
+        "count_min": 1,
+        "pop": "ramp"
+      }
+    ]
+  },
+  "one_line": "Lowering the input I slowly from 0 makes the resting neuron suddenly start oscillating at full size: a Hopf bifurcation.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics",
+    "single_neuron"
+  ],
+  "title": "A slow ramp of the input drives FitzHugh-Nagumo into oscillation",
+  "try_this": [
+    "Make the ramp twice as slow and note at which I the oscillation becomes visible.",
+    "Make the ramp ten times faster and compare the I value at which x1 starts to oscillate.",
+    "Reverse the ramp to climb from I = -1 and see where the oscillation stops."
+  ],
+  "what_to_watch": "The input i_in falls steadily. For a while x1 follows it quietly. Near I = -0.4 the quiet state loses its stability and x1 suddenly swings with a large amplitude and a definite frequency, not a small growing ripple."
+}

@@ -1,0 +1,889 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_17_efficacy_sites",
+  "title": "Synaptic efficacy and where learning can happen",
+  "version": "0.1.0",
+  "summary": "A synapse's average strength is the product of three numbers. You will see three very different synapses with the same efficacy, then halve one by changing release alone.",
+  "misconception": {
+    "statement": "Learning can only change how big a synapse's effect is per vesicle.",
+    "why_plausible": "Models usually store a synapse as one weight that scales its response.",
+    "correct_view": "Learning can change release probability or the number of release sites as well; all three set E = N s K. Honest caveat: E is a mean; changing s also changes reliability, which a single weight cannot express.",
+    "how_attacked": "predict_same and mean_response show three different (N, s, K) giving the same E; halve shows a purely presynaptic change halving it."
+  },
+  "learning_goals": [
+    "Compute mean efficacy E = N s K.",
+    "Show that different combinations of N, s and K can give the same E.",
+    "List presynaptic and postsynaptic sites where efficacy can change."
+  ],
+  "components": [
+    "bionet.regular_input",
+    "bionet.perfect_if",
+    "book.quantal_syn"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Markram H, Gerstner W, Sjostrom PJ (2011) A history of spike-timing-dependent plasticity. Front Synaptic Neurosci 3:4."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "pre",
+        "size": 100,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "phase0",
+            0.5
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_a",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_b",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cnt_c",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "syn_a",
+        "pre": "pre",
+        "post": "cnt_a",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            21.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_b",
+        "pre": "pre",
+        "post": "cnt_b",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            2.0
+          ],
+          [
+            "p_rel",
+            1.0
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            22.0
+          ]
+        ]
+      },
+      {
+        "id": "syn_c",
+        "pre": "pre",
+        "post": "cnt_c",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            20.0
+          ],
+          [
+            "p_rel",
+            0.5
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            23.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 10000.0,
+    "probes": [
+      {
+        "pop": "cnt_a",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_b",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "cnt_c",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "efficacy",
+      "title": "Three numbers",
+      "body": {
+        "type": "narrative",
+        "text": "How strong is a synapse, on average? A classic answer: E = N x s x K. N is the number of active zones, s the release probability of each, and K the response to one quantum. The average response to a spike is the product of all three. Read it as: N x s is the average number of quanta released per spike, and each one is worth K."
+      }
+    },
+    {
+      "id": "predict_e",
+      "title": "Guess first: compute it",
+      "body": {
+        "type": "prediction",
+        "prompt": "N = 10, s = 0.2, and one quantum gives a current of K = 10 pA. What is the mean current per spike?",
+        "answer": {
+          "kind": "numeric",
+          "value": 20.0,
+          "tol": 1.0,
+          "unit": "pA"
+        },
+        "observe": [],
+        "explanation": "E = 10 x 0.2 x 10 = 20 pA. On average 2 quanta are released, each worth 10 pA."
+      }
+    },
+    {
+      "id": "predict_same",
+      "title": "Guess first: three different synapses",
+      "body": {
+        "type": "prediction",
+        "prompt": "Synapse A: N = 10, s = 0.2, K = 10 pA. Synapse B: N = 2, s = 1, K = 10 pA. Synapse C: N = 20, s = 0.5, K = 2 pA. Which has the largest mean effect?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "All the same"
+          ],
+          "correct": 3
+        },
+        "observe": [],
+        "explanation": "All three give E = 20 pA. They differ in reliability, not in average strength. B never fails; A fails 11 percent of the time."
+      }
+    },
+    {
+      "id": "mean_response",
+      "title": "Watch: same efficacy, different synapses",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10000.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The three counters should end at nearly the same voltage. This depends on random release, so small differences are normal.",
+        "explanation": "Each counter cell adds up the charge it receives over many spikes, so its voltage acts as a running total of input. All three end at almost the same voltage, about 16.4 mV above their start. Same E, different N, s and K."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_b",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -83.597,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_last",
+            "pop": "cnt_a",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "den": {
+            "metric": "trace_last",
+            "pop": "cnt_b",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_last",
+            "pop": "cnt_c",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "den": {
+            "metric": "trace_last",
+            "pop": "cnt_b",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.02
+          }
+        }
+      ],
+      "book": {
+        "items": [
+          "3.33"
+        ],
+        "pages": [
+          114
+        ]
+      }
+    },
+    {
+      "id": "halve",
+      "title": "Try it: halve the efficacy",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Halve synapse A's efficacy by changing only its release probability (the p_rel knob, now 0.2). Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10000.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "explanation": "With s = 0.1 synapse A delivers half the charge: its counter rises only about 8 mV. You could also halve N or K. Biology uses all three routes."
+      },
+      "expect_proj": [
+        {
+          "proj": "syn_a",
+          "name": "p_rel",
+          "value": 0.1,
+          "tol": 0.001
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "syn_a",
+          "name": "p_rel",
+          "value": 0.1
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "syn_a",
+            "name": "p_rel"
+          },
+          {
+            "proj": "syn_a",
+            "name": "n_sites"
+          },
+          {
+            "proj": "syn_a",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "syn_a",
+            "name": "p_rel",
+            "min": 0.05,
+            "max": 1.0,
+            "step": 0.05
+          },
+          {
+            "proj": "syn_a",
+            "name": "n_sites",
+            "min": 1.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "proj": "syn_a",
+            "name": "weight",
+            "min": 1.0,
+            "max": 40.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "cnt_a",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -92.6,
+            "hi": -91.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sites",
+      "title": "Where can learning act?",
+      "body": {
+        "type": "narrative",
+        "text": "With E = N x s x K in mind, here is where plasticity could act. Change the release probability. Change the number of active zones. Change how fast transmitter is cleared away (reuptake). Insert stored channels into the membrane. Build new channels.\n\nThe first three are presynaptic, the last two postsynaptic. None of them flips a synapse from excitatory to inhibitory."
+      }
+    },
+    {
+      "id": "unfinished",
+      "title": "One way to draw it",
+      "body": {
+        "type": "narrative",
+        "text": "How could a circuit change E? Here is one possibility, BioNet's own sketch: the synaptic conductance box gets a 'quantal' generator in front of it, set by N and s, whose output is scaled by K."
+      }
+    },
+    {
+      "id": "two_ways_weaker",
+      "title": "Think about it: two ways to weaken",
+      "body": {
+        "type": "reflection",
+        "prompt": "Give two different biological ways to halve a synapse's efficacy.",
+        "model_answer": "Halve the release probability, a presynaptic change. Or halve the number of postsynaptic AMPA channels, so each quantum has half the effect, a postsynaptic change."
+      }
+    }
+  ],
+  "recap": [
+    "Efficacy E = N x s x K: zones x release probability x quantal size.",
+    "Different (N, s, K) can give the same E with different reliability.",
+    "Presynaptic sites: s, N, reuptake (clearing transmitter away). Postsynaptic: stored and new channels.",
+    "No plasticity mechanism changes a synapse's sign."
+  ],
+  "quiz": [
+    {
+      "question": "Doubling N doubles...",
+      "options": [
+        "E",
+        "the sign"
+      ],
+      "correct": 0,
+      "why": "E is proportional to N."
+    },
+    {
+      "question": "Which is a postsynaptic change?",
+      "options": [
+        "release probability",
+        "inserting AMPA channels"
+      ],
+      "correct": 1,
+      "why": "Channels sit in the postsynaptic membrane."
+    },
+    {
+      "question": "N = 2, s = 1, K = 10 pA. E = ?",
+      "options": [
+        "2 pA",
+        "10 pA",
+        "20 pA"
+      ],
+      "correct": 2,
+      "why": "2 x 1 x 10 = 20 pA."
+    }
+  ],
+  "layout": {
+    "pre": [
+      40,
+      0
+    ],
+    "cnt_a": [
+      300,
+      -100
+    ],
+    "cnt_b": [
+      300,
+      0
+    ],
+    "cnt_c": [
+      300,
+      100
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.33"
+    ],
+    "pages": [
+      114,
+      115
+    ]
+  }
+}

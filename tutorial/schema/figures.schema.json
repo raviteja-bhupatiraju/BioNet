@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/figures.schema.json",
+  "title": "tutorial/figures.json: one entry per book figure (114) for figure cards and figure-reproduction mode (owner L-tutorial-core)",
+  "description": "caption_summary is original BioNet text (never the book caption). No book figure is shipped as an image (plan §1.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "figures"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "figures": {"type": "array", "items": {"$ref": "#/$defs/figure"}}
+  },
+  "$defs": {
+    "figure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["figure", "page", "caption_summary", "mode"],
+      "properties": {
+        "figure": {"$ref": "common.schema.json#/$defs/figure_id"},
+        "page": {"$ref": "common.schema.json#/$defs/page"},
+        "caption_summary": {"type": "string", "description": "Original, at most 30 words: what the figure shows."},
+        "mode": {"enum": ["S", "W", "D"]},
+        "mode_note": {"type": "string"},
+        "kind": {"enum": ["plot", "schematic", "anatomy", "photo", "listing", "table_like"], "description": "What the book figure is (photos and third-party drawings are cited, never copied)."},
+        "csv": {"type": "array", "items": {"type": "string", "pattern": "^book/reference/out/[A-Za-z0-9_.-]+\\.csv$"}, "description": "Reference CSVs (L-harness) for the overlay; each must exist."},
+        "csv_planned": {"type": "boolean", "description": "true = an S figure whose reference CSV is still to come (L-harness phase 2)."},
+        "example": {"type": "string", "description": "examples/<dir> network opened by 'Reproduce' when no step re-creates it."},
+        "targets": {"type": "array", "items": {"$ref": "coverage.schema.json#/$defs/target"}, "description": "Must equal the coverage.json figure row targets."},
+        "states": {"type": "object", "additionalProperties": {"type": "string"}, "description": "CSV column -> live state the figure fit compares it with, when they are named differently (e.g. the padded Izhikevich v is v_pad); a value pop.state also picks the population."},
+        "t_offset_ms": {"type": "object", "additionalProperties": {"type": "number"}, "description": "CSV path -> shift (ms) of its time axis for the fit, e.g. -dt for a CSV stamped at the end of each step while BioNet and the book use its start."}
+      }
+    }
+  }
+}

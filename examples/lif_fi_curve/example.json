@@ -1,0 +1,59 @@
+{
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 136,
+        "count_min": 134,
+        "exact": 135,
+        "pop": "cell_1000pa"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "exact": 0,
+        "pop": "cell_150pa"
+      },
+      {
+        "count_max": 17,
+        "count_min": 15,
+        "exact": 16,
+        "pop": "cell_200pa"
+      },
+      {
+        "count_max": 30,
+        "count_min": 28,
+        "exact": 29,
+        "pop": "cell_250pa"
+      },
+      {
+        "count_max": 40,
+        "count_min": 38,
+        "exact": 39,
+        "pop": "cell_300pa"
+      },
+      {
+        "count_max": 73,
+        "count_min": 71,
+        "exact": 72,
+        "pop": "cell_500pa"
+      }
+    ]
+  },
+  "one_line": "Six identical neurons get six different steady currents, and the stronger the current, the faster they fire.",
+  "schema": 1,
+  "tags": [
+    "single_neuron",
+    "f_i_curve",
+    "coding"
+  ],
+  "title": "f-I curve of the leaky integrate-and-fire neuron",
+  "try_this": [
+    "Find the weakest current that makes a neuron fire. The formula says 187.5 pA, so try 185 and 190 pA.",
+    "Double the current from 250 to 500 pA. Does the number of spikes double too, or does it more than double?",
+    "Make the Leak time 10 ms in one neuron and keep its current. Does it fire more or less than before?"
+  ],
+  "what_to_watch": "Look at the spike rasters from top to bottom. The neuron with 150 pA never fires: its voltage settles just below threshold. From 200 pA upward the neurons fire, and a stronger current means more spikes per second, not bigger spikes. Open the voltage probes: every spike starts from the same threshold of -50 mV."
+}

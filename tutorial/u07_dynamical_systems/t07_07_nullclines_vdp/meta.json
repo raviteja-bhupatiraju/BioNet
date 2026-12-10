@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_07_nullclines_vdp",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_06_linear_systems",
+    "t07_03_van_der_pol"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "nullclines": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "nullclines"
+    },
+    "predict_nullclines": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "nullclines"
+    },
+    "equilibrium": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "nullclines",
+      "figures": [
+        "7.5"
+      ]
+    },
+    "predict_direction": {
+      "reader_anchor": "direction"
+    },
+    "direction": {
+      "reader_anchor": "direction"
+    },
+    "predict_jacobian": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "jacobian"
+    },
+    "classify": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "jacobian",
+      "note": "unstable node (τ = 3, Δ = 1), eigenvalues 2.618 and 0.382 (bionet-analysis FixedPoint::readout)"
+    },
+    "bounded": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "bounded"
+    },
+    "hartman": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "jacobian"
+    }
+  },
+  "pins": [
+    {
+      "step": "equilibrium",
+      "condition": "v_max of vdp_eq in [0, 40) ms = 0 +/- 0.000000001",
+      "value": 0.0
+    },
+    {
+      "step": "equilibrium",
+      "condition": "trace_min of vdp_eq.x1 in [0, 40) ms = 0 +/- 0.000000001",
+      "value": 0.0
+    },
+    {
+      "step": "equilibrium",
+      "condition": "trace_max of vdp_eq.x2 in [0, 40) ms = 0 +/- 0.000000001",
+      "value": 0.0
+    },
+    {
+      "step": "predict_direction",
+      "condition": "trace_at of vdp_top.x1 at 0.1 ms",
+      "value": 0.17451
+    },
+    {
+      "step": "direction",
+      "condition": "spike_count of vdp_top in [0, 40) ms >= 3",
+      "value": 5.0
+    },
+    {
+      "step": "direction",
+      "condition": "trace_at of vdp_top.x1 at 0.1 ms > 0",
+      "value": 0.17451
+    },
+    {
+      "step": "direction",
+      "condition": "trace_at of vdp_top.x2 at 2 ms < 0",
+      "value": -0.442461
+    },
+    {
+      "step": "classify",
+      "condition": "v_max of vdp in [20, 40) ms = 2.0233 +/- 0.01",
+      "value": 2.023303
+    },
+    {
+      "step": "classify",
+      "condition": "(trace_at of vdp_tiny.x1 at 4 ms) / (trace_at of vdp_tiny.x1 at 3 ms) = 13.706 +/- 0.3",
+      "value": 13.706248
+    },
+    {
+      "step": "classify",
+      "condition": "crossing_period of vdp.x1 in [20, 40) ms = 8.8591 +/- 0.05",
+      "value": 8.859106
+    }
+  ]
+}

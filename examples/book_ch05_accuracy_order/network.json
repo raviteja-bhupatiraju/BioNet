@@ -1,0 +1,123 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_be_v": {
+      "kind": {
+        "neurons": [
+          10
+        ],
+        "state": "v",
+        "target": "be",
+        "type": "state_probe"
+      },
+      "label": "Backward Euler: V at x = 0.5"
+    },
+    "probe_cn_v": {
+      "kind": {
+        "neurons": [
+          10
+        ],
+        "state": "v",
+        "target": "cn",
+        "type": "state_probe"
+      },
+      "label": "Crank-Nicolson: V at x = 0.5"
+    },
+    "probe_fe_v": {
+      "kind": {
+        "neurons": [
+          10
+        ],
+        "state": "v",
+        "target": "fe",
+        "type": "state_probe"
+      },
+      "label": "Forward Euler: V at x = 0.5"
+    }
+  },
+  "meta": {
+    "description": "Halving the step halves the error of forward and backward Euler but quarters the error of Crank-Nicolson (book Table 5.1).",
+    "title": "Accuracy order of FE, BE and Crank-Nicolson"
+  },
+  "populations": {
+    "be": {
+      "component": "bionet.cable_passive",
+      "label": "Backward Euler",
+      "params": {
+        "heat_mode": 1.0,
+        "nseg": 2.0,
+        "seg1_bc0": 1.0,
+        "seg1_len_um": 0.55,
+        "seg1_ncomp": 11.0,
+        "seg1_vi0": 0.0,
+        "seg1_vi1": 0.5,
+        "seg2_bc1": 1.0,
+        "seg2_len_um": 0.5,
+        "seg2_ncomp": 10.0,
+        "seg2_parent": 1.0,
+        "seg2_vi0": 0.45,
+        "seg2_vi1": 0.0,
+        "spike_thresh": 200.0,
+        "theta": 1.0,
+        "v_init": 0.0
+      },
+      "size": 21
+    },
+    "cn": {
+      "component": "bionet.cable_passive",
+      "label": "Crank-Nicolson",
+      "params": {
+        "heat_mode": 1.0,
+        "nseg": 2.0,
+        "seg1_bc0": 1.0,
+        "seg1_len_um": 0.55,
+        "seg1_ncomp": 11.0,
+        "seg1_vi0": 0.0,
+        "seg1_vi1": 0.5,
+        "seg2_bc1": 1.0,
+        "seg2_len_um": 0.5,
+        "seg2_ncomp": 10.0,
+        "seg2_parent": 1.0,
+        "seg2_vi0": 0.45,
+        "seg2_vi1": 0.0,
+        "spike_thresh": 200.0,
+        "theta": 0.5,
+        "v_init": 0.0
+      },
+      "size": 21
+    },
+    "fe": {
+      "component": "bionet.cable_passive",
+      "label": "Forward Euler",
+      "params": {
+        "heat_mode": 1.0,
+        "nseg": 2.0,
+        "seg1_bc0": 1.0,
+        "seg1_len_um": 0.55,
+        "seg1_ncomp": 11.0,
+        "seg1_vi0": 0.0,
+        "seg1_vi1": 0.5,
+        "seg2_bc1": 1.0,
+        "seg2_len_um": 0.5,
+        "seg2_ncomp": 10.0,
+        "seg2_parent": 1.0,
+        "seg2_vi0": 0.45,
+        "seg2_vi1": 0.0,
+        "spike_thresh": 200.0,
+        "theta": 0.0,
+        "v_init": 0.0
+      },
+      "size": 21
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 0.06,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.0012,
+    "seed": 1
+  }
+}

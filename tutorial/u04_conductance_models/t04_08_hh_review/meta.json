@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_08_hh_review",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_07_fi_type2",
+    "t02_10_izhikevich_model"
+  ],
+  "requires": [],
+  "labs": [
+    "12_book_ch4_hh"
+  ],
+  "steps": {
+    "review_intro": {
+      "reader_anchor": "side-by-side"
+    },
+    "predict_rank": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "side-by-side"
+    },
+    "three_models": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "side-by-side"
+    },
+    "costs": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "costs"
+    },
+    "reading": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "reading"
+    },
+    "choose": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "choose"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_rank",
+      "condition": "v_max of lif in [100, 500) ms",
+      "value": -50.000641
+    },
+    {
+      "step": "predict_rank",
+      "condition": "v_max of izh in [100, 500) ms",
+      "value": 23.112825
+    },
+    {
+      "step": "predict_rank",
+      "condition": "v_max of hh in [100, 500) ms",
+      "value": 30.676744
+    },
+    {
+      "step": "three_models",
+      "condition": "v_max of lif in [100, 500) ms in [-50.05, -49.95]",
+      "value": -50.000641
+    },
+    {
+      "step": "three_models",
+      "condition": "v_max of izh in [100, 500) ms in [22.6, 23.6]",
+      "value": 23.112825
+    },
+    {
+      "step": "three_models",
+      "condition": "v_max of hh in [100, 500) ms in [30, 31.3]",
+      "value": 30.676744
+    },
+    {
+      "step": "three_models",
+      "condition": "spike_count of lif in [0, 500) ms > 5",
+      "value": 19.0
+    },
+    {
+      "step": "three_models",
+      "condition": "spike_count of izh in [0, 500) ms > 5",
+      "value": 12.0
+    },
+    {
+      "step": "three_models",
+      "condition": "spike_count of hh in [0, 500) ms > 5",
+      "value": 30.0
+    }
+  ]
+}

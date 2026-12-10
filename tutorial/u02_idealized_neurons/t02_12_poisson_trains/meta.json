@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_12_poisson_trains",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t02_07_isi_fi"
+  ],
+  "requires": [],
+  "labs": [
+    "17_book_noise"
+  ],
+  "steps": {
+    "point_process": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "point-process"
+    },
+    "algorithm": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "coin"
+    },
+    "explore_coin": {
+      "reader_anchor": "coin",
+      "widgets": [
+        "w_coin"
+      ],
+      "requires": [
+        "widget:stepper"
+      ],
+      "note": "Plan S2 widget W-coin; hidden until the tutorial UI has widgets."
+    },
+    "predict_cv": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "cv"
+    },
+    "poisson_stats": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "cv",
+      "figures": [
+        "2.15"
+      ],
+      "note": "poisson_bands: the bionet.poisson stream is keyed by the network seed and pop id; bands hold for seeds 1..10"
+    },
+    "in_vivo": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "in-vivo"
+    },
+    "refractory_poisson": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "dead-time",
+      "figures": [
+        "2.15"
+      ],
+      "note": "book.poisson_ref (seed param 3): rate compensated for the dead time, CV = 1 - rate t_ref = 0.94 as dt -> 0"
+    },
+    "inhomogeneous": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "changing-rate",
+      "note": "book.poisson_inhom: r(t) = 25 + 20 sin(2 pi 2 Hz t); peak window centred on t = 1125 ms, trough on 1375 ms"
+    },
+    "why_poisson": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "in-vivo"
+    }
+  },
+  "pins": [
+    {
+      "step": "poisson_stats",
+      "condition": "mean_rate of trials in [0, 10000) ms in [23.6, 26.2]",
+      "value": 25.185
+    },
+    {
+      "step": "poisson_stats",
+      "condition": "isi_cv of trials in [0, 10000) ms in [0.94, 1.04]",
+      "value": 0.992998
+    },
+    {
+      "step": "refractory_poisson",
+      "condition": "mean_rate of ref_trials in [0, 10000) ms",
+      "value": 30.11,
+      "tol": 0.03011
+    },
+    {
+      "step": "refractory_poisson",
+      "condition": "isi_cv of ref_trials in [0, 10000) ms",
+      "value": 0.920148,
+      "tol": 0.001
+    },
+    {
+      "step": "refractory_poisson",
+      "condition": "isi_mean of ref_trials in [0, 10000) ms",
+      "value": 33.088387,
+      "tol": 0.033088
+    },
+    {
+      "step": "inhomogeneous",
+      "condition": "mean_rate of swing in [0, 2000) ms",
+      "value": 24.85,
+      "tol": 0.02485
+    },
+    {
+      "step": "inhomogeneous",
+      "condition": "(mean_rate of swing in [1075, 1175) ms) / (mean_rate of swing in [1325, 1425) ms)",
+      "value": 6.647059,
+      "tol": 0.006647
+    },
+    {
+      "step": "inhomogeneous",
+      "condition": "mean_rate of swing in [1075, 1175) ms",
+      "value": 45.2,
+      "tol": 0.0452
+    },
+    {
+      "step": "inhomogeneous",
+      "condition": "mean_rate of swing in [1325, 1425) ms",
+      "value": 6.8,
+      "tol": 0.0068
+    }
+  ],
+  "seed_count": 10
+}

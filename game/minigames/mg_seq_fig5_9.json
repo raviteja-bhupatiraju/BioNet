@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig5_9",
+  "kind": "sequence",
+  "title": "Backward Euler",
+  "book": {
+    "pages": [
+      167
+    ],
+    "figures": [
+      "5.9"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_07_backward_euler",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Choose the grid and the time step.",
+    "Build the matrix: 1 + 2 eta on the diagonal, -eta beside it.",
+    "Set the end rows for the boundary conditions.",
+    "Set the starting voltage vector.",
+    "Each step: solve the matrix system for the new voltages.",
+    "Use the new voltages for the next step."
+  ],
+  "explain": "Solving a system each step costs more, but it never explodes."
+}

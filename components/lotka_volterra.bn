@@ -1,0 +1,44 @@
+// Book chapter 7, eq. 7.14 (p. 262): Lotka-Volterra predator-prey equations,
+// x1' = a x1 - alpha x1 x2 (prey), x2' = -c x2 + gamma x1 x2 (predators). Book time units are ms.
+// The state inv is the conserved quantity gamma x1 - c ln x1 + alpha x2 - a ln x2.
+component lotka_volterra : neuron {
+  id "book.lotka_volterra"; version "0.1.0"; rung 1; differentiable none;
+
+  param a     : 1 = 1     [0.01 .. 5]    live "Growth rate of the prey when there are no predators.";
+  param alpha : 1 = 0.1   [0.001 .. 1]   live "Rate at which meetings with predators reduce the prey (per predator).";
+  param c     : 1 = 1.5   [0.01 .. 5]    live "Death rate of the predators when there is no prey.";
+  param gamma : 1 = 0.075 [0.001 .. 1]   live "Rate at which meetings with prey increase the predators (per prey).";
+  param x1_0  : 1 = 10    [0.1 .. 100]   live "Start prey population (used when the simulation starts or restarts).";
+  param x2_0  : 1 = 5     [0.1 .. 100]   live "Start predator population (used when the simulation starts or restarts).";
+
+  state x1  : 1 = x1_0 "Prey population (for example rabbits).";
+  state x2  : 1 = x2_0 "Predator population (for example foxes).";
+  state inv : 1 = gamma*x1_0 - c*ln(x1_0) + alpha*x2_0 - a*ln(x2_0) "Conserved quantity gamma x1 - c ln x1 + alpha x2 - a ln x2; it stays constant along every orbit.";
+
+  solver rk4; max_dt 0.05 ms;
+
+  dynamics {
+    d(x1)/dt = (a*x1 - alpha*x1*x2)/(1 ms);
+    d(x2)/dt = (-c*x2 + gamma*x1*x2)/(1 ms);
+  }
+
+  on when t >= 0 ms { inv = gamma*x1 - c*ln(max(x1, 1e-9)) + alpha*x2 - a*ln(max(x2, 1e-9)); }
+
+  doc {
+    one "Two populations in a loop, prey and predators, whose numbers rise and fall in a regular cycle with the predators lagging behind the prey.";
+    paragraph "Imagine rabbits (prey) and foxes (predators). With no foxes the rabbits multiply. Every meeting of a fox and a rabbit removes some rabbits and feeds the foxes. With no rabbits the foxes starve. The result is a cycle: many rabbits feed a growing fox population, the foxes eat most of the rabbits, the foxes then starve, and the rabbits recover. The two curves oscillate with the same period but the foxes lag behind the rabbits. It is one of two iconic nonlinear examples (the other is the Lorenz system). In the phase plane every start gives its own closed loop around the equilibrium (c/gamma, a/alpha) = (20, 10), like the undamped spring: there is no single attracting cycle. One time unit is one millisecond here.";
+    derivation "Equations: dx1/dt = a x1 - alpha x1 x2, dx2/dt = -c x2 + gamma x1 x2. Equilibria: (0, 0), a saddle, and (c/gamma, a/alpha), a centre (linearisation has eigenvalues +-i sqrt(a c)). A conserved quantity: V = gamma x1 - c ln x1 + alpha x2 - a ln x2 has dV/dt = (gamma - c/x1)(a x1 - alpha x1 x2) + (alpha - a/x2)(-c x2 + gamma x1 x2) = 0, so each orbit is a level curve of V and is closed. For small loops the period is 2 pi / sqrt(a c) = 5.13 time units (defaults); large loops are slower. With the defaults the start (10, 5) runs a large loop of period 5.48 in which x1 varies between about 8 and 41 and x2 between 3 and 23; the start (18, 9) gives a small loop of period 5.14. The state inv shows V; with RK4 at dt = 0.01 it stays constant to better than 1e-8 (measured drift 1e-9). Numerics: fourth-order Runge-Kutta.";
+    grounding "Established as a classic model in ecology (Lotka 1925, Volterra 1926). It is not a neuron model; it is included as an example of coupled nonlinear oscillation. Real predator-prey data show noise and damping, because the model ignores limited food, random events and other species; its loops are neutrally stable, so any disturbance moves the system to another loop. Populations are treated as continuous numbers, which fails when only a few animals remain.";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.14, p. 262.";
+    ref "Lotka AJ (1925) Elements of Physical Biology. Williams and Wilkins, Baltimore.";
+    ref "Volterra V (1926) Fluctuations in the abundance of a species considered mathematically. Nature 118:558-560.";
+    ref "Strogatz SH (2015) Nonlinear Dynamics and Chaos, 2nd edition. Westview Press, chapter 6.";
+    simplifies "book.vanderpol";
+    misconception "Predators and prey peak at the same time. The predators peak after the prey, with a delay of roughly a fifth to a quarter of a period.";
+    misconception "The populations settle at their equilibrium. They circle around it for ever; the equilibrium is reached only if you start exactly on it.";
+    experiment "Run from (10, 5) and read the period from the peaks of x1; then start from (19, 10) close to the equilibrium (20, 10) and compare the period with 2 pi / sqrt(a c).";
+    experiment "Plot inv over time: it should look like a flat line. Raise dt to 0.05 ms and see how small the drift still is.";
+    experiment "Start at (20, 10) exactly: nothing changes. Move one coordinate by 1 and see the cycle.";
+    status "useful abstraction";
+  }
+}

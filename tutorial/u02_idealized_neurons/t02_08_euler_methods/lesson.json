@@ -1,0 +1,685 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_08_euler_methods",
+  "engine": "julia",
+  "title": "Teaching a computer to integrate: two Euler methods",
+  "version": "0.1.0",
+  "summary": "Simulate a normalized integrate-and-fire cell three ways: forward Euler, exponential Euler and the exact formula. Compare spike times at a 20 ms step and see the error shrink at 2 ms.",
+  "misconception": {
+    "statement": "A computer simulation is exact.",
+    "why_plausible": "Computers do arithmetic perfectly, and simulation output looks precise to many digits.",
+    "correct_view": "Numerical methods approximate. Forward Euler's error makes the spike come early here. Exponential Euler is exact only because the input is constant within each step. Honest caveat: spike times are also quantised to the step, which affects even the exact cell.",
+    "how_attacked": "spike_times shows forward Euler two steps early and exponential Euler on the exact curve; smaller_step shows the error shrinking tenfold."
+  },
+  "learning_goals": [
+    "State the forward-Euler step V(t + dt) = V + dt dV/dt.",
+    "State the exponential-Euler step V = V_inf + (V - V_inf) exp(-dt/tau).",
+    "Explain why exponential Euler is exact here and forward Euler is not.",
+    "Measure forward Euler's early spike and its first-order error."
+  ],
+  "components": [
+    "book.lif_norm_euler",
+    "book.lif_norm_exact",
+    "book.lif_analytic"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.3.5 and 2.3.6, pp. 59-64.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, ch. 5."
+  ],
+  "network": {
+    "dt_ms": 20.0,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "fe",
+        "size": 1,
+        "component": "book.lif_norm_euler",
+        "params": [
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "tau_m",
+            1000.0
+          ],
+          [
+            "c_m",
+            1000.0
+          ],
+          [
+            "e_r",
+            0.0
+          ],
+          [
+            "v_th",
+            900.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "ee",
+        "size": 1,
+        "component": "book.lif_norm_exact",
+        "params": [
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "tau_m",
+            1000.0
+          ],
+          [
+            "c_m",
+            1000.0
+          ],
+          [
+            "e_r",
+            0.0
+          ],
+          [
+            "v_th",
+            900.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "exact",
+        "size": 1,
+        "component": "book.lif_analytic",
+        "params": [
+          [
+            "tau_m",
+            1000.0
+          ],
+          [
+            "c_m",
+            1000.0
+          ],
+          [
+            "e_r",
+            0.0
+          ],
+          [
+            "v_th",
+            900.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 20000.0,
+    "probes": [
+      {
+        "pop": "fe",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ee",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "exact",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "why_numeric",
+      "title": "When there is no formula",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "With a steady input we solved the integrate-and-fire equation by hand. With a changing input we usually cannot. So we let the computer take small steps in time."
+      }
+    },
+    {
+      "id": "forward_euler",
+      "title": "Follow the slope",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Forward Euler is the simplest method. From where you are, follow the present slope for one small step dt. In symbols: V(t + dt) = V(t) + dt x dV/dt. On a curve that bends, the straight step misses a little."
+      }
+    },
+    {
+      "id": "explore_euler",
+      "title": "Step by hand",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Step forward Euler by hand on the charging curve. At each step, predict where the straight line lands. Then compare it with the true curve. A bigger step misses by more."
+      }
+    },
+    {
+      "id": "exp_euler",
+      "title": "Use the known shape",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Exponential Euler uses what we know. Over a short step the voltage moves exponentially toward V_inf. So V(t + dt) = V_inf + (V(t) - V_inf) x e^(-dt/tau). With a constant input this step is exact."
+      }
+    },
+    {
+      "id": "predict_who_early",
+      "title": "Who fires early?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Three model cells use round numbers: tau = 1 s, R x I = 1 V and threshold 0.9 V. Two use a big 20 ms step. The exact first spike is at 2.30 s. Forward Euler fires...",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "at the same time",
+            "a little early",
+            "a little late"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "fe",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          {
+            "metric": "first_spike_time",
+            "pop": "ee",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          {
+            "metric": "first_spike_time",
+            "pop": "exact",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          }
+        ],
+        "explanation": "The charging curve bends down as it flattens out. A straight step along the slope ends a little above the curve. Forward Euler keeps overshooting, so it reaches the threshold early.",
+        "option_why": [
+          "A big step cannot follow a bending curve exactly. Forward Euler goes straight along the slope and misses a little.",
+          "",
+          "The curve bends down as it flattens. A straight step along the slope ends above it, so the voltage runs ahead."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "fe",
+              "state": "v"
+            },
+            {
+              "pop": "ee",
+              "state": "v"
+            },
+            {
+              "pop": "exact",
+              "state": "v"
+            }
+          ],
+          "title": "Forward Euler, exponential Euler and exact",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_11.csv",
+              "x_col": "t_s",
+              "y_col": "v_exact",
+              "label": "published curve (t in s, V)",
+              "figure": "2.11"
+            }
+          ]
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "pop": "fe",
+            "state": "v",
+            "neuron": 0
+          },
+          "b": {
+            "pop": "exact",
+            "state": "v",
+            "neuron": 0
+          },
+          "abs": true
+        }
+      ]
+    },
+    {
+      "id": "spike_times",
+      "title": "Compare the spikes",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "exact",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2320.0,
+              "tol": 0.5
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "ee",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2320.0,
+              "tol": 0.5
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "fe",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2280.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "Exponential Euler and the exact cell should both fire at 2.32 s, at the end of the step that crosses 2.30 s. Forward Euler should fire two steps earlier.",
+        "explanation": "The true crossing is at 2.303 s. Both the exact cell and exponential Euler notice it at the end of that step, 2.32 s. Forward Euler fires at 2.28 s, two steps early. Between spikes, exponential Euler matches the exact voltage to rounding error."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "fe",
+              "state": "v"
+            },
+            {
+              "pop": "ee",
+              "state": "v"
+            },
+            {
+              "pop": "exact",
+              "state": "v"
+            }
+          ],
+          "title": "Forward Euler, exponential Euler and exact",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_11.csv",
+              "x_col": "t_s",
+              "y_col": "v_exact",
+              "label": "published curve (t in s, V)",
+              "figure": "2.11"
+            }
+          ]
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "pop": "fe",
+            "state": "v",
+            "neuron": 0
+          },
+          "b": {
+            "pop": "exact",
+            "state": "v",
+            "neuron": 0
+          },
+          "abs": true
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "pop": "ee",
+            "t_ms": 1000.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "exact",
+            "t_ms": 1000.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 0.001
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "pop": "fe",
+            "t_ms": 1000.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "exact",
+            "t_ms": 1000.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 3.66,
+            "tol": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_smaller",
+      "title": "Shrink the step",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Now all three cells use a step of 2 ms instead of 20 ms. What happens to forward Euler's error?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It stays the same.",
+            "It gets about ten times smaller.",
+            "It gets a hundred times smaller."
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "fe",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          }
+        ],
+        "explanation": "Forward Euler is first-order accurate: its error shrinks in proportion to the step.",
+        "option_why": [
+          "Smaller steps follow the curve more closely. The error must shrink when the step shrinks.",
+          "",
+          "That would be true for a second-order method. Forward Euler's error shrinks only in proportion to the step."
+        ]
+      },
+      "dt_ms": 2.0,
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "fe",
+              "state": "v"
+            },
+            {
+              "pop": "ee",
+              "state": "v"
+            },
+            {
+              "pop": "exact",
+              "state": "v"
+            }
+          ],
+          "title": "Forward Euler, exponential Euler and exact",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_11.csv",
+              "x_col": "t_s",
+              "y_col": "v_exact",
+              "label": "published curve (t in s, V)",
+              "figure": "2.11"
+            }
+          ]
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "pop": "fe",
+            "state": "v",
+            "neuron": 0
+          },
+          "b": {
+            "pop": "exact",
+            "state": "v",
+            "neuron": 0
+          },
+          "abs": true
+        }
+      ]
+    },
+    {
+      "id": "smaller_step",
+      "title": "Ten times smaller steps",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "exact",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2304.0,
+              "tol": 0.5
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "fe",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2302.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "With 2 ms steps forward Euler should fire within a few ms of the exact cell.",
+        "explanation": "With ten times smaller steps, forward Euler's voltage error at 1 s drops about tenfold, to 0.37 mV. Its spike now lands within one step of the true time."
+      },
+      "dt_ms": 2.0,
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "fe",
+              "state": "v"
+            },
+            {
+              "pop": "ee",
+              "state": "v"
+            },
+            {
+              "pop": "exact",
+              "state": "v"
+            }
+          ],
+          "title": "Forward Euler, exponential Euler and exact",
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig2_11.csv",
+              "x_col": "t_s",
+              "y_col": "v_exact",
+              "label": "published curve (t in s, V)",
+              "figure": "2.11"
+            }
+          ]
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "pop": "fe",
+            "state": "v",
+            "neuron": 0
+          },
+          "b": {
+            "pop": "exact",
+            "state": "v",
+            "neuron": 0
+          },
+          "abs": true
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "pop": "fe",
+            "t_ms": 1000.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "exact",
+            "t_ms": 1000.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.368,
+            "tol": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "real_units_step",
+      "title": "Steps in real neurons",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "In real simulations time is in milliseconds, and steps are around 0.02 to 0.1 ms. BioNet's standard model cell uses the exponential update, so its voltage below threshold is exact."
+      }
+    },
+    {
+      "id": "when_fe",
+      "title": "Is forward Euler useless?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Why would anyone still use forward Euler?",
+        "model_answer": "It is simple and works for any equation. With small steps it is accurate enough. It is also the building block of better methods (Unit 5)."
+      }
+    }
+  ],
+  "recap": [
+    "Forward Euler follows the tangent, the straight slope line; its error is proportional to dt.",
+    "Exponential Euler uses the exponential solution and is exact for a constant input.",
+    "What matters most is spike timing."
+  ],
+  "quiz": [
+    {
+      "question": "Exponential Euler is exact for the integrate-and-fire equation when...",
+      "options": [
+        "dt is tiny",
+        "the input is constant over the step",
+        "never"
+      ],
+      "correct": 1,
+      "why": "It applies the exact solution for a constant input.",
+      "option_why": [
+        "A tiny step helps any method, but exactness needs more. This method uses the exact solution, which holds only for a steady input.",
+        "",
+        "It can be exact. It uses the true solution of the equation over each step."
+      ]
+    },
+    {
+      "question": "Halving dt in forward Euler roughly...",
+      "options": [
+        "halves the error",
+        "quarters it",
+        "does nothing"
+      ],
+      "correct": 0,
+      "why": "Forward Euler is first-order accurate.",
+      "option_why": [
+        "",
+        "Quartering would need a second-order method. Forward Euler is first-order, so the error follows the step itself.",
+        "A smaller step always follows the curve more closely. So the error must go down."
+      ]
+    }
+  ],
+  "layout": {
+    "fe": [
+      0.0,
+      0.0
+    ],
+    "ee": [
+      0.0,
+      120.0
+    ],
+    "exact": [
+      0.0,
+      240.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.9",
+      "2.10",
+      "2.11"
+    ],
+    "pages": [
+      59,
+      64
+    ]
+  }
+}

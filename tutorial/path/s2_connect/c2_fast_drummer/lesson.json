@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c2_fast_drummer",
+  "title": "Fast drummer",
+  "version": "0.1.0",
+  "summary": "Build challenge: a neuron that answers a fast drum and ignores a slow one.",
+  "misconception": {
+    "statement": "A neuron that answers a drum answers it at any speed.",
+    "why_plausible": "So far a link that fired the next cell fired it for every spike.",
+    "correct_view": "With a weak link, bumps from fast beats pile up before they fade, and bumps from slow beats do not.",
+    "how_attacked": "The learner tunes one link so the output fires only while the drum beats fast."
+  },
+  "learning_goals": [
+    "Turn a neuron into a filter for fast inputs."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.regular_input",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "drum",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "phase0",
+            0.0
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            2000.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "output",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "drum": [
+      0.0,
+      0.0
+    ],
+    "output": [
+      364.0,
+      0.0
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Output's voltage",
+      "traces": [
+        {
+          "pop": "output",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "drum",
+        "output"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Fast drummer",
+      "body": {
+        "type": "challenge",
+        "goal": "The drum beats 10 times a second for the first second, then 50 times a second. Link it to the output so the output stays quiet for the slow beat and fires at least 10 times during the fast beat.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            },
+            "say": "Quiet for the slow drum",
+            "hint": "Each slow beat fires the output: make the link weaker."
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "output",
+              "window": {
+                "t_start_ms": 1000.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            },
+            "say": "The output answers the fast drum",
+            "hint": "The fast beats do not add up enough: make the link a little stronger."
+          }
+        ],
+        "hints": [
+          "Link the drum to the output.",
+          "Make one beat too weak to fire the output. Fast beats come 20 ms apart, so their bumps pile up. Slow beats come 100 ms apart, and each bump fades first.",
+          "Try a strength of about 17."
+        ],
+        "explanation": "Each beat alone is too weak. At 50 a second the next bump arrives before the last one has faded, so they pile up past the firing line. At 10 a second each bump fades first. Your neuron is a filter for fast beats."
+      },
+      "free_build": {
+        "allow": [
+          "bionet.lif",
+          "bionet.exp_cond"
+        ],
+        "max_pops": 6
+      },
+      "protocol": [
+        {
+          "at_ms": 1000.0,
+          "pop": "drum",
+          "name": "rate",
+          "value": 0.05
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "path_exists",
+          "from": "drum",
+          "to": "output",
+          "say": "The drum is linked to the output"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does your output fire for the fast drum only?",
+        "model_answer": "One beat's bump is too small to fire it. Fast beats arrive before the last bump has faded, so they add up past the firing line, while slow beats do not."
+      }
+    }
+  ],
+  "remember": "Fast inputs pile up, slow ones fade: a weak link makes a filter for fast beats.",
+  "recap": [
+    "You built a neuron that answers a fast drum and ignores a slow one."
+  ],
+  "labels": {
+    "drum": {
+      "text": "Drum"
+    },
+    "output": {
+      "text": "Output"
+    }
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "drum",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "phase0",
+            0.0
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            2000.0
+          ]
+        ]
+      },
+      {
+        "id": "output",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "drum_to_output",
+        "pre": "drum",
+        "post": "output",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 17.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  }
+}

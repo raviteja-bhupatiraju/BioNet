@@ -1,0 +1,123 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_damped_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "damped",
+        "type": "state_probe"
+      },
+      "label": "Probe: Some friction x1"
+    },
+    "probe_damped_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "damped",
+        "type": "state_probe"
+      },
+      "label": "Probe: Some friction x2"
+    },
+    "probe_free_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "free",
+        "type": "state_probe"
+      },
+      "label": "Probe: No friction x1"
+    },
+    "probe_free_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "free",
+        "type": "state_probe"
+      },
+      "label": "Probe: No friction x2"
+    },
+    "probe_heavy_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "heavy",
+        "type": "state_probe"
+      },
+      "label": "Probe: Heavy friction x1"
+    },
+    "probe_heavy_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "heavy",
+        "type": "state_probe"
+      },
+      "label": "Probe: Heavy friction x2"
+    }
+  },
+  "meta": {
+    "description": "Three identical springs start from the same stretch; friction decides whether the swings go on, fade or never start.",
+    "title": "A mass on a spring, with and without friction"
+  },
+  "populations": {
+    "damped": {
+      "component": "book.damped_spring",
+      "label": "Some friction",
+      "params": {
+        "a": 2.0,
+        "k": 0.6,
+        "m": 1.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0
+      },
+      "size": 1
+    },
+    "free": {
+      "component": "book.damped_spring",
+      "label": "No friction",
+      "params": {
+        "a": 2.0,
+        "k": 0.0,
+        "m": 1.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0
+      },
+      "size": 1
+    },
+    "heavy": {
+      "component": "book.damped_spring",
+      "label": "Heavy friction",
+      "params": {
+        "a": 2.0,
+        "k": 4.0,
+        "m": 1.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

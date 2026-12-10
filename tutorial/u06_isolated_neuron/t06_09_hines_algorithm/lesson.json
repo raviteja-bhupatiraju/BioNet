@@ -1,0 +1,570 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_09_hines_algorithm",
+ "title": "Hines's algorithm",
+ "version": "0.1.0",
+ "summary": "Solve a branched tree as fast as a chain. You step through Hines's elimination, spot a common bug in solver code, and prove that numbering never changes the answer.",
+ "misconception": {
+  "statement": "Branching makes the solve as expensive as a full matrix.",
+  "why_plausible": "A branched matrix is no longer tridiagonal, and general solvers cost n cubed.",
+  "correct_view": "Hines elimination is O(n), like the tridiagonal case, when the tree is numbered properly.",
+  "how_attacked": "The w_hines widget replays the elimination; dense_equal shows that two valid numberings give identical voltages."
+ },
+ "learning_goals": [
+  "Perform forward elimination along parents and back substitution from the root.",
+  "Spot the x(i+1) slip and use x(p(i)).",
+  "Know the O(n) time and memory cost."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 233-237."
+ ],
+ "network": {
+  "dt_ms": 0.05,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "tree_a",
+    "size": 160,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      3.0
+     ],
+     [
+      "seg2_attach",
+      0.0
+     ],
+     [
+      "seg2_rev",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ],
+     [
+      "seg3_parent",
+      1.0
+     ],
+     [
+      "seg3_attach",
+      1.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg4_parent",
+      3.0
+     ],
+     [
+      "seg4_attach",
+      1.0
+     ],
+     [
+      "seg4_ncomp",
+      40.0
+     ],
+     [
+      "seg4_len_um",
+      1000.0
+     ],
+     [
+      "seg4_radius_um",
+      2.0
+     ],
+     [
+      "seg4_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      60.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "tree_b",
+    "size": 160,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "nseg",
+      4.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_attach",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      40.0
+     ],
+     [
+      "seg2_len_um",
+      1000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg3_parent",
+      2.0
+     ],
+     [
+      "seg3_attach",
+      1.0
+     ],
+     [
+      "seg3_rev",
+      1.0
+     ],
+     [
+      "seg3_ncomp",
+      40.0
+     ],
+     [
+      "seg3_len_um",
+      1000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg3_bc1",
+      1.0
+     ],
+     [
+      "seg4_parent",
+      2.0
+     ],
+     [
+      "seg4_attach",
+      1.0
+     ],
+     [
+      "seg4_rev",
+      1.0
+     ],
+     [
+      "seg4_ncomp",
+      40.0
+     ],
+     [
+      "seg4_len_um",
+      1000.0
+     ],
+     [
+      "seg4_radius_um",
+      2.0
+     ],
+     [
+      "seg4_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      140.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 10.0,
+  "probes": [
+   {
+    "pop": "tree_a",
+    "state": "v",
+    "neurons": [
+     0,
+     60,
+     140
+    ]
+   },
+   {
+    "pop": "tree_b",
+    "state": "v",
+    "neurons": [
+     19,
+     80,
+     140
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "tree_a": [
+   300.0,
+   0.0
+  ],
+  "tree_b": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.10",
+   "6.11"
+  ],
+  "figures": [
+   "6.16",
+   "6.17",
+   "6.18"
+  ],
+  "pages": [
+   233,
+   237
+  ]
+ },
+ "steps": [
+  {
+   "id": "definition",
+   "title": "A Hines matrix",
+   "body": {
+    "type": "narrative",
+    "text": "A Hines matrix has a non-zero diagonal and mirror-image zero patterns. Each row has at most one entry right of the diagonal: the compartment's parent.\n\nOn the canvas: tree_a and tree_b are the same branched dendrite, numbered from two different roots."
+   }
+  },
+  {
+   "id": "eliminate",
+   "title": "Eliminate along parents",
+   "body": {
+    "type": "narrative",
+    "text": "Forward elimination walks from compartment 1 up to the root. Each row is folded into its parent's row; only diagonals and right-hand sides change.\n\nBack substitution then starts at the root and walks back down, each compartment using its parent's value. Step through it in the widget."
+   }
+  },
+  {
+   "id": "predict_bug",
+   "title": "Guess: spot the bug",
+   "body": {
+    "type": "prediction",
+    "prompt": "A common back substitution uses x(i+1), the next compartment's value. For a branched tree, which value should row i use?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "x(i+1)",
+      "x(p(i)), the value of its parent"
+     ],
+     "correct": 1
+    },
+    "explanation": "x(i+1) is only right for a chain. In a tree the next number is not always the parent."
+   }
+  },
+  {
+   "id": "cost",
+   "title": "Cost",
+   "body": {
+    "type": "narrative",
+    "text": "The work grows in proportion to the number of compartments, as for a chain. Storing the full matrix would waste n squared memory: a parent array and three vectors are enough. Diagonal dominance keeps the elimination stable."
+   }
+  },
+  {
+   "id": "dense_equal",
+   "title": "Same tree, different numbers",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run both trees.",
+    "explanation": "Every compartment of tree_b matches its twin in tree_a to within 0.00001 mV. The numbering is bookkeeping: it changes how fast we solve, never what we get."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree_a",
+      "neurons": [
+       60
+      ],
+      "t_ms": 2.5
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree_b",
+      "neurons": [
+       140
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-05
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree_a",
+      "neurons": [
+       0
+      ],
+      "t_ms": 5.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree_b",
+      "neurons": [
+       80
+      ],
+      "t_ms": 5.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-05
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "tree_a",
+      "neurons": [
+       140
+      ],
+      "t_ms": 5.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "tree_b",
+      "neurons": [
+       19
+      ],
+      "t_ms": 5.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-05
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "tree_a",
+      "neurons": [
+       60
+      ],
+      "t_ms": 2.5
+     },
+     "test": {
+      "op": "between",
+      "lo": 5.0,
+      "hi": 7.0
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "tree_a",
+       "state": "v",
+       "neurons": [
+        60
+       ]
+      },
+      {
+       "pop": "tree_b",
+       "state": "v",
+       "neurons": [
+        140
+       ]
+      }
+     ],
+     "title": "The input compartment in both numberings"
+    }
+   ]
+  },
+  {
+   "id": "numbering_matters",
+   "title": "Why numbering matters",
+   "body": {
+    "type": "reflection",
+    "prompt": "What goes wrong if a parent gets a smaller number than its child?",
+    "model_answer": "Elimination would create entries in new places (fill-in). The one-parent pattern and the O(n) cost are lost."
+   }
+  }
+ ],
+ "recap": [
+  "A Hines matrix: non-zero diagonal, symmetric pattern, one parent entry per row.",
+  "Eliminate child into parent from the leaves; back-substitute from the root using parents.",
+  "Cost O(n); diagonal dominance keeps it stable."
+ ],
+ "quiz": [
+  {
+   "question": "p(i) gives...",
+   "options": [
+    "The parent of i",
+    "The child of i"
+   ],
+   "correct": 0,
+   "why": "Back substitution uses the parent's value."
+  },
+  {
+   "question": "Back substitution starts at...",
+   "options": [
+    "The root",
+    "Leaf 1"
+   ],
+   "correct": 0,
+   "why": "The root is solved first, after elimination."
+  }
+ ]
+}

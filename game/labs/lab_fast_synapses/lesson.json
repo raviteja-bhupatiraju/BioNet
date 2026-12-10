@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "id": "bionet.game.lab_fast_synapses",
+  "title": "Fast Synapses",
+  "version": "0.1.0",
+  "summary": "A short lab about synapse speed. Two listeners hear the same two senders. One listens through fast synapses, one through slow ones. Find out which one cares about timing.",
+  "misconception": {
+    "statement": "A synapse only says how strongly one cell excites another; its speed does not matter.",
+    "why_plausible": "Diagrams draw a synapse as a single arrow with a weight. Nothing in the arrow says how long its effect lasts.",
+    "correct_view": "A fast synapse gives a brief bump, so two inputs add up only if they arrive almost together. A slow synapse keeps adding for many milliseconds. Von der Malsburg proposed that fast synapse dynamics may themselves compute. Honest caveat: real synapses mix fast and slow receptors.",
+    "how_attacked": "In together both listeners fire for inputs 1 ms apart. In apart, with inputs about 15 ms apart, only the slow listener fires. In coincide the learner brings the inputs together again."
+  },
+  "learning_goals": [
+    "Compare a fast (1 ms) and a slow (20 ms) synapse.",
+    "Explain why a fast synapse detects coincidence.",
+    "Retime one input so two fast inputs add up."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, section 1.4.1, p. 39; section 3.3, pp. 81-86."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "sender_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            245.5
+          ]
+        ]
+      },
+      {
+        "id": "fast",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            5.0
+          ],
+          [
+            "c_m",
+            62.5
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "slow",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            5.0
+          ],
+          [
+            "c_m",
+            62.5
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "a_to_fast",
+        "pre": "sender_a",
+        "post": "fast",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 16.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            1.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "b_to_fast",
+        "pre": "sender_b",
+        "post": "fast",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 16.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            1.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "a_to_slow",
+        "pre": "sender_a",
+        "post": "slow",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            20.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "b_to_slow",
+        "pre": "sender_b",
+        "post": "slow",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            20.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "fast",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "slow",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "sender_a": [
+      40.0,
+      -60.0
+    ],
+    "sender_b": [
+      40.0,
+      60.0
+    ],
+    "fast": [
+      300.0,
+      -60.0
+    ],
+    "slow": [
+      300.0,
+      60.0
+    ]
+  },
+  "book": {
+    "items": [],
+    "pages": [
+      39,
+      84,
+      85
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Listener voltages",
+      "traces": [
+        {
+          "pop": "fast",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "slow",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "sender_a",
+        "sender_b",
+        "fast",
+        "slow"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Two kinds of synapse",
+      "body": {
+        "type": "narrative",
+        "text": "One old idea says that fast changes at synapses might compute.\n\nLet us test it. Two senders each fire one spike. The listener on top hears them through fast synapses that fade in about 1 ms. The listener below hears them through slow synapses that fade in about 20 ms. Both listeners are quick cells that forget their input within a few milliseconds."
+      }
+    },
+    {
+      "id": "predict_together",
+      "title": "Predict: spikes together",
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender_b",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The two senders fire about 1 ms apart. Which listeners fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Only the fast one",
+            "Only the slow one",
+            "Both"
+          ],
+          "correct": 2
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "fast",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "slow",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "Both. Two inputs that arrive together add up in both listeners and reach the threshold."
+      }
+    },
+    {
+      "id": "together",
+      "title": "Check: together",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fast",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "slow",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          }
+        ],
+        "on_fail": "Both listeners should fire when the inputs arrive together. Reload the lab.",
+        "explanation": "Each listener got two bumps at once, so both fired."
+      }
+    },
+    {
+      "id": "predict_apart",
+      "title": "Predict: spikes apart",
+      "setup": [
+        {
+          "pop": "sender_b",
+          "name": "i_e",
+          "value": 212.5
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender_b",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Now sender B gets less current, so it fires about 15 ms later. Which listeners fire now?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Only the fast one",
+            "Only the slow one",
+            "Both",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "fast",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "slow",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "Only the slow one. The fast bump is long gone when the second input arrives. The slow bump is still there and the two add up."
+      }
+    },
+    {
+      "id": "apart",
+      "title": "Check: apart",
+      "setup": [
+        {
+          "pop": "sender_b",
+          "name": "i_e",
+          "value": 212.5
+        }
+      ],
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fast",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "slow",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          }
+        ],
+        "on_fail": "With inputs 15 ms apart only the slow listener should fire. Reload the lab.",
+        "explanation": "The fast listener now ignores inputs that are not together. It has become a coincidence detector."
+      }
+    },
+    {
+      "id": "coincide",
+      "title": "Challenge: line them up",
+      "setup": [
+        {
+          "pop": "sender_b",
+          "name": "i_e",
+          "value": 212.5
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "sender_b",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "sender_b",
+            "name": "i_e",
+            "min": 200.0,
+            "max": 260.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "sender_b",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Change the current of sender B so that the fast listener fires again.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fast",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          }
+        ],
+        "hints": [
+          "More current makes sender B fire sooner.",
+          "Sender A gets 250 pA. What happens if B gets the same?"
+        ],
+        "explanation": "With equal currents both senders fire at the same moment. The fast listener fires again because it only counts inputs that arrive together."
+      }
+    },
+    {
+      "id": "reflect",
+      "title": "Your turn",
+      "body": {
+        "type": "reflection",
+        "prompt": "How could a brain use fast synapses to compute something, not just to pass messages on?",
+        "model_answer": "A cell with fast synapses fires only when its inputs arrive together, so it can signal that two events happened at the same time."
+      }
+    }
+  ],
+  "recap": [
+    "A fast synapse gives a short bump; a slow one gives a long bump.",
+    "Fast synapses add up only inputs that arrive together.",
+    "A cell with fast synapses works as a coincidence detector."
+  ],
+  "quiz": [
+    {
+      "question": "Two inputs arrive 15 ms apart. Which synapse lets them add up?",
+      "options": [
+        "A fast synapse that fades in 1 ms",
+        "A slow synapse that fades in 20 ms"
+      ],
+      "correct": 1,
+      "why": "The slow bump is still there when the second input arrives."
+    },
+    {
+      "question": "What does a cell with fast synapses detect?",
+      "options": [
+        "Inputs that arrive together",
+        "The average input over a second",
+        "Nothing at all"
+      ],
+      "correct": 0,
+      "why": "Only near-coincident inputs reach its threshold."
+    }
+  ]
+}

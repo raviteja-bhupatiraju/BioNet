@@ -1,0 +1,17 @@
+[package]
+name = "bionet-ref"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic pure-Rust reference simulator (test oracle) for BioNet"
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+
+[dev-dependencies]
+bionet-dsl = { path = "../bionet-dsl" }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

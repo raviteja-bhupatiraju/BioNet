@@ -1,0 +1,65 @@
+// Conductance synapse with additive pair-based STDP: all-to-all pairing through exponential traces,
+// hard weight bounds. One component because ProjSpec has a single synapse field.
+// Builtin id: the engines run the native BNSS-1 kernel (each step: traces decay, a pre spike depresses,
+// a post spike potentiates, then the traces of this step's spikes are incremented; a pre and a post
+// spike in the same step do not pair). Ports as bionet.exp_cond: postsynaptic spikes reach on post from
+// the projection's post population, so there is no second Spikes in-port (docs/NEEDS.md, item L5).
+component exp_cond_stdp : synapse {
+  id "bionet.exp_cond_stdp"; version "0.1.0"; rung 4; differentiable none;
+
+  param tau_syn   : ms = 5     [0.1 .. 100] live "Decay time constant of the synaptic conductance.";
+  param e_rev     : mV = 0     [-100 .. 50] live "Reversal potential of the synaptic channels.";
+  param tau_plus  : ms = 20    [1 .. 200]   live "Decay time constant of the presynaptic trace (potentiation window).";
+  param tau_minus : ms = 20    [1 .. 200]   live "Decay time constant of the postsynaptic trace (depression window).";
+  param a_plus    : nS = 0.01  [0 .. 1]     live "Weight increase per unit of presynaptic trace at a postsynaptic spike.";
+  param a_minus   : nS = 0.012 [0 .. 1]     live "Weight decrease per unit of postsynaptic trace at a presynaptic spike.";
+  param w_min     : nS = 0     [0 .. 100]   live "Lower weight bound.";
+  param w_max     : nS = 5     [0 .. 100]   live "Upper weight bound.";
+
+  state g      : nS = 0 nS "Summed synaptic conductance onto one postsynaptic neuron.";
+  state w      : nS = 0 nS "Learning weight of each synapse; it starts at the link's weight, which must lie between w_min and w_max.";
+  state x_pre  : 1  = 0    "Presynaptic trace: +1 per presynaptic spike, decays with tau_plus.";
+  state y_post : 1  = 0    "Postsynaptic trace: +1 per postsynaptic spike, decays with tau_minus.";
+
+  port in  pre    : Spikes;
+  port in  v_post : Voltage;
+  port out i_syn  : Current;
+
+  solver exact_linear; max_dt 0.5 ms;
+
+  dynamics {
+    d(g)/dt = -g/tau_syn;
+    d(x_pre)/dt = -x_pre/tau_plus;
+    d(y_post)/dt = -y_post/tau_minus;
+  }
+
+  on pre { g += w; w = clamp(w - a_minus * y_post, w_min, w_max); x_pre += 1; }
+  on post { w = clamp(w + a_plus * x_pre, w_min, w_max); y_post += 1; }
+
+  doc {
+    one "A conductance synapse whose weight grows when the presynaptic spike comes shortly before the postsynaptic one and shrinks when it comes shortly after, by amounts that fall off exponentially with the time difference.";
+    paragraph "The synaptic part is the standard exponential conductance synapse: a presynaptic spike adds the weight w to the conductance g, which decays with tau_syn. On top of that every synapse keeps two decaying memories of recent spikes: x_pre jumps by 1 at every presynaptic spike and decays with tau_plus, y_post jumps by 1 at every postsynaptic spike and decays with tau_minus. When the postsynaptic neuron fires, w increases by a_plus*x_pre (recent presynaptic spikes may have helped to cause this one); when a presynaptic spike occurs, w decreases by a_minus*y_post (it came too late to help). Every pre-post pair within a few time constants contributes and the contributions add (all-to-all pairing). Weights are clipped to [w_min, w_max]. With a_minus*tau_minus larger than a_plus*tau_plus, as in the defaults, uncorrelated firing depresses on average, so only inputs whose spikes reliably precede the output's spikes grow, and inputs compete.";
+    derivation "For one isolated pair with lag d = t_post - t_pre: if d > 0, x_pre = exp(-d/tau_plus) at the post spike, so dw = +a_plus exp(-d/tau_plus); if d < 0, y_post = exp(d/tau_minus) at the pre spike, so dw = -a_minus exp(d/tau_minus). This is the STDP window W(d). Because the traces add, the total change is the sum of W over all pre-post pairs, until a bound is hit. Defaults: d = +10 ms gives +0.00607 nS and d = -10 ms gives -0.00728 nS. Window integral: a_plus*tau_plus - a_minus*tau_minus = 0.2 - 0.24 = -0.04 nS*ms. For independent Poisson trains at rates r_pre and r_post the expected drift is r_pre*r_post*(a_plus*tau_plus - a_minus*tau_minus), which is -0.004 nS per second at 10 Hz each. Units: traces dimensionless, a_plus and a_minus in nS, w in nS. Order of updates: in every step the traces decay first, then a presynaptic spike depresses using y_post and a postsynaptic spike potentiates using x_pre, then the traces of this step's spikes are incremented. Lags are measured between spike emission times (the link's delay affects the conductance, not the traces), the conductance uses the weight from before this step's update, and a pre and a post spike in the same step do not pair.";
+    grounding "Established: in hippocampal and cortical slices, pairing a presynaptic spike a few ms to tens of ms before a postsynaptic spike potentiates the synapse and the reverse order depresses it, with windows of tens of ms (Markram et al. 1997; Bi and Poo 1998). Abstraction: the window shape, its asymmetry and even its sign vary across synapse types, cell types, dendritic location and neuromodulatory state; plasticity also depends on firing rate, postsynaptic depolarisation and spike triplets, which pair-based rules cannot reproduce (Sjostrom et al. 2001; Pfister and Gerstner 2006). The mechanism is calcium dependent and the weight changes are expressed over minutes, while here they are instantaneous. Additive updates with hard bounds give bimodal weight distributions (Song et al. 2000); weight-dependent updates give unimodal ones (van Rossum et al. 2000).";
+    ref "Markram H, Lubke J, Frotscher M, Sakmann B (1997) Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs. Science 275:213-215.";
+    ref "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 18:10464-10472.";
+    ref "Gerstner W, Kempter R, van Hemmen JL, Wagner H (1996) A neuronal learning rule for sub-millisecond temporal coding. Nature 383:76-78.";
+    ref "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926.";
+    ref "van Rossum MCW, Bi GQ, Turrigiano GG (2000) Stable Hebbian learning from spike timing-dependent plasticity. J Neurosci 20:8812-8821.";
+    ref "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478.";
+    ref "Sjostrom PJ, Turrigiano GG, Nelson SB (2001) Rate, timing, and cooperativity jointly determine cortical synaptic plasticity. Neuron 32:1149-1164.";
+    ref "Pfister JP, Gerstner W (2006) Triplets of spikes in a model of spike timing-dependent plasticity. J Neurosci 26:9673-9682.";
+    ref "Caporale N, Dan Y (2008) Spike timing-dependent plasticity: a Hebbian learning rule. Annu Rev Neurosci 31:25-46.";
+    simplifies "bionet.stdp_triplet";
+    simplifies "bionet.calcium_plasticity";
+    elaborates "bionet.exp_cond";
+    misconception "Neurons that fire together wire together, regardless of order. STDP is causal: pre-before-post strengthens, post-before-pre weakens, and perfectly simultaneous firing is not what drives potentiation.";
+    misconception "STDP is the learning rule of the brain. It is one phenomenological summary of pairing experiments; real plasticity also depends on rate, voltage, calcium, neuromodulators and synapse type, and some synapses show reversed or symmetric windows.";
+    misconception "Hebbian learning makes all weights grow without limit. With slightly stronger depression than potentiation and weight bounds, uncorrelated inputs weaken and inputs compete.";
+    misconception "STDP alone implements supervised learning. It only reacts to spike timing; without a teacher signal or a neuromodulator it cannot tell a useful output from a useless one.";
+    experiment "Pair one presynaptic and one postsynaptic spike at lags from -50 to +50 ms (pairs 1 s apart) and plot the weight change against the closed-form window.";
+    experiment "Drive one LIF with 1000 Poisson inputs through plastic synapses, 10 percent of them correlated, and watch the weight histogram split into two peaks (Song et al. 2000).";
+    experiment "Set a_minus equal to a_plus and repeat: what happens to the weights of uncorrelated inputs?";
+    status "useful abstraction";
+  }
+}

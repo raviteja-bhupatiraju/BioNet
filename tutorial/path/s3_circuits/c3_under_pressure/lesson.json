@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c3_under_pressure",
+  "title": "Under pressure",
+  "version": "0.1.0",
+  "summary": "Build challenge: keep a balanced crowd calm when its input gets stronger.",
+  "misconception": {
+    "statement": "A calm network stays calm whatever the input.",
+    "why_plausible": "It was calm before.",
+    "correct_view": "Balance depends on the strength of inhibition relative to the drive.",
+    "how_attacked": "The learner retunes inhibition for stronger drive."
+  },
+  "learning_goals": ["Retune inhibition for a stronger input."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "van Vreeswijk C, Sompolinsky H (1996) Chaos in neuronal networks with balanced excitatory and inhibitory activity. Science 274:1724-1726.",
+    "Brunel N (2000) Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. J Comput Neurosci 8:183-208."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "input", "size": 400, "component": "bionet.poisson", "params": [["rate", 0.03]]},
+      {
+        "id": "crowd",
+        "size": 400,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brakes",
+        "size": 100,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "crowd_to_crowd",
+        "pre": "crowd",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "crowd_to_brakes",
+        "pre": "crowd",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 0.5,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_crowd",
+        "pre": "input",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_to_brakes",
+        "pre": "input",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brakes_to_crowd",
+        "pre": "brakes",
+        "post": "crowd",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "brakes_to_brakes",
+        "pre": "brakes",
+        "post": "brakes",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "crowd", "state": "v", "neurons": [0]}]},
+  "layout": {"input": [0.0, 0.0], "crowd": [364.0, -112.0], "brakes": [364.0, 196.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["crowd", "brakes"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Under pressure",
+      "body": {
+        "type": "challenge",
+        "goal": "The input is now half as strong again, and the crowd gets too busy. Bring it back to 10 spikes a second or less, without touching the input.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 10.0},
+            "say": "The crowd fires 10 times a second or less"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "crowd", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "The crowd is not silent"
+          }
+        ],
+        "hints": ["The input is fixed. What pushes back?", "Make the brakes stronger.", "Try a brake strength of 6."],
+        "explanation": "Stronger brakes match the stronger input. Balanced networks adjust like this all the time."
+      },
+      "controls": {
+        "proj_visible": [{"proj": "brakes_to_crowd", "name": "weight"}],
+        "proj_changeable": [{"proj": "brakes_to_crowd", "name": "weight", "min": 0.0, "max": 12.0, "step": 0.5}]
+      },
+      "proj_solution": [{"proj": "brakes_to_crowd", "name": "weight", "value": 6.0}]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why did the crowd get busy, and how did you fix it?",
+        "model_answer": "The stronger input pushed every crowd neuron harder. Stronger brakes pushed back by the same amount."
+      }
+    }
+  ],
+  "remember": "A stronger push needs stronger brakes to stay calm.",
+  "recap": ["You made the brakes stronger to match a stronger input."],
+  "labels": {
+    "input": {"text": "Input"},
+    "crowd": {"text": "Excite crowd"},
+    "brakes": {"text": "Brakes"},
+    "crowd_to_crowd.weight": {"text": "Strength (crowd to itself)", "unit": "nS"},
+    "brakes_to_crowd.weight": {"text": "Brake strength", "unit": "nS"}
+  }
+}

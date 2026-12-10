@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig5_22",
+  "kind": "sequence",
+  "title": "A travelling spike",
+  "book": {
+    "pages": [
+      192,
+      193,
+      194,
+      195
+    ],
+    "figures": [
+      "5.22",
+      "5.23",
+      "5.24"
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_12_ap_propagation",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Set up the axon grid and the Hodgkin-Huxley constants.",
+    "Start every compartment at rest with resting gates.",
+    "Each step: update the gates of every compartment.",
+    "Compute the ion currents of every compartment.",
+    "Add a short pulse at the end you stimulate.",
+    "Solve the cable system for the new voltages.",
+    "Record the voltage at a few places."
+  ],
+  "explain": "Gates are local, but the voltage is solved for the whole axon at once."
+}

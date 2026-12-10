@@ -1,0 +1,295 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_post10_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "post10",
+        "type": "state_probe"
+      },
+      "label": "Probe: Song neuron, 10 Hz inputs v"
+    },
+    "raster_post10": {
+      "kind": {
+        "target": {
+          "node": "post10",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Song neuron, 10 Hz inputs"
+    },
+    "raster_post20": {
+      "kind": {
+        "target": {
+          "node": "post20",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Song neuron, 20 Hz inputs"
+    },
+    "raster_post_m": {
+      "kind": {
+        "target": {
+          "node": "post_m",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Multiplicative STDP neuron"
+    }
+  },
+  "meta": {
+    "description": "A neuron with 1000 learning inputs settles just below threshold, whatever the input rate (book pp. 106-107).",
+    "title": "Song et al.: STDP balances a neuron"
+  },
+  "populations": {
+    "exc10": {
+      "component": "bionet.poisson",
+      "label": "1000 excitatory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 1000
+    },
+    "exc20": {
+      "component": "bionet.poisson",
+      "label": "1000 excitatory inputs, 20 Hz",
+      "params": {
+        "rate": 0.02
+      },
+      "size": 1000
+    },
+    "exc_m": {
+      "component": "bionet.poisson",
+      "label": "1000 excitatory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 1000
+    },
+    "inh10": {
+      "component": "bionet.poisson",
+      "label": "200 inhibitory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 200
+    },
+    "inh20": {
+      "component": "bionet.poisson",
+      "label": "200 inhibitory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 200
+    },
+    "inh_m": {
+      "component": "bionet.poisson",
+      "label": "200 inhibitory inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 200
+    },
+    "post10": {
+      "component": "bionet.lif",
+      "label": "Song neuron (10 Hz inputs)",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -60.0,
+        "v_rest": -70.0,
+        "v_th": -54.0
+      },
+      "size": 1
+    },
+    "post20": {
+      "component": "bionet.lif",
+      "label": "Song neuron (20 Hz inputs)",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -60.0,
+        "v_rest": -70.0,
+        "v_th": -54.0
+      },
+      "size": 1
+    },
+    "post_m": {
+      "component": "book.lif_cond",
+      "label": "Neuron with multiplicative STDP",
+      "params": {
+        "c_m": 250.0,
+        "e_e": 0.0,
+        "e_i": -70.0,
+        "i_e": 0.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -60.0,
+        "v_rest": -70.0,
+        "v_th": -54.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "gaba10": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Fixed inhibitory synapses",
+      "params": {
+        "e_rev": -70.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "post10",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inh10",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.625
+    },
+    "gaba20": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Fixed inhibitory synapses",
+      "params": {
+        "e_rev": -70.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "post20",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inh20",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.625
+    },
+    "gaba_m": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Fixed inhibitory synapses",
+      "params": {
+        "tau_alpha": 2.0
+      },
+      "post": {
+        "node": "post_m",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "inh_m",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 0.575
+    },
+    "mult": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Multiplicative STDP synapses",
+      "params": {
+        "a_ltd": 0.51,
+        "a_ltp": 1.03,
+        "k_max": 0.27,
+        "soft": 1.0,
+        "tau_alpha": 2.0
+      },
+      "post": {
+        "node": "post_m",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "exc_m",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_alpha",
+      "weight": 0.135
+    },
+    "stdp10": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory STDP synapses",
+      "params": {
+        "a_minus": 0.00624375,
+        "a_plus": 0.005625,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.5625,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post10",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "exc10",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.16875
+    },
+    "stdp20": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory STDP synapses",
+      "params": {
+        "a_minus": 0.00624375,
+        "a_plus": 0.005625,
+        "e_rev": 0.0,
+        "tau_minus": 20.0,
+        "tau_plus": 20.0,
+        "tau_syn": 5.0,
+        "w_max": 0.5625,
+        "w_min": 0.0
+      },
+      "post": {
+        "node": "post20",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "exc20",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond_stdp",
+      "weight": 0.16875
+    }
+  },
+  "protocol": {
+    "duration_ms": 400000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

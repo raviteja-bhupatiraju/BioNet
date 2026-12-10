@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_flops_izh",
+  "kind": "estimate",
+  "title": "Cost of an Izhikevich cell",
+  "book": {
+    "pages": [
+      69
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_08_hh_review",
+  "question": "How many arithmetic operations does it take to simulate one Izhikevich cell for 1 ms?",
+  "answer": 13,
+  "unit": "operations",
+  "range": [
+    1,
+    100000
+  ],
+  "explain": "About 13. That is two or three times the cost of an integrate-and-fire cell, with far richer firing.",
+  "page": 69
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig6_20",
+  "kind": "sequence",
+  "title": "Active compartments",
+  "book": {
+    "pages": [
+      240,
+      241
+    ],
+    "figures": [
+      "6.20"
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_04_active_compartments",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Set up the compartments as in the passive case.",
+    "Give each compartment its own gates.",
+    "Each step: update the gates of every compartment.",
+    "Turn the gates into membrane conductances.",
+    "Put those conductances on the matrix diagonal.",
+    "Solve for the new voltages with Crank-Nicolson."
+  ],
+  "explain": "The matrix changes every step, because the gates change the conductances."
+}

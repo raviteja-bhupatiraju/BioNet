@@ -1,0 +1,239 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_anti": {
+      "kind": {
+        "target": {
+          "node": "anti_cell",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell with inverted STDP"
+    },
+    "raster_early": {
+      "kind": {
+        "target": {
+          "node": "early",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Early inputs"
+    },
+    "raster_hebb": {
+      "kind": {
+        "target": {
+          "node": "hebb_cell",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell with the book's STDP"
+    },
+    "raster_late": {
+      "kind": {
+        "target": {
+          "node": "late",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Late inputs"
+    },
+    "raster_teacher": {
+      "kind": {
+        "target": {
+          "node": "teacher",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Teacher"
+    }
+  },
+  "meta": {
+    "description": "The same inputs, two rules: the book's STDP rewards inputs before the spike, the inverted window rewards inputs after it (p. 108).",
+    "title": "Hebbian and anti-Hebbian STDP side by side"
+  },
+  "populations": {
+    "anti_cell": {
+      "component": "book.lif_cond",
+      "label": "Cell with inverted STDP",
+      "params": {},
+      "size": 1
+    },
+    "early": {
+      "component": "bionet.regular_input",
+      "label": "10 inputs firing 10 ms before the teacher",
+      "params": {
+        "phase0": 0.5500001,
+        "rate": 0.005
+      },
+      "size": 10
+    },
+    "hebb_cell": {
+      "component": "book.lif_cond",
+      "label": "Cell with the book's STDP",
+      "params": {},
+      "size": 1
+    },
+    "late": {
+      "component": "bionet.regular_input",
+      "label": "10 inputs firing 10 ms after the teacher",
+      "params": {
+        "phase0": 0.4500001,
+        "rate": 0.005
+      },
+      "size": 10
+    },
+    "teacher": {
+      "component": "bionet.regular_input",
+      "label": "Teacher, 5 Hz (fires both cells)",
+      "params": {
+        "phase0": 0.5000001,
+        "rate": 0.005
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "early_anti": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Early inputs, inverted STDP",
+      "params": {
+        "a_ltd": 5.0,
+        "a_ltp": 10.0,
+        "k_max": 0.6
+      },
+      "post": {
+        "node": "anti_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "early",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_inverted",
+      "weight": 0.2
+    },
+    "early_hebb": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Early inputs, book STDP",
+      "params": {
+        "a_ltd": 5.0,
+        "a_ltp": 10.0,
+        "k_max": 0.6
+      },
+      "post": {
+        "node": "hebb_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "early",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_alpha",
+      "weight": 0.2
+    },
+    "late_anti": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Late inputs, inverted STDP",
+      "params": {
+        "a_ltd": 5.0,
+        "a_ltp": 10.0,
+        "k_max": 0.6
+      },
+      "post": {
+        "node": "anti_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "late",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_inverted",
+      "weight": 0.2
+    },
+    "late_hebb": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Late inputs, book STDP",
+      "params": {
+        "a_ltd": 5.0,
+        "a_ltp": 10.0,
+        "k_max": 0.6
+      },
+      "post": {
+        "node": "hebb_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "late",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_alpha",
+      "weight": 0.2
+    },
+    "teach_anti": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Strong teacher synapse",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "anti_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "teacher",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 100.0
+    },
+    "teach_hebb": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Strong teacher synapse",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "hebb_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "teacher",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 100.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 20000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

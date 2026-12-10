@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_rate_ceiling",
+  "kind": "estimate",
+  "title": "Top speed of a cell",
+  "book": {
+    "pages": [
+      18
+    ]
+  },
+  "lesson": "bionet.tutorial.t01_03_speed_limits",
+  "question": "After each spike a cell must rest for about 2 ms. At most, how many spikes per second can it fire?",
+  "answer": 500,
+  "unit": "spikes per second",
+  "range": [
+    1,
+    100000
+  ],
+  "explain": "One spike every 2 ms makes 500 per second. Real cells keep up only 50 to 100 per second for long.",
+  "page": 18
+}

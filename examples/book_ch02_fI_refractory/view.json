@@ -1,0 +1,94 @@
+{
+  "nodes": {
+    "plain_06": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "plain_10": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        240.0
+      ]
+    },
+    "plain_20": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "plain_30": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        520.0
+      ]
+    },
+    "plain_40": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        660.0
+      ]
+    },
+    "plain_50": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        800.0
+      ]
+    },
+    "refr_06": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        940.0
+      ]
+    },
+    "refr_10": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        1080.0
+      ]
+    },
+    "refr_20": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        1220.0
+      ]
+    },
+    "refr_30": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        1360.0
+      ]
+    },
+    "refr_40": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        1500.0
+      ]
+    },
+    "refr_50": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        1640.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

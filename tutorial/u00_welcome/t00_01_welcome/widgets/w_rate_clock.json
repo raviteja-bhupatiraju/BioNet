@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_rate_clock",
+  "title": "A cell that fires like a clock",
+  "caption": "Move the current. The cell charges toward a target voltage. If the target is above the threshold, it fires, resets and charges again. The rate comes from that cycle.",
+  "vars": [
+    {"name": "I", "label": "Steady current", "unit": "pA", "min": 0, "max": 600, "step": 10, "value": 300, "glossary": "current", "bind": {"pop": "cells", "name": "i_e"}}
+  ],
+  "consts": [
+    {"name": "tau", "value": 20, "unit": "ms", "label": "time constant"},
+    {"name": "R", "value": 0.08, "unit": "mV/pA", "label": "resistance"},
+    {"name": "v_rest", "value": -65, "unit": "mV"},
+    {"name": "v_reset", "value": -70, "unit": "mV"},
+    {"name": "v_th", "value": -50, "unit": "mV"},
+    {"name": "t_ref", "value": 2, "unit": "ms"}
+  ],
+  "outputs": [
+    {"name": "v_inf", "label": "Target voltage", "unit": "mV", "expr": "v_rest + R*I", "digits": 1},
+    {"name": "T", "label": "Time between spikes", "unit": "ms", "expr": "v_inf > v_th ? t_ref + tau*ln((v_inf - v_reset)/(v_inf - v_th)) : 0", "digits": 1},
+    {"name": "rate", "label": "Firing rate", "unit": "Hz", "expr": "T > 0 ? 1000/T : 0", "digits": 1}
+  ],
+  "plot": {
+    "type": "line",
+    "x": {"var": "I", "from": 0, "to": 600, "n": 121},
+    "series": [{"label": "rate", "unit": "Hz", "expr": "v_rest + R*I > v_th ? 1000/(t_ref + tau*ln((v_rest + R*I - v_reset)/(v_rest + R*I - v_th))) : 0"}],
+    "x_label": "current (pA)",
+    "y_label": "rate (Hz)"
+  },
+  "questions": [
+    {"id": "silent_below", "prompt": "Below which current does the cell stay silent?", "answer": {"value": 187.5, "tol": 10, "unit": "pA"}, "explanation": "The target voltage must reach the threshold: -65 + 0.08 I > -50, so I > 187.5 pA."}
+  ]
+}

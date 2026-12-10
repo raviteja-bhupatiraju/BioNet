@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b2_spike_sculptor",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_rheobase": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_isi": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "m1_forty_hz": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "predict_big_step": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m2_big_step": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m3_irregular": {
+      "plan": [
+        "M3"
+      ],
+      "requires": [
+        "instrument:raster"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_isi",
+      "condition": "isi_mean of cell in [200, 2000)",
+      "value": 25.5,
+      "tol": 0.001
+    },
+    {
+      "step": "m1_forty_hz",
+      "condition": "mean_rate of cell in [200, 2000)",
+      "value": 40.0,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_big_step",
+      "condition": "spike_time of rs in [0, 700) ms = 203",
+      "value": 203.0,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_big_step",
+      "condition": "spike_time of rs in [0, 700) ms = 649",
+      "value": 649.0,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_irregular",
+      "condition": "isi_cv of noisy in [200, 2000)",
+      "value": 0.927547,
+      "tol": 0.0001
+    }
+  ]
+}

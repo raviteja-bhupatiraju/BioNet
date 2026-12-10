@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b1_calm_cortex",
+  "tier": "R0",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_dale": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_share": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "watch_crowd": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_runaway": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "m1_tame": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "m2_boost": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m3_snapshot": {
+      "plan": [
+        "M3"
+      ],
+      "requires": [
+        "instrument:rate"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "watch_crowd",
+      "condition": "mean_rate of exc in [500, 2000)",
+      "value": 25.72,
+      "tol": 0.01
+    },
+    {
+      "step": "predict_runaway",
+      "condition": "mean_rate of exc in [500, 2000)",
+      "value": 295.48,
+      "tol": 0.01
+    },
+    {
+      "step": "m1_tame",
+      "condition": "mean_rate of exc in [500, 2000)",
+      "value": 9.163333,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_boost",
+      "condition": "mean_rate of exc in [500, 2000)",
+      "value": 12.376667,
+      "tol": 0.001
+    },
+    {
+      "step": "proof",
+      "condition": "isi_cv of exc in [500, 2000)",
+      "value": 0.730678,
+      "tol": 0.0001
+    }
+  ]
+}

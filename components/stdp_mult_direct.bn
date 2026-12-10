@@ -1,0 +1,97 @@
+// The book's direct method for STDP (eqs. 3.28-3.29, Fig. 3.9) on an alpha-function synapse. Kind plasticity:
+// one instance per synapse (CONTRACT A4). Each synapse remembers the times of its last 8 presynaptic and last 8
+// postsynaptic spikes and sums the window of eq. 3.27 over them: LTP at a post spike, LTD at a pre spike. The
+// conductance is the direct alpha sum over the same 8 presynaptic times (eq. 3.11) times the current K. Same
+// numbers as book.stdp_mult_alpha (trace method) while at most 8 spikes of each side fall inside the window.
+component stdp_mult_direct : plasticity {
+  id "book.stdp_mult_direct"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS/ms = 2    [0 .. 1000] live "Initial K_syn of every synapse (set by the link's weight).";
+  param tau_alpha : ms    = 2    [0.05 .. 200] live "Time to peak of the alpha conductance.";
+  param a_ltp     : 1     = 103  [0 .. 1000] live "Maximum strengthening A_ltp, in percent of K (default 103).";
+  param tau_ltp   : ms    = 14   [0.5 .. 500] live "Time constant of the strengthening side of the window.";
+  param a_ltd     : 1     = 51   [0 .. 100]  live "Maximum weakening A_ltd, in percent of K (default 51); at most 100.";
+  param tau_ltd   : ms    = 34   [0.5 .. 500] live "Time constant of the weakening side of the window.";
+  param k_min     : nS/ms = 0    [0 .. 1000] live "Lower hard bound K_min.";
+  param k_max     : nS/ms = 1000 [0 .. 1000] live "Upper hard bound K_max.";
+
+  state w      : nS/ms = w0      "Synaptic strength K_syn.";
+  state tpre1  : ms    = -1e9 ms "Arrival time of the most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre2  : ms    = -1e9 ms "Arrival time of the 2nd most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre3  : ms    = -1e9 ms "Arrival time of the 3rd most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre4  : ms    = -1e9 ms "Arrival time of the 4th most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre5  : ms    = -1e9 ms "Arrival time of the 5th most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre6  : ms    = -1e9 ms "Arrival time of the 6th most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre7  : ms    = -1e9 ms "Arrival time of the 7th most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpre8  : ms    = -1e9 ms "Arrival time of the 8th most recent presynaptic spike (-1e9 ms = none yet).";
+  state tpost1 : ms    = -1e9 ms "Time of the most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost2 : ms    = -1e9 ms "Time of the 2nd most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost3 : ms    = -1e9 ms "Time of the 3rd most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost4 : ms    = -1e9 ms "Time of the 4th most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost5 : ms    = -1e9 ms "Time of the 5th most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost6 : ms    = -1e9 ms "Time of the 6th most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost7 : ms    = -1e9 ms "Time of the 7th most recent postsynaptic spike (-1e9 ms = none yet).";
+  state tpost8 : ms    = -1e9 ms "Time of the 8th most recent postsynaptic spike (-1e9 ms = none yet).";
+  state sk     : ms    = 0 ms    "Direct alpha sum, sum of (t - t_i) exp(-(t - t_i)/tau_alpha) over the remembered presynaptic spikes.";
+  state g_e    : nS    = 0 nS    "Conductance of this synapse, G = K sk.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on when t >= 0 ms {
+    sk = (t - tpre1)*exp(-(t - tpre1)/tau_alpha)
+      + (t - tpre2)*exp(-(t - tpre2)/tau_alpha)
+      + (t - tpre3)*exp(-(t - tpre3)/tau_alpha)
+      + (t - tpre4)*exp(-(t - tpre4)/tau_alpha)
+      + (t - tpre5)*exp(-(t - tpre5)/tau_alpha)
+      + (t - tpre6)*exp(-(t - tpre6)/tau_alpha)
+      + (t - tpre7)*exp(-(t - tpre7)/tau_alpha)
+      + (t - tpre8)*exp(-(t - tpre8)/tau_alpha);
+    g_e = w*sk;
+  }
+
+  on pre {
+    w = clamp(w - w*(a_ltd/100)*((if t - tpost1 > 0.5*dt then exp(-(t - tpost1)/tau_ltd) else 0)
+      + (if t - tpost2 > 0.5*dt then exp(-(t - tpost2)/tau_ltd) else 0)
+      + (if t - tpost3 > 0.5*dt then exp(-(t - tpost3)/tau_ltd) else 0)
+      + (if t - tpost4 > 0.5*dt then exp(-(t - tpost4)/tau_ltd) else 0)
+      + (if t - tpost5 > 0.5*dt then exp(-(t - tpost5)/tau_ltd) else 0)
+      + (if t - tpost6 > 0.5*dt then exp(-(t - tpost6)/tau_ltd) else 0)
+      + (if t - tpost7 > 0.5*dt then exp(-(t - tpost7)/tau_ltd) else 0)
+      + (if t - tpost8 > 0.5*dt then exp(-(t - tpost8)/tau_ltd) else 0)), k_min, k_max);
+    tpre8 = tpre7; tpre7 = tpre6; tpre6 = tpre5; tpre5 = tpre4; tpre4 = tpre3; tpre3 = tpre2; tpre2 = tpre1; tpre1 = t;
+    g_e = w*sk;
+  }
+
+  on post {
+    w = clamp(w + w*(a_ltp/100)*(exp(-(t - tpre1)/tau_ltp)
+      + exp(-(t - tpre2)/tau_ltp)
+      + exp(-(t - tpre3)/tau_ltp)
+      + exp(-(t - tpre4)/tau_ltp)
+      + exp(-(t - tpre5)/tau_ltp)
+      + exp(-(t - tpre6)/tau_ltp)
+      + exp(-(t - tpre7)/tau_ltp)
+      + exp(-(t - tpre8)/tau_ltp)), k_min, k_max);
+    tpost8 = tpost7; tpost7 = tpost6; tpost6 = tpost5; tpost5 = tpost4; tpost4 = tpost3; tpost3 = tpost2; tpost2 = tpost1; tpost1 = t;
+    g_e = w*sk;
+  }
+
+  doc {
+    one "The same spike-timing learning rule as the STDP synapse with decaying traces, computed the obvious way: the synapse keeps a short list of recent spike times and adds up the window for every pre-post pair.";
+    paragraph "There are two ways to compute STDP. The direct method is the literal one: when the postsynaptic cell fires, look back at the recent presynaptic spikes and add up the strengthening each one earns from the STDP window; when a presynaptic spike arrives, look back at the recent postsynaptic spikes and add up the weakening. Each change is a proportion of the current strength K. This component keeps the last 8 spike times of each side, which is plenty for a few hundred ms, and also computes its alpha conductance as a direct sum over the remembered presynaptic times. Run it next to the STDP synapse with decaying traces, which uses two decaying traces instead of lists: the two give the same K and the same conductance at every step, which is the point of the trace method.";
+    derivation "At a post spike at time t: K <- K + K (A_ltp/100) sum_i e^{-(t - t_i)/tau_ltp} over the remembered presynaptic arrival times t_i < t. At a pre spike at time t: K <- K - K (A_ltd/100) sum_j e^{-(t - t_j)/tau_ltd} over the remembered postsynaptic times t_j < t; a post spike in the same step (t_j = t) is skipped, because the STDP window has no d = 0 case. Both are clipped to [K_min, K_max]. Then the new time enters its list and the oldest of the 8 is dropped. Conductance: G(t) = K sum_i (t - t_i) e^{-(t - t_i)/tau_alpha}, evaluated at the end of every step and again right after K changes. Equality with the trace method: an exponentially decaying trace that jumps by A at each spike equals the sum of A e^{-(t - t_i)/tau} over all past spikes, so the trace and direct updates agree to rounding (about 1e-15 relative) as long as no dropped spike still matters: e^{-d/34} falls below 1e-9 after d = 705 ms. Empty slots hold -1e9 ms and contribute exactly 0.";
+    grounding "Engineering tool: a numerical method with the biological assumptions of the standard pair rule: pair effects add linearly, LTP happens at post spikes and LTD at pre spikes, changes are instantaneous. Engineering choice: the lists have a fixed length of 8 because the component language has no arrays; large simulations use traces instead (Morrison et al. 2008).";
+    ref "Maida AS (2015) Brain Simulation, Chapter 3, section 3.4.5, pp. 102-106 (eqs. 3.28-3.29, Fig. 3.9).";
+    ref "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478.";
+    ref "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926.";
+    ref "Froemke RC, Dan Y (2002) Spike-timing-dependent synaptic modification induced by natural spike trains. Nature 416:433-438.";
+    elaborates "book.stdp_mult_alpha";
+    elaborates "book.alpha_direct";
+    misconception "The direct method is more exact than the trace method. With exact decay both compute the same numbers; the direct method only costs more memory and time.";
+    misconception "STDP needs the whole spike history. Contributions fade exponentially, so the last few spikes within a few time constants are all that matter.";
+    experiment "Run the example STDP on one synapse: direct and trace methods and compare the recorded trace.w and direct.w: they agree to rounding.";
+    experiment "Make the presynaptic train faster than 8 spikes per 100 ms and watch the direct method drift from the trace method as old spikes are dropped.";
+    status "engineering trick";
+  }
+}

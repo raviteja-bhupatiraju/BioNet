@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_stp",
+  "title": "Short-term depression (an illustration)",
+  "caption": "Each spike uses up a fraction of the ready vesicles. They refill slowly. A second spike soon after the first finds fewer vesicles.",
+  "vars": [
+    {
+      "name": "U",
+      "label": "fraction released per spike",
+      "min": 0.05,
+      "max": 0.9,
+      "step": 0.05,
+      "value": 0.5
+    },
+    {
+      "name": "tau_rec",
+      "label": "refill time constant",
+      "min": 20,
+      "max": 1000,
+      "step": 10,
+      "value": 300,
+      "unit": "ms"
+    },
+    {
+      "name": "isi",
+      "label": "time between two spikes",
+      "min": 5,
+      "max": 1000,
+      "step": 5,
+      "value": 50,
+      "unit": "ms"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ratio",
+      "label": "second response / first",
+      "expr": "1 - U*exp(-isi/tau_rec)",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "isi",
+      "from": 5,
+      "to": 1000,
+      "n": 200
+    },
+    "series": [
+      {
+        "label": "paired-pulse ratio",
+        "expr": "1 - U*exp(-isi/tau_rec)"
+      }
+    ],
+    "x_label": "interval (ms)",
+    "y_label": "ratio"
+  }
+}

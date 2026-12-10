@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b7_hopf_hunter",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_rest": {
+      "plan": [
+        "S2"
+      ],
+      "requires": [
+        "instrument:phase"
+      ]
+    },
+    "predict_onset": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "m1_hopf": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "predict_period": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m2_period": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m3_ramp": {
+      "plan": [
+        "M3"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ],
+      "requires": [
+        "instrument:phase"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_rest",
+      "condition": "v_max of cell[0] in [30, 60)",
+      "value": 1.199408,
+      "tol": 0.0001
+    },
+    {
+      "step": "m1_hopf",
+      "condition": "crossing_period of cell[0].x1 in [100, 200)",
+      "value": 13.093009,
+      "tol": 0.001
+    },
+    {
+      "step": "predict_period",
+      "condition": "crossing_period of cell[0].x1 in [100, 200)",
+      "value": 11.227884,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_ramp",
+      "condition": "crossing_time of cell[0].x1 in [150, 300)",
+      "value": 290.272171,
+      "tol": 0.01
+    },
+    {
+      "step": "proof",
+      "condition": "(trace_max of cell.x1 in [150, 200) ms) - (trace_min",
+      "value": 3.715455,
+      "tol": 0.001
+    }
+  ]
+}

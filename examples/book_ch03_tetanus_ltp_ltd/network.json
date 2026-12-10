@@ -1,0 +1,214 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_bcm": {
+      "kind": {
+        "target": {
+          "node": "cell_bcm",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: BCM rule"
+    },
+    "raster_lf": {
+      "kind": {
+        "target": {
+          "node": "cell_lf",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell receiving 1 Hz"
+    },
+    "raster_run": {
+      "kind": {
+        "target": {
+          "node": "cell_run",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Pure rate rule"
+    },
+    "raster_tet": {
+      "kind": {
+        "target": {
+          "node": "cell_tet",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell receiving the tetanus"
+    }
+  },
+  "meta": {
+    "description": "A short 100 Hz tetanus strengthens a synapse, minutes at 1 Hz weaken it, and a pure rate rule runs away (book pp. 97-98).",
+    "title": "LTP by tetanus, LTD by slow stimulation"
+  },
+  "populations": {
+    "bg_bcm": {
+      "component": "book.poisson_inhom",
+      "label": "20 Poisson inputs, 10 Hz, 20 Hz from 150 s",
+      "params": {
+        "r0": 0.01,
+        "r1": 0.0,
+        "r_step": 0.01,
+        "seed": 5.0,
+        "t_step": 150000.0
+      },
+      "size": 20
+    },
+    "bg_run": {
+      "component": "bionet.poisson",
+      "label": "20 Poisson inputs, 10 Hz",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 20
+    },
+    "cell_bcm": {
+      "component": "book.lif_cond",
+      "label": "Cell with the BCM rule",
+      "params": {},
+      "size": 1
+    },
+    "cell_lf": {
+      "component": "book.lif_cond",
+      "label": "Cell receiving 1 Hz",
+      "params": {},
+      "size": 1
+    },
+    "cell_run": {
+      "component": "book.lif_cond",
+      "label": "Cell with the pure rate rule",
+      "params": {},
+      "size": 1
+    },
+    "cell_tet": {
+      "component": "book.lif_cond",
+      "label": "Cell receiving the tetanus",
+      "params": {},
+      "size": 1
+    },
+    "stim_lf": {
+      "component": "bionet.regular_input",
+      "label": "10 fibres: 1 Hz for 5 minutes",
+      "params": {
+        "rate": 0.001
+      },
+      "size": 10
+    },
+    "stim_tet": {
+      "component": "bionet.regular_input",
+      "label": "10 fibres: 100 Hz tetanus from 1 to 2 s",
+      "params": {
+        "rate": 0.1,
+        "t_start": 1000.0,
+        "t_stop": 2000.0
+      },
+      "size": 10
+    }
+  },
+  "projections": {
+    "bcm_syn": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "BCM rule, target 10 Hz",
+      "params": {
+        "eta": 50.0,
+        "r_target": 0.01,
+        "tau_theta": 2000.0,
+        "theta0": 0.01,
+        "w_max": 10.0
+      },
+      "post": {
+        "node": "cell_bcm",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "bg_bcm",
+        "port": "spikes"
+      },
+      "synapse": "book.bcm",
+      "weight": 2.5
+    },
+    "lf": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Rate rule with LTD threshold 30 Hz",
+      "params": {
+        "eta": 0.15,
+        "theta": 0.03,
+        "w_max": 10.0
+      },
+      "post": {
+        "node": "cell_lf",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "stim_lf",
+        "port": "spikes"
+      },
+      "synapse": "book.hebb_rate",
+      "weight": 2.0
+    },
+    "run": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Pure rate rule (eq. 3.25)",
+      "params": {
+        "eta": 0.2,
+        "theta": 0.0,
+        "w_max": 10.0
+      },
+      "post": {
+        "node": "cell_run",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "bg_run",
+        "port": "spikes"
+      },
+      "synapse": "book.hebb_rate",
+      "weight": 2.5
+    },
+    "tet": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Rate rule with LTD threshold 30 Hz",
+      "params": {
+        "eta": 0.15,
+        "theta": 0.03,
+        "w_max": 10.0
+      },
+      "post": {
+        "node": "cell_tet",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "stim_tet",
+        "port": "spikes"
+      },
+      "synapse": "book.hebb_rate",
+      "weight": 2.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 300000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

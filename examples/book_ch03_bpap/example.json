@@ -1,0 +1,149 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.30"
+    ],
+    "pages": [
+      110
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "the soma fires one action potential",
+      "probe": "active.v[0]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "so does the soma with the passive dendrite",
+      "probe": "passive.v[0]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "the spike travels 400 um back into the active dendrite",
+      "probe": "active.v[20]"
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "and reaches its tip at 600 um",
+      "probe": "active.v[30]"
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "level": 0.0,
+      "metric": "crossing_count",
+      "note": "in the passive dendrite it fades before 400 um",
+      "probe": "passive.v[20]"
+    },
+    {
+      "lt": -20.0,
+      "metric": "probe_max",
+      "note": "the passive tip sees only a slow bump that stays far below 0 mV",
+      "probe": "passive.v[30]",
+      "window_ms": [
+        0,
+        30
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "active.v[30]",
+        "window_ms": [
+          0,
+          30
+        ]
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "passive.v[30]",
+        "window_ms": [
+          0,
+          30
+        ]
+      },
+      "gt": 50.0,
+      "metric": "difference",
+      "note": "the active tip peaks more than 50 mV higher than the passive tip"
+    },
+    {
+      "gt": 0.0,
+      "metric": "probe_max",
+      "note": "the active tip overshoots 0 mV",
+      "probe": "active.v[30]",
+      "window_ms": [
+        0,
+        30
+      ]
+    },
+    {
+      "between": [
+        0.45,
+        0.75
+      ],
+      "distance_mm": 0.4,
+      "level": 0.0,
+      "metric": "crossing_velocity",
+      "note": "back-propagation at about 0.6 mm/ms, close to the book's 1 um axon (0.47 mm/ms; the sealed tip speeds up the last stretch)",
+      "probes": [
+        "active.v[10]",
+        "active.v[30]"
+      ]
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 30.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "active"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "passive"
+      }
+    ]
+  },
+  "one_line": "A spike fired at the soma travels back into a dendrite that has sodium channels, but dies out in a passive one.",
+  "schema": 1,
+  "tags": [
+    "compartments",
+    "cable",
+    "plasticity"
+  ],
+  "title": "Back-propagating action potential",
+  "try_this": [
+    "Lower seg2_gna_scale of the active neuron to 0.3 and find where the back-propagating spike fails.",
+    "Make the dendrite thinner (seg2_radius_um 0.5) and compare the speed of back-propagation.",
+    "Inject the current at the dendrite tip instead (inj1_comp 30) and watch the spike travel toward the soma."
+  ],
+  "what_to_watch": "Compare the voltage at 0, 200, 400 and 600 um from the soma in both neurons. In the active dendrite the full spike arrives at the tip about a millisecond after the soma fired. In the passive dendrite only a small, slow bump arrives."
+}

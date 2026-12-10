@@ -1,0 +1,37 @@
+// Electrode (idiom I2): one alpha-function current pulse, I(t) = w (s/tau) exp(1 - s/tau) with
+// s = t - t0, zero before t0, peaking at t0 + tau with amplitude w. Closed form, evaluated at
+// te = t + dt (the start of the neuron's next step) by an always-true When rule (idiom I3), so no
+// integration error. Same shape as bionet.alpha_curr, but triggered by the clock, not by a spike.
+component stim_alpha : synapse {
+  id "book.stim_alpha"; version "0.1.0"; rung 2; differentiable none;
+
+  param w   : pA = 100 [-10000 .. 10000] live "Peak amplitude of the current (set by the link's weight).";
+  param t0  : ms = 10  [0 .. 1e6]        live "Time at which the current starts to rise.";
+  param tau : ms = 2   [0.1 .. 1000]     live "Time to peak; the current peaks at t0 + tau.";
+
+  state n_pre : 1 = 0 "Count of presynaptic spikes received (a placeholder; the electrode ignores spikes).";
+  state i_syn : pA = w*(max(0 ms - t0, 0 ms)/tau)*exp(1 - max(0 ms - t0, 0 ms)/tau) "Current delivered to the postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { n_pre += 1; }
+  on when t >= 0 ms { i_syn = w*(max(t - t0, 0 ms)/tau)*exp(1 - max(t - t0, 0 ms)/tau); }
+
+  doc {
+    one "A single smooth current pulse of the alpha form: zero at t0, a peak of w after tau, then a slow decay, the classic shape of a synaptic current.";
+    paragraph "Synaptic input is often modelled with alpha functions: the current rises smoothly, peaks, and decays more slowly. To study what such a current does to a neuron without a presynaptic cell and without the randomness of spikes, this electrode delivers exactly one alpha pulse at a time of your choice. It is wired like a synapse from a silent single-spike source and ignores spikes: the pulse is driven by the clock. The amplitude w is the peak current, tau is the time to peak, and t0 is the start. For several pulses, connect several electrodes with different t0; they add.";
+    derivation "Waveform: I(t) = w ((t - t0)/tau) exp(1 - (t - t0)/tau) for t >= t0, else 0. I(t0) = 0, the maximum is w at t0 + tau (derivative zero there), and the area is e w tau (about 5.44 pA ms per pA of w ms of tau; 544 pA ms for w = 100 pA and tau = 2 ms). The width at half maximum is about 3.4 tau. The formula is evaluated directly at the start of each step, so the delivered current has no integration error; on the step grid the peak is reached within tau/dt steps and its value is w up to a relative error of (delta/tau)^2/2 when t0 + tau lies a distance delta off the grid.";
+    grounding "Established: synaptic currents rise in a fraction of a millisecond to a few milliseconds and decay more slowly; the alpha function is a classic one-parameter fit (Rall 1967). Abstraction: the same time constant for rise and decay, a current that does not depend on the membrane voltage. Engineering choice: a clock-driven electrode stands in for the synapse so that its effect can be tested alone.";
+    ref "Maida AS (2015) Brain Simulation, pp. 75-117 (chapter 3, alpha synapses).";
+    ref "Rall W (1967) Distinguishing theoretical synaptic potentials computed for different soma-dendritic distributions of synaptic input. J Neurophysiol 30:1138-1168.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    elaborates "book.stim_step";
+    misconception "The peak of the alpha current is reached immediately. It takes tau, and the peak current is w, not the area under the curve.";
+    misconception "The voltage peaks when the current peaks. The membrane integrates the current, so the voltage peaks later, when the current has fallen to equal the leak current.";
+    experiment "Deliver an alpha current with w = 300 pA, tau = 2 ms, t0 = 10 ms to an integrate-and-fire neuron for current synapses and record v: find the time of the voltage peak and compare it with t0 + tau.";
+    experiment "Halve tau and double w: the peak current doubles, the area stays about the same, so the voltage peak changes little.";
+    status "engineering trick";
+  }
+}

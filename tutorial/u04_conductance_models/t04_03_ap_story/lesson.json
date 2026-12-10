@@ -1,0 +1,1245 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_03_ap_story",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "The action potential, qualitatively",
+  "summary": "Tell the action potential as a story: sodium feedback drives the upstroke, sodium inactivation and slow potassium channels end it, and the slow potassium channels leave an after-hyperpolarisation.",
+  "misconception": {
+    "statement": "Sodium flows in, and then the same channels push it back out.",
+    "why_plausible": "The voltage goes up and then down, so it is tempting to picture one kind of channel letting sodium in and then out.",
+    "correct_view": "Sodium channels inactivate (h closes), and separate, slower potassium channels carry the outward current that repolarises the membrane. Honest caveat: the leak current also helps a little.",
+    "how_attacked": "predict_gate_order and gate_order show m rising first and h falling while n rises; single_pulse shows the after-hyperpolarisation that only the slow potassium current can explain."
+  },
+  "learning_goals": [
+    "Tell the action potential as positive feedback, shut-off and recovery.",
+    "Contrast sub-threshold RC behaviour with an all-or-none spike.",
+    "Order the gates m, h and n during a spike.",
+    "Identify the after-hyperpolarisation and the two refractory periods."
+  ],
+  "components": [
+    "bionet.hh",
+    "bionet.single_spike",
+    "book.stim_step",
+    "book.stim_pulse_train",
+    "book.hh_book"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 124-127.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.",
+    "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "p200",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            200.0
+          ]
+        ]
+      },
+      {
+        "id": "p230",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            230.0
+          ]
+        ]
+      },
+      {
+        "id": "p700",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            700.0
+          ]
+        ]
+      },
+      {
+        "id": "patch",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "electrode",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "pair",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "rel",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "cold",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "warm",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "pulse",
+        "pre": "electrode",
+        "post": "patch",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      },
+      {
+        "id": "twin",
+        "pre": "electrode",
+        "post": "pair",
+        "synapse": "book.stim_pulse_train",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "width",
+            0.1
+          ],
+          [
+            "period",
+            10.0
+          ],
+          [
+            "n_pulses",
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "kick1",
+        "pre": "electrode",
+        "post": "rel",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      },
+      {
+        "id": "kick2",
+        "pre": "electrode",
+        "post": "rel",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            11.5
+          ],
+          [
+            "t_off",
+            11.6
+          ]
+        ]
+      },
+      {
+        "id": "pulse_cold",
+        "pre": "electrode",
+        "post": "cold",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      },
+      {
+        "id": "pulse_warm",
+        "pre": "electrode",
+        "post": "warm",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.025,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 100.0,
+    "probes": [
+      {
+        "pop": "p200",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p230",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p700",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p700",
+        "state": "m",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p700",
+        "state": "h",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "p700",
+        "state": "n",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "patch",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "pair",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rel",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cold",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "warm",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "terms",
+      "title": "Words for directions",
+      "body": {
+        "type": "narrative",
+        "text": "Depolarise means move the voltage up, toward zero. Hyperpolarise means move it down, more negative.\n\nA current that depolarises the cell is called inward. A current that hyperpolarises it is called outward."
+      }
+    },
+    {
+      "id": "predict_steps",
+      "title": "Three pushes",
+      "body": {
+        "type": "prediction",
+        "prompt": "Three patches get a constant 200, 230 and 700 pA. How many spikes does each fire in 100 ms?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "0, 1 and several",
+            "1, 2 and 3",
+            "0, 0 and 1"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "p200",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "p230",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "p700",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          }
+        ],
+        "explanation": "200 pA only charges the membrane. 230 pA fires one spike. 700 pA fires a steady train."
+      }
+    },
+    {
+      "id": "threshold_like",
+      "title": "Below and above",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "p200",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "p200",
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -63.437,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "p230",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "p230",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 7.25,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "p700",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The three patches need i_e = 200, 230 and 700 pA. Reload the lesson to restore them.",
+        "explanation": "Below threshold the membrane charges like an RC circuit and settles near -63.4 mV. Just above, one full spike appears, here at about 7.3 ms. A stronger input gives a train."
+      }
+    },
+    {
+      "id": "feedback",
+      "title": "Positive feedback",
+      "body": {
+        "type": "narrative",
+        "text": "Sodium channels open when the voltage rises. Sodium rushes in and raises the voltage further. That opens even more sodium channels.\n\nThis runaway loop is the upstroke of the action potential. It carries the voltage toward E_Na, about +50 mV."
+      }
+    },
+    {
+      "id": "predict_gate_order",
+      "title": "Who moves first?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Each gate is a number from 0 (all such gates shut) to 1 (all open). Watch m (sodium opening), h (sodium closing) and n (potassium opening) during the first spike. Which one moves first?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "n",
+            "m",
+            "h"
+          ],
+          "correct": 1
+        },
+        "explanation": "m jumps first, within a fraction of a millisecond. Then h shuts the sodium channels and n slowly opens potassium channels."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Gates during the first spike",
+          "traces": [
+            {
+              "pop": "p700",
+              "state": "m"
+            },
+            {
+              "pop": "p700",
+              "state": "h"
+            },
+            {
+              "pop": "p700",
+              "state": "n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gate_order",
+      "title": "The order of the gates",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "p700",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 6.0
+              },
+              "state": "m"
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.99,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "Patch p700 needs i_e = 700 pA. Reload the lesson to restore it.",
+        "explanation": "m crosses one half about a quarter of a millisecond before n does. Three milliseconds in, h has already fallen from 0.6 to about 0.23."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_time",
+            "pop": "p700",
+            "state": "n",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 8.0
+            },
+            "level": 0.5
+          },
+          "b": {
+            "metric": "crossing_time",
+            "pop": "p700",
+            "state": "m",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 8.0
+            },
+            "level": 0.5
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.2,
+            "hi": 0.26
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "p700",
+            "state": "h",
+            "t_ms": 3.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.2303,
+            "tol": 0.005
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Gates during the first spike",
+          "traces": [
+            {
+              "pop": "p700",
+              "state": "m"
+            },
+            {
+              "pop": "p700",
+              "state": "h"
+            },
+            {
+              "pop": "p700",
+              "state": "n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single_pulse",
+      "title": "One brief kick",
+      "run_ms": 25.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 25.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 25.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 39.39,
+              "tol": 0.1
+            }
+          }
+        ],
+        "on_fail": "The patch should receive one 10 nA pulse from 0.5 to 0.6 ms. Reload the lesson to restore it.",
+        "explanation": "One short kick of 10 nA for 0.1 ms fires one full spike, peaking near +39 mV. Afterwards the voltage dips to about -76 mV, below rest: the after-hyperpolarisation."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 3.0,
+              "t_end_ms": 25.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -76.17,
+            "tol": 0.1
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 3.0,
+              "t_end_ms": 25.0
+            }
+          },
+          "test": {
+            "op": "lt",
+            "value": -70.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_min",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 3.0,
+              "t_end_ms": 25.0
+            }
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "patch",
+            "t_ms": 0.4
+          },
+          "test": {
+            "op": "lt",
+            "value": -8.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Fig 4.4b re-created",
+          "traces": [
+            {
+              "pop": "patch",
+              "state": "v"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig4_4.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig 4.4b",
+              "figure": "4.4"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "4.14"
+        ],
+        "figures": [
+          "4.4"
+        ],
+        "pages": [
+          127
+        ]
+      }
+    },
+    {
+      "id": "refractory",
+      "title": "Absolute and relative",
+      "body": {
+        "type": "narrative",
+        "text": "Right after a spike the sodium channels are inactivated. No new spike is possible: this is the absolute refractory period.\n\nA little later sodium channels recover, but potassium channels are still open. A new spike now needs an extra push: the relative refractory period."
+      }
+    },
+    {
+      "id": "predict_gap",
+      "title": "Guess first: two kicks",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "The patch gets two of the same brief kicks. The second comes only 3 ms after the first. How many spikes will you see?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "One. 3 ms after the first spike the sodium channels are still inactivated, so the second kick is wasted."
+      }
+    },
+    {
+      "id": "paired_pulse",
+      "title": "Sweep the gap between two kicks",
+      "controls": {},
+      "run_ms": 40.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Two 10 nA kicks of 0.1 ms should give one spike when they are close and two when they are far apart. If not, please report it.",
+        "explanation": "Close kicks give one spike: the second falls in the absolute refractory period, when this kick cannot fire the cell. Only from a gap of about 13 to 15 ms on does the same kick fire a second spike. This squid axon at 6.3 degrees C recovers slowly."
+      },
+      "sweep": {
+        "proj": "twin",
+        "name": "period",
+        "values": [
+          2.0,
+          3.0,
+          4.0,
+          6.0,
+          8.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          17.0,
+          20.0
+        ],
+        "y": {
+          "metric": "spike_count",
+          "pop": "pair",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 40.0
+          }
+        },
+        "label": "spikes vs gap between the kicks (ms)",
+        "conditions": [
+          {
+            "kind": "y_at",
+            "x": 2.0,
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "kind": "y_at",
+            "x": 20.0,
+            "test": {
+              "op": "approx",
+              "value": 2.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "kind": "monotonic",
+            "direction": "increasing",
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "kind": "crossing_x",
+            "level": 2.0,
+            "test": {
+              "op": "between",
+              "lo": 10.0,
+              "hi": 17.0
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "Second spike or not?"
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "pair",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "4.13"
+        ],
+        "pages": [
+          124,
+          127
+        ]
+      }
+    },
+    {
+      "id": "fresh_threshold",
+      "title": "How long must a kick be at rest?",
+      "controls": {},
+      "run_ms": 40.0,
+      "proj_setup": [
+        {
+          "proj": "kick1",
+          "name": "weight",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "With the first kick switched off, a 10 nA kick of a tenth of a millisecond or less should fire one spike. If not, please report it.",
+        "explanation": "At rest a 10 nA kick fires the cell when it lasts only a tenth of a millisecond or less. Remember this threshold for the next step."
+      },
+      "sweep": {
+        "proj": "kick2",
+        "name": "t_off",
+        "values": [
+          11.55,
+          11.6,
+          11.65,
+          11.7,
+          11.75,
+          11.8,
+          11.9,
+          12.0,
+          12.25,
+          12.5,
+          13.0,
+          13.5,
+          14.5
+        ],
+        "y": {
+          "metric": "spike_count",
+          "pop": "rel",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 40.0
+          }
+        },
+        "label": "spikes vs end of a 10 nA kick that starts at 11.5 ms (ms)",
+        "conditions": [
+          {
+            "kind": "crossing_x",
+            "level": 1.0,
+            "test": {
+              "op": "between",
+              "lo": 11.55,
+              "hi": 11.7
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "Threshold at rest"
+        }
+      ],
+      "book": {
+        "items": [
+          "4.13"
+        ],
+        "pages": [
+          127
+        ]
+      }
+    },
+    {
+      "id": "relative_refractory",
+      "title": "Right after a spike, kick harder",
+      "controls": {},
+      "run_ms": 40.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "After a first spike, a second kick 11 ms later should need to last longer than at rest. If not, please report it.",
+        "explanation": "11 ms after a spike the cell can fire again, but the kick must last about twice as long as at rest, so it delivers twice the charge. Some sodium channels are still inactivated and potassium channels are still open. This is the relative refractory period."
+      },
+      "sweep": {
+        "proj": "kick2",
+        "name": "t_off",
+        "values": [
+          11.55,
+          11.6,
+          11.65,
+          11.7,
+          11.75,
+          11.8,
+          11.9,
+          12.0,
+          12.25,
+          12.5,
+          13.0,
+          13.5,
+          14.5
+        ],
+        "y": {
+          "metric": "spike_count",
+          "pop": "rel",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 40.0
+          }
+        },
+        "label": "spikes vs end of the second 10 nA kick, which starts 11 ms after the first (ms)",
+        "conditions": [
+          {
+            "kind": "crossing_x",
+            "level": 2.0,
+            "test": {
+              "op": "between",
+              "lo": 11.65,
+              "hi": 14.5
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "Threshold 8 ms after a spike"
+        }
+      ],
+      "book": {
+        "items": [
+          "4.13"
+        ],
+        "pages": [
+          127
+        ]
+      }
+    },
+    {
+      "id": "q10_width",
+      "title": "Warm the squid",
+      "controls": {
+        "visible": [
+          {
+            "pop": "warm",
+            "name": "phi"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "warm",
+            "name": "phi",
+            "min": 1.0,
+            "max": 5.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "run_ms": 10.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "phi is a speed factor that multiplies every gate rate. The cold axon is at 6.3 degrees C (phi = 1). Warm the other one to 18.5 degrees C. That is 12.2 degrees, or 1.22 steps of 10 degrees. With Q10 = 3, each 10-degree step triples the speed, so every gate runs 3^1.22 = 3.82 times faster. Set phi = 3.82 on the warm patch. Run and compare the two spikes.",
+        "expect_params": [
+          {
+            "pop": "warm",
+            "name": "phi",
+            "value": 3.82,
+            "tol": 0.02
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cold",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 37.0,
+              "hi": 42.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "warm",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 24.0,
+              "hi": 31.0
+            }
+          }
+        ],
+        "explanation": "Every gate runs 3.82 times faster. The warm spike rises sooner, peaks lower and is over by 2.5 ms, while the cold one is still up near +36 mV. The spike is about 2 ms wide at 6.3 degrees C and about 1 ms at 18.5 degrees C."
+      },
+      "solution": [
+        {
+          "pop": "warm",
+          "name": "phi",
+          "value": 3.82
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "cold",
+            "t_ms": 2.5
+          },
+          "test": {
+            "op": "gt",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "warm",
+            "t_ms": 2.5
+          },
+          "test": {
+            "op": "lt",
+            "value": -60.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_time",
+            "pop": "cold",
+            "neurons": [
+              0
+            ],
+            "level": -40.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            }
+          },
+          "b": {
+            "metric": "crossing_time",
+            "pop": "warm",
+            "neurons": [
+              0
+            ],
+            "level": -40.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.4,
+            "hi": 1.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "6.3 vs 18.5 degrees C",
+          "traces": [
+            {
+              "pop": "cold",
+              "state": "v"
+            },
+            {
+              "pop": "warm",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "4.6"
+        ],
+        "pages": [
+          127
+        ]
+      }
+    },
+    {
+      "id": "temperature",
+      "title": "Hot and cold squid",
+      "body": {
+        "type": "reflection",
+        "prompt": "The spike is about 2 ms wide at 6.3 °C and about 1 ms wide at 18.5 °C. Why would temperature matter?",
+        "model_answer": "Channel gating is a chemical reaction, and warmer reactions run faster, about three times per 10 °C. Gates open and close faster, so the spike is shorter."
+      }
+    }
+  ],
+  "recap": [
+    "Upstroke: sodium channels open and feed back on the voltage.",
+    "Downstroke: sodium inactivation (h) plus slow potassium activation (n).",
+    "After-hyperpolarisation: potassium channels close slowly.",
+    "Refractory periods come from h (absolute) and n (relative).",
+    "Two close kicks give one spike (absolute refractory period); a little later a stronger kick is needed (relative).",
+    "Warming by 12.2 degrees C speeds every gate 3.82 times and makes the spike about twice as narrow."
+  ],
+  "quiz": [
+    {
+      "question": "Which gate opens first in a spike?",
+      "options": [
+        "n",
+        "m",
+        "h"
+      ],
+      "correct": 1,
+      "why": "m is the fastest gate. It opens the sodium channels within a fraction of a millisecond."
+    },
+    {
+      "question": "The after-hyperpolarisation is caused by...",
+      "options": [
+        "Sodium channels",
+        "Slow-closing potassium channels"
+      ],
+      "correct": 1,
+      "why": "Potassium channels stay open after the spike and pull the voltage toward E_K, below rest."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.3",
+      "4.4",
+      "4.13",
+      "4.14"
+    ],
+    "figures": [
+      "4.3",
+      "4.4"
+    ],
+    "pages": [
+      124,
+      125,
+      126,
+      127
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Three constant inputs",
+      "traces": [
+        {
+          "pop": "p200",
+          "state": "v"
+        },
+        {
+          "pop": "p230",
+          "state": "v"
+        },
+        {
+          "pop": "p700",
+          "state": "v"
+        }
+      ]
+    }
+  ]
+}

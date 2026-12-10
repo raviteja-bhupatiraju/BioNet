@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_01_patch_model",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "From circuits to a patch of membrane",
+  "summary": "Meet the conductance model: a patch of membrane whose voltage comes from ion channels, not from a threshold rule. You will see that the Hodgkin-Huxley patch rests stably at -65 mV.",
+  "misconception": {
+    "statement": "A model neuron needs a threshold rule to spike.",
+    "why_plausible": "The integrate-and-fire neuron of Unit 2 spikes only because a rule says 'reset at threshold', so it is natural to think every model needs one.",
+    "correct_view": "In a conductance model there is no threshold rule. The spike emerges from voltage-gated channels; BioNet's v_detect only counts spikes for the raster. Honest caveat: an effective threshold region still exists, but it is a consequence of the dynamics, not a parameter.",
+    "how_attacked": "predict_rest and rest show that the patch rests without any rule holding it; no_threshold points to the component docs, where no threshold parameter exists."
+  },
+  "learning_goals": [
+    "Explain what an isopotential compartment is.",
+    "Contrast an integrate-and-fire neuron (threshold rule) with a conductance model (spike from channels).",
+    "See that the Hodgkin-Huxley patch rests stably at -65 mV."
+  ],
+  "components": [
+    "bionet.hh"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 119-120.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "patch",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 50.0,
+    "probes": [
+      {
+        "pop": "patch",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "idealized_vs_conductance",
+      "title": "Two styles of model",
+      "body": {
+        "type": "narrative",
+        "text": "The integrate-and-fire neuron of Unit 2 fakes the spike with a rule. When the voltage reaches a threshold, the program resets it.\n\nA conductance model works differently. It builds the spike from ion channels that open and close. Every part has a biological meaning."
+      }
+    },
+    {
+      "id": "compartment",
+      "title": "A small patch",
+      "body": {
+        "type": "narrative",
+        "text": "Here we model one small patch of membrane. We assume the voltage is the same everywhere inside it. Such a patch is called an isopotential compartment.\n\nUnits 5 and 6 connect many patches into cables and whole cells."
+      }
+    },
+    {
+      "id": "predict_rest",
+      "title": "Left alone",
+      "body": {
+        "type": "prediction",
+        "prompt": "The patch starts at -65 mV with no input at all. What will its voltage do over 50 ms?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Stay at about -65 mV",
+            "Drift slowly up to 0 mV",
+            "Fire spikes on its own"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 50.0
+            }
+          }
+        ],
+        "explanation": "It stays put. At -65 mV the inward and outward currents cancel, so nothing changes. This balance point is the resting potential."
+      }
+    },
+    {
+      "id": "rest",
+      "title": "Stable rest",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 50.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.9941,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 50.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "The patch should stay within 0.05 mV of -65 mV and never spike. Reload the lesson to restore i_e = 0.",
+        "explanation": "The voltage never moves more than a hundredth of a millivolt. Rest is a stable balance, not a held value."
+      }
+    },
+    {
+      "id": "no_threshold",
+      "title": "Where is the threshold?",
+      "body": {
+        "type": "narrative",
+        "text": "Open the Docs page of Hodgkin-Huxley. You will find no threshold parameter that triggers a spike.\n\nThere is a value called v_detect. BioNet only uses it to count a spike when the voltage rises through 0 mV. It draws the raster, nothing more. v_rearm then waits for the voltage to fall again, so one spike is counted once."
+      }
+    },
+    {
+      "id": "tradeoff",
+      "title": "Why not always use HH?",
+      "body": {
+        "type": "reflection",
+        "prompt": "If the Hodgkin-Huxley model is more realistic, why did we spend Unit 2 on integrate-and-fire neurons?",
+        "model_answer": "Integrate-and-fire is far cheaper and easier to analyse. Hodgkin-Huxley explains the mechanism, but it costs a few hundred times more computation per neuron and has many more parameters."
+      }
+    }
+  ],
+  "recap": [
+    "A compartment is an isopotential patch of membrane.",
+    "Conductance models spike without a threshold rule.",
+    "The Hodgkin-Huxley patch rests stably at -65 mV."
+  ],
+  "quiz": [
+    {
+      "question": "Isopotential means...",
+      "options": [
+        "The voltage is the same throughout the patch",
+        "There is no voltage across the membrane",
+        "The voltage never changes"
+      ],
+      "correct": 0,
+      "why": "Iso means equal: one voltage for the whole patch, though it can change in time."
+    },
+    {
+      "question": "In the Hodgkin-Huxley model, the spike comes from...",
+      "options": [
+        "A threshold-and-reset rule",
+        "Voltage-gated sodium and potassium channels"
+      ],
+      "correct": 1,
+      "why": "There is no reset rule. The channels open and close with voltage and shape the spike."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.5"
+    ],
+    "pages": [
+      119,
+      120
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "traces": [
+        {
+          "pop": "patch",
+          "state": "v"
+        }
+      ],
+      "title": "Membrane potential"
+    }
+  ]
+}

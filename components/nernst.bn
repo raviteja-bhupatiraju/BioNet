@@ -1,0 +1,39 @@
+// Nernst (reversal) potential of one ion species (Maida, Brain Simulation, ch. 4, pp. 123-124, eq. 4.2-4.5,
+// Table 4.1). The state e_ion is computed from the temperature, the valence and the two concentrations
+// with the book's constants R = 8.31 J/(mol K) and F = 9.6e4 C/mol. The same expression is the initial
+// value and is re-evaluated every step, so live parameter changes move e_ion. Concentrations are
+// dimensionless numbers (only their ratio matters; the tables use mM) and the temperature is in kelvin
+// (K = degrees C + 273). The port e_ion lets the value feed a Voltage input in later components.
+component nernst : neuron {
+  id "book.nernst"; version "0.1.0"; rung 2; differentiable none;
+
+  param temp  : 1 = 293  [250 .. 330]    live "Absolute temperature in kelvin (K = degrees C + 273; 293 K is 20 C).";
+  param z     : 1 = 1    [-3 .. 3]       live "Valence of the ion: +1 for sodium and potassium, +2 for calcium, -1 for chloride. 0 gives E = 0.";
+  param c_out : 1 = 440  [0.001 .. 1000] live "Concentration outside the cell (mM). Sodium 440, potassium 20 for the squid axon.";
+  param c_in  : 1 = 50   [0.001 .. 1000] live "Concentration inside the cell (mM). Sodium 50, potassium 400 for the squid axon.";
+
+  state e_ion : mV = if abs(z) < 0.5 then 0 mV else (8.31*temp/(96000*z))*(1 V)*ln(c_out/c_in) "Reversal potential E_ion = (R T / z F) ln(c_out / c_in).";
+
+  port out e_ion : Voltage;
+
+  solver euler; max_dt 1 ms;
+
+  on when t >= 0 ms { e_ion = if abs(z) < 0.5 then 0 mV else (8.31*temp/(96000*z))*(1 V)*ln(c_out/c_in); }
+
+  doc {
+    one "The voltage at which an ion's diffusion pushing it across the membrane exactly cancels the electric force pulling it back, computed from the ion concentrations on both sides.";
+    paragraph "A cell membrane separates two salty solutions. If a channel lets only one kind of ion through, that ion diffuses from the side where it is crowded to the side where it is rare. As it moves, it carries charge, and a voltage builds up that pulls it back. When the two effects balance, there is no net flow: the voltage at that point is the reversal potential (or Nernst potential) of the ion. It grows with the logarithm of the concentration ratio and with temperature. For the squid axon, sodium is about nine times more concentrated outside, so its reversal potential is positive (about +55 mV); potassium is twenty times more concentrated inside, so its reversal potential is negative (about -76 mV). These two numbers are the batteries of the Hodgkin-Huxley circuit. The resting potential of -65 mV lies between them, much closer to the potassium one because at rest most open channels are potassium channels. This component only evaluates the formula, so you can slide the concentrations and the temperature and see the battery change.";
+    derivation "Nernst equation: E_ion = (R T / (z F)) ln([ion]_out / [ion]_in), with R = 8.31 J/(mol K), F = 9.6e4 C/mol, T in kelvin and z the valence. In millivolts, with T = 293 K and z = +1: R T / F = 8.31 * 293 / 9.6e4 = 25.36 mV. Sodium (440 mM outside, 50 mM inside): E_Na = 25.36 ln(440/50) = 25.36 * 2.175 = 55.2 mV. Potassium (20 mM outside, 400 mM inside): E_K = 25.36 ln(20/400) = 25.36 * (-3.00) = -76.0 mV (published tables round this to -75.9 or about -80, but the formula gives -76). If both concentrations are equal the logarithm is zero and E = 0. The state is recomputed every step from the live parameters. A deliberate guard: if the valence is 0 (no charge, no electrical force) the potential is set to 0 instead of dividing by zero.";
+    grounding "Established physics: the Nernst equation follows from equilibrium thermodynamics (diffusion against drift). Limitations: it holds for a channel that passes one ion type only; real membranes pass several ions, and then the resting potential is a weighted mixture (the Goldman equation, which this component does not use). The ion concentrations are treated as constants; during a spike only a tiny fraction of the ions move, so this is an excellent approximation for a single spike. Here concentrations are in mM and temperature in kelvin as plain numbers because the DSL has no such units.";
+    ref "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 123-124 (eq. 4.2-4.5, Table 4.1) and appendix 4.7.2.";
+    ref "Johnston D, Wu SM (1995) Foundations of Cellular Neurophysiology. MIT Press, p. 17 (squid axon concentrations).";
+    ref "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer, chapter 1.";
+    ref "Sterratt D, Graham B, Gillies A, Willshaw D (2011) Principles of Computational Modelling in Neuroscience. Cambridge University Press, chapter 2.";
+    misconception "The resting potential is the reversal potential of one ion. It is a compromise between several: at rest the membrane is mostly permeable to potassium, so the resting potential sits near E_K, but not exactly at it.";
+    misconception "Ion concentrations change a lot during a spike. Only a tiny fraction of the ions cross the membrane, so the reversal potentials hardly move.";
+    experiment "Leave the defaults (sodium, 293 K) and read e_ion: 55.2 mV. Set c_out = 20 and c_in = 400 and read -76.0 mV (potassium).";
+    experiment "Raise the temperature from 293 K to 310 K (body temperature) and see how much E_Na changes: only about 3 mV.";
+    experiment "Set z = -1 with c_out = 560 and c_in = 50 (an anion such as chloride) and see that the sign flips relative to a cation with the same ratio.";
+    status "established biology";
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.lab_fast_synapses",
+  "tier": "R0",
+  "needs": [],
+  "steps": {
+    "intro": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_together": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "together": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "predict_apart": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "apart": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "coincide": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "reflect": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_together",
+      "condition": "v_max of fast in [0, 60)",
+      "value": -50.184669
+    },
+    {
+      "step": "predict_apart",
+      "condition": "v_max of fast in [0, 60)",
+      "value": -53.914185
+    },
+    {
+      "step": "predict_apart",
+      "condition": "v_max of slow in [0, 60)",
+      "value": -50.095787
+    }
+  ]
+}

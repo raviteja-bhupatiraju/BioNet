@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "kind": "diagram",
+ "id": "w_myelin",
+ "title": "A myelinated axon",
+ "caption": "Myelin wraps the axon. Short gaps, the nodes, carry the sodium channels.",
+ "svg": "assets/myelin.svg",
+ "credit": "Original drawing for BioNet, after the idea of Maida Figs. 6.1 and 6.9 (pp. 204, 221).",
+ "hotspots": [
+  {
+   "svg_id": "internode",
+   "label": "Internode: axon wrapped in myelin",
+   "glossary": "myelin"
+  },
+  {
+   "svg_id": "node",
+   "label": "Node of Ranvier: bare membrane with many sodium channels",
+   "glossary": "saltatory conduction"
+  },
+  {
+   "svg_id": "axon",
+   "label": "The axon inside",
+   "glossary": "axon"
+  }
+ ]
+}

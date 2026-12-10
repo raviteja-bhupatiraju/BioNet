@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_synapse_steps",
+  "title": "Five steps across the synapse",
+  "caption": "Press play or drag the slider. Each step of chemical transmission lights up in turn.",
+  "svg": "assets/synapse_steps.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 3.1 (p. 79).",
+  "hotspots": [
+    {
+      "svg_id": "ca",
+      "label": "Voltage-gated calcium channel",
+      "glossary": "ion channel"
+    },
+    {
+      "svg_id": "vesicle",
+      "label": "A docked vesicle holds about 5,000 transmitter molecules",
+      "glossary": "quantal release"
+    },
+    {
+      "svg_id": "cleft",
+      "label": "The synaptic cleft is about 20 nm wide"
+    },
+    {
+      "svg_id": "receptor",
+      "label": "A ligand-gated channel opens when transmitter binds",
+      "glossary": "neurotransmitter"
+    }
+  ],
+  "animation": {
+    "duration_s": 6,
+    "scrub": true,
+    "loop": false,
+    "keyframes": [
+      {
+        "t_s": 0,
+        "show": [
+          "spike"
+        ],
+        "hide": [
+          "transmitter"
+        ],
+        "caption": "A spike reaches the terminal."
+      },
+      {
+        "t_s": 1.5,
+        "show": [
+          "ca"
+        ],
+        "caption": "Calcium channels open. This is the slowest step."
+      },
+      {
+        "t_s": 3,
+        "show": [
+          "vesicle"
+        ],
+        "caption": "Calcium makes vesicles fuse and release transmitter."
+      },
+      {
+        "t_s": 4,
+        "show": [
+          "transmitter"
+        ],
+        "caption": "Transmitter crosses the cleft."
+      },
+      {
+        "t_s": 5,
+        "show": [
+          "receptor"
+        ],
+        "caption": "Channels in the receiver open for a few milliseconds."
+      }
+    ]
+  }
+}

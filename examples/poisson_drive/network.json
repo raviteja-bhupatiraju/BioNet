@@ -1,0 +1,97 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cells_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cells",
+        "type": "state_probe"
+      },
+      "label": "Probe: LIF cells v"
+    },
+    "raster_cells": {
+      "kind": {
+        "target": {
+          "node": "cells",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF cells"
+    },
+    "raster_noise": {
+      "kind": {
+        "target": {
+          "node": "noise",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Poisson input"
+    }
+  },
+  "meta": {
+    "description": "Twenty neurons are hit by random input spikes and answer with irregular spikes of their own.",
+    "title": "A neuron in a storm of random input"
+  },
+  "populations": {
+    "cells": {
+      "component": "bionet.lif",
+      "label": "LIF cells",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "noise": {
+      "component": "bionet.poisson",
+      "label": "Poisson input",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 200
+    }
+  },
+  "projections": {
+    "noise_to_cells": {
+      "conn": {
+        "k": 100,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Noise to cells",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "cells",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "noise",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.7
+    }
+  },
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 7
+  }
+}

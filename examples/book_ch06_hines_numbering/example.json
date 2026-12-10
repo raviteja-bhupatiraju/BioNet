@@ -1,0 +1,256 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "6.11",
+      "6.12",
+      "6.13",
+      "6.16",
+      "6.17",
+      "6.18"
+    ],
+    "items": [
+      "6.10",
+      "6.11",
+      "6.8"
+    ],
+    "pages": [
+      225,
+      226,
+      227,
+      233,
+      234,
+      235,
+      236,
+      237
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.05,
+        "duration_ms": 10.0,
+        "label": "Crank-Nicolson, dt 0.05 ms"
+      },
+      {
+        "dt_ms": 20.0,
+        "duration_ms": 400.0,
+        "label": "backward Euler, dt 20 ms, constant input",
+        "params": [
+          {
+            "name": "theta",
+            "node": "tree_a",
+            "value": 1.0
+          },
+          {
+            "name": "theta",
+            "node": "tree_b",
+            "value": 1.0
+          },
+          {
+            "name": "inj1_kind",
+            "node": "tree_a",
+            "value": 0.0
+          },
+          {
+            "name": "inj1_kind",
+            "node": "tree_b",
+            "value": 0.0
+          },
+          {
+            "name": "inj1_amp",
+            "node": "tree_a",
+            "value": 100.0
+          },
+          {
+            "name": "inj1_amp",
+            "node": "tree_b",
+            "value": 100.0
+          }
+        ]
+      },
+      {
+        "dt_ms": 0.05,
+        "duration_ms": 20.0,
+        "label": "forward Euler, dt 0.05 ms (diverges)",
+        "params": [
+          {
+            "name": "theta",
+            "node": "tree_a",
+            "value": 0.0
+          },
+          {
+            "name": "theta",
+            "node": "tree_b",
+            "value": 0.0
+          }
+        ]
+      }
+    ],
+    "tables": [
+      "6.3"
+    ]
+  },
+  "book_checks": [
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 61) numbered 60 and 100: identical voltage",
+      "probes": [
+        "tree_a.v[60]",
+        "tree_b.v[100]"
+      ]
+    },
+    {
+      "approx": 5.735751435,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 61",
+      "probe": "tree_b.v[100]",
+      "t_ms": 2.5,
+      "tol": 0.00005935751435
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 1) numbered 0 and 40: identical voltage",
+      "probes": [
+        "tree_a.v[0]",
+        "tree_b.v[40]"
+      ]
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 1",
+      "probe": "tree_b.v[40]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 40) numbered 39 and 79: identical voltage",
+      "probes": [
+        "tree_a.v[39]",
+        "tree_b.v[79]"
+      ]
+    },
+    {
+      "approx": 1.353872638,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 40",
+      "probe": "tree_b.v[79]",
+      "t_ms": 2.5,
+      "tol": 0.00001553872638
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 41) numbered 40 and 80: identical voltage",
+      "probes": [
+        "tree_a.v[40]",
+        "tree_b.v[80]"
+      ]
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 41",
+      "probe": "tree_b.v[80]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 81) numbered 80 and 0: identical voltage",
+      "probes": [
+        "tree_a.v[80]",
+        "tree_b.v[0]"
+      ]
+    },
+    {
+      "approx": 1.469644341,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 81",
+      "probe": "tree_b.v[0]",
+      "t_ms": 2.5,
+      "tol": 0.00001669644341
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 120) numbered 119 and 39: identical voltage",
+      "probes": [
+        "tree_a.v[119]",
+        "tree_b.v[39]"
+      ]
+    },
+    {
+      "approx": 0.008818090603,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 120",
+      "probe": "tree_b.v[39]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.00017955,
+      "metric": "trace_diff",
+      "note": "same physical compartment (book 160) numbered 159 and 159: identical voltage",
+      "probes": [
+        "tree_a.v[159]",
+        "tree_b.v[159]"
+      ]
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle at 2.5 ms, book compartment 160",
+      "probe": "tree_b.v[159]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "lt": 1000.0,
+      "metric": "probe_max",
+      "note": "backward Euler at dt = 20 ms stays bounded (diagonally dominant matrix)",
+      "probe": "tree_a.v[60]",
+      "run": 1
+    },
+    {
+      "code": "nonfinite_state",
+      "metric": "run_error",
+      "note": "forward Euler at dt = 0.05 ms: phi g = 4 per side, far beyond 1/2; the run diverges",
+      "run": 2
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 10.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "tree_a"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "tree_b"
+      }
+    ]
+  },
+  "one_line": "The Hines solver handles any numbering of a branched tree in linear time; two numberings of one tree give identical voltages.",
+  "schema": 1,
+  "tags": [
+    "compartments",
+    "numerics"
+  ],
+  "title": "Hines numbering: same tree, same answer",
+  "try_this": [
+    "Write the 6 x 6 matrix of book Fig 6.16 for the tree of Fig 6.11 and eliminate it row by row as in Table 6.3.",
+    "Why does every row of a Hines matrix have at most one entry right of the diagonal? Think of each compartment's single parent.",
+    "Check diagonal dominance (eq. 6.65) for a row of A and of D at dt = 0.05 ms. Which matrix loses it?"
+  ],
+  "what_to_watch": "Tree A is the branched dendrite of book Fig 6.13 with its root at compartment 1. Tree B is the same tree with the segments listed in a different order, so the Hines elimination starts from compartment 81. Both receive the same alpha current in the same physical place. Their voltages agree to the last digit the probes show. Run 1 uses backward Euler at a huge step and stays bounded; run 2, forward Euler, diverges."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p157",
+  "kind": "spot_the_slip",
+  "title": "Seconds or milliseconds?",
+  "book": {
+    "pages": [
+      157,
+      177,
+      189,
+      195
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_04_superposition",
+  "page": 157,
+  "claim": "A figure caption in the textbook says a cable was simulated for 100 seconds. Its membrane time constant is 20 ms.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "Which run length fits the figure?",
+    "options": [
+      "100 s",
+      "100 ms",
+      "100 microseconds"
+    ],
+    "correct": 1
+  },
+  "correction": "It means 100 ms. A few other unit slips sit nearby: one input is 10^-10 A per mm, and one compartment area is 314 square micrometres."
+}

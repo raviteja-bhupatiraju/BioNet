@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c5_pavlov",
+  "title": "Pavlov's bell",
+  "version": "0.1.0",
+  "summary": "Build challenge: wire a circuit that learns to drool at a bell.",
+  "misconception": {
+    "statement": "Learning needs a teacher.",
+    "why_plausible": "School has teachers.",
+    "correct_view": "A local timing rule wires a predictive cue to a response.",
+    "how_attacked": "The learner wires food and a Learn link."
+  },
+  "learning_goals": ["Wire a learning circuit from its parts."],
+  "components": ["bionet.lif", "bionet.regular_input", "bionet.exp_cond", "bionet.exp_cond_stdp"],
+  "references": ["Pavlov IP (1927) Conditioned Reflexes. Oxford University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "bell",
+        "size": 10,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.5], ["t_start", 0.0], ["t_stop", 10000000.0]]
+      },
+      {
+        "id": "food",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.45], ["t_start", 1000.0], ["t_stop", 3000.0]]
+      },
+      {
+        "id": "drool",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 4000.0, "probes": [{"pop": "drool", "state": "v", "neurons": [0]}]},
+  "layout": {"bell": [0.0, -112.0], "food": [0.0, 140.0], "drool": [364.0, 0.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["bell", "food", "drool"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Pavlov's bell",
+      "body": {
+        "type": "challenge",
+        "goal": "Before training the bell does nothing. Food comes just after the bell from 1 to 3 seconds. After training, the bell alone must make the dog drool. Wire it.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "Before training, the bell alone does nothing"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "drool", "window": {"t_start_ms": 3100.0, "t_end_ms": 4000.0}},
+            "test": {"op": "ge", "value": 5.0},
+            "say": "After training, the bell alone makes the dog drool"
+          }
+        ],
+        "hints": [
+          "Food must make the drool neuron fire every time: link Food to Drool with a strong Excite link (about 25).",
+          "Link the bell to the drool neuron with a Learn link (the dashed one on the shelf). It starts weak, so the bell does nothing at first.",
+          "If the bell already makes the dog drool before training, click its Learn link and make it weaker (about 0.3)."
+        ],
+        "explanation": "Food fires the drool neuron just after every bell, so the bell's Learn link grows until the bell alone is enough."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond", "bionet.exp_cond_stdp"], "max_pops": 6},
+      "extra_conditions": [
+        {
+          "kind": "has_proj",
+          "pre": "bell",
+          "post": "drool",
+          "sign": "exc",
+          "say": "The bell is linked to the drool neuron"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does your dog drool at the bell at the end, but not at the start?",
+        "model_answer": "At the start the bell's Learn link is too weak to fire the drool neuron. During training the bell keeps firing just before the drool neuron, so the link grows strong enough."
+      }
+    },
+    {
+      "id": "transfer",
+      "transfer": {},
+      "title": "Test a new cue",
+      "body": {
+        "type": "reflection",
+        "prompt": "A robot learns to blink when it hears a click. What two tests with the click alone would tell you whether training changed the circuit?",
+        "model_answer": "Play the click alone before training and again after training. Keep the click and the starting conditions the same. If the blink appears only afterward, the circuit's response changed."
+      }
+    }
+  ],
+  "remember": "Pair the cue with the response and the Learn link does the rest.",
+  "recap": ["You wired a circuit that learns from pairing."],
+  "labels": {"bell": {"text": "Bell"}, "food": {"text": "Food"}, "drool": {"text": "Drool"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "bell",
+        "size": 10,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.5], ["t_start", 0.0], ["t_stop", 10000000.0]]
+      },
+      {
+        "id": "food",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [["rate", 0.01], ["phase0", 0.45], ["t_start", 1000.0], ["t_stop", 3000.0]]
+      },
+      {
+        "id": "drool",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "bell_to_drool",
+        "pre": "bell",
+        "post": "drool",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.3,
+        "delay_ms": 1.0,
+        "params": [
+          ["tau_syn", 5.0],
+          ["e_rev", 0.0],
+          ["tau_plus", 20.0],
+          ["tau_minus", 20.0],
+          ["a_plus", 0.2],
+          ["a_minus", 0.24],
+          ["w_min", 0.0],
+          ["w_max", 4.0]
+        ]
+      },
+      {
+        "id": "food_to_drool",
+        "pre": "food",
+        "post": "drool",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  }
+}

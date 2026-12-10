@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c1_late_bloomer",
+  "title": "Late bloomer",
+  "version": "0.1.0",
+  "summary": "Build challenge: place a neuron whose first spike comes between 80 and 120 ms.",
+  "misconception": {
+    "statement": "The firing rate goes up in step with the push: double the push, double the rate.",
+    "why_plausible": "Many everyday controls are linear, like a volume knob.",
+    "correct_view": "The rate rises steeply just above the threshold push and more slowly later, with a ceiling. Timing near the threshold push is very sensitive.",
+    "how_attacked": "The learner tunes a neuron they placed themselves against a measured goal."
+  },
+  "learning_goals": ["Use the leak to make a late first spike."],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "metronome",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1200.0, "probes": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+  "layout": {"metronome": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "trace", "title": "Voltage", "traces": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+    {"kind": "raster", "title": "Spikes", "pops": ["metronome"]}
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Late bloomer",
+      "body": {
+        "type": "challenge",
+        "goal": "Drop a Neuron on the bench. Push it so its first spike comes between 80 and 120 ms.",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "metronome", "window": {"t_start_ms": 0.0, "t_end_ms": 1200.0}},
+            "test": {"op": "between", "lo": 80.0, "hi": 120.0},
+            "say": "The first spike comes between 80 and 120 ms"
+          }
+        ],
+        "hints": [
+          "A late first spike needs a push just above the smallest push that fires.",
+          "That smallest push was 187.5. Go a tiny bit above it.",
+          "Try 189."
+        ],
+        "explanation": "Just above 187.5, the last millivolt before the firing line takes a long time. Half a unit of push moves the first spike by tens of milliseconds."
+      },
+      "build": [{"pop": "metronome"}],
+      "controls": {
+        "visible": [{"pop": "metronome", "name": "i_e"}],
+        "changeable": [{"pop": "metronome", "name": "i_e", "min": 0.0, "max": 500.0, "step": 0.5}]
+      },
+      "solution": [{"pop": "metronome", "name": "i_e", "value": 189.0}]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: how did you make the first spike come late?",
+        "model_answer": "I set the push only just above the smallest push that fires. The leak almost balances the push, so the voltage creeps up to the firing line very slowly."
+      }
+    }
+  ],
+  "remember": "A push only just strong enough fills the neuron slowly, so its first spike comes late.",
+  "recap": ["You used the leak to make a late first spike."],
+  "labels": {"metronome": {"text": "Your neuron"}, "metronome.i_e": {"text": "Push", "unit": "pA"}}
+}

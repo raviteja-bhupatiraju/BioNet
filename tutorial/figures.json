@@ -1,0 +1,1051 @@
+{
+  "schema": 1,
+  "figures": [
+    {
+      "figure": "1.1",
+      "page": 12,
+      "caption_summary": "A historical recording of one action potential with a timing wave underneath: the spike is a brief, stereotyped voltage pulse.",
+      "mode": "S",
+      "mode_note": "shape",
+      "kind": "photo",
+      "targets": [{"lesson": "t01_01_computing_element", "steps": ["S3", "S4"]}]
+    },
+    {
+      "figure": "1.2",
+      "page": 13,
+      "caption_summary": "Drawings of several neuron shapes and a classic stained-tissue drawing showing how varied real neurons look.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_01_computing_element", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.3",
+      "page": 16,
+      "caption_summary": "How a chemical synapse passes a signal: spike arrives, calcium enters, vesicles release transmitter across a narrow cleft.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_02_synapse_dale", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.4",
+      "page": 17,
+      "caption_summary": "A cartoon neuron (dendrites, soma, axon) and a brain slice where myelinated white matter looks dark beside grey matter.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_01_computing_element", "steps": ["S1"]}, {"lesson": "t06_01_myelin", "steps": ["S7"]}]
+    },
+    {
+      "figure": "1.5",
+      "page": 21,
+      "caption_summary": "Side view of a human brain hemisphere with its lobes, and a map that divides the cortex into numbered areas.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.6",
+      "page": 22,
+      "caption_summary": "The cortex inflated and flattened by software so that the folded sheet and its sensory areas can be seen at once.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.7",
+      "page": 22,
+      "caption_summary": "Cortical layers compared between six-layer neocortex and simpler allocortex, plus a pyramidal cell and its layer targets.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S3", "S4"]}]
+    },
+    {
+      "figure": "1.8",
+      "page": 25,
+      "caption_summary": "A diagram of the cortical sheet: neocortex in the middle, allocortex at the edge, split into many linked areas.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.9",
+      "page": 27,
+      "caption_summary": "Two six-layered cortical areas wired together: feedforward links leave upper layers, feedback links return to other layers.",
+      "mode": "S",
+      "mode_note": "toy",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S5", "S6"]}]
+    },
+    {
+      "figure": "1.10",
+      "page": 28,
+      "caption_summary": "A wiring chart of visual areas in which most connections run both ways, with input arriving from the eye via the thalamus.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S6", "S7"]}]
+    },
+    {
+      "figure": "1.11",
+      "page": 32,
+      "caption_summary": "Orientation columns: neighbouring cells prefer slowly rotating line angles, so one full cycle spans a fraction of a millimetre.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.12",
+      "page": 32,
+      "caption_summary": "A few typical excitatory and inhibitory connections inside one vertical minicolumn of cortex.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2"]}]
+    },
+    {
+      "figure": "1.13",
+      "page": 34,
+      "caption_summary": "A minicolumn sketched as a bundle of pyramidal cells with short-range excitation and wider inhibition around it.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2"]}]
+    },
+    {
+      "figure": "1.14",
+      "page": 35,
+      "caption_summary": "A classic drawing of the retina: light passes through layers of cells before reaching the photoreceptors at the back.",
+      "mode": "D",
+      "kind": "anatomy",
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S6"]}]
+    },
+    {
+      "figure": "1.15",
+      "page": 36,
+      "caption_summary": "Centre-surround receptive fields: a spot in the centre excites (or inhibits) a cell, a ring around it does the opposite.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S7"]}]
+    },
+    {
+      "figure": "1.16",
+      "page": 37,
+      "caption_summary": "Neurons touching through chemical synapses, with vesicles of transmitter waiting inside the sending terminals.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t01_02_synapse_dale", "steps": ["S1"]}, {"lesson": "t03_01_networks_graphs", "steps": ["S1"]}]
+    },
+    {
+      "figure": "1.17",
+      "page": 39,
+      "caption_summary": "A sensory neuron fires faster as the stimulus grows stronger: firing rate rises steadily with intensity.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch01_population_rate",
+      "targets": [{"lesson": "t01_06_population_code", "steps": ["S5"]}]
+    },
+    {
+      "figure": "2.1",
+      "page": 43,
+      "caption_summary": "Symbols for the ideal circuit parts used in neuron models: resistor, capacitor, battery, current source, switch.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t02_01_charge_ohm", "steps": ["S2"]}]
+    },
+    {
+      "figure": "2.2",
+      "page": 45,
+      "caption_summary": "Two resistors in series and in parallel: resistances add in series, conductances add in parallel.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t02_01_charge_ohm", "steps": ["S2"]}]
+    },
+    {
+      "figure": "2.3",
+      "page": 47,
+      "caption_summary": "A membrane seen as a capacitor: two conducting fluids separated by a thin insulating layer, drawn as a small RC circuit.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t02_02_membrane_capacitor", "steps": ["S1"]}]
+    },
+    {
+      "figure": "2.4",
+      "page": 50,
+      "caption_summary": "A charged capacitor draining through a resistor: the voltage falls exponentially and reaches about 37% after one time constant.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch02_rc_discharge",
+      "targets": [{"lesson": "t02_03_rc_discharge", "steps": ["S3"]}]
+    },
+    {
+      "figure": "2.5",
+      "page": 51,
+      "caption_summary": "The same RC circuit with a battery switched in: the voltage now relaxes toward the battery value with the same time constant.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch02_rc_charge",
+      "targets": [{"lesson": "t02_04_rc_battery", "steps": ["S3"]}]
+    },
+    {
+      "figure": "2.6",
+      "page": 54,
+      "caption_summary": "The integrate-and-fire neuron as a circuit: a capacitor charges until a threshold switch shorts it, making a spike and a reset.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t02_05_if_neuron", "steps": ["S1"]}]
+    },
+    {
+      "figure": "2.7",
+      "page": 57,
+      "caption_summary": "Firing rate against injected current for integrate-and-fire neurons, with and without a refractory period; the curve starts at the rheobase.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch02_fI_refractory",
+      "targets": [{"lesson": "t02_07_isi_fi", "steps": ["S6", "S7"]}]
+    },
+    {
+      "figure": "2.8",
+      "page": 59,
+      "caption_summary": "Voltage of an integrate-and-fire neuron under constant current: a saw-tooth that climbs, resets and repeats at a fixed interval.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch02_if_period",
+      "targets": [{"lesson": "t02_07_isi_fi", "steps": ["S3", "S4"]}]
+    },
+    {
+      "figure": "2.9",
+      "page": 60,
+      "caption_summary": "Forward Euler drawn as geometry: follow the slope at the current point for one step to estimate the next value.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S2"]}]
+    },
+    {
+      "figure": "2.10",
+      "page": 61,
+      "caption_summary": "A short program that simulates an integrate-and-fire neuron with the exponential-Euler update and prints time and voltage.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig2_10.csv"],
+      "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S3", "S5"]}]
+    },
+    {
+      "figure": "2.11",
+      "page": 63,
+      "caption_summary": "Forward Euler drifts away from the exact solution while exponential Euler stays on it, for the same step size.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig2_11.csv", "book/reference/out/fig2_11_spikes.csv"],
+      "example": "book_ch02_euler_vs_expeuler",
+      "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S5"]}]
+    },
+    {
+      "figure": "2.12",
+      "page": 65,
+      "caption_summary": "Three cortical cell types from the Izhikevich model: regular spiking, intrinsic bursting and chattering, after current switches on.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig2_12_rs.csv", "book/reference/out/fig2_12_ib.csv", "book/reference/out/fig2_12_ch.csv", "book/reference/out/fig2_12_spikes.csv"],
+      "example": "book_ch02_izh_types",
+      "targets": [{"lesson": "t02_10_izhikevich_model", "steps": ["S4", "S5", "S6", "S7"]}]
+    },
+    {
+      "figure": "2.13",
+      "page": 68,
+      "caption_summary": "A short program that runs the chattering Izhikevich neuron with forward Euler and plots its voltage.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig2_12_ch.csv"],
+      "example": "book_ch02_chattering",
+      "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S1"]}, {"lesson": "t02_10_izhikevich_model", "steps": ["S7"]}]
+    },
+    {
+      "figure": "2.14",
+      "page": 69,
+      "caption_summary": "A regular-spiking Izhikevich neuron simulated with a large and a small time step gives almost the same spikes.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/table2_2_rs_dt1.csv", "book/reference/out/table2_2_rs_dt0p01.csv", "book/reference/out/table2_2_spikes.csv"],
+      "example": "book_ch02_stepsize",
+      "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S4"]}],
+      "states": {"v": "v_pad"},
+      "t_offset_ms": {"book/reference/out/table2_2_rs_dt1.csv": -1.0, "book/reference/out/table2_2_rs_dt0p01.csv": -0.01}
+    },
+    {
+      "figure": "2.15",
+      "page": 71,
+      "caption_summary": "Several spike trains from one Poisson process with a refractory period: irregular, yet with the same average rate.",
+      "mode": "S",
+      "kind": "plot",
+      "example": "book_ch02_poisson_trials",
+      "targets": [{"lesson": "t02_12_poisson_trains", "steps": ["S4", "S6"]}]
+    },
+    {
+      "figure": "3.1",
+      "page": 79,
+      "caption_summary": "A simplified chemical synapse: calcium entry makes vesicles fuse and release transmitter, which opens channels on the other side.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t03_02_synaptic_biology", "steps": ["S1"]}]
+    },
+    {
+      "figure": "3.2",
+      "page": 82,
+      "caption_summary": "The integrate-and-fire circuit with an added synaptic conductance that a spike from another neuron switches on briefly.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t03_03_alpha_conductance", "steps": ["S1"]}]
+    },
+    {
+      "figure": "3.3",
+      "page": 84,
+      "caption_summary": "Shapes of synaptic conductance over time: the alpha function and other common waveforms for fast synapses.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t03_03_alpha_conductance", "steps": ["S5", "S6"]}, {"lesson": "t03_05_temporal_summation", "steps": ["S2"]}]
+    },
+    {
+      "figure": "3.4",
+      "page": 87,
+      "caption_summary": "Temporal summation: a Poisson spike train, the conductance it builds up when responses overlap, and the resulting voltage.",
+      "mode": "S",
+      "kind": "plot",
+      "targets": [{"lesson": "t03_05_temporal_summation", "steps": ["S4"]}]
+    },
+    {
+      "figure": "3.5",
+      "page": 90,
+      "caption_summary": "Three ways to compute summed synaptic conductance compared: the direct sum, an inaccurate forward-Euler version and a trace method.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t03_06_conductance_traces", "steps": ["S3"]}]
+    },
+    {
+      "figure": "3.6",
+      "page": 92,
+      "caption_summary": "A regular-spiking neuron receiving three alpha-function synapses plus an injected current.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t03_07_shunting", "steps": ["S1"]}, {"lesson": "t03_08_rs_with_synapses", "steps": ["S1"]}]
+    },
+    {
+      "figure": "3.7",
+      "page": 93,
+      "caption_summary": "Synaptic input changes the firing of a neuron driven by a slowly varying current: spike times shift where inputs arrive.",
+      "mode": "S",
+      "kind": "plot",
+      "targets": [{"lesson": "t03_08_rs_with_synapses", "steps": ["S3", "S4"]}]
+    },
+    {
+      "figure": "3.8",
+      "page": 100,
+      "caption_summary": "The classic STDP window: pre before post strengthens a synapse, post before pre weakens it, both fading with the time gap.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t03_12_stdp_rule", "steps": ["S3"]}]
+    },
+    {
+      "figure": "3.9",
+      "page": 104,
+      "caption_summary": "STDP at one synapse: pre and post spike trains with slightly different periods, and the weight changing as their order flips.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t03_13_stdp_implementation", "steps": ["S3"]}]
+    },
+    {
+      "figure": "3.10",
+      "page": 112,
+      "caption_summary": "Recorded responses of one neuron to repeated identical inputs vary a lot from trial to trial.",
+      "mode": "D",
+      "kind": "photo",
+      "targets": [{"lesson": "t03_16_quantal_release", "steps": ["S1"]}]
+    },
+    {
+      "figure": "3.11",
+      "page": 113,
+      "caption_summary": "How many transmitter packets ten release sites deliver: binomial counts for several release probabilities, with Poisson and Gaussian approximations.",
+      "mode": "S",
+      "mode_note": "+W",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t03_16_quantal_release", "steps": ["S2", "S5"]}]
+    },
+    {
+      "figure": "4.1",
+      "page": 121,
+      "caption_summary": "The membrane potential measured inside a cell against the outside fluid, with a typical resting value near -70 mV.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S1"]}]
+    },
+    {
+      "figure": "4.2",
+      "page": 122,
+      "caption_summary": "Ions diffusing through a selective membrane build up a voltage that finally balances the concentration difference.",
+      "mode": "W",
+      "kind": "schematic",
+      "csv": ["book/reference/out/nernst.csv"],
+      "example": "book_ch04_nernst",
+      "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S1"]}]
+    },
+    {
+      "figure": "4.3",
+      "page": 125,
+      "caption_summary": "Growing current steps into a neuron: small steps give small voltage bumps, a large enough step triggers an action potential.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "example": "book_ch04_current_steps",
+      "targets": [{"lesson": "t04_03_ap_story", "steps": ["S2", "S3"]}]
+    },
+    {
+      "figure": "4.4",
+      "page": 127,
+      "caption_summary": "During an action potential the sodium conductance rises and falls first, the potassium conductance follows more slowly.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig4_4.csv"],
+      "example": "book_ch04_ap_conductances",
+      "targets": [{"lesson": "t04_03_ap_story", "steps": ["S5", "S6"]}, {"lesson": "t04_06_hh_numerics"}]
+    },
+    {
+      "figure": "4.5",
+      "page": 128,
+      "caption_summary": "The Hodgkin-Huxley circuit of a membrane patch: capacitor, leak, and voltage-dependent sodium and potassium branches in parallel.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t04_04_hh_circuit", "steps": ["S1"]}]
+    },
+    {
+      "figure": "4.6",
+      "page": 136,
+      "caption_summary": "Steady-state values and time constants of the m, h and n gates as functions of membrane voltage.",
+      "mode": "W",
+      "mode_note": "+S",
+      "kind": "plot",
+      "targets": [{"lesson": "t04_05_gating_curves", "steps": ["S3", "S6"]}]
+    },
+    {
+      "figure": "4.7",
+      "page": 136,
+      "caption_summary": "A flow chart of how voltage, gates, conductances and currents feed back on each other in the Hodgkin-Huxley model.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t04_05_gating_curves", "steps": ["S5"]}]
+    },
+    {
+      "figure": "4.8",
+      "page": 138,
+      "caption_summary": "First half of a program that simulates the Hodgkin-Huxley model step by step.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig4_11.csv"],
+      "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S1", "S5"]}]
+    },
+    {
+      "figure": "4.9",
+      "page": 139,
+      "caption_summary": "Second half of the Hodgkin-Huxley simulation program.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig4_11.csv"],
+      "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S1", "S5"]}]
+    },
+    {
+      "figure": "4.10",
+      "page": 140,
+      "caption_summary": "Input current near the rheobase gives a few spikes; a somewhat larger current gives continuous firing that starts at a high rate.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig4_10_counts.csv", "book/reference/out/hh_fi_curve.csv"],
+      "example": "book_ch04_rheobase",
+      "targets": [{"lesson": "t04_07_fi_type2", "steps": ["S2"]}, {"lesson": "t04_06_hh_numerics", "steps": ["S6"]}]
+    },
+    {
+      "figure": "4.11",
+      "page": 142,
+      "caption_summary": "The Hodgkin-Huxley simulation written in another programming language.",
+      "mode": "S",
+      "mode_note": "oracle",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig4_11.csv", "book/reference/out/fig4_11_6p3.csv"],
+      "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S5"]}]
+    },
+    {
+      "figure": "4.12",
+      "page": 143,
+      "caption_summary": "The helper function that updates the gate rate constants in that program.",
+      "mode": "S",
+      "mode_note": "oracle",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig4_11.csv"],
+      "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S5"]}]
+    },
+    {
+      "figure": "5.1",
+      "page": 148,
+      "caption_summary": "A short slice of passive cable: current flows along the inside and leaks out through the membrane.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t05_02_cable_equation", "steps": ["S1"]}]
+    },
+    {
+      "figure": "5.2",
+      "page": 153,
+      "caption_summary": "Steady voltage along a cable around a point input: it falls off exponentially on both sides, set by the length constant.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t05_03_length_constant", "steps": ["S4"]}],
+      "example": "book_ch05_electrotonic_spread"
+    },
+    {
+      "figure": "5.3",
+      "page": 156,
+      "caption_summary": "Two point inputs on a passive cable: the total voltage is simply the sum of the two single-input profiles.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t05_04_superposition", "steps": ["S2"]}],
+      "example": "book_ch05_two_sources"
+    },
+    {
+      "figure": "5.4",
+      "page": 157,
+      "caption_summary": "A steady input spread over a stretch of cable gives a flat-topped voltage profile with exponential tails.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t05_04_superposition", "steps": ["S4"]}],
+      "example": "book_ch05_segment_injection"
+    },
+    {
+      "figure": "5.5",
+      "page": 160,
+      "caption_summary": "Forward Euler on the heat equation: a slightly smaller time step stays smooth, a slightly larger one blows up.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_5_dt0p0012.csv", "book/reference/out/fig5_5_dt0p0013.csv"],
+      "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S4"]}, {"lesson": "t05_06_stability", "steps": ["S2"]}],
+      "example": "book_ch05_heat_forward_euler"
+    },
+    {
+      "figure": "5.6",
+      "page": 161,
+      "caption_summary": "A space-time grid for a cable simulation, showing which neighbouring points one forward-Euler update uses.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S2"]}]
+    },
+    {
+      "figure": "5.7",
+      "page": 163,
+      "caption_summary": "Pseudocode for the forward-Euler cable simulation behind the stable run.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_5_dt0p0012.csv"],
+      "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S5"]}]
+    },
+    {
+      "figure": "5.8",
+      "page": 165,
+      "caption_summary": "Grids with different space and time steps, showing when forward Euler stays stable and when it does not.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t05_06_stability", "steps": ["S3", "S5"]}]
+    },
+    {
+      "figure": "5.9",
+      "page": 167,
+      "caption_summary": "Pseudocode for backward Euler, which stays stable even with large time steps.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_10_be_dt0p0012.csv"],
+      "targets": [{"lesson": "t05_07_backward_euler"}],
+      "example": "book_ch05_backward_euler"
+    },
+    {
+      "figure": "5.10",
+      "page": 170,
+      "caption_summary": "Crank-Nicolson on the same problem with a sealed end, at two time steps: accurate, though the larger step shows ripples.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": [
+        "book/reference/out/fig5_10_cn_dt0p0012.csv",
+        "book/reference/out/fig5_10_cn_dt0p0025.csv",
+        "book/reference/out/fig5_10_be_dt0p0012.csv",
+        "book/reference/out/fig5_10_be_dt0p0025.csv"
+      ],
+      "targets": [{"lesson": "t05_08_cn_boundaries", "steps": ["S4"]}],
+      "example": "book_ch05_crank_nicolson"
+    },
+    {
+      "figure": "5.11",
+      "page": 171,
+      "caption_summary": "Pseudocode for the Crank-Nicolson cable simulation with a sealed-end boundary.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_10_cn_dt0p0012.csv"],
+      "targets": [{"lesson": "t05_08_cn_boundaries"}]
+    },
+    {
+      "figure": "5.12",
+      "page": 176,
+      "caption_summary": "Two steady inputs on a finite cable simulated to convergence, compared with the analytic steady state.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_12.csv"],
+      "targets": [{"lesson": "t05_10_constant_input", "steps": ["S2", "S3"]}],
+      "example": "book_ch05_constant_input"
+    },
+    {
+      "figure": "5.13",
+      "page": 177,
+      "caption_summary": "How the voltage at the cable middle builds up over time with one or both inputs on.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_12.csv"],
+      "targets": [{"lesson": "t05_10_constant_input", "steps": ["S3"]}],
+      "example": "book_ch05_constant_input"
+    },
+    {
+      "figure": "5.14",
+      "page": 179,
+      "caption_summary": "A brief, time-varying input current and the voltage it produces along a passive cable over ten milliseconds.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_14.csv", "book/reference/out/fig5_14_snapshots.csv"],
+      "targets": [{"lesson": "t05_11_alpha_input", "steps": ["S2", "S3"]}, {"lesson": "t06_03_compartment_equation", "steps": ["S4"]}],
+      "example": "book_ch05_alpha_input",
+      "mode_note": "Re-created live with the book-equivalent alpha input (551.8 pA peak); fig5_14.csv uses a 1.84x smaller input (NEEDS CH56-6), so no overlay is drawn."
+    },
+    {
+      "figure": "5.15",
+      "page": 184,
+      "caption_summary": "An axon segment with an action potential started at each end, heading toward each other.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1"]}]
+    },
+    {
+      "figure": "5.16",
+      "page": 185,
+      "caption_summary": "Two action potentials travel inward along a 4 mm axon and cancel each other where they meet.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_16.csv"],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S4", "S5"]}],
+      "example": "book_ch05_colliding_aps",
+      "mode_note": "t05_12 starts the spikes with end pulses instead of the book's end rows; speed 0.473 mm/ms either way."
+    },
+    {
+      "figure": "5.17",
+      "page": 186,
+      "caption_summary": "Voltage along the axon at two moments: the two spikes approaching, then colliding in the middle.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig5_16.csv"],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S5"]}],
+      "example": "book_ch05_colliding_aps"
+    },
+    {
+      "figure": "5.18",
+      "page": 188,
+      "caption_summary": "The Crank-Nicolson cable program in one programming language.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_10_cn_dt0p0012.csv"],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S6"]}, {"lesson": "t05_08_cn_boundaries"}]
+    },
+    {
+      "figure": "5.19",
+      "page": 189,
+      "caption_summary": "The same Crank-Nicolson cable program in a second language.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_10_cn_dt0p0012.csv"],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S6"]}, {"lesson": "t05_08_cn_boundaries"}]
+    },
+    {
+      "figure": "5.20",
+      "page": 190,
+      "caption_summary": "Pseudocode for the full-cable Crank-Nicolson solver with constant input.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_12.csv"],
+      "targets": [{"lesson": "t05_10_constant_input"}]
+    },
+    {
+      "figure": "5.21",
+      "page": 191,
+      "caption_summary": "Pseudocode for the full-cable Crank-Nicolson solver with time-varying input.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_14.csv"],
+      "targets": [{"lesson": "t05_11_alpha_input"}]
+    },
+    {
+      "figure": "5.22",
+      "page": 193,
+      "caption_summary": "Pseudocode for simulating action potential propagation along an active cable.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_16.csv"],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]
+    },
+    {
+      "figure": "5.23",
+      "page": 194,
+      "caption_summary": "A vectorised helper that updates the gating variables along the cable.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_16.csv"],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]
+    },
+    {
+      "figure": "5.24",
+      "page": 194,
+      "caption_summary": "A vectorised helper that updates gates and conductances along the cable.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig5_16.csv"],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]
+    },
+    {
+      "figure": "5.25",
+      "page": 199,
+      "caption_summary": "An algorithm that solves a tridiagonal linear system by forward elimination and back substitution.",
+      "mode": "W",
+      "kind": "listing",
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S2"]}]
+    },
+    {
+      "figure": "5.26",
+      "page": 200,
+      "caption_summary": "Backward-Euler pseudocode that calls the tridiagonal solver.",
+      "mode": "W",
+      "kind": "listing",
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.1",
+      "page": 205,
+      "caption_summary": "A myelinated axon cut into cylindrical segments wherever its shape changes.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_01_myelin", "steps": ["S1"]}]
+    },
+    {
+      "figure": "6.2",
+      "page": 206,
+      "caption_summary": "A spike at one node of a myelinated axon spreads passively to its neighbours and triggers the next node.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_01_myelin", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.3",
+      "page": 207,
+      "caption_summary": "Equal-length compartments fit poorly on an irregular neuron shape.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_01_myelin", "steps": ["S5"]}]
+    },
+    {
+      "figure": "6.4",
+      "page": 209,
+      "caption_summary": "Two ways to place compartments on a grid: centred on the points or shifted by half a step.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S1"]}]
+    },
+    {
+      "figure": "6.5",
+      "page": 211,
+      "caption_summary": "A dendrite segment split into three passive compartments, each a small RC circuit coupled by resistors.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S3"]}]
+    },
+    {
+      "figure": "6.6",
+      "page": 215,
+      "caption_summary": "The first two active compartments of an axon model, each with Hodgkin-Huxley branches, coupled by a resistor.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S1"]}]
+    },
+    {
+      "figure": "6.7",
+      "page": 216,
+      "caption_summary": "The equations of five coupled compartments drawn as a graph of nodes and coupling edges.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S1"]}]
+    },
+    {
+      "figure": "6.8",
+      "page": 219,
+      "caption_summary": "Voltage along an axon where one compartment is much longer than the rest: the spike shape is distorted there.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t06_05_compartment_accuracy", "steps": ["S2"]}],
+      "example": "book_ch06_compartment_size"
+    },
+    {
+      "figure": "6.9",
+      "page": 220,
+      "caption_summary": "A partly myelinated axon split into unmyelinated, myelinated and node segments.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S1"]}]
+    },
+    {
+      "figure": "6.10",
+      "page": 224,
+      "caption_summary": "A spike jumping along a myelinated axon, shown at three moments.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S3"]}],
+      "example": "book_ch06_myelinated_axon"
+    },
+    {
+      "figure": "6.11",
+      "page": 226,
+      "caption_summary": "A small branching tree of compartments, its numbering and the matching adjacency pattern.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.12",
+      "page": 227,
+      "caption_summary": "A branching tree numbered in Hines order, with compartments coupled by resistors, and its matrix.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.13",
+      "page": 230,
+      "caption_summary": "Hines numbering when each branch holds several compartments.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.14",
+      "page": 231,
+      "caption_summary": "The matrix layout for that branched model.",
+      "mode": "W",
+      "kind": "table_like",
+      "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.15",
+      "page": 232,
+      "caption_summary": "Voltage across a branched passive cable at two moments, for fixed-voltage and for sealed ends.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig6_15_dirichlet.csv", "book/reference/out/fig6_15_sealed.csv"],
+      "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}],
+      "example": "book_ch06_branched_passive",
+      "mode_note": "Re-created live with the book-equivalent alpha input; fig6_15_*.csv use a 1.84x smaller input (NEEDS CH56-6), so no overlay is drawn."
+    },
+    {
+      "figure": "6.16",
+      "page": 233,
+      "caption_summary": "The arrays the Hines algorithm uses to store a branched system compactly.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.17",
+      "page": 235,
+      "caption_summary": "An algorithm that solves the equations of a branching cable (Hines elimination).",
+      "mode": "W",
+      "kind": "listing",
+      "csv": ["book/reference/out/hines_check.csv"],
+      "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.18",
+      "page": 236,
+      "caption_summary": "The same arrays after forward elimination.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.19",
+      "page": 239,
+      "caption_summary": "Pseudocode for the passive cable in compartment form with time-varying input.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_19.csv"],
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S4"]}],
+      "example": "book_ch05_alpha_input"
+    },
+    {
+      "figure": "6.20",
+      "page": 241,
+      "caption_summary": "Program for action potential propagation using compartments.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_20.csv"],
+      "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S3"]}],
+      "example": "book_ch05_colliding_aps"
+    },
+    {
+      "figure": "6.21",
+      "page": 242,
+      "caption_summary": "Setting up conductances for a branched compartment model.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_15_dirichlet.csv"],
+      "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.22",
+      "page": 242,
+      "caption_summary": "Building the coupling matrix for a branched model with fixed-voltage ends.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_15_dirichlet.csv"],
+      "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.23",
+      "page": 244,
+      "caption_summary": "Sealed-end boundary handling for branched compartments.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_15_sealed.csv"],
+      "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]
+    },
+    {
+      "figure": "6.24",
+      "page": 244,
+      "caption_summary": "Sealed-end boundary handling for a single cable.",
+      "mode": "S",
+      "mode_note": "code card",
+      "kind": "listing",
+      "csv": ["book/reference/out/fig6_15_sealed.csv"],
+      "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]
+    },
+    {
+      "figure": "7.1",
+      "page": 257,
+      "caption_summary": "A frictionless spring: trajectories are closed ellipses in the phase plane, and both variables oscillate forever.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_1.csv"],
+      "example": "book_ch07_linear_oscillator",
+      "targets": [{"lesson": "t07_02_linear_oscillator", "steps": ["S3"]}]
+    },
+    {
+      "figure": "7.2",
+      "page": 259,
+      "caption_summary": "The van der Pol oscillator: trajectories from inside and outside both settle onto the same closed loop.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_2.csv"],
+      "example": "book_ch07_vanderpol",
+      "targets": [{"lesson": "t07_03_van_der_pol", "steps": ["S3"]}]
+    },
+    {
+      "figure": "7.3",
+      "page": 260,
+      "caption_summary": "FitzHugh-Nagumo with input that makes it oscillate: trajectories approach a limit cycle.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_3.csv"],
+      "example": "book_ch07_fhn_cycle_or_rest",
+      "targets": [{"lesson": "t07_04_fhn_excitability", "steps": ["S4"]}]
+    },
+    {
+      "figure": "7.4",
+      "page": 262,
+      "caption_summary": "FitzHugh-Nagumo with no input: the trajectory returns to rest after at most one excursion.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_4.csv"],
+      "example": "book_ch07_fhn_cycle_or_rest",
+      "targets": [{"lesson": "t07_04_fhn_excitability", "steps": ["S3"]}]
+    },
+    {
+      "figure": "7.5",
+      "page": 271,
+      "caption_summary": "Van der Pol nullclines, a cubic and a line, crossing at one equilibrium, with the limit cycle drawn around them.",
+      "mode": "S",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_2.csv"],
+      "example": "book_ch07_vanderpol",
+      "targets": [{"lesson": "t07_07_nullclines_vdp", "steps": ["S3"]}]
+    },
+    {
+      "figure": "7.6",
+      "page": 274,
+      "caption_summary": "FitzHugh-Nagumo nullclines for two inputs: one equilibrium is stable, the other unstable.",
+      "mode": "S",
+      "kind": "plot",
+      "csv_planned": true,
+      "targets": [{"lesson": "t07_08_fhn_hopf", "steps": ["S1", "S3"]}]
+    },
+    {
+      "figure": "7.7",
+      "page": 277,
+      "caption_summary": "As input to FitzHugh-Nagumo is lowered, oscillations appear (a Hopf bifurcation); a trapping region guarantees a cycle.",
+      "mode": "S",
+      "mode_note": "+W",
+      "kind": "plot",
+      "csv": ["book/reference/out/fig7_7a.csv"],
+      "example": "book_ch07_fhn_hopf_ramp",
+      "targets": [{"lesson": "t07_08_fhn_hopf", "steps": ["S5", "S8"]}],
+      "states": {"x1": "ramp.x1", "x2": "ramp.x2"}
+    },
+    {
+      "figure": "7.8",
+      "page": 278,
+      "caption_summary": "Composing two functions drawn as a chain of boxes.",
+      "mode": "D",
+      "kind": "schematic",
+      "targets": [{"lesson": "t07_06_linear_systems", "steps": ["S7"]}]
+    },
+    {
+      "figure": "7.9",
+      "page": 279,
+      "caption_summary": "A matrix maps the unit square to a parallelogram whose area equals the determinant.",
+      "mode": "W",
+      "kind": "schematic",
+      "targets": [{"lesson": "t07_06_linear_systems", "steps": ["S1"]}]
+    }
+  ]
+}

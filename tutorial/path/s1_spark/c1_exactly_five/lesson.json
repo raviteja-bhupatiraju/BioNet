@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c1_exactly_five",
+  "title": "Exactly five",
+  "version": "0.1.0",
+  "summary": "Build challenge: place a neuron that fires exactly 5 spikes in the first 200 ms.",
+  "misconception": {
+    "statement": "The firing rate goes up in step with the push: double the push, double the rate.",
+    "why_plausible": "Many everyday controls are linear, like a volume knob.",
+    "correct_view": "The rate rises steeply just above the threshold push and more slowly later, with a ceiling. Timing near the threshold push is very sensitive.",
+    "how_attacked": "The learner tunes a neuron they placed themselves against a measured goal."
+  },
+  "learning_goals": ["Place a neuron and set its spike count on purpose."],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "metronome",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1200.0, "probes": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+  "layout": {"metronome": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "trace", "title": "Voltage", "traces": [{"pop": "metronome", "state": "v", "neurons": [0]}]},
+    {"kind": "raster", "title": "Spikes", "pops": ["metronome"]}
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Exactly five",
+      "body": {
+        "type": "challenge",
+        "goal": "Drop a Neuron on the bench. Make it fire exactly 5 spikes in the first 200 ms.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "metronome", "window": {"t_start_ms": 0.0, "t_end_ms": 200.0}},
+            "test": {"op": "approx", "value": 5.0, "tol": 0.0},
+            "say": "Exactly 5 spikes in the first 200 ms"
+          }
+        ],
+        "hints": [
+          "5 spikes in 200 ms is about 25 a second.",
+          "The passing pushes lie between about 228 and 245.",
+          "Try 235."
+        ],
+        "explanation": "Five spikes in 200 ms means one every 40 ms or so: a push of about 235."
+      },
+      "build": [{"pop": "metronome"}],
+      "controls": {
+        "visible": [{"pop": "metronome", "name": "i_e"}],
+        "changeable": [{"pop": "metronome", "name": "i_e", "min": 0.0, "max": 500.0, "step": 0.5}]
+      },
+      "solution": [{"pop": "metronome", "name": "i_e", "value": 235.0}]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why is there a whole range of pushes that give exactly 5?",
+        "model_answer": "The count only changes when a spike moves into or out of the 200 ms window. Small changes of the push move the spikes a little, but not across the edge."
+      }
+    }
+  ],
+  "remember": "Near the smallest push that works, a small change makes a big difference.",
+  "recap": ["You set a neuron's spike count, on purpose."],
+  "labels": {"metronome": {"text": "Your neuron"}, "metronome.i_e": {"text": "Push", "unit": "pA"}}
+}

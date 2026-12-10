@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p1_1_make_it_fire",
+  "title": "Make it fire",
+  "version": "0.1.0",
+  "summary": "Wake up one neuron with a steady push. Watch its voltage fill, fire and reset, then set how fast it fires.",
+  "misconception": {
+    "statement": "A neuron is either on or off, like a light switch.",
+    "why_plausible": "We talk about neurons 'firing' as if it were one state, and diagrams show them lit or dark.",
+    "correct_view": "A neuron fires brief, separate spikes. A steady push makes it fill up, fire, reset and fill again, so 'more on' means more spikes per second.",
+    "how_attacked": "In predict_line the learner predicts the voltage shape; see_line shows the sawtooth; make_it_yours sets the spike rate."
+  },
+  "learning_goals": [
+    "Make a neuron fire by pushing it.",
+    "Read a voltage line: fill, fire, reset.",
+    "Set how often a neuron fires."
+  ],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "neuron",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1200.0, "probes": [{"pop": "neuron", "state": "v", "neurons": [0]}]},
+  "layout": {"neuron": [0.0, 0.0]},
+  "instruments": [
+    {"kind": "trace", "title": "Voltage", "traces": [{"pop": "neuron", "state": "v", "neurons": [0]}]},
+    {"kind": "raster", "title": "Spikes", "pops": ["neuron"]}
+  ],
+  "steps": [
+    {
+      "id": "wake",
+      "title": "Wake it up",
+      "live": {"window_ms": 500.0},
+      "body": {
+        "type": "challenge",
+        "goal": "How does a quiet brain cell send a signal? Turn up this neuron's Push dial. Push is measured in pA, a tiny unit of current.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "neuron", "window": {"t_start_ms": 0.0, "t_end_ms": 500.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "The neuron fires"
+          }
+        ],
+        "hints": ["Push harder: drag the dial to the right.", "Somewhere above 190 it starts to fire."],
+        "explanation": "Each flash marks a spike, a brief electrical signal about one millisecond (ms) long. A millisecond is one thousandth of a second."
+      },
+      "controls": {
+        "visible": [{"pop": "neuron", "name": "i_e"}],
+        "changeable": [{"pop": "neuron", "name": "i_e", "min": 0.0, "max": 400.0, "step": 5.0}]
+      },
+      "solution": [{"pop": "neuron", "name": "i_e", "value": 300.0}]
+    },
+    {
+      "id": "predict_line",
+      "title": "Guess the line",
+      "body": {
+        "type": "prediction",
+        "prompt": "Time runs left to right. Higher means higher voltage, the cell's electrical level in millivolts (mV). With steady push, what happens between spikes?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Stays flat, then jumps up at the spike",
+            "Climbs slowly, then drops fast at the spike",
+            "Wiggles up and down at random"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "v_max", "pop": "neuron", "window": {"t_start_ms": 0.0, "t_end_ms": 300.0}}],
+        "explanation": "It climbs slowly to the firing line, then drops fast.",
+        "option_why": [
+          "Flat would mean nothing builds up. But the push adds charge all the time.",
+          "",
+          "Nothing random is happening here: one steady push, one neuron."
+        ]
+      },
+      "setup": [{"pop": "neuron", "name": "i_e", "value": 220.0}],
+      "run_ms": 300.0,
+      "controls": {"visible": [{"pop": "neuron", "name": "i_e"}]}
+    },
+    {
+      "id": "see_line",
+      "title": "See it",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "v_max", "pop": "neuron", "window": {"t_start_ms": 0.0, "t_end_ms": 1200.0}},
+            "test": {"op": "between", "lo": -51.0, "hi": -49.5},
+            "say": "The line tops out at the firing line"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "neuron", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+            "test": {"op": "approx", "value": 39.0, "tol": 1.5},
+            "say": "The neuron fires about 39 times a second"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Each drop marks a spike. Here you get about 39 per second.",
+        "watch": "Run it and follow the line from one spike to the next."
+      },
+      "setup": [{"pop": "neuron", "name": "i_e", "value": 300.0}],
+      "controls": {"visible": [{"pop": "neuron", "name": "i_e"}]}
+    },
+    {
+      "id": "explain",
+      "title": "Fill, fire, reset",
+      "body": {
+        "type": "narrative",
+        "text": "The push adds charge. Voltage climbs until the neuron fires, then resets. Picture a bucket tipping over whenever it fills."
+      },
+      "under_the_hood": "**In words:** each millisecond, the push raises the voltage a little. If it reaches -50 mV (millivolts), the neuron records a spike and the voltage goes back to -70 mV.\n\n**As code:** `v += push_effect; if v >= -50: spike(); v = -70`\n\n**Go deeper:** Textbook lesson 2.5, \"The integrate-and-fire neuron\"."
+    },
+    {
+      "id": "compare_push",
+      "title": "Test two pushes",
+      "run_ms": 120.0,
+      "setup": [{"pop": "neuron", "name": "i_e", "value": 220.0}],
+      "body": {
+        "type": "prediction",
+        "prompt": "Try 220 and 300 pA for the same time. What will the stronger push change?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Higher firing line", "More spikes", "Both"],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Both traces reset at the same height. Each drop marks a spike. Count the drops under stronger push.",
+        "option_why": ["Follow each line up to its reset. Do they reach different heights?", "", "Check the two heights as well as the counts."]
+      },
+      "sweep": {
+        "compare_voltage": true,
+        "pop": "neuron", "name": "i_e", "values": [220.0, 300.0],
+        "y": {"metric": "spike_count", "pop": "neuron", "window": {"t_start_ms": 0.0, "t_end_ms": 120.0}},
+        "label": "Spikes in 120 ms"
+      }
+    },
+    {
+      "id": "make_it_yours",
+      "title": "Make it yours",
+      "live": {"window_ms": 1000.0},
+      "body": {
+        "type": "challenge",
+        "goal": "Make your neuron fire 20 to 30 times a second. The goal ticks when it does.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "neuron", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "between", "lo": 20.0, "hi": 30.0},
+            "say": "The neuron fires 20 to 30 times a second"
+          }
+        ],
+        "hints": ["More push means faster firing. Change it in small steps.", "Somewhere between 200 and 260.", "Try 230."],
+        "explanation": "Between about 215 and 250 the neuron fires 20 to 30 times a second. A bigger push fills it faster."
+      },
+      "controls": {
+        "visible": [{"pop": "neuron", "name": "i_e"}],
+        "changeable": [{"pop": "neuron", "name": "i_e", "min": 0.0, "max": 400.0, "step": 5.0}]
+      },
+      "solution": [{"pop": "neuron", "name": "i_e", "value": 230.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Explain to a friend, in one sentence, what the neuron does with a steady push.",
+        "model_answer": "It fills up with charge until its voltage reaches the firing line, fires a spike, resets, and fills up again."
+      }
+    }
+  ],
+  "remember": "A steady push makes a neuron fill, fire and reset. More push means more spikes per second.",
+  "recap": [
+    "You can make a neuron fire by pushing it.",
+    "Its voltage line goes fill, fire, reset.",
+    "More push means more spikes per second."
+  ],
+  "labels": {"neuron": {"text": "Neuron"}, "neuron.i_e": {"text": "Push", "unit": "pA"}}
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "kind": "diagram",
+ "id": "w_compartment_grid",
+ "title": "Grid points and compartments",
+ "caption": "Top: grid points with spacing dx. Bottom: the same cable as compartments, each centred on a grid point.",
+ "svg": "assets/compartments.svg",
+ "credit": "Original drawing for BioNet, after the idea of Maida Fig. 6.4 (p. 209).",
+ "hotspots": [
+  {
+   "svg_id": "grid",
+   "label": "Grid points: values at the dots",
+   "glossary": "time step"
+  },
+  {
+   "svg_id": "comps",
+   "label": "Compartments: one voltage per cylinder, at its centre",
+   "glossary": "compartment"
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p4_1_referee",
+  "title": "The referee",
+  "version": "0.1.0",
+  "summary": "Three groups race. Add one shared inhibitory referee and only the group with the strongest input keeps firing.",
+  "misconception": {
+    "statement": "If inputs differ only a little, the outputs can only differ a little.",
+    "why_plausible": "Most things we know respond in proportion.",
+    "correct_view": "Shared inhibition subtracts about the same amount from every group, which turns a small input difference into a winner-take-all choice.",
+    "how_attacked": "race shows three busy groups; build_referee adds shared inhibition; strict makes the referee stronger."
+  },
+  "learning_goals": [
+    "Build a winner-take-all circuit with a shared referee.",
+    "Explain how shared inhibition makes a clear choice."
+  ],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Wang XJ (2002) Probabilistic decision making by slow reverberation in cortical circuits. Neuron 36:955-968.",
+    "Amari S, Arbib MA (1977) Competition and cooperation in neural nets. In: Systems Neuroscience, Academic Press, pp. 119-165."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "choice_a",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_b",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "choice_c",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "referee",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 10.0],
+          ["c_m", 100.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {"id": "input_a", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.012]]},
+      {"id": "input_b", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "input_c", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.008]]}
+    ],
+    "projs": [
+      {
+        "id": "input_a_to_choice_a",
+        "pre": "input_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_itself",
+        "pre": "choice_a",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_b_to_choice_b",
+        "pre": "input_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_b_to_itself",
+        "pre": "choice_b",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "input_c_to_choice_c",
+        "pre": "input_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 40},
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_c_to_itself",
+        "pre": "choice_c",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "choice_a_to_referee",
+        "pre": "choice_a",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_a",
+        "pre": "referee",
+        "post": "choice_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_b_to_referee",
+        "pre": "choice_b",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_b",
+        "pre": "referee",
+        "post": "choice_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "choice_c_to_referee",
+        "pre": "choice_c",
+        "post": "referee",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "referee_to_choice_c",
+        "pre": "referee",
+        "post": "choice_c",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 4.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 2000.0, "probes": [{"pop": "choice_a", "state": "v", "neurons": [0]}]},
+  "layout": {
+    "input_a": [0.0, 0.0],
+    "input_b": [0.0, 196.0],
+    "input_c": [0.0, 392.0],
+    "choice_a": [336.0, 0.0],
+    "choice_b": [336.0, 196.0],
+    "choice_c": [336.0, 392.0],
+    "referee": [644.0, 196.0]
+  },
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["choice_a", "choice_b", "choice_c", "referee"]}],
+  "steps": [
+    {
+      "id": "race",
+      "title": "Three choices",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 50.0},
+            "say": "A fires a lot"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_b", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "between", "lo": 35.0, "hi": 60.0},
+            "say": "B fires a lot too"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "between", "lo": 15.0, "hi": 40.0},
+            "say": "C fires a lot too"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Three groups, A, B and C, each hear their own input: 12, 10 and 8 spikes a second. Press Run. All three fire hard. A leads, but not by much. No decision.",
+        "watch": "How could three groups pick one winner? Run the race. Which groups keep firing?"
+      },
+      "proj_setup": [
+        {"proj": "referee_to_choice_a", "name": "weight", "value": 0.0},
+        {"proj": "referee_to_choice_b", "name": "weight", "value": 0.0},
+        {"proj": "referee_to_choice_c", "name": "weight", "value": 0.0},
+        {"proj": "choice_a_to_referee", "name": "weight", "value": 0.0},
+        {"proj": "choice_b_to_referee", "name": "weight", "value": 0.0},
+        {"proj": "choice_c_to_referee", "name": "weight", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_referee",
+      "title": "Add the referee",
+      "body": {
+        "type": "narrative",
+        "text": "Drop the referee on the outline: ten neurons that all three groups excite. Then link the referee to each group, with the kind of link that makes a group fire less."
+      },
+      "build": [
+        {"pop": "referee"},
+        {"proj": "referee_to_choice_a"},
+        {"proj": "referee_to_choice_b"},
+        {"proj": "referee_to_choice_c"}
+      ]
+    },
+    {
+      "id": "predict_referee",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now the referee pushes every group down by the same amount. What will happen?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "All three slow down by the same share",
+            "A wins; B and C slow down a lot",
+            "C wins: the referee helps the underdog"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+          {"metric": "mean_rate", "pop": "choice_b", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+          {"metric": "mean_rate", "pop": "choice_c", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}}
+        ],
+        "explanation": "A small lead turns into a clear win: A keeps firing, B fires much less and C nearly stops.",
+        "option_why": [
+          "The referee takes away the same amount from each, not the same share. Watch the weakest group.",
+          "",
+          "The referee treats every group the same. Who has the most left after the same push down?"
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Winner takes all",
+      "body": {
+        "type": "narrative",
+        "text": "The busier the groups, the more the referee fires, and it pushes every group down by about the same amount. The group with the weakest input drops below its firing line first. Then less excitement reaches the referee, which helps the leader most.\n\nA small difference becomes a clear choice."
+      },
+      "under_the_hood": "This circuit is called **winner-take-all**. Every group excites the referee and the referee inhibits every group: shared inhibition. Circuits like it are thought to make choices in many brain areas.\n\n**Go deeper:** Textbook lesson 1.6."
+    },
+    {
+      "id": "strict",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Make the referee stricter: B must fire 5 times a second or less, while A still fires at least 8. Give the referee its own push.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_b", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "le", "value": 5.0},
+            "say": "B fires 5 times a second or less"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "choice_a", "window": {"t_start_ms": 200.0, "t_end_ms": 2000.0}},
+            "test": {"op": "ge", "value": 8.0},
+            "say": "A still fires at least 8 times a second"
+          }
+        ],
+        "hints": [
+          "A busier referee pushes everyone down harder.",
+          "Give it a push, then raise it in small steps. Too much and A goes quiet too.",
+          "Try 110."
+        ],
+        "explanation": "A stricter referee makes the decision clearer. Too strict, and even the winner is silenced."
+      },
+      "controls": {
+        "visible": [{"pop": "referee", "name": "i_e"}],
+        "changeable": [{"pop": "referee", "name": "i_e", "min": 0.0, "max": 300.0, "step": 10.0}]
+      },
+      "solution": [{"pop": "referee", "name": "i_e", "value": 110.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "How does one referee that treats every group the same pick a winner?",
+        "model_answer": "It pushes every group down by the same amount, so the weaker groups fall below the firing line while the strongest still fires."
+      }
+    }
+  ],
+  "remember": "A shared referee takes the same amount off every group, so a small lead becomes a clear win.",
+  "recap": [
+    "A shared referee inhibits every group equally.",
+    "A small lead turns into a clear win.",
+    "A stricter referee makes the choice clearer."
+  ],
+  "labels": {
+    "input_a": {"text": "Input A"},
+    "input_b": {"text": "Input B"},
+    "input_c": {"text": "Input C"},
+    "choice_a": {"text": "Choice A"},
+    "choice_b": {"text": "Choice B"},
+    "choice_c": {"text": "Choice C"},
+    "referee": {"text": "Referee"},
+    "input_c.rate": {"text": "Input C", "unit": "spikes/s", "scale": 1000.0},
+    "referee.i_e": {"text": "Push", "unit": "pA"}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_delta",
+  "title": "A pulse with area 1",
+  "caption": "Make the pulse narrower. It gets taller, but its area stays 1. In the limit it becomes the Dirac delta.",
+  "vars": [
+    {
+      "name": "width",
+      "label": "pulse width",
+      "min": 0.01,
+      "max": 2,
+      "step": 0.01,
+      "value": 1,
+      "unit": "ms"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "height",
+      "label": "height",
+      "expr": "1/width",
+      "unit": "1/ms",
+      "digits": 2
+    },
+    {
+      "name": "area",
+      "label": "area",
+      "expr": "width*(1/width)",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "x",
+      "from": -2,
+      "to": 2,
+      "n": 801
+    },
+    "series": [
+      {
+        "label": "pulse",
+        "expr": "abs(x) <= width/2 ? 1/width : 0"
+      }
+    ],
+    "x_label": "time (ms)",
+    "y_label": "height"
+  }
+}

@@ -1,0 +1,41 @@
+// Excitatory alpha-function conductance synapse placed at one compartment of a cable neuron: book.alpha_cond
+// with a site parameter. A generated synapse is lumped per post instance (julia-engine D3); on a
+// bionet.cable* population every compartment is an instance, so the synapse opens its conductance only in the
+// instance whose index idx (L-whitelist: the post compartment, population index from 0) equals site, and the
+// other compartments receive zero. This puts excitation and inhibition at different places on one dendritic
+// tree (book pp. 77-78), which the cable's single input_comp cannot. On a point neuron use site = 0.
+component alpha_cond_site : synapse {
+  id "book.alpha_cond_site"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_alpha : ms = 0.5 [0.05 .. 200] live "Time to peak of the conductance, also its decay time constant (AMPA: about 0.5 ms).";
+  param w         : nS = 1   [0 .. 10000]  live "Weight: peak conductance per presynaptic spike, G_peak (set by the link's weight).";
+  param site      : 1  = 0   [0 .. 4095]   live "Compartment where the synapse sits, counted from 0 along the cable; use 0 on a single-compartment neuron.";
+
+  state x   : nS/ms = (0 nS)/(1 ms) "Hidden drive: jumps by K = e*w/tau_alpha at a spike in the site compartment and decays with tau_alpha.";
+  state g_e : nS    = 0 nS    "Alpha conductance in this compartment (zero everywhere except at the site).";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { x += (if idx > site - 0.5 and idx < site + 0.5 then 2.718281828459045*w/tau_alpha else (0 nS)/(1 ms)); }
+
+  on when t >= 0 ms { g_e = (g_e + dt*x)*exp(-dt/tau_alpha); x = x*exp(-dt/tau_alpha); }
+
+  doc {
+    one "An excitatory alpha-function synapse that sits at one chosen compartment of a dendritic tree, so you can put input far out on a dendrite and watch what reaches the cell body.";
+    paragraph "On a point neuron every synapse acts on the same membrane. Real excitatory synapses are spread over the dendritic tree, mostly far from the cell body, and their input must travel through the cable to the soma, where the action potential starts. This synapse is the alpha conductance synapse with one extra parameter, site: the compartment of a passive or active cable, counted from 0 in the same order as its voltage recordings, where the alpha conductance opens. The cable multiplies it by its own driving force (e_e - V) in that compartment only. The link must connect the presynaptic source to every compartment (all_to_all); the synapse ignores all but its site.";
+    derivation "Kernel and map as the alpha conductance synapse: G(t) = K t e^{-t/tau}, K = e w/tau, peak w at t = tau; exact map G <- (G + dt x) e^{-dt/tau}, x <- x e^{-dt/tau}. Site selection: idx is the instance index of the lumped synapse, which is the post instance (the compartment) for a cable; x jumps only where idx = site (compared with a margin of 0.5 because idx is a real number). In the cable the conductance enters as a density g/area, so the same nS produce a much larger local depolarisation in a thin dendrite than in the soma.";
+    grounding "Established: excitatory synapses on pyramidal cells are mostly on dendritic spines far from the soma, and distal EPSPs are attenuated and slowed on their way to the soma (Rall 1967; Stuart and Spruston 1998). Abstraction: one synapse at one compartment centre, the same AMPA-like alpha kernel as the alpha conductance synapse, no spine neck, reliable release.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 77-78 (strategic placement of synapses) and pp. 82-88 (alpha function); Chapter 6 (compartments).";
+    ref "Rall W (1967) Distinguishing theoretical synaptic potentials computed for different soma-dendritic distributions of synaptic input. J Neurophysiol 30:1138-1168.";
+    ref "Stuart G, Spruston N (1998) Determinants of voltage attenuation in neocortical pyramidal neuron dendrites. J Neurosci 18:3501-3510.";
+    ref "Koch C (1999) Biophysics of Computation. Oxford University Press, chapters 1-3.";
+    elaborates "book.alpha_cond";
+    misconception "Where a synapse sits does not matter, only its weight. The same conductance far out on a thin dendrite gives a large local PSP but a small, slow one at the soma.";
+    misconception "A large local depolarisation in the dendrite must fire the cell. The spike starts at the soma and axon; the input must survive the passive spread to get there.";
+    experiment "Put one synapse at the tip of a passive dendrite of the active cable and record the tip and the soma: the tip PSP is many times larger than the somatic one.";
+    experiment "Move the site from the tip toward the soma in steps and record the somatic PSP peak.";
+    status "useful abstraction";
+  }
+}

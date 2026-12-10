@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_02_compartment_length",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_01_myelin"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "d-lambda"
+    },
+    "predict_lambda100": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "d-lambda",
+      "widgets": [
+        "w_dlambda"
+      ]
+    },
+    "rule": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "d-lambda"
+    },
+    "predict_coarse": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "convergence"
+    },
+    "convergence": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "convergence",
+      "note": "Five populations instead of runs (population size is fixed per network)."
+    },
+    "one_per_internode": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "convergence"
+    },
+    "trade": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "convergence"
+    }
+  },
+  "pins": [
+    {
+      "step": "convergence",
+      "condition": "(crossing_time of n10[7].v in [0, 10) ms) - (crossing_time of n200[150].v in [0, 10) ms)",
+      "value": 1.5014887962135122,
+      "tol": 0.00030029775924270244
+    },
+    {
+      "step": "convergence",
+      "condition": "(crossing_velocity of n100[25, 75].v in [0, 10) ms) / (crossing_velocity of n200[50, 150].v in [0, 10) ms)",
+      "value": 0.9973781666676134,
+      "tol": 0.00019947563333352268
+    },
+    {
+      "step": "convergence",
+      "condition": "(crossing_velocity of n50[12, 37].v in [0, 10) ms) / (crossing_velocity of n200[50, 150].v in [0, 10) ms)",
+      "value": 0.9875580139237379,
+      "tol": 0.00019751160278474759
+    },
+    {
+      "step": "convergence",
+      "condition": "(crossing_time of n25[18].v in [0, 10) ms) - (crossing_time of n200[150].v in [0, 10) ms)",
+      "value": 0.3328886235773112,
+      "tol": 6.657772471546224e-05
+    }
+  ]
+}

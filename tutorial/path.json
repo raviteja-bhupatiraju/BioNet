@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "title": "Build a brain",
+  "stages": [
+    {
+      "id": "s1_spark", "number": 1, "title": "Spark", "subtitle": "One neuron", "minutes": 45,
+      "summary": "A neuron fills up with charge, fires a spike at a firing line and resets. A stronger push makes it fire more often, not harder.",
+      "lessons": [
+        {"id": "p1_1_make_it_fire", "dir": "path/s1_spark/p1_1_make_it_fire", "title": "Make it fire", "kind": "lesson", "minutes": 6},
+        {"id": "p1_2_louder_means_faster", "dir": "path/s1_spark/p1_2_louder_means_faster", "title": "Louder means faster", "kind": "lesson", "minutes": 8},
+        {"id": "p1_3_random_rain", "dir": "path/s1_spark/p1_3_random_rain", "title": "Random rain", "kind": "lesson", "minutes": 8},
+        {"id": "p1_4_leaky_bucket", "dir": "path/s1_spark/p1_4_leaky_bucket", "title": "The leaky bucket", "kind": "lesson", "minutes": 8},
+        {"id": "p1_5_speed_limit", "dir": "path/s1_spark/p1_5_speed_limit", "title": "The speed limit", "kind": "lesson", "minutes": 7},
+        {"id": "c1_metronome", "dir": "path/s1_spark/c1_metronome", "title": "Metronome", "kind": "challenge", "minutes": 10, "goal": "Build a neuron that ticks 45 to 55 times a second.", "level": 1},
+        {"id": "c1_exactly_five", "dir": "path/s1_spark/c1_exactly_five", "title": "Exactly five", "kind": "challenge", "minutes": 10, "goal": "Make a neuron fire exactly 5 spikes in the first 200 ms.", "level": 1},
+        {"id": "c1_late_bloomer", "dir": "path/s1_spark/c1_late_bloomer", "title": "Late bloomer", "kind": "challenge", "minutes": 10, "goal": "Push a neuron so its first spike comes between 80 and 120 ms.", "level": 2}
+      ]
+    },
+    {
+      "id": "s2_connect", "number": 2, "title": "Connect", "subtitle": "Neurons talk", "minutes": 45,
+      "summary": "A spike crosses a synapse and gives the next cell a small bump, up or down. Many bumps must arrive together, and timing matters.",
+      "lessons": [
+        {"id": "p2_1_message_across_the_gap", "dir": "path/s2_connect/p2_1_message_across_the_gap", "title": "A message across the gap", "kind": "lesson", "minutes": 8},
+        {"id": "p2_2_strength_in_numbers", "dir": "path/s2_connect/p2_2_strength_in_numbers", "title": "Strength in numbers", "kind": "lesson", "minutes": 8},
+        {"id": "p2_3_excite_or_inhibit", "dir": "path/s2_connect/p2_3_excite_or_inhibit", "title": "Excite or inhibit", "kind": "lesson", "minutes": 8},
+        {"id": "p2_4_timing_is_everything", "dir": "path/s2_connect/p2_4_timing_is_everything", "title": "Timing is everything", "kind": "lesson", "minutes": 8},
+        {"id": "p2_5_dominoes", "dir": "path/s2_connect/p2_5_dominoes", "title": "Dominoes", "kind": "lesson", "minutes": 8},
+        {"id": "c2_domino_4", "dir": "path/s2_connect/c2_domino_4", "title": "Domino 4", "kind": "challenge", "minutes": 12, "goal": "Build a chain of 4 groups that fire one after another.", "level": 2},
+        {"id": "c2_doorbell", "dir": "path/s2_connect/c2_doorbell", "title": "Doorbell", "kind": "challenge", "minutes": 12, "goal": "The bell rings only when both buttons are pressed at the same moment.", "level": 2},
+        {"id": "c2_count_to_two", "dir": "path/s2_connect/c2_count_to_two", "title": "Count to two", "kind": "challenge", "minutes": 10, "goal": "The output fires after the second of two quick taps, never after one tap.", "level": 2},
+        {"id": "c2_fast_drummer", "dir": "path/s2_connect/c2_fast_drummer", "title": "Fast drummer", "kind": "challenge", "minutes": 10, "goal": "The output answers a fast drum and ignores a slow one.", "level": 2},
+        {"id": "c2_louder_goes_first", "dir": "path/s2_connect/c2_louder_goes_first", "title": "Louder goes first", "kind": "challenge", "minutes": 10, "goal": "Two neurons hear two drums. Make the one with the louder drum fire first.", "level": 1}
+      ]
+    },
+    {
+      "id": "s3_circuits", "number": 3, "title": "Circuits with a job", "subtitle": "Reflex, brakes, rhythm", "minutes": 45,
+      "summary": "A reflex is a short wire with a brake on the opposite muscle. Inhibition keeps a crowd calm. Two tiring cells that inhibit each other take turns.",
+      "lessons": [
+        {"id": "p3_1_knee_jerk", "dir": "path/s3_circuits/p3_1_knee_jerk", "title": "The knee-jerk", "kind": "lesson", "minutes": 8},
+        {"id": "p3_2_runaway", "dir": "path/s3_circuits/p3_2_runaway", "title": "Runaway!", "kind": "lesson", "minutes": 7},
+        {"id": "p3_3_brakes_keep_it_calm", "dir": "path/s3_circuits/p3_3_brakes_keep_it_calm", "title": "Brakes keep it calm", "kind": "lesson", "minutes": 9},
+        {"id": "p3_4_beat_from_a_pair", "dir": "path/s3_circuits/p3_4_beat_from_a_pair", "title": "A beat from a pair", "kind": "lesson", "minutes": 9},
+        {"id": "c3_calm_the_crowd", "dir": "path/s3_circuits/c3_calm_the_crowd", "title": "Calm the crowd", "kind": "challenge", "minutes": 12, "goal": "Add brakes so a runaway crowd fires 3 to 15 times a second, irregularly.", "level": 2},
+        {"id": "c3_walker", "dir": "path/s3_circuits/c3_walker", "title": "Walker", "kind": "challenge", "minutes": 15, "goal": "From an empty bench, build two neurons that take turns.", "level": 3},
+        {"id": "c3_veto", "dir": "path/s3_circuits/c3_veto", "title": "Veto", "kind": "challenge", "minutes": 12, "goal": "The output copies the input until the veto switches on at 500 ms.", "level": 2},
+        {"id": "c3_attention_gate", "dir": "path/s3_circuits/c3_attention_gate", "title": "Attention gate", "kind": "challenge", "minutes": 12, "goal": "The message gets through only while the attention input is on.", "level": 2},
+        {"id": "c3_knee_jerk", "dir": "path/s3_circuits/c3_knee_jerk", "title": "Knee-jerk", "kind": "challenge", "minutes": 12, "goal": "Tap: the front muscle fires within 15 ms and the back muscle stays quiet.", "level": 2},
+        {"id": "c3_heartbeat", "dir": "path/s3_circuits/c3_heartbeat", "title": "Heartbeat", "kind": "challenge", "minutes": 12, "goal": "When the vagus nerve turns on, slow the heart to half its beat, but never stop it.", "level": 2},
+        {"id": "c3_under_pressure", "dir": "path/s3_circuits/c3_under_pressure", "title": "Under pressure", "kind": "challenge", "minutes": 12, "goal": "The input is half as strong again. Bring the crowd back to 10 spikes a second or less without touching the input.", "level": 3}
+      ]
+    },
+    {
+      "id": "s4_decide", "number": 4, "title": "Decide and remember", "subtitle": "Winners and memories", "minutes": 45,
+      "summary": "A shared inhibitory referee turns a small difference into a clear winner. A group that excites itself keeps firing after the cue is gone: a memory.",
+      "lessons": [
+        {"id": "p4_1_referee", "dir": "path/s4_decide/p4_1_referee", "title": "The referee", "kind": "lesson", "minutes": 8},
+        {"id": "p4_2_close_race", "dir": "path/s4_decide/p4_2_close_race", "title": "Close race, clear winner", "kind": "lesson", "minutes": 8},
+        {"id": "p4_3_memory", "dir": "path/s4_decide/p4_3_memory", "title": "A memory that keeps itself going", "kind": "lesson", "minutes": 9},
+        {"id": "p4_4_on_off_switch", "dir": "path/s4_decide/p4_4_on_off_switch", "title": "The on/off switch", "kind": "lesson", "minutes": 9},
+        {"id": "c4_remember_the_winner", "dir": "path/s4_decide/c4_remember_the_winner", "title": "Remember the winner", "kind": "challenge", "minutes": 15, "goal": "Combine two circuits: the referee picks a winner, and the winner keeps firing after the inputs stop.", "level": 3},
+        {"id": "c4_referee", "dir": "path/s4_decide/c4_referee", "title": "Referee", "kind": "challenge", "minutes": 12, "goal": "Three choices, one winner: add a referee so A fires at least 12 times a second and C at most 5.", "level": 2},
+        {"id": "c4_light_switch", "dir": "path/s4_decide/c4_light_switch", "title": "Light switch", "kind": "challenge", "minutes": 15, "goal": "ON at 100 ms turns it on. It stays on. OFF at 600 ms turns it off.", "level": 3},
+        {"id": "c4_underdog", "dir": "path/s4_decide/c4_underdog", "title": "Underdog", "kind": "challenge", "minutes": 15, "goal": "Make C win while the inputs stay 12, 10 and 8 spikes a second. Change only wiring.", "level": 4}
+      ]
+    },
+    {
+      "id": "s5_learn", "number": 5, "title": "Learn", "subtitle": "Wiring that changes itself", "minutes": 45,
+      "summary": "A synapse grows when the sender fires just before the receiver and shrinks when it fires just after. So a neuron learns which inputs predict its firing.",
+      "lessons": [
+        {"id": "p5_1_fire_together", "dir": "path/s5_learn/p5_1_fire_together", "title": "Fire together, wire together", "kind": "lesson", "minutes": 8},
+        {"id": "p5_2_before_or_after", "dir": "path/s5_learn/p5_2_before_or_after", "title": "Before or after?", "kind": "lesson", "minutes": 9},
+        {"id": "p5_3_finding_the_pattern", "dir": "path/s5_learn/p5_3_finding_the_pattern", "title": "Finding the pattern", "kind": "lesson", "minutes": 9},
+        {"id": "p5_4_teach_a_reflex", "dir": "path/s5_learn/p5_4_teach_a_reflex", "title": "Teach a reflex (Pavlov's bell)", "kind": "lesson", "minutes": 10},
+        {"id": "c5_pavlov", "dir": "path/s5_learn/c5_pavlov", "title": "Pavlov's bell", "kind": "challenge", "minutes": 15, "goal": "Before training the bell does nothing. Pair it with food. After training, the bell alone makes the dog drool.", "level": 3},
+        {"id": "c5_pattern_detective", "dir": "path/s5_learn/c5_pattern_detective", "title": "Pattern detective", "kind": "challenge", "minutes": 15, "goal": "Three inputs fire equally often. With Learn links, make the listener answer only the two that fire together.", "level": 3}
+      ]
+    }
+  ],
+  "project": {"id": "project_open", "dir": "path/project_open", "title": "Your own network", "kind": "project", "minutes": 90, "goal": "Design a small brain circuit that does one job you can describe in a sentence. Build it, test it, and explain it."}
+}

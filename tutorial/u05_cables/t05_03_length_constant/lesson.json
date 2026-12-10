@@ -1,0 +1,846 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_03_length_constant",
+ "title": "τ and λ: the two constants of a cable",
+ "version": "0.1.0",
+ "summary": "Two numbers describe a passive cable: tau for time and lambda for space. You compute lambda, measure the exponential decay, and thicken a dendrite to make a signal reach farther.",
+ "misconception": {
+  "statement": "A steady input spreads evenly along a dendrite.",
+  "why_plausible": "Wires in electronics carry a voltage almost unchanged, and the dendrite looks like a wire.",
+  "correct_view": "A leaky cable loses current through its membrane all along. A steady voltage decays exponentially: 37% at one lambda, 14% at two, under 1% at five.",
+  "how_attacked": "predict_one_lambda asks for the voltage 1 mm away; exp_decay measures it at 1, 2 and 3 mm."
+ },
+ "learning_goals": [
+  "Compute tau = r_m c_m and lambda = sqrt(a r_m / 2 r_L).",
+  "Measure the steady double-exponential profile V = V_peak exp(-|x| / lambda).",
+  "Compute V_peak from R_lambda, and judge a neurite's electrotonic length."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 152-155."
+ ],
+ "network": {
+  "dt_ms": 0.25,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "dend",
+    "size": 401,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      401.0
+     ],
+     [
+      "seg1_len_um",
+      10025.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg1_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      200.0
+     ],
+     [
+      "inj1_amp",
+      251.33
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 150.0,
+  "probes": [
+   {
+    "pop": "dend",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283,
+     284,
+     285,
+     286,
+     287,
+     288,
+     289,
+     290,
+     291,
+     292,
+     293,
+     294,
+     295,
+     296,
+     297,
+     298,
+     299,
+     300,
+     301,
+     302,
+     303,
+     304,
+     305,
+     306,
+     307,
+     308,
+     309,
+     310,
+     311,
+     312,
+     313,
+     314,
+     315,
+     316,
+     317,
+     318,
+     319,
+     320,
+     321,
+     322,
+     323,
+     324,
+     325,
+     326,
+     327,
+     328,
+     329,
+     330,
+     331,
+     332,
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     345,
+     346,
+     347,
+     348,
+     349,
+     350,
+     351,
+     352,
+     353,
+     354,
+     355,
+     356,
+     357,
+     358,
+     359,
+     360,
+     361,
+     362,
+     363,
+     364,
+     365,
+     366,
+     367,
+     368,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     382,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393,
+     394,
+     395,
+     396,
+     397,
+     398,
+     399,
+     400
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "dend": [
+   300.0,
+   0.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.2"
+  ],
+  "figures": [
+   "5.2"
+  ],
+  "pages": [
+   152,
+   155
+  ]
+ },
+ "steps": [
+  {
+   "id": "two_constants",
+   "title": "Two numbers describe a cable",
+   "body": {
+    "type": "narrative",
+    "text": "The time constant tau = r_m c_m says how fast the membrane charges. Here it is 20 ms.\n\nThe length constant lambda = sqrt(a r_m / (2 r_L)) says how far a steady voltage spreads. It grows with a thicker or better-insulated cable."
+   }
+  },
+  {
+   "id": "predict_lambda",
+   "title": "Compute lambda",
+   "body": {
+    "type": "prediction",
+    "prompt": "a = 2 um, r_m = 20,000 ohm cm2, r_L = 200 ohm cm. First convert a to cm: 2 um = 0.0002 cm. Then use lambda = sqrt(a r_m / (2 r_L)). What is lambda in mm?",
+    "answer": {
+     "kind": "numeric",
+     "value": 1.0,
+     "tol": 0.05,
+     "unit": "mm"
+    },
+    "explanation": "lambda squared = (0.0002 cm x 20,000 ohm cm2) / (2 x 200 ohm cm) = 0.01 cm2. So lambda = 0.1 cm = 1 mm."
+   }
+  },
+  {
+   "id": "predict_one_lambda",
+   "title": "One lambda away",
+   "body": {
+    "type": "prediction",
+    "prompt": "A steady 251 pA gives 20 mV under the electrode. What voltage remains 1 mm away, once everything has settled?",
+    "answer": {
+     "kind": "numeric",
+     "value": 7.4,
+     "tol": 0.4,
+     "unit": "mV"
+    },
+    "explanation": "20 mV times 1/e = 7.4 mV. Every lambda the voltage drops by a factor e = 2.718."
+   },
+   "extra_observe": [
+    {
+     "metric": "trace_at",
+     "pop": "dend",
+     "neurons": [
+      240
+     ],
+     "t_ms": 150.0
+    }
+   ]
+  },
+  {
+   "id": "exp_decay",
+   "title": "Exponential decay",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is, for the full 150 ms.",
+    "explanation": "20 mV at the input, 37% at 1 mm, 14% at 2 mm, 5% at 3 mm. That is the double exponential of Fig. 5.2. The clamped ends 5 mm away hardly matter: they sit five lambdas out."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 20.0,
+      "tol": 0.4
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       240
+      ],
+      "t_ms": 150.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.368,
+      "tol": 0.004
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       280
+      ],
+      "t_ms": 150.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.135,
+      "tol": 0.002
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       320
+      ],
+      "t_ms": 150.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.049,
+      "tol": 0.001
+     }
+    }
+   ],
+   "run_ms": 150.0,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "dend",
+     "state": "v",
+     "t_ms": [
+      150.0
+     ],
+     "title": "Steady voltage along the dendrite"
+    }
+   ]
+  },
+  {
+   "id": "predict_vpeak",
+   "title": "Input resistance",
+   "body": {
+    "type": "prediction",
+    "prompt": "R_lambda = r_m / (2 pi a lambda) is the resistance of one lambda of membrane: 159 megaohm here. The peak is V = I R_lambda / 2. Which current gives 20 mV, in nA?",
+    "answer": {
+     "kind": "numeric",
+     "value": 0.25,
+     "tol": 0.02,
+     "unit": "nA"
+    },
+    "explanation": "I = 2 V / R_lambda = 0.04 V / 159 megaohm = 0.25 nA. Half of R_lambda, because the current flows both ways."
+   }
+  },
+  {
+   "id": "thicker",
+   "title": "Challenge: a thicker dendrite",
+   "controls": {
+    "visible": [
+     {
+      "pop": "dend",
+      "name": "seg1_radius_um"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "dend",
+      "name": "seg1_radius_um",
+      "min": 1.0,
+      "max": 20.0,
+      "step": 0.5
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "Make the voltage 2 mm away at least 25% of the peak. Change only the radius.",
+    "conditions": [],
+    "hints": [
+     "The steady voltage at distance x is the peak times exp(-x / lambda). You need exp(-2 / lambda) >= 0.25, which means lambda >= 1.44 mm.",
+     "lambda grows with the square root of a, and a = 2 um gives 1 mm. To make lambda 1.44 times longer, make a 1.44 squared = 2.07 times larger: about 4.2 um."
+    ],
+    "explanation": "At 4.5 um lambda is 1.5 mm, and 26% reaches 2 mm. The peak itself drops: more membrane leaks the same current."
+   },
+   "solution": [
+    {
+     "pop": "dend",
+     "name": "seg1_radius_um",
+     "value": 4.5
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       280
+      ],
+      "t_ms": 150.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "ge",
+      "value": 0.25
+     }
+    }
+   ],
+   "run_ms": 150.0
+  },
+  {
+   "id": "electrotonic",
+   "title": "Short or long?",
+   "body": {
+    "type": "narrative",
+    "text": "A neurite is any branch of a neuron, axon or dendrite. Divide its length by lambda: that is its electrotonic length. Axons are 10 to 100 lambdas long. A steady signal dies long before the end, so axons need spikes.\n\nDendrite branches are often less than one lambda long. Their tips still feel what happens near the soma."
+   }
+  },
+  {
+   "id": "electrotonic_check",
+   "title": "Mission: a short neurite",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "A quarter lambda away (250 um) the voltage is still 78% of the peak. A neurite shorter than about a quarter lambda behaves almost like one compartment."
+   },
+   "extra_conditions": [
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       210
+      ],
+      "t_ms": 150.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "dend",
+      "neurons": [
+       200
+      ],
+      "t_ms": 150.0
+     },
+     "test": {
+      "op": "ge",
+      "value": 0.75
+     }
+    }
+   ],
+   "run_ms": 150.0
+  },
+  {
+   "id": "why_spikes",
+   "title": "Why axons need spikes",
+   "body": {
+    "type": "reflection",
+    "prompt": "Use lambda to explain why passive spread cannot carry a message down a long axon.",
+    "model_answer": "A steady voltage falls by a factor e every lambda. Over 10 to 100 lambdas it would vanish, so the signal must be regenerated by active spikes."
+   }
+  }
+ ],
+ "recap": [
+  "tau = r_m c_m (20 ms here) and lambda = sqrt(a r_m / 2 r_L) (1 mm here).",
+  "Steady state: V = V_peak exp(-|x| / lambda), with V_peak = I R_lambda / 2.",
+  "Electrotonic length = length / lambda; axons are 10 to 100 lambdas long."
+ ],
+ "quiz": [
+  {
+   "question": "At 3 lambda the steady voltage is about...",
+   "options": [
+    "37% of the peak",
+    "5% of the peak",
+    "0"
+   ],
+   "correct": 1,
+   "why": "exp(-3) = 0.05."
+  },
+  {
+   "question": "Quadrupling the radius multiplies lambda by...",
+   "options": [
+    "4",
+    "2",
+    "16"
+   ],
+   "correct": 1,
+   "why": "lambda grows with the square root of the radius."
+  }
+ ]
+}

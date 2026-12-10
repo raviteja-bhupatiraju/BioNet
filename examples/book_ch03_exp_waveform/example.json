@@ -1,0 +1,113 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.3"
+    ],
+    "items": [
+      "3.6",
+      "3.7",
+      "3.9"
+    ],
+    "pages": [
+      85,
+      86
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 1.0,
+      "metric": "probe_max",
+      "note": "jump K = w at the spike (eq. 3.7)",
+      "probe": "one.g_e_obs",
+      "rel_tol": 1e-6,
+      "window_ms": [
+        0,
+        6
+      ]
+    },
+    {
+      "approx": 0.36787944117144233,
+      "metric": "probe_at",
+      "note": "e^-1 one tau after arrival",
+      "probe": "one.g_e_obs",
+      "rel_tol": 0.00001,
+      "t_ms": 1.51
+    },
+    {
+      "approx": 1.1353352832366128,
+      "metric": "probe_max",
+      "note": "1 + e^-2 (Fig. 3.3d)",
+      "probe": "two.g_e_obs",
+      "rel_tol": 0.00001,
+      "window_ms": [
+        0,
+        6
+      ]
+    },
+    {
+      "approx": 1.0,
+      "metric": "probe_max",
+      "note": "dual exponential normalised to peak w",
+      "probe": "dual.g_e_obs",
+      "rel_tol": 0.01,
+      "window_ms": [
+        0,
+        6
+      ]
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "dual exponential starts at zero",
+      "probe": "dual.g_e_obs",
+      "t_ms": 1.01,
+      "tol": 1e-9
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 6.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "dual"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "one"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk1"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "spk2"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "two"
+      }
+    ]
+  },
+  "one_line": "A decaying-exponential synapse jumps at once and fades; two spikes 1 ms apart sum; a dual exponential adds a separate rise time.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "timing"
+  ],
+  "title": "Exponential and dual-exponential conductances",
+  "try_this": [
+    "Set tau_syn to 2 ms on the two exponential projections and look at how much more the spikes now sum.",
+    "Make tau_rise of the dual exponential equal to 0.9 ms. Does it start to look like an alpha function?",
+    "Swap the dual exponential for book.alpha_cond with the same peak and compare the areas."
+  ],
+  "what_to_watch": "Compare the three g_e_obs probes. The exponential conductance jumps to 1 nS at the spike and halves in about 0.35 ms. The second spike lifts it to 1.135 nS. The dual exponential starts at zero and peaks at 1 nS after 0.4 ms."
+}

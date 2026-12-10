@@ -1,0 +1,54 @@
+// Short-term facilitation and depression (book pp. 99 and 108-109): the Tsodyks-Markram model of a synapse
+// with a pool of ready resources x (vesicles) and a release fraction u. The book names the phenomena and gives
+// no model; this is the standard one (Tsodyks, Pawelzik and Markram 1998). Kind plasticity: one instance per
+// synapse (CONTRACT A4), because u and x belong to one presynaptic terminal and the spike update is not linear
+// (lumping several inputs into one state would be wrong). Exponential conductance output g_e onto
+// book.lif_cond. Recovery maps are exact one-step maps in an always-true event rule (idiom I3).
+component stp_tm : plasticity {
+  id "book.stp_tm"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0      : nS = 1    [0 .. 10000] live "Absolute efficacy: the conductance jump if every resource were released at once (set by the link's weight).";
+  param u_se    : 1  = 0.5  [0.001 .. 1] live "Release fraction U: the share of the ready resources a spike releases when there is no facilitation.";
+  param tau_rec : ms = 800  [1 .. 10000] live "Recovery time constant of the resources after release (depression).";
+  param tau_fac : ms = 1    [0.01 .. 10000] live "Decay time constant of the facilitation of the release fraction (1 ms = none at normal spike intervals).";
+  param tau_syn : ms = 5    [0.1 .. 100] live "Decay time constant of the synaptic conductance.";
+
+  state w     : nS = w0   "Absolute efficacy (constant; the kind requires a per-synapse weight).";
+  state x     : 1  = 1    "Fraction of resources ready for release; 1 = fully recovered.";
+  state u     : 1  = 0    "Facilitation variable; at a spike it jumps by U*(1 - u) and the jumped value is the release fraction.";
+  state rel   : 1  = 0    "Fraction of all resources released by the most recent spike, u*x.";
+  state amp   : nS = 0 nS "Conductance jump of the most recent spike, w*rel (the size of the last PSC).";
+  state g_e   : nS = 0 nS "Conductance of this synapse: jumps by amp at each spike and decays with tau_syn.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(g_e)/dt = -g_e/tau_syn;
+  }
+
+  on when t >= 0 ms { x = 1 - (1 - x)*exp(-dt/tau_rec); u = u*exp(-dt/tau_fac); }
+
+  on pre { u += u_se*(1 - u); rel = u*x; x = x - rel; amp = w*rel; g_e += amp; }
+
+  doc {
+    one "A synapse that runs out of ready vesicles during a burst and recovers within about a second (depression), or whose release probability builds up from spike to spike (facilitation): the two forms of short-term plasticity.";
+    paragraph "Every presynaptic terminal keeps a stock of resources, the vesicles that are docked and ready. x is the ready fraction, 1 when the terminal is rested. A spike releases the fraction u of what is ready, so the conductance jumps by w*u*x and x drops by u*x. Between spikes x recovers toward 1 with tau_rec. The release fraction u itself is boosted by each spike (by U*(1 - u)) and relaxes to 0 with tau_fac, so the first spike after a pause releases exactly U. With a large U (0.5) and a slow recovery (800 ms) the second of two closely spaced spikes finds fewer ready vesicles and gives a smaller response: depression, paired-pulse ratio below 1. With a small U (0.1) and a long tau_fac (1 s) the boost dominates and the second response is larger: facilitation, ratio above 1. Both effects fade within a second or so of silence, which is why they are not counted as memory.";
+    derivation "Model (Tsodyks, Pawelzik and Markram 1998): between spikes dx/dt = (1 - x)/tau_rec and du/dt = -u/tau_fac; at a spike u -> u + U(1 - u), then the released fraction is r = u x, x -> x - r and g -> g + w r. Exact one-step maps: x <- 1 - (1 - x) exp(-dt/tau_rec), u <- u exp(-dt/tau_fac). Paired pulses with interval T from rest: r1 = U; x before the second spike is 1 - U exp(-T/tau_rec), u before it is U exp(-T/tau_fac), so r2 = [u2 + U(1 - u2)] (1 - U exp(-T/tau_rec)) with u2 = U exp(-T/tau_fac). Depressing defaults (U 0.5, tau_rec 800, tau_fac 1) at T = 20 ms: r2/r1 = 0.512. Facilitating set (U 0.1, tau_rec 100, tau_fac 1000) at T = 20 ms: u2 = 0.0980, released fraction 0.1882, x = 0.9181, r2/r1 = 1.728. Steady state of a regular train at rate f with no facilitation: r = U (1 - E)/(1 - (1 - U) E), E = exp(-1/(f tau_rec)), which falls like 1/f at high rates (the synapse transmits the rate change, not the rate).";
+    grounding "Established: paired-pulse depression and facilitation are seen at most central synapses, differ between synapse types and even between the targets of one axon (Markram, Wang and Tsodyks 1998), and arise mainly presynaptically, from vesicle depletion and residual calcium (Zucker and Regehr 2002). The Tsodyks-Markram model fits cortical recordings well with three parameters. Abstraction: release is deterministic (the mean of many release sites, compare the unreliable quantal synapse), there is one pool with one recovery time, receptor desensitisation and postsynaptic saturation are ignored, and the recovery does not speed up with calcium.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, p. 99 (types of synaptic plasticity) and pp. 108-109 (time scales, Morrison et al. quotes).";
+    ref "Tsodyks MV, Markram H (1997) The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability. Proc Natl Acad Sci USA 94:719-723.";
+    ref "Tsodyks M, Pawelzik K, Markram H (1998) Neural networks with dynamic synapses. Neural Comput 10:821-835.";
+    ref "Markram H, Wang Y, Tsodyks M (1998) Differential signaling via the same axon of neocortical pyramidal neurons. Proc Natl Acad Sci USA 95:5323-5328.";
+    ref "Zucker RS, Regehr WG (2002) Short-term synaptic plasticity. Annu Rev Physiol 64:355-405.";
+    elaborates "book.exp_cond_gen";
+    misconception "Short-term plasticity is a weak form of learning. It fades within a second and is not stored; it shapes how a synapse filters a spike train from moment to moment.";
+    misconception "A synapse either facilitates or depresses, as a fixed property of the neurotransmitter. The balance depends on the release fraction and the time constants, which differ between synapses of the same axon onto different targets.";
+    misconception "A depressing synapse transmits less information. It transmits changes: after a rate step the first spikes get through strongly, so the response signals the change in rate.";
+    experiment "Send two spikes 20 ms apart through the depressing defaults and through U = 0.1, tau_rec = 100 ms, tau_fac = 1000 ms; record amp: the second jump is about half the first, or about 1.7 times the first.";
+    experiment "Lengthen the interval of the pair from 20 ms to 1 s and watch the paired-pulse ratio return to 1.";
+    experiment "Drive the depressing synapse with regular trains of 5, 20 and 50 Hz and compare the steady amp with U (1 - E)/(1 - (1 - U) E).";
+    status "useful abstraction";
+  }
+}

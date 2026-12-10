@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c2_domino_4",
+  "title": "Domino 4",
+  "version": "0.1.0",
+  "summary": "Build challenge: build a chain of four groups that fire one after another.",
+  "misconception": {
+    "statement": "A signal can jump straight from the first group to the last, so the groups in between do nothing.",
+    "why_plausible": "A direct link looks simpler and faster.",
+    "correct_view": "In a chain every hop takes a few milliseconds and needs enough strength to fire the next group; the timing of the whole sequence comes from the hops.",
+    "how_attacked": "The learner builds the middle of the chain and must make End fire late, through at least three links."
+  },
+  "learning_goals": ["Build a chain of groups that passes a volley on."],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "start",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 190.0]
+        ]
+      },
+      {
+        "id": "end",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "end", "state": "v", "neurons": [0]}]},
+  "layout": {"start": [0.0, 0.0], "end": [1008.0, 0.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["start", "end"]}],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Domino 4",
+      "body": {
+        "type": "challenge",
+        "goal": "Build a chain of 4 groups that fire one after another. Start and End are already there. Add at least two groups of neurons between them and link them in a line.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "end", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 150.0},
+            "say": "End fires with almost every wave: at least 150 spikes in the second (20 neurons × about 10 waves)",
+            "hint": "End misses some waves: make each link a little stronger (about 2)."
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "end", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 220.0},
+            "say": "…and only once per wave: at most 220 spikes",
+            "hint": "End fires more than once per wave: make the links weaker."
+          }
+        ],
+        "hints": [
+          "Drop a Neuron and give it a size of 20, like Start. Do it twice.",
+          "Link Start to your first group, that to your second, and that to End.",
+          "If End fires on only some waves, make each link a little stronger (about 2). If it fires twice per wave, make them weaker."
+        ],
+        "explanation": "Each group fires together, so the next group gets twenty bumps at once and fires too. Three hops take about 9 ms."
+      },
+      "free_build": {"allow": ["bionet.lif", "bionet.exp_cond"], "max_pops": 8},
+      "extra_conditions": [
+        {
+          "kind": "path_exists",
+          "from": "start",
+          "to": "end",
+          "min_len": 3,
+          "say": "A chain of at least three links runs from Start to End"
+        },
+        {
+          "kind": "difference",
+          "a": {"metric": "first_spike_time", "pop": "end", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+          "b": {"metric": "first_spike_time", "pop": "start", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}},
+          "test": {"op": "ge", "value": 6.0},
+          "say": "End fires at least 6 ms after Start"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does each group in your chain fire?",
+        "model_answer": "The group before it fires all at once, so many bumps arrive together. Together they lift each neuron over the firing line."
+      }
+    },
+    {
+      "id": "transfer",
+      "transfer": {},
+      "title": "Follow a new signal",
+      "body": {
+        "type": "reflection",
+        "prompt": "A touch wakes a sensor. The sensor excites a relay, and the relay excites a lamp cell. The sensor still fires when you remove its link to the relay. Which cells lose their signal? Why?",
+        "model_answer": "The relay loses its only push. It sends no spikes on to the lamp cell, so the lamp cell also goes quiet."
+      }
+    }
+  ],
+  "remember": "Each hop takes a few milliseconds and needs a link strong enough to fire the next group.",
+  "recap": ["You built a chain of groups that passes a volley on."],
+  "labels": {"start": {"text": "Start"}, "end": {"text": "End"}, "start.i_e": {"text": "Push", "unit": "pA"}},
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "start",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 190.0]
+        ]
+      },
+      {
+        "id": "end",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "mid_1",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "mid_2",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "start_to_mid_1",
+        "pre": "start",
+        "post": "mid_1",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "mid_1_to_mid_2",
+        "pre": "mid_1",
+        "post": "mid_2",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "mid_2_to_end",
+        "pre": "mid_2",
+        "post": "end",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  }
+}

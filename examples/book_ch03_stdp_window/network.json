@@ -1,0 +1,131 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_post_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "post",
+        "type": "state_probe"
+      },
+      "label": "Probe: Postsynaptic cell v"
+    },
+    "raster_post": {
+      "kind": {
+        "target": {
+          "node": "post",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Postsynaptic cell"
+    },
+    "raster_pre": {
+      "kind": {
+        "target": {
+          "node": "pre",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Presynaptic spike"
+    }
+  },
+  "meta": {
+    "description": "One input spike and one output spike: the timing between them sets how much the synapse grows or shrinks (Fig. 3.8).",
+    "title": "The STDP window, one spike pair at a time"
+  },
+  "populations": {
+    "drive": {
+      "component": "bionet.single_spike",
+      "label": "Teacher spike (fires the cell 1 ms later)",
+      "params": {
+        "t_spike": 209.0
+      },
+      "size": 1
+    },
+    "post": {
+      "component": "book.lif_cond",
+      "label": "Postsynaptic cell",
+      "params": {},
+      "size": 1
+    },
+    "pre": {
+      "component": "bionet.single_spike",
+      "label": "Presynaptic spike at 200 ms",
+      "params": {
+        "t_spike": 200.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "anti": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inverted STDP",
+      "params": {},
+      "post": {
+        "node": "post",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_inverted",
+      "weight": 1.0
+    },
+    "drive_post": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Strong teacher synapse",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "post",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "drive",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 100.0
+    },
+    "hebb": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Book STDP (Fig. 3.8)",
+      "params": {},
+      "post": {
+        "node": "post",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_alpha",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 400.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

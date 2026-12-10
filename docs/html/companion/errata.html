@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errata found by re-creating the book · BioNet</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#23232b;--muted:#63636f;--line:#e4e1d8;--accent:#3b5bdb;--accent-soft:#e8edff;--code:#f3f1ea;--note:#fff8e1;--note-line:#f2c94c;--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#17171d;--panel:#1f1f27;--ink:#e8e8ee;--muted:#a2a2b0;--line:#33333e;--accent:#8ea2ff;--accent-soft:#272a44;--code:#262630;--note:#2d2a1b;--note-line:#a3801f;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:14px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
+.doc{color:var(--muted);font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:flex;gap:40px;width:100%;margin:0;padding:28px 32px 80px;align-items:flex-start}
+.toc{position:sticky;top:76px;flex:0 0 250px;max-height:calc(100vh - 100px);overflow:auto;font-size:.88em;padding-right:6px}
+.toc-h{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:.78em;letter-spacing:.08em;margin-bottom:8px}
+.toc ul{list-style:none;margin:0;padding-left:12px;border-left:1px solid var(--line)}
+.toc>ul{padding-left:0;border:0}
+.toc a{display:block;padding:3px 8px;color:var(--muted);text-decoration:none;border-radius:6px;line-height:1.35}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+main{flex:1 1 auto;min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 44px;box-shadow:var(--shadow)}
+h1,h2,h3,h4{line-height:1.25;margin:1.7em 0 .5em;font-weight:650}
+h1{font-size:2.05em;margin-top:0;letter-spacing:-.01em}
+h2{font-size:1.45em;padding-top:.5em;border-top:1px solid var(--line)}
+h1+h2,h1+p+h2{border-top:0}
+h3{font-size:1.15em}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:2px}
+img{max-width:min(100%,1400px);height:auto;display:block;margin:1em auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+code{background:var(--code);padding:.12em .38em;border-radius:5px;font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto;border:1px solid var(--line);line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1.2em 0;padding:.6em 1.1em;background:var(--note);border-left:4px solid var(--note-line);border-radius:0 10px 10px 0}
+blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:1.2em 0}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;font:.85em ui-monospace,Consolas,monospace}
+footer{color:var(--muted);font-size:.82em;text-align:center;margin-top:22px}
+@media (max-width:900px){.toc{display:none}.wrap{padding:16px 12px 60px}article{padding:22px 18px;border-radius:10px}}
+@media print{.top,.toc,footer{display:none}body{background:#fff;color:#000}article{border:0;box-shadow:none;padding:0}.wrap{display:block;padding:0}}
+hr+h2{border-top:0;padding-top:0}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">BioNet</a><span class="doc">Errata
+found by re-creating the book</span></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><div class="toc-h">On this page</div>
+<ul>
+<li><a href="#errata-found-by-re-creating-the-book" id="toc-errata-found-by-re-creating-the-book">Errata found by
+re-creating the book</a>
+<ul>
+<li><a href="#spot-the-slip-minigames" id="toc-spot-the-slip-minigames">Spot-the-slip minigames</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<article>
+<h1 id="errata-found-by-re-creating-the-book">Errata found by
+re-creating the book</h1>
+<p><a href="index.html">Back to the companion overview</a></p>
+<p>Re-creating the models, listings and numbers of the book in a
+simulator is a strict proofreading exercise. Where the simulation (or a
+re-derivation) and the printed text disagree, the lesson&#39;s reader shows
+an <em>erratum</em> box next to the passage, so a student is never left
+wondering whether the software or the book is wrong. There are
+<strong>37</strong> such boxes in 29 lessons, listed here by book page.
+16 of the slips also became <em>Spot the slip</em> minigames in the game
+layer.</p>
+<p>They are offered in the spirit of a reader&#39;s errata list for the May
+2025 draft: most are typos, unit slips or swapped signs; a few (the
+lowest sustained HH rate on p. 141, the FitzHugh-Nagumo Jacobian on p.
+275) change a number the text derives.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Lesson</th>
+<th>What the simulation shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51</td>
+<td>02.03 Letting go: the RC discharge</td>
+<td>The book gives the cat motor neuron&#39;s capacitance as 3 x 10^-19 F.
+The exponent should be -9: C = 3 x 10^-9 F, which is 3 nF. Only that
+value gives τ = R C = 1.2 megaohms x 3 nF = 3.6 ms, as the book
+states.</td>
+</tr>
+<tr>
+<td>57</td>
+<td>02.07 Interspike interval, rheobase and the f-I curve</td>
+<td>The caption of Fig. 2.7 gives t_ref = 0.2 s for both dashed curves.
+For the &#39;realistic&#39; curve (b), with τ = 10 ms, rates of hundreds of
+spikes per second need a refractory period near 0.2 ms. A 0.2 s rest
+would cap the rate at 5 Hz.</td>
+</tr>
+<tr>
+<td>64</td>
+<td>02.09 Real units, and what the IF neuron cannot do</td>
+<td>The book&#39;s example injects 7 nA into 7 megaohms and gives a steady
+voltage of 47 mV. Ohm&#39;s law gives 7 x 7 = 49 mV.</td>
+</tr>
+<tr>
+<td>85</td>
+<td>03.03 The synaptic equivalent circuit and the α-function</td>
+<td>Page 85 states the sign rule twice, with opposite signs. The first
+statement is right: E_syn - V &gt; 0 gives an EPSC, and E_syn - V &lt; 0
+gives an IPSC.</td>
+</tr>
+<tr>
+<td>89</td>
+<td>03.06 Conductance traces: memory without a list</td>
+<td>The text says the direct method&#39;s memory requirement came from
+formula 3.17. It is the direct sum, formula 3.11.</td>
+</tr>
+<tr>
+<td>95</td>
+<td>03.09 Keeping the simulation stable; spike-time interpolation</td>
+<td>The printed equation 3.24 omits the factor Δ t. With Δ t = 1 ms the
+numbers are the same, but the factor is needed for any other step.</td>
+</tr>
+<tr>
+<td>101</td>
+<td>03.12 Spike-timing-dependent plasticity</td>
+<td>The text says that &quot;there are not inhibitory synapses&quot;. Inhibitory
+synapses do exist. The point is that a synapse cannot change from
+excitatory to inhibitory.</td>
+</tr>
+<tr>
+<td>104</td>
+<td>03.13 Implementing STDP: direct and trace methods</td>
+<td>In eq. 3.30 the LTP trace is driven by postsynaptic spike times
+t_j^f, but the text says presynaptic. The LTP trace must jump at
+presynaptic spikes and be read at postsynaptic spikes; the LTD trace the
+other way round. Eq. 3.37 also adds the trace to K directly. To match
+the multiplicative rule, the change must be K times the trace, with a
+minus sign for LTD.</td>
+</tr>
+<tr>
+<td>114</td>
+<td>03.16 Unreliable synapses and quantal release</td>
+<td>With N = 10 and s = 0.2 the chance of no release is 0.8^10 = 0.107;
+the book rounds it to 0.1. Pages 113 and 116 also call the distribution
+&quot;binary&quot; and &quot;Bernoulli&quot;; it is the binomial distribution.</td>
+</tr>
+<tr>
+<td>123</td>
+<td>04.02 Why there is a resting potential: the Nernst equation</td>
+<td>Footnote 7 says a valence of ±1 corresponds to 6.2 × 10⁻¹⁹ coulombs.
+The charge of one ion with valence ±1 is 1.6 × 10⁻¹⁹ C (6.2 × 10¹⁸ such
+charges make one coulomb).</td>
+</tr>
+<tr>
+<td>124</td>
+<td>04.02 Why there is a resting potential: the Nernst equation</td>
+<td>The sentence before eq 4.4 says the potassium potential is &quot;−80
+millivolts&quot;, but the book&#39;s own calculation in eq 4.4 gives −75.9 mV.
+BioNet&#39;s <code>book.nernst</code> (with the book&#39;s constants) gives
+−76.0 mV. Trust the calculation.</td>
+</tr>
+<tr>
+<td>126</td>
+<td>04.03 The action potential, qualitatively</td>
+<td>The book calls the inactivated state of the sodium channel
+&quot;deactivated&quot;. The usual word is <strong>inactivated</strong>:
+deactivation means the activation gate (m) closing again.</td>
+</tr>
+<tr>
+<td>138</td>
+<td>04.06 Simulating HH step by step</td>
+<td>In Figure 4.8, line 9 sets α_n to 1.0 at V′ = 10 mV. The limit of eq
+4.14c there is 0.1 (line 7 is right for α_m). The MATLAB listing of
+Figure 4.11 has no special case at all, and BioNet&#39;s
+<code>book.hh_book</code> uses 0.1.</td>
+</tr>
+<tr>
+<td>141</td>
+<td>04.07 Rheobase, repetitive firing and type II neurons</td>
+<td>The book counts &quot;about 6 spikes over 100 milliseconds&quot; and concludes
+a lowest rate of 60 Hz. Six spikes in 100 ms include the first spike at
+2.6 ms; the intervals are 19 ms, so the steady rate is about 52 Hz. The
+book&#39;s own reference program gives the same six spikes.</td>
+</tr>
+<tr>
+<td>157</td>
+<td>05.04 Adding inputs: superposition on a passive cable</td>
+<td>The units of the input current for Fig 5.4 are muddled in the book.
+The figure&#39;s values come from 10^-10 A per mm of cable, which is 0.1 pA
+per um.</td>
+</tr>
+<tr>
+<td>164</td>
+<td>05.05 Forward Euler on a grid</td>
+<td>The text gives the grid spacing as 0.5. It is 0.05: 21 points spread
+over a rod of length 1.</td>
+</tr>
+<tr>
+<td>177</td>
+<td>05.10 Two steady inputs on a real dendrite</td>
+<td>The caption of Fig 5.13 says the cable reaches steady state after
+100 sec. It means 100 ms.</td>
+</tr>
+<tr>
+<td>186</td>
+<td>05.12 The action potential travels</td>
+<td>The book reads the speed as about 1 mm per 2.5 ms. That is the
+arrival time at 1 mm, start-up included. Between 0.5 and 1.5 mm the
+spike moves at 0.47 mm per ms.</td>
+</tr>
+<tr>
+<td>188</td>
+<td>05.13 Under the hood: tridiagonal solvers</td>
+<td>In the Python listing of Fig 5.18, <code>A[20, 20]</code> is set to
+<code>-2*eta*theta</code>. It should be 1, as in the MATLAB version, so
+that the right end stays clamped.</td>
+</tr>
+<tr>
+<td>190</td>
+<td>05.10 Two steady inputs on a real dendrite</td>
+<td>The appendix text mixes up some units. g_m is 0.05 mS per cm2; the
+text writes 10^1 S per m2. The compartment area is 2 π a Δ x = 314 um2;
+the text writes 0.314 x 10^-3 um2.</td>
+</tr>
+<tr>
+<td>195</td>
+<td>05.12 The action potential travels</td>
+<td>The book starts its spikes by changing the end rows of its matrices.
+This course kicks the end compartments with short current pulses
+instead; the speed is the same. The text also says δ needs a factor 1000
+for the units to cancel. With the code&#39;s units the factor is 10.</td>
+</tr>
+<tr>
+<td>213</td>
+<td>06.03 The compartment equation</td>
+<td>Equation 6.24 writes g_μ,μ+1 where the membrane conductance g_m is
+meant.</td>
+</tr>
+<tr>
+<td>214</td>
+<td>06.03 The compartment equation</td>
+<td>The book calls this quantity a &quot;resistance density&quot;. It is a
+conductance density, in mS per cm2.</td>
+</tr>
+<tr>
+<td>218</td>
+<td>06.04 Active compartments</td>
+<td>Equation 6.42 uses γ^n where the new time level γ^n+1 belongs.</td>
+</tr>
+<tr>
+<td>221</td>
+<td>06.06 A myelinated axon</td>
+<td>The text counts &quot;80 nodes compartments&quot;. It means the 80 bare
+compartments, 40 at each end.</td>
+</tr>
+<tr>
+<td>223</td>
+<td>06.06 A myelinated axon</td>
+<td>The text points to Table 4.2 for these values. Table 6.2 is meant;
+Table 4.2 holds the base Hodgkin-Huxley values that Table 6.2
+scales.</td>
+</tr>
+<tr>
+<td>226</td>
+<td>06.07 Branching cables and Hines numbering</td>
+<td>The caption of Fig 6.11 calls compartment 1 the root. The text and
+the matrix use compartment 6. Either choice is valid after
+renumbering.</td>
+</tr>
+<tr>
+<td>235</td>
+<td>06.09 Hines&#39;s algorithm</td>
+<td>The back substitution in Fig 6.17 uses x_i+1. For a tree it must use
+x_p[i], the parent&#39;s value. x_i+1 is only right for a chain.</td>
+</tr>
+<tr>
+<td>239</td>
+<td>06.03 The compartment equation</td>
+<td>The cable of the Fig 6.19 listing has 241 compartments of 25 um:
+6.025 mm, not the 5 mm the text suggests.</td>
+</tr>
+<tr>
+<td>242</td>
+<td>06.08 A branched dendrite responds</td>
+<td>In Fig 6.22 one diagonal entry of D lacks its leading &quot;1 -&quot;.</td>
+</tr>
+<tr>
+<td>244</td>
+<td>06.08 A branched dendrite responds</td>
+<td>The caption of Fig 6.23 says sealed-end, but the listing sets up the
+Dirichlet A matrix. One of its lines also lacks a minus sign.</td>
+</tr>
+<tr>
+<td>249</td>
+<td>06.10 Assembling a neuron</td>
+<td>Equations 6.74 (page 243) and 6.89 give the injected current
+opposite signs. In this course a positive injected current always
+depolarises.</td>
+</tr>
+<tr>
+<td>261</td>
+<td>07.04 FitzHugh-Nagumo: rest or fire</td>
+<td>The book calls I an inward current, but with these signs it is a
+<strong>negative</strong> I that drives the model to fire (I = −0.4
+oscillates, I = 0 rests). Read I as the input with its sign flipped, or
+as −(inward current).</td>
+</tr>
+<tr>
+<td>269</td>
+<td>07.06 Linear systems, eigenvalues and the trace-determinant map</td>
+<td>In the &quot;star&quot; case the book writes &quot;If there is only one eigenvalue,
+then the node is said to be degenerate&quot;. It means only one
+<strong>eigenvector</strong>: a repeated eigenvalue with two independent
+eigenvectors gives a star, with one eigenvector a degenerate node. In
+the next case, &quot;If ≠ 0&quot; should read &quot;If τ ≠ 0&quot;.</td>
+</tr>
+<tr>
+<td>271</td>
+<td>07.07 Nullclines, equilibria and the Jacobian</td>
+<td>The book says ẋ₁ is negative above the cubic nullcline and ẋ₂ is
+negative left of the vertical one, and concludes that the trajectory
+turns counter-clockwise. Both signs are swapped: with eq 7.11, ẋ₁ = 3(x₁
+− x₁³/3 + x₂) grows with x₂, so it is positive above the cubic, and ẋ₂ =
+−x₁/3 is positive for x₁ &lt; 0. The flow, and the limit cycle, run
+clockwise. The conclusion that trajectories stay bounded is
+unaffected.</td>
+</tr>
+<tr>
+<td>275</td>
+<td>07.08 Stability of FitzHugh-Nagumo and the Hopf bifurcation</td>
+<td>In eqs 7.53 and 7.58 the lower-right entry of the Jacobian is
+printed as −(1/3)(0.08). The derivative of −(x₁ + 0.8x₂ − 0.7)/3 with
+respect to x₂ is −0.8/3 ≈ −0.267, not −0.027. So at I = 0 the book&#39;s τ ≈
+−1.34, Δ ≈ 1.04 should be τ ≈ −1.58, Δ ≈ 1.35. At I = −0.4 its τ ≈ 0.51,
+Δ ≈ 0.99 should be τ ≈ 0.268, Δ ≈ 0.857. The equilibria and their types
+(stable spiral, unstable spiral) do not change. Also, eq 7.52 is printed
+as &quot;x³ + 0.25x − 0.875&quot;; the cubic term is (1/3)x³.</td>
+</tr>
+<tr>
+<td>276</td>
+<td>07.08 Stability of FitzHugh-Nagumo and the Hopf bifurcation</td>
+<td>The paragraph on the Poincaré-Bendixson theorem says &quot;the case I =
+0.4&quot;. It means I = −0.4, the case with the unstable equilibrium (Fig
+7.7b uses I = −0.4).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="spot-the-slip-minigames">Spot-the-slip minigames</h2>
+<table>
+<thead>
+<tr>
+<th>Minigame</th>
+<th>Book pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A tiny capacitor</td>
+<td>51</td>
+</tr>
+<tr>
+<td>A very long rest</td>
+<td>57</td>
+</tr>
+<tr>
+<td>Check the product</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Which way does the current flow?</td>
+<td>85</td>
+</tr>
+<tr>
+<td>A missing factor</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Do inhibitory synapses exist?</td>
+<td>101</td>
+</tr>
+<tr>
+<td>The charge of one ion</td>
+<td>123</td>
+</tr>
+<tr>
+<td>Two values for one battery</td>
+<td>124</td>
+</tr>
+<tr>
+<td>Seconds or milliseconds?</td>
+<td>157, 177, 189, 195</td>
+</tr>
+<tr>
+<td>Grid spacing</td>
+<td>164</td>
+</tr>
+<tr>
+<td>How fast is the spike?</td>
+<td>185, 194</td>
+</tr>
+<tr>
+<td>The clamped end</td>
+<td>188</td>
+</tr>
+<tr>
+<td>Resistance or conductance?</td>
+<td>210, 214, 244</td>
+</tr>
+<tr>
+<td>Back-substitution on a tree</td>
+<td>234</td>
+</tr>
+<tr>
+<td>A stable spiral, twice</td>
+<td>275, 276</td>
+</tr>
+<tr>
+<td>Plus or minus?</td>
+<td>276</td>
+</tr>
+</tbody>
+</table>
+<p><em>Generated from the <code>:::erratum</code> boxes of
+tutorial/u</em>/<em>/reader.md and
+game/minigames/mg_slip_</em>.json.*</p>
+</article>
+<footer>BioNet documentation. This page is a self-contained file: it works offline and needs no extra software.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/ranks.schema.json",
+  "title": "game/ranks.json: rank titles by XP (§5.2); thresholds strictly increasing, the first is 0",
+  "type": "object", "additionalProperties": false, "required": ["schema", "ranks"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "ranks": {"type": "array", "minItems": 2, "items": {
+      "type": "object", "additionalProperties": false, "required": ["title", "xp", "text"],
+      "properties": {"title": {"$ref": "common.schema.json#/$defs/learner_text"}, "xp": {"type": "integer", "minimum": 0}, "text": {"type": "string", "description": "Rank-up banner text (empty for rank 0)."}}}}
+  }
+}

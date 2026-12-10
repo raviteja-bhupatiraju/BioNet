@@ -1,0 +1,52 @@
+{
+  "nodes": {
+    "det_apart": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        380.0
+      ]
+    },
+    "det_offset": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        240.0
+      ]
+    },
+    "det_one_input": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        520.0
+      ]
+    },
+    "det_together": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        100.0
+      ]
+    },
+    "sender_a": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "sender_b": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

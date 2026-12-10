@@ -1,0 +1,114 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.10",
+      "3.11"
+    ],
+    "items": [
+      "3.32",
+      "3.34"
+    ],
+    "pages": [
+      111,
+      112,
+      113,
+      114,
+      116
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 10000,
+      "metric": "spike_count",
+      "note": "100 presynaptic neurons x 100 spikes = 10^4 release events per group",
+      "pop": "pre",
+      "tol": 0
+    },
+    {
+      "between": [
+        -70.0,
+        -50.0
+      ],
+      "metric": "probe_at",
+      "note": "about 500 quanta of 0.08 mV on top of -100 mV",
+      "probe": "count_p05.v[0]",
+      "t_ms": 10000.0
+    },
+    {
+      "between": [
+        -91.0,
+        -77.0
+      ],
+      "metric": "probe_at",
+      "note": "about 200 quanta",
+      "probe": "count_p02.v[0]",
+      "t_ms": 10000.0
+    },
+    {
+      "between": [
+        -65.0,
+        -60.0
+      ],
+      "metric": "probe_max",
+      "note": "PSPs of a few mV (Fig. 3.10)",
+      "probe": "psp.v[0]",
+      "window_ms": [
+        40,
+        250
+      ]
+    },
+    {
+      "approx": 0,
+      "metric": "spike_count",
+      "note": "the PSPs stay below threshold",
+      "pop": "psp",
+      "tol": 0
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "count_p02"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "count_p05"
+      },
+      {
+        "count_max": 10000,
+        "count_min": 10000,
+        "pop": "pre"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "psp"
+      },
+      {
+        "count_max": 50,
+        "count_min": 50,
+        "pop": "psp_pre"
+      }
+    ]
+  },
+  "one_line": "Each spike releases a random number of transmitter packets: 10 sites with release probability 0.5 or 0.2, as in Fig. 3.11.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "noise"
+  ],
+  "title": "Quantal release: how many packets per spike",
+  "try_this": [
+    "Set p_rel of rel_p02 to 1: every step now has the same height, 10 quanta.",
+    "Set n_sites to 1, the typical central synapse, and count how many spikes fail.",
+    "Set sigma of the noisy cells to 0 and see which part of the PSP variability remains."
+  ],
+  "what_to_watch": "Probe a quanta counter. Its voltage climbs in steps, one step per presynaptic spike, and the height of a step counts the quanta released. Some steps are tall, some short, some missing: with p = 0.2 about one spike in ten releases nothing. The four noisy cells receive the same spike but answer with four different PSPs, like the recordings of Fig. 3.10."
+}

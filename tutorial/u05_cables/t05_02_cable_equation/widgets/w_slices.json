@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "kind": "diagram",
+ "id": "w_slices",
+ "title": "A cable cut into slices",
+ "caption": "Each slice is an RC circuit. Core resistors join the slices. Hover a part to see its name.",
+ "svg": "assets/slices.svg",
+ "credit": "Original drawing for BioNet, after the idea of Maida Fig. 5.1 (p. 148).",
+ "hotspots": [
+  {
+   "svg_id": "core",
+   "label": "Core resistance r_L between slices",
+   "glossary": "resistance"
+  },
+  {
+   "svg_id": "membrane",
+   "label": "Membrane: a capacitor and a leak in parallel",
+   "glossary": "capacitance"
+  },
+  {
+   "svg_id": "inject",
+   "label": "Injected current enters one slice",
+   "glossary": "current"
+  }
+ ]
+}

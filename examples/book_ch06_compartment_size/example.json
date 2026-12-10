@@ -1,0 +1,125 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "6.4",
+      "6.8"
+    ],
+    "items": [
+      "6.2",
+      "6.6"
+    ],
+    "pages": [
+      207,
+      208,
+      219,
+      220
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 15.0206,
+      "metric": "trace_diff",
+      "note": "oracle: big compartment (1.06 mm) vs its mirror (3.10 mm)",
+      "probes": [
+        "one_big.v[24]",
+        "one_big.v[73]"
+      ],
+      "tol": 0.01
+    },
+    {
+      "approx": 0.00546273,
+      "metric": "trace_diff",
+      "note": "oracle: regular compartment (0.50 mm) vs its mirror (3.66 mm)",
+      "probes": [
+        "one_big.v[12]",
+        "one_big.v[87]"
+      ],
+      "tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "trace_diff",
+        "probes": [
+          "one_big.v[24]",
+          "one_big.v[73]"
+        ]
+      },
+      "b": {
+        "metric": "trace_diff",
+        "probes": [
+          "one_big.v[12]",
+          "one_big.v[87]"
+        ]
+      },
+      "ge": 3.0,
+      "metric": "ratio",
+      "note": "book Fig 6.8: the large compartment visibly degrades the AP (more than 3 times the regular mismatch)"
+    },
+    {
+      "ge": 1.0,
+      "metric": "trace_diff",
+      "note": "by more than 1 mV",
+      "probes": [
+        "one_big.v[24]",
+        "one_big.v[73]"
+      ]
+    },
+    {
+      "le": 0.001,
+      "metric": "trace_diff",
+      "note": "the uniform axon is symmetric",
+      "probes": [
+        "uniform.v[25]",
+        "uniform.v[75]"
+      ]
+    },
+    {
+      "approx": 34.22040776,
+      "metric": "probe_at",
+      "note": "oracle: big compartment at 3 ms (Fig 6.8a)",
+      "probe": "one_big.v[24]",
+      "t_ms": 3.0,
+      "tol": 0.0002
+    },
+    {
+      "approx": 32.66081611,
+      "metric": "probe_at",
+      "note": "oracle: its mirror at 3 ms",
+      "probe": "one_big.v[73]",
+      "t_ms": 3.0,
+      "tol": 0.0002
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 8.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 100,
+        "count_min": 100,
+        "pop": "one_big"
+      },
+      {
+        "count_max": 101,
+        "count_min": 101,
+        "pop": "uniform"
+      }
+    ]
+  },
+  "one_line": "Replacing one 40 um compartment by a 200 um one distorts the action potential there, while its mirror image stays clean.",
+  "schema": 1,
+  "tags": [
+    "compartments",
+    "numerics",
+    "cable"
+  ],
+  "title": "How long may a compartment be?",
+  "try_this": [
+    "Compute lambda_100 of eq. 6.1 for a = 1 um, rL = 100 ohm cm, cm = 1 uF/cm2 and divide by 10.",
+    "Make the big compartment 80 um and then 400 um. How does the mismatch grow?",
+    "Plot the big compartment and its mirror on one graph at around 3 ms: the big one rises in a coarser step."
+  ],
+  "what_to_watch": "Two colliding-AP axons. The uniform one has 101 compartments of 40 um. In the other, compartment 24 is 200 um long, centred at 1.06 mm (book Fig 6.8). Compare its voltage with the mirror compartment at 3.10 mm. They should be identical, but the big one is off by several millivolts. The d-lambda rule of eq. 6.1 gives lambda_100 = 0.399 mm, so compartments should stay below about 40 um."
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/diagram.schema.json",
+  "title": "Widget kind 'diagram': an original SVG with hover hotspots, optional keyframe animation with a scrub slider, optional editable graph",
+  "description": "svg is a path relative to the lesson directory under assets/ and must exist. The SVG must be an original BioNet drawing: no <image> elements and no external references (checker). Every svg_id used by hotspots and keyframes must occur as id=\"...\" in the SVG.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "id", "title", "svg", "credit"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "diagram"},
+    "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "svg": {"type": "string", "pattern": "^assets/[a-z0-9_]+\\.svg$"},
+    "credit": {"type": "string", "description": "e.g. 'Original drawing for BioNet, after the idea of Maida Fig. 3.1 (p. 79)'. Must contain 'Original'."},
+    "hotspots": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["svg_id", "label"],
+        "properties": {"svg_id": {"type": "string"}, "label": {"type": "string"}, "glossary": {"type": "string"}, "text": {"type": "string"}}
+      }
+    },
+    "animation": {
+      "type": "object", "additionalProperties": false, "required": ["duration_s", "keyframes"],
+      "properties": {
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "loop": {"type": "boolean"},
+        "scrub": {"type": "boolean"},
+        "keyframes": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["t_s"],
+            "properties": {"t_s": {"type": "number", "minimum": 0}, "show": {"type": "array", "items": {"type": "string"}}, "hide": {"type": "array", "items": {"type": "string"}}, "caption": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "object", "additionalProperties": false, "required": ["nodes"],
+      "description": "W-graph: nodes and directed edges drawn over the SVG; editable lets the learner click to add or remove arrows; show_matrix shows the adjacency matrix.",
+      "properties": {
+        "nodes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "label", "x", "y"], "properties": {"id": {"type": "string"}, "label": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}}}},
+        "edges": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}},
+        "editable": {"type": "boolean"},
+        "show_matrix": {"type": "boolean"}
+      }
+    },
+    "explorer": {"$ref": "../common.schema.json#/$defs/widget_id", "description": "An explorer widget of the same lesson shown under the diagram (W-receptive-field)."}
+  }
+}

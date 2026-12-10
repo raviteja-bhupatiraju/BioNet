@@ -1,0 +1,710 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_03_compartment_equation",
+ "title": "The compartment equation",
+ "version": "0.1.0",
+ "summary": "Compartments are short cylinders that each carry one voltage. You compute a coupling conductance, rebuild a cable from pieces, and join a thick cable to a thin one.",
+ "misconception": {
+  "statement": "The coupling from A to B must equal the coupling from B to A.",
+  "why_plausible": "A resistor between two points conducts equally both ways.",
+  "correct_view": "The conductance G between them is symmetric, but per unit area of each compartment it differs when sizes differ.",
+  "how_attacked": "The w_coupling widget shows both per-area couplings; thick_thin shows the thin side's voltage falling off faster."
+ },
+ "learning_goals": [
+  "Compute a coupling conductance between compartments.",
+  "Explain why the per-area couplings differ while G is symmetric.",
+  "Show that equal compartments reproduce the grid result."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 208-214 and 238-240."
+ ],
+ "network": {
+  "dt_ms": 0.05,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "grid",
+    "size": 241,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "inj1_comp",
+      120.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ],
+     [
+      "seg1_ncomp",
+      241.0
+     ],
+     [
+      "seg1_len_um",
+      6025.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg1_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "pieces",
+    "size": 241,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "inj1_comp",
+      120.0
+     ],
+     [
+      "inj1_kind",
+      1.0
+     ],
+     [
+      "inj1_amp",
+      551.8192
+     ],
+     [
+      "inj1_tau",
+      0.5
+     ],
+     [
+      "nseg",
+      3.0
+     ],
+     [
+      "seg1_ncomp",
+      80.0
+     ],
+     [
+      "seg1_len_um",
+      2000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      81.0
+     ],
+     [
+      "seg2_len_um",
+      2025.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg3_parent",
+      2.0
+     ],
+     [
+      "seg3_ncomp",
+      80.0
+     ],
+     [
+      "seg3_len_um",
+      2000.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg3_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "junction",
+    "size": 1400,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "rL",
+      200.0
+     ],
+     [
+      "gL",
+      0.05
+     ],
+     [
+      "e_l",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "cm",
+      1.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "seg1_ncomp",
+      400.0
+     ],
+     [
+      "seg1_len_um",
+      10000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      1000.0
+     ],
+     [
+      "seg2_len_um",
+      10000.0
+     ],
+     [
+      "seg2_radius_um",
+      1.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ],
+     [
+      "inj1_comp",
+      399.0
+     ],
+     [
+      "inj1_amp",
+      100.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 10.0,
+  "probes": [
+   {
+    "pop": "grid",
+    "state": "v",
+    "neurons": [
+     120,
+     160,
+     200
+    ]
+   },
+   {
+    "pop": "pieces",
+    "state": "v",
+    "neurons": [
+     120,
+     160,
+     200
+    ]
+   },
+   {
+    "pop": "junction",
+    "state": "v",
+    "neurons": [
+     0,
+     359,
+     398,
+     399,
+     400,
+     401,
+     471,
+     1399
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "grid": [
+   300.0,
+   0.0
+  ],
+  "pieces": [
+   300.0,
+   140.0
+  ],
+  "junction": [
+   300.0,
+   280.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.3",
+   "6.4"
+  ],
+  "figures": [
+   "5.14",
+   "6.4",
+   "6.5",
+   "6.19"
+  ],
+  "pages": [
+   208,
+   214,
+   238,
+   240
+  ]
+ },
+ "steps": [
+  {
+   "id": "centres",
+   "title": "Values at centres",
+   "body": {
+    "type": "narrative",
+    "text": "Each compartment has one voltage, at its centre. Shift the grid by half a step and the compartments tile the cable exactly, end to end.\n\nOn the canvas: grid is last unit's 6 mm cable as one segment. pieces is the same cable built from three segments. junction is a thick cable joined to a thin one."
+   }
+  },
+  {
+   "id": "predict_g",
+   "title": "A coupling conductance",
+   "body": {
+    "type": "prediction",
+    "prompt": "a = 1 um, L = 40 um, r_L = 100 ohm cm. The coupling per area between equal compartments is g = a / (2 r_L L squared). How many mS per cm2? Tip: work in cm (1 um = 0.0001 cm), then 1 S = 1000 mS.",
+    "answer": {
+     "kind": "numeric",
+     "value": 31.25,
+     "tol": 0.5,
+     "unit": "mS/cm2"
+    },
+    "explanation": "0.0001 cm / (2 x 100 x 0.000016 cm2) = 0.03125 S per cm2 = 31.25 mS per cm2. About 100 times the Hodgkin-Huxley leak."
+   }
+  },
+  {
+   "id": "asymmetry",
+   "title": "Not a mistake",
+   "body": {
+    "type": "narrative",
+    "text": "Between a big and a small compartment, the same current flows both ways. So the conductance G between them is symmetric.\n\nBut per square centimetre, the small compartment feels that current far more. So the coupling per area from big to small differs from small to big."
+   }
+  },
+  {
+   "id": "predict_same",
+   "title": "Guess: same cable, different pieces",
+   "body": {
+    "type": "prediction",
+    "prompt": "pieces is grid cut into three segments of equal compartments. Will their voltages differ?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Yes, the joins add errors",
+      "No, identical compartments give identical answers"
+     ],
+     "correct": 1
+    },
+    "explanation": "A segment boundary between equal compartments is just another neighbour pair."
+   }
+  },
+  {
+   "id": "equals_grid",
+   "title": "Same as the grid of Unit 5",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "The two cables agree to the last digit: 8.93 mV at the input, as in lesson 5.11 and Fig. 6.19. Compartments of equal size are the grid of Unit 5."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "grid",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 8.93,
+      "tol": 0.1
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_max",
+      "pop": "grid",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "b": {
+      "metric": "trace_max",
+      "pop": "pieces",
+      "neurons": [
+       120
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 9.9
+      }
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0001
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "grid",
+      "neurons": [
+       160
+      ],
+      "t_ms": 5.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "pieces",
+      "neurons": [
+       160
+      ],
+      "t_ms": 5.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-05
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "grid",
+      "neurons": [
+       200
+      ],
+      "t_ms": 9.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "pieces",
+      "neurons": [
+       200
+      ],
+      "t_ms": 9.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 1e-05
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "grid",
+       "state": "v",
+       "neurons": [
+        120,
+        160
+       ]
+      },
+      {
+       "pop": "pieces",
+       "state": "v",
+       "neurons": [
+        120,
+        160
+       ]
+      }
+     ],
+     "title": "Grid and pieces"
+    }
+   ]
+  },
+  {
+   "id": "units_note",
+   "title": "Conductance, not resistance",
+   "body": {
+    "type": "narrative",
+    "text": "A units check. g is a conductance density, in mS per cm2, not a resistance density. The test cable has 241 compartments of 25 um, so it is about 6 mm long."
+   }
+  },
+  {
+   "id": "predict_thin",
+   "title": "Guess: thick meets thin",
+   "body": {
+    "type": "prediction",
+    "prompt": "100 pA enters where a 2 um cable joins a 1 um cable. On which side does the steady voltage fall off over a shorter distance?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "The thick side",
+      "The thin side",
+      "Both the same"
+     ],
+     "correct": 1
+    },
+    "explanation": "lambda grows with the square root of the radius: 1 mm on the thick side, 0.71 mm on the thin side."
+   }
+  },
+  {
+   "id": "thick_thin",
+   "title": "Mission: the junction",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with backward Euler at dt = 5 ms for 300 ms (the step sets this).",
+    "explanation": "The junction sits at 11.7 mV. The voltage drops to 37% after 1 mm on the thick side but after only 0.71 mm on the thin side. Across the join itself the voltage is continuous."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       399
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 11.66,
+      "tol": 0.2
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       359
+      ],
+      "t_ms": 300.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       399
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.368,
+      "tol": 0.02
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       471
+      ],
+      "t_ms": 300.0
+     },
+     "den": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       400
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.368,
+      "tol": 0.02
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       399
+      ],
+      "t_ms": 300.0
+     },
+     "b": {
+      "metric": "trace_at",
+      "pop": "junction",
+      "neurons": [
+       400
+      ],
+      "t_ms": 300.0
+     },
+     "test": {
+      "op": "between",
+      "lo": -0.2,
+      "hi": 0.2
+     }
+    }
+   ],
+   "run_ms": 300.0,
+   "dt_ms": 5.0
+  },
+  {
+   "id": "soma_dendrite",
+   "title": "Thick meets thin",
+   "body": {
+    "type": "reflection",
+    "prompt": "A thick soma joins a thin dendrite. Which one's voltage changes more when current flows between them?",
+    "model_answer": "The thin dendrite's. The same current spread over its smaller membrane area gives a larger change per area."
+   }
+  }
+ ],
+ "recap": [
+  "Compartments have their own length and radius; their voltage sits at the centre.",
+  "G between two compartments is symmetric; the coupling per area is not.",
+  "Equal compartments give exactly the grid of Unit 5."
+ ],
+ "quiz": [
+  {
+   "question": "g for a = 1 um, L = 40 um, r_L = 100 ohm cm is...",
+   "options": [
+    "31.25 mS per cm2",
+    "3.1 S per cm2",
+    "0.3 mS per cm2"
+   ],
+   "correct": 0,
+   "why": "a / (2 r_L L squared)."
+  },
+  {
+   "question": "Which is symmetric?",
+   "options": [
+    "The conductance G between two compartments",
+    "The coupling per area",
+    "Neither"
+   ],
+   "correct": 0,
+   "why": "The same current flows both ways through the same resistance."
+  }
+ ]
+}

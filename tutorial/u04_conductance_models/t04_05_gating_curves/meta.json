@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_05_gating_curves",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_04_hh_circuit"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "steady_form": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "steady-form"
+    },
+    "predict_minf_rest": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "steady-form"
+    },
+    "fig46": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "fig46",
+      "widgets": [
+        "w_rates"
+      ],
+      "figures": [
+        "4.6"
+      ]
+    },
+    "predict_fast_slow": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "fig46"
+    },
+    "flow": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "flow",
+      "widgets": [
+        "w_flow"
+      ],
+      "figures": [
+        "4.7"
+      ]
+    },
+    "vclamp_points": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "clamp",
+      "figures": [
+        "4.6"
+      ]
+    },
+    "vclamp_sweep": {
+      "plan": [
+        "S6"
+      ],
+      "figures": [
+        "4.6"
+      ]
+    },
+    "why_pulse": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "pulse"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_minf_rest",
+      "condition": "v_max of vp_0 in [0, 60) ms",
+      "value": 0.052932
+    },
+    {
+      "step": "predict_fast_slow",
+      "condition": "v_max of vp_20 in [0, 60) ms",
+      "value": 0.479038
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_m15 in [0, 60) ms = 0.00804 +/- 0.001",
+      "value": 0.008043
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_0 in [0, 60) ms = 0.05293 +/- 0.001",
+      "value": 0.052932
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_20 in [0, 60) ms = 0.36922 +/- 0.001",
+      "value": 0.369217
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_40 in [0, 60) ms = 0.81666 +/- 0.001",
+      "value": 0.816659
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_65 in [0, 60) ms = 0.97416 +/- 0.001",
+      "value": 0.974159
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_0 in [0, 60) ms = 0.59612 +/- 0.001",
+      "value": 0.596121
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_0 in [0, 60) ms = 0.31768 +/- 0.001",
+      "value": 0.317677
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "v_max of vp_65 in [0, 60) ms = 0.00279 +/- 0.001",
+      "value": 0.002788
+    },
+    {
+      "step": "vclamp_points",
+      "condition": "trace_at of vp_20.m at 50 ms = 0.36922 +/- 0.001",
+      "value": 0.369217
+    },
+    {
+      "step": "vclamp_sweep",
+      "condition": "violations of increasing order <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "vclamp_sweep",
+      "condition": "max absolute deviation from the expected points <= 0.001",
+      "value": 3e-06
+    }
+  ]
+}

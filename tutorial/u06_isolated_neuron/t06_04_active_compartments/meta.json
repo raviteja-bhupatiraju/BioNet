@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_04_active_compartments",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_03_compartment_equation",
+    "t05_12_ap_propagation"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "backbone": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "backbone",
+      "widgets": [
+        "w_coupling_graph"
+      ],
+      "figures": [
+        "6.6",
+        "6.7"
+      ]
+    },
+    "predict_same": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "backbone"
+    },
+    "same_speed": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "same-speed",
+      "requires": [
+        "instrument:space_time"
+      ],
+      "figures": [
+        "6.20"
+      ]
+    },
+    "parallel_gates": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "gates"
+    },
+    "predict_ttx": {
+      "reader_anchor": "gates"
+    },
+    "ttx": {
+      "reader_anchor": "gates",
+      "note": "Added lab (user mandate): gates are local."
+    },
+    "code_bugs": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "same-speed"
+    }
+  },
+  "pins": [
+    {
+      "step": "same_speed",
+      "condition": "crossing_velocity of axon[12, 37].v in [0, 8) ms",
+      "value": 0.4726186160950805,
+      "tol": 9.45237232190161e-05
+    },
+    {
+      "step": "same_speed",
+      "condition": "trace_max of axon[25].v in [0, 8) ms",
+      "value": 37.93756866455078,
+      "tol": 0.007587513732910157
+    }
+  ]
+}

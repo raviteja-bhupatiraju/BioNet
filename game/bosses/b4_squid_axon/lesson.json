@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b4_squid_axon",
+  "title": "Squid Axon Showdown",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "Boss of Ion Channel Canyon. A patch of squid axon membrane waits for your current. Find its threshold, make it fire at 60 spikes per second, and catch its sudden jump into rhythm.",
+  "misconception": {
+    "statement": "A neuron's firing rate always starts from zero and grows smoothly as the current grows.",
+    "why_plausible": "The integrate-and-fire cell of Unit 2 behaves exactly like that, and many textbook f-I curves start at zero. It feels natural that a tiny bit more current gives a tiny bit more firing.",
+    "correct_view": "The Hodgkin-Huxley patch is a type II neuron: below about 6.2 uA/cm2 it fires no steady train, and just above it fires at about 50 to 60 spikes per second at once. Honest caveat: the exact jump depends on temperature (phi) and on the solver; this boss uses the staggered update scheme of lesson 4.6.",
+    "how_attacked": "predict_jump asks how fast the patch fires just above the threshold for steady firing; m3_jump sweeps the current and shows the rate leaping from 0 to about 50 spikes per second between two neighbouring points."
+  },
+  "learning_goals": [
+    "Compute a reversal potential with the Nernst equation.",
+    "Find the rheobase of the Hodgkin-Huxley patch.",
+    "Show that the patch is a type II neuron: its rate jumps."
+  ],
+  "components": [
+    "book.hh_book",
+    "book.nernst"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 4, pp. 123-124, 128-141; Figs 4.10-4.12."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "patch",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "k",
+        "size": 1,
+        "component": "book.nernst",
+        "params": [
+          [
+            "temp",
+            293.0
+          ],
+          [
+            "z",
+            1.0
+          ],
+          [
+            "c_out",
+            20.0
+          ],
+          [
+            "c_in",
+            400.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 150.0,
+    "probes": [
+      {
+        "pop": "patch",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "k",
+        "state": "e_ion",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "patch": [
+      200.0,
+      0.0
+    ],
+    "k": [
+      200.0,
+      140.0
+    ]
+  },
+  "book": {
+    "items": [
+      "4.2",
+      "4.11",
+      "4.12"
+    ],
+    "figures": [
+      "4.10"
+    ],
+    "pages": [
+      123,
+      124,
+      140,
+      141
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Membrane voltage",
+      "traces": [
+        {
+          "pop": "patch",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the boss of Ion Channel Canyon!\n\nThis is a tiny patch of squid axon, simulated with the update scheme of lesson 4.6. One microampere per square centimetre is 100 pA here.\n\nYour missions: compute a battery, find the threshold, set a rhythm of 60 spikes per second, and catch the jump."
+      }
+    },
+    {
+      "id": "predict_ek",
+      "title": "Predict: the potassium battery",
+      "run_ms": 10.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "Use the Nernst equation with the squid axon's concentrations: 20 mM potassium outside, 400 mM inside, at 20 degrees C. What is E_K in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": -75.9,
+          "tol": 1.0,
+          "unit": "mV"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "k",
+            "state": "e_ion",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            }
+          }
+        ],
+        "explanation": "25.4 mV times ln(20/400) is about -76 mV."
+      }
+    },
+    {
+      "id": "predict_rheobase",
+      "title": "Predict: the threshold current",
+      "run_ms": 100.0,
+      "sweep": {
+        "pop": "patch",
+        "name": "i_e",
+        "range": {
+          "from": 200.0,
+          "to": 260.0,
+          "n": 7
+        },
+        "y": {
+          "metric": "spike_count",
+          "pop": "patch",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 100.0
+          }
+        },
+        "label": "spikes in 100 ms"
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "Spikes against current"
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "What is the smallest steady current, in pA, that makes the patch fire a spike?",
+        "answer": {
+          "kind": "numeric",
+          "value": 230.0,
+          "tol": 11.5,
+          "unit": "pA"
+        },
+        "explanation": "About 230 pA, that is 2.3 uA/cm2. Below it the patch only twitches."
+      }
+    },
+    {
+      "id": "m1_rheobase",
+      "title": "Mission 1: find the threshold",
+      "setup": [
+        {
+          "pop": "patch",
+          "name": "i_e",
+          "value": 150.0
+        }
+      ],
+      "run_ms": 100.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "patch",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "patch",
+            "name": "i_e",
+            "min": 100.0,
+            "max": 700.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "patch",
+          "name": "i_e",
+          "value": 230.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Find the smallest current, to 10 pA, that makes the patch fire. Right at the threshold the first spike comes late, after about 7 ms.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 7.2,
+              "tol": 0.6
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "patch",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          }
+        ],
+        "hints": [
+          "Start at 150 pA and go up in steps of 10 pA.",
+          "The spike curve you just saw jumps from 0 to 1 near 230 pA."
+        ],
+        "explanation": "Right at the threshold the patch needs time to decide, so the spike comes late. A bit more current and it fires sooner."
+      }
+    },
+    {
+      "id": "m2_sixty_hz",
+      "title": "Mission 2: a rhythm of 60",
+      "setup": [
+        {
+          "pop": "patch",
+          "name": "i_e",
+          "value": 230.0
+        }
+      ],
+      "run_ms": 150.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "patch",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "patch",
+            "name": "i_e",
+            "min": 100.0,
+            "max": 1500.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "patch",
+          "name": "i_e",
+          "value": 630.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_count",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 6.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_count",
+            "pop": "patch",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 150.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Make the patch fire exactly 6 spikes in the first 100 ms and keep firing after that. That counts as 60 spikes per second.",
+        "conditions": [],
+        "hints": [
+          "Steady firing needs much more current than one spike.",
+          "The classic value is 6.3 uA/cm2. That is 630 pA here."
+        ],
+        "explanation": "Six spikes in 100 ms at 630 pA. Look closely: the steady gap is about 19 ms, so the steady rate is just over 50 per second. Counting 6 spikes per 100 ms as 60 per second includes the very first spike."
+      }
+    },
+    {
+      "id": "predict_jump",
+      "title": "Predict: the jump",
+      "controls": {
+        "visible": [
+          {
+            "pop": "patch",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Turn the current up slowly toward the start of steady firing. Just above that point, how fast does the patch fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Slowly, a few spikes per second",
+            "At once about 50 spikes per second or more"
+          ],
+          "correct": 1
+        },
+        "explanation": "It jumps. A type II neuron cannot fire slowly: steady firing starts at about 50 spikes per second."
+      }
+    },
+    {
+      "id": "m3_jump",
+      "title": "Mission 3: catch the jump",
+      "run_ms": 150.0,
+      "sweep": {
+        "pop": "patch",
+        "name": "i_e",
+        "range": {
+          "from": 560.0,
+          "to": 700.0,
+          "n": 8
+        },
+        "y": {
+          "metric": "mean_rate",
+          "pop": "patch",
+          "window": {
+            "t_start_ms": 50.0,
+            "t_end_ms": 150.0
+          }
+        },
+        "label": "spikes per second after 50 ms",
+        "conditions": [
+          {
+            "kind": "y_at",
+            "x": 560.0,
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "kind": "crossing_x",
+            "level": 5.0,
+            "test": {
+              "op": "between",
+              "lo": 610.0,
+              "hi": 640.0
+            }
+          },
+          {
+            "kind": "crossing_x",
+            "level": 45.0,
+            "test": {
+              "op": "between",
+              "lo": 610.0,
+              "hi": 650.0
+            }
+          },
+          {
+            "kind": "y_max",
+            "test": {
+              "op": "between",
+              "lo": 45.0,
+              "hi": 75.0
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "title": "Rate against current"
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "The rate should leap from zero to about 50 spikes per second between two neighbouring currents. Reload the boss.",
+        "explanation": "Zero, then about 50 spikes per second, with nothing in between. That jump is the mark of a type II neuron."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: a full spike",
+      "setup": [
+        {
+          "pop": "patch",
+          "name": "i_e",
+          "value": 630.0
+        }
+      ],
+      "run_ms": 150.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "patch",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 20.0
+            }
+          }
+        ],
+        "on_fail": "Each spike should overshoot above +20 mV. Reload the boss.",
+        "explanation": "Every spike overshoots zero by tens of millivolts. Sodium rushes in, then potassium brings the voltage back."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why can the squid patch not fire at 10 spikes per second, while an integrate-and-fire cell can?",
+        "model_answer": "Its gates make steady firing start suddenly, at a rate of about 50 per second. The integrate-and-fire cell has no gates, so its rate can start from zero."
+      }
+    }
+  ],
+  "recap": [
+    "The Nernst equation gives E_K of about -76 mV for the squid axon.",
+    "The patch needs about 230 pA (2.3 uA/cm2) to fire a spike.",
+    "Steady firing needs about 630 pA: 6 spikes in the first 100 ms.",
+    "The rate jumps from zero to about 50 spikes per second: a type II neuron."
+  ],
+  "quiz": [
+    {
+      "question": "Which equation gives a battery from the ion concentrations?",
+      "options": [
+        "Ohm's law",
+        "The Nernst equation",
+        "The cable equation"
+      ],
+      "correct": 1,
+      "why": "Nernst turns the ratio of concentrations into a voltage."
+    },
+    {
+      "question": "What happens just below the threshold current?",
+      "options": [
+        "The patch fires slowly",
+        "The patch only twitches and returns to rest",
+        "The patch fires twice as fast"
+      ],
+      "correct": 1,
+      "why": "Below threshold the sodium gates do not open far enough to start a spike."
+    },
+    {
+      "question": "What makes a type II neuron special?",
+      "options": [
+        "Its rate starts at a high value",
+        "It cannot fire at all",
+        "It fires only once"
+      ],
+      "correct": 0,
+      "why": "Steady firing appears suddenly, already at about 50 spikes per second."
+    }
+  ]
+}

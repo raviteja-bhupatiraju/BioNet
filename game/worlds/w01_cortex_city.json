@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "id": "w1",
+  "unit": 1,
+  "title": "Cortex City",
+  "tagline": "A city of slow, noisy cells that think together.",
+  "story": "Billions of slow cells live here. Alone each one is noisy. Together they think fast.",
+  "color": "kind_neuron",
+  "icon": "brain",
+  "pages": [
+    11,
+    40
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t01_01_computing_element",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t01_02_synapse_dale",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t01_03_speed_limits",
+      "kind": "level"
+    },
+    {
+      "id": "mg_est_rate_ceiling",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t01_03_speed_limits"
+    },
+    {
+      "id": "bionet.tutorial.t01_04_cortex_map",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t01_05_columns_maps",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.04_balance",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t01_05_columns_maps"
+    },
+    {
+      "id": "mg_cortex_explorer",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t01_05_columns_maps"
+    },
+    {
+      "id": "bionet.tutorial.t01_06_population_code",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.06_wta",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t01_06_population_code"
+    },
+    {
+      "id": "mg_est_100_step",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t01_06_population_code"
+    },
+    {
+      "id": "mg_est_brain_neurons",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t01_06_population_code"
+    },
+    {
+      "id": "mg_est_pyramidal_inputs",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t01_06_population_code"
+    },
+    {
+      "id": "bionet.tutorial.t01_07_learning_memory",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.game.lab_fast_synapses",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t01_07_learning_memory"
+    },
+    {
+      "id": "bionet.game.boss.b1_calm_cortex",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_runs",
+            "step": "m1_tame",
+            "n": 4
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "tight_tame",
+          "kind": "tight",
+          "step": "m1_tame",
+          "condition": 0,
+          "tol_factor": 0.5,
+          "medal": "silver",
+          "text": "Land the rate in the middle half of the band"
+        },
+        {
+          "id": "all_predictions",
+          "kind": "predict_all",
+          "medal": "bronze",
+          "text": "Get every prediction right"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 1",
+    "entries": [
+      {
+        "author": "Churchland and Sejnowski",
+        "year": 1992,
+        "title": "The Computational Brain"
+      },
+      {
+        "author": "Zeki",
+        "year": 1993,
+        "title": "A Vision of the Brain"
+      },
+      {
+        "author": "Edelman and Tononi",
+        "year": 2000,
+        "title": "A Universe of Consciousness"
+      }
+    ]
+  }
+}

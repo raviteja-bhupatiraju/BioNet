@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/field2d.schema.json",
+  "title": "Widget kind 'field2d': direction field and trajectories of a 2-D system (W-field, W-trace-det, W-trap)",
+  "description": "dx and dy are expressions of x.name, y.name, pi and the params. plane 'trace_det' additionally draws the tau-Delta plane with the point (a + d, a*d - b*c), so it needs params named a, b, c and d (dx = a*x + b*y, dy = c*x + d*y is the usual choice). Trajectories are integrated with RK4 at integrate.dt up to integrate.t_max. Checks: names unique; dx, dy finite at the default params over a 5x5 grid of the window (at least one point); ranges ordered; starts inside the window.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "id", "title", "plane", "x", "y", "dx", "dy", "integrate"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "field2d"},
+    "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "plane": {"enum": ["state", "trace_det"]},
+    "x": {"$ref": "#/$defs/axis"},
+    "y": {"$ref": "#/$defs/axis"},
+    "params": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/slider"}},
+    "consts": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/const"}},
+    "dx": {"$ref": "common.schema.json#/$defs/expr"},
+    "dy": {"$ref": "common.schema.json#/$defs/expr"},
+    "vector_field": {"type": "boolean"},
+    "nullclines": {"type": "boolean"},
+    "fixed_points": {"type": "boolean", "description": "Show fixed points with the bionet-analysis readout (e.g. 'unstable spiral (tau = 0.268, Delta = 0.857)')."},
+    "starts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}},
+    "draggable_starts": {"type": "boolean"},
+    "integrate": {
+      "type": "object", "additionalProperties": false, "required": ["dt", "t_max"],
+      "properties": {"dt": {"type": "number", "exclusiveMinimum": 0}, "t_max": {"type": "number", "exclusiveMinimum": 0}, "backward": {"type": "boolean", "description": "Also integrate backward in time."}}
+    },
+    "region": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y"],
+      "description": "A draggable rectangle (W-trap: Poincare-Bendixson trapping region).",
+      "properties": {"x": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "y": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "draggable": {"type": "boolean"}}
+    },
+    "questions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/question"}}
+  },
+  "$defs": {
+    "axis": {
+      "type": "object", "additionalProperties": false, "required": ["name", "label", "min", "max"],
+      "properties": {"name": {"$ref": "common.schema.json#/$defs/name"}, "label": {"type": "string"}, "unit": {"type": "string"}, "min": {"type": "number"}, "max": {"type": "number"}}
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.lab_circuit_detective",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "intro": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_double": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "double_any": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_reliable": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_headroom": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "four_times": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "sketch": {
+      "plan": [
+        "S2"
+      ],
+      "note": "BioNet's sketch of the unfinished revised circuit of section 3.8.1 (p. 115); not from the book."
+    },
+    "reflect": {
+      "plan": [
+        "S2"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "double_any",
+      "condition": "trace_last of cnt_base.v in [9000, 10000) ms",
+      "value": -83.560579,
+      "tol": 0.016712115800000003
+    },
+    {
+      "step": "double_any",
+      "condition": "trace_last of cnt_n.v in [9000, 10000) ms",
+      "value": -67.005516,
+      "tol": 0.0134011032
+    },
+    {
+      "step": "double_any",
+      "condition": "trace_last of cnt_s.v in [9000, 10000) ms",
+      "value": -67.158887,
+      "tol": 0.013431777399999999
+    },
+    {
+      "step": "double_any",
+      "condition": "trace_last of cnt_k.v in [9000, 10000) ms",
+      "value": -66.958767,
+      "tol": 0.0133917534
+    },
+    {
+      "step": "four_times",
+      "condition": "trace_last of cnt_d.v in [9000, 10000) ms",
+      "value": -67.189233,
+      "tol": 0.013437846600000001
+    }
+  ]
+}

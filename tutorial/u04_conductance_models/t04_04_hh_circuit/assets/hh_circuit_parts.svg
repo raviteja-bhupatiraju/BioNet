@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="sans-serif" font-size="12">
+<!-- Original drawing for BioNet (tutorial unit 4): five parallel branches of a membrane patch. Not traced from any figure. -->
+<text x="20" y="20">inside the axon</text>
+<line x1="40" y1="40" x2="520" y2="40" stroke="#333" stroke-width="2.5"/>
+<line x1="40" y1="250" x2="520" y2="250" stroke="#333" stroke-width="2.5"/>
+<text x="20" y="276">outside the axon</text>
+<g id="c_m"><line x1="70" y1="40" x2="70" y2="135" stroke="#333"/><line x1="48" y1="135" x2="92" y2="135" stroke="#333" stroke-width="4"/><line x1="48" y1="150" x2="92" y2="150" stroke="#333" stroke-width="4"/><line x1="70" y1="150" x2="70" y2="250" stroke="#333"/><text x="96" y="147">C</text></g>
+<line x1="170" y1="40" x2="170" y2="65" stroke="#333"/>
+<g id="g_na"><path d="M170.0 65.0 L179.0 73.5 L161.0 82.0 L179.0 90.5 L161.0 99.0 L179.0 107.5 L161.0 116.0 L170.0 125.0" fill="none" stroke="#d9822b" stroke-width="2.2"/><line x1="152" y1="123" x2="186" y2="69" stroke="#d9822b" stroke-width="1.6"/><path d="M186 69 L177 73 L183 79 Z" fill="#d9822b"/><text x="190" y="100" fill="#d9822b">G Na</text></g>
+<line x1="170" y1="125" x2="170" y2="170" stroke="#333"/>
+<g id="e_na"><line x1="154" y1="170" x2="186" y2="170" stroke="#333" stroke-width="2.5"/><line x1="162" y1="180" x2="178" y2="180" stroke="#333" stroke-width="4"/><text x="190" y="182">E Na</text></g>
+<line x1="170" y1="180" x2="170" y2="250" stroke="#333"/>
+<line x1="270" y1="40" x2="270" y2="65" stroke="#333"/>
+<g id="g_k"><path d="M270.0 65.0 L279.0 73.5 L261.0 82.0 L279.0 90.5 L261.0 99.0 L279.0 107.5 L261.0 116.0 L270.0 125.0" fill="none" stroke="#1976d2" stroke-width="2.2"/><line x1="252" y1="123" x2="286" y2="69" stroke="#1976d2" stroke-width="1.6"/><path d="M286 69 L277 73 L283 79 Z" fill="#1976d2"/><text x="290" y="100" fill="#1976d2">G K</text></g>
+<line x1="270" y1="125" x2="270" y2="170" stroke="#333"/>
+<g id="e_k"><line x1="254" y1="170" x2="286" y2="170" stroke="#333" stroke-width="2.5"/><line x1="262" y1="180" x2="278" y2="180" stroke="#333" stroke-width="4"/><text x="290" y="182">E K</text></g>
+<line x1="270" y1="180" x2="270" y2="250" stroke="#333"/>
+<line x1="370" y1="40" x2="370" y2="65" stroke="#333"/>
+<g id="g_l"><path d="M370.0 65.0 L379.0 73.5 L361.0 82.0 L379.0 90.5 L361.0 99.0 L379.0 107.5 L361.0 116.0 L370.0 125.0" fill="none" stroke="#666" stroke-width="2.2"/><text x="390" y="100" fill="#666">G leak</text></g>
+<line x1="370" y1="125" x2="370" y2="170" stroke="#333"/>
+<g id="e_l"><line x1="354" y1="170" x2="386" y2="170" stroke="#333" stroke-width="2.5"/><line x1="362" y1="180" x2="378" y2="180" stroke="#333" stroke-width="4"/><text x="390" y="182">E leak</text></g>
+<line x1="370" y1="180" x2="370" y2="250" stroke="#333"/>
+<g id="i_e"><line x1="470" y1="40" x2="470" y2="122" stroke="#333"/><circle cx="470" cy="145" r="22" fill="none" stroke="#333" stroke-width="2"/><line x1="470" y1="160" x2="470" y2="130" stroke="#333" stroke-width="2"/><path d="M470 126 L464 136 L476 136 Z" fill="#333"/><line x1="470" y1="167" x2="470" y2="250" stroke="#333"/><text x="497" y="150">I</text></g>
+<text x="150" y="295" fill="#555">arrow through a resistor: it can change</text>
+</svg>

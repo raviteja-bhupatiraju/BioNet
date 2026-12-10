@@ -1,0 +1,568 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_02_compartment_length",
+ "title": "How long should a compartment be?",
+ "version": "0.1.0",
+ "summary": "Cut the same axon into 10, 25, 50, 100 and 200 compartments and race them. You compute the d-lambda rule and see when the answer stops changing.",
+ "misconception": {
+  "statement": "Fewer, bigger compartments only cost a little accuracy.",
+  "why_plausible": "Coarser grids usually give slightly worse answers, smoothly.",
+  "correct_view": "Too-long compartments can distort fast signals badly or stop a spike outright. The d-lambda rule ties the length to the fastest frequencies of interest.",
+  "how_attacked": "predict_coarse asks what 400 um compartments do; convergence shows the coarsest axon arriving late and the fine ones agreeing."
+ },
+ "learning_goals": [
+  "Compute lambda at 100 Hz (the d-lambda rule).",
+  "Choose a compartment length of at most 0.1 lambda_100.",
+  "Check a simulation for convergence by refining it."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 207-208."
+ ],
+ "network": {
+  "dt_ms": 0.02,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "n10",
+    "size": 10,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      10.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "n25",
+    "size": 25,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      25.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "n50",
+    "size": 50,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      50.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "n100",
+    "size": 100,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      100.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "n200",
+    "size": 200,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      200.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      1.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 10.0,
+  "probes": [
+   {
+    "pop": "n10",
+    "state": "v",
+    "neurons": [
+     2,
+     7
+    ]
+   },
+   {
+    "pop": "n25",
+    "state": "v",
+    "neurons": [
+     6,
+     18
+    ]
+   },
+   {
+    "pop": "n50",
+    "state": "v",
+    "neurons": [
+     12,
+     37
+    ]
+   },
+   {
+    "pop": "n100",
+    "state": "v",
+    "neurons": [
+     25,
+     75
+    ]
+   },
+   {
+    "pop": "n200",
+    "state": "v",
+    "neurons": [
+     50,
+     150
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "n10": [
+   300.0,
+   0.0
+  ],
+  "n25": [
+   300.0,
+   120.0
+  ],
+  "n50": [
+   300.0,
+   240.0
+  ],
+  "n100": [
+   300.0,
+   360.0
+  ],
+  "n200": [
+   300.0,
+   480.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.2"
+  ],
+  "figures": [],
+  "pages": [
+   207,
+   208
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "Five copies, five resolutions",
+   "body": {
+    "type": "narrative",
+    "text": "Five copies of the same 4 mm axon lie on the canvas. They differ only in how many compartments they are cut into: 10, 25, 50, 100 or 200. A spike starts at the left end of each."
+   }
+  },
+  {
+   "id": "predict_lambda100",
+   "title": "Compute lambda at 100 Hz",
+   "body": {
+    "type": "prediction",
+    "prompt": "a = 1 um, r_L = 100 ohm cm, c_m = 1 uF per cm2, f = 100 Hz. The d-lambda rule: lambda_100 = 1/2 sqrt(2 a / (pi f r_L c_m)). How many mm? Tip: work in cm and seconds, so a = 0.0001 cm and c_m = 0.000001 F per cm2.",
+    "answer": {
+     "kind": "numeric",
+     "value": 0.4,
+     "tol": 0.02,
+     "unit": "mm"
+    },
+    "explanation": "2 a = 0.0002 cm; pi f r_L c_m = pi x 100 x 100 x 0.000001 = 0.0314 (in seconds and ohms). sqrt(0.0002 / 0.0314) = 0.080 cm, half is 0.040 cm = 0.40 mm."
+   }
+  },
+  {
+   "id": "rule",
+   "title": "One tenth of lambda",
+   "body": {
+    "type": "narrative",
+    "text": "Rule of thumb: make each compartment at most a tenth of lambda_100. Here that is 0.04 mm, exactly the 40 um compartments used for this axon in Unit 5."
+   }
+  },
+  {
+   "id": "predict_coarse",
+   "title": "Guess: ten big pieces",
+   "body": {
+    "type": "prediction",
+    "prompt": "The coarsest copy has 10 compartments of 400 um, a whole lambda_100 each. What happens to its spike?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Same speed as the others",
+      "It crawls and arrives much later",
+      "It travels faster: fewer pieces to charge"
+     ],
+     "correct": 1
+    },
+    "explanation": "Each 400 um compartment must be charged as a whole before it fires. The spike stumbles from piece to piece."
+   }
+  },
+  {
+   "id": "convergence",
+   "title": "Shrink until it stops changing",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "With 10 compartments the spike stumbles and reaches 3 mm about 1.5 ms late. With 25 it arrives about 0.3 ms late. From 50 compartments on, the speed changes by about 1% or less: the answer has converged."
+   },
+   "extra_conditions": [
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "crossing_time",
+      "pop": "n10",
+      "neurons": [
+       7
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0
+     },
+     "b": {
+      "metric": "crossing_time",
+      "pop": "n200",
+      "neurons": [
+       150
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 1.0
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "crossing_velocity",
+      "pop": "n100",
+      "neurons": [
+       25,
+       75
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0,
+      "distance": 2.0
+     },
+     "den": {
+      "metric": "crossing_velocity",
+      "pop": "n200",
+      "neurons": [
+       50,
+       150
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0,
+      "distance": 2.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.98,
+      "hi": 1.02
+     }
+    },
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "crossing_velocity",
+      "pop": "n50",
+      "neurons": [
+       12,
+       37
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0,
+      "distance": 2.0
+     },
+     "den": {
+      "metric": "crossing_velocity",
+      "pop": "n200",
+      "neurons": [
+       50,
+       150
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0,
+      "distance": 2.0
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.97,
+      "hi": 1.03
+     }
+    },
+    {
+     "kind": "difference",
+     "a": {
+      "metric": "crossing_time",
+      "pop": "n25",
+      "neurons": [
+       18
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0
+     },
+     "b": {
+      "metric": "crossing_time",
+      "pop": "n200",
+      "neurons": [
+       150
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.1
+     }
+    }
+   ],
+   "run_ms": 10.0,
+   "instruments": [
+    {
+     "kind": "trace",
+     "traces": [
+      {
+       "pop": "n25",
+       "state": "v",
+       "neurons": [
+        18
+       ]
+      },
+      {
+       "pop": "n200",
+       "state": "v",
+       "neurons": [
+        150
+       ]
+      }
+     ],
+     "title": "Arrival at 3 mm: 25 versus 200 compartments"
+    }
+   ]
+  },
+  {
+   "id": "one_per_internode",
+   "title": "One compartment per internode?",
+   "body": {
+    "type": "narrative",
+    "text": "A 2 mm internode as one compartment would pretend the whole internode has one voltage. It does not: the voltage falls along it. So the model splits each internode into ten 0.2 mm pieces."
+   }
+  },
+  {
+   "id": "trade",
+   "title": "Accuracy versus cost",
+   "body": {
+    "type": "reflection",
+    "prompt": "Why not always use tiny compartments?",
+    "model_answer": "Cost grows with the number of compartments, and for explicit methods the step must shrink too. Beyond convergence, more compartments add cost but no accuracy."
+   }
+  }
+ ],
+ "recap": [
+  "lambda_f = 1/2 sqrt(2 a / (pi f r_L c_m)): 0.4 mm at 100 Hz for this axon.",
+  "Compartments should be at most 0.1 lambda_100.",
+  "Check convergence by refining until the answer stops changing."
+ ],
+ "quiz": [
+  {
+   "question": "lambda_100 for a = 1 um here is about...",
+   "options": [
+    "4 um",
+    "0.4 mm",
+    "4 mm"
+   ],
+   "correct": 1,
+   "why": "The worked example gives 0.399 mm."
+  },
+  {
+   "question": "The recommended compartment length is...",
+   "options": [
+    "lambda",
+    "0.1 lambda_100",
+    "1 um"
+   ],
+   "correct": 1,
+   "why": "A tenth of the length constant at 100 Hz."
+  }
+ ]
+}

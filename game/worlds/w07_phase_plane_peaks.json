@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "w7",
+  "unit": 7,
+  "title": "Phase-Plane Peaks",
+  "tagline": "See every spike as a path in a plane.",
+  "story": "From the peaks you see the whole map. Every spike is a loop, and every rest is a valley.",
+  "color": "warning",
+  "icon": "spiral",
+  "pages": [
+    253,
+    280
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t07_01_state_space",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_02_linear_oscillator",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_03_van_der_pol",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_04_fhn_excitability",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_05_other_systems",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_06_linear_systems",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_07_nullclines_vdp",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t07_08_fhn_hopf",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.13_book_ch7_dynamics",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t07_08_fhn_hopf"
+    },
+    {
+      "id": "mg_slip_p275",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t07_08_fhn_hopf"
+    },
+    {
+      "id": "mg_slip_p276",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t07_08_fhn_hopf"
+    },
+    {
+      "id": "bionet.tutorial.t07_09_izhikevich_hybrid",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.game.boss.b7_hopf_hunter",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_runs",
+            "step": "m1_hopf",
+            "n": 5
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "tight_period",
+          "kind": "tight",
+          "step": "m2_period",
+          "condition": 0,
+          "tol_factor": 0.5,
+          "medal": "gold",
+          "text": "Measure the period to half the tolerance"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 7",
+    "entries": [
+      {
+        "author": "Strogatz",
+        "year": 1994,
+        "title": "Nonlinear Dynamics and Chaos"
+      },
+      {
+        "author": "Wilson",
+        "year": 1999,
+        "title": "Spikes, Decisions, and Actions"
+      },
+      {
+        "author": "Izhikevich",
+        "year": 2007,
+        "title": "Dynamical Systems in Neuroscience"
+      },
+      {
+        "author": "Boyce and DiPrima",
+        "year": 1997,
+        "title": "Elementary Differential Equations and Boundary Value Problems"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_ee_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "ee",
+        "type": "state_probe"
+      },
+      "label": "Probe: Exponential Euler v"
+    },
+    "probe_exact_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "exact",
+        "type": "state_probe"
+      },
+      "label": "Probe: Closed form (eq. 2.27) v"
+    },
+    "probe_fe_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "fe",
+        "type": "state_probe"
+      },
+      "label": "Probe: Forward Euler v"
+    },
+    "raster_ee": {
+      "kind": {
+        "target": {
+          "node": "ee",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Exponential Euler"
+    },
+    "raster_exact": {
+      "kind": {
+        "target": {
+          "node": "exact",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Closed form (eq. 2.27)"
+    },
+    "raster_fe": {
+      "kind": {
+        "target": {
+          "node": "fe",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Forward Euler"
+    }
+  },
+  "meta": {
+    "description": "Three copies of the same integrate-and-fire neuron are stepped by exponential Euler, forward Euler and the exact formula.",
+    "title": "Forward Euler against exponential Euler"
+  },
+  "populations": {
+    "ee": {
+      "component": "book.lif_norm_exact",
+      "label": "Exponential Euler",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 900.0
+      },
+      "size": 1
+    },
+    "exact": {
+      "component": "book.lif_analytic",
+      "label": "Closed form (eq. 2.27)",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "tau_m": 1000.0,
+        "v_th": 900.0
+      },
+      "size": 1
+    },
+    "fe": {
+      "component": "book.lif_norm_euler",
+      "label": "Forward Euler",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 900.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 20.0,
+    "seed": 1
+  }
+}

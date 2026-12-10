@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_outer_product",
+  "title": "A Hebbian outer-product memory",
+  "caption": "Each stored pair adds the product of its two patterns to the weights. A noisy cue still recalls the right partner.",
+  "algorithm": "outer_product_memory",
+  "data": {
+    "patterns": [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "at_step": 2,
+      "prompt": "After storing both pairs, does a cue with one wrong bit still recall the right partner?",
+      "answer": {
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "correct": 0
+      },
+      "explanation": "The stored patterns are orthogonal, so one wrong bit only weakens the recall a little."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.31"
+    ],
+    "pages": [
+      110,
+      111
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        19,
+        21
+      ],
+      "metric": "spike_count",
+      "note": "the weak tetanus fires the cell 20 times",
+      "pop": "weak_cell",
+      "window_ms": [
+        500,
+        800
+      ]
+    },
+    {
+      "between": [
+        99,
+        101
+      ],
+      "metric": "spike_count",
+      "note": "the strong tetanus fires it 100 times",
+      "pop": "strong_cell",
+      "window_ms": [
+        500,
+        1600
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "weak.w[0]",
+        "t_ms": 710.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "weak.w[0]",
+        "t_ms": 400.0
+      },
+      "between": [
+        0.3,
+        0.6
+      ],
+      "metric": "difference",
+      "note": "weak tetanus: early LTP of about 0.4 nS right after it"
+    },
+    {
+      "lt": 1e-9,
+      "metric": "probe_max",
+      "note": "the early change stays below theta, so no proteins are made",
+      "probe": "weak.p[0]",
+      "window_ms": [
+        0,
+        5000
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "weak.w[0]",
+        "t_ms": 4990.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "weak.w[0]",
+        "t_ms": 400.0
+      },
+      "between": [
+        0.0,
+        0.05
+      ],
+      "metric": "difference",
+      "note": "the weak change has faded after 4 s: early LTP only"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "strong.w[0]",
+        "t_ms": 1510.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "strong.w[0]",
+        "t_ms": 400.0
+      },
+      "gt": 1.0,
+      "metric": "difference",
+      "note": "strong tetanus: a large early change"
+    },
+    {
+      "gt": 0.5,
+      "metric": "probe_max",
+      "note": "it crosses theta and triggers protein synthesis",
+      "probe": "strong.p[0]",
+      "window_ms": [
+        0,
+        5000
+      ]
+    },
+    {
+      "between": [
+        0.5,
+        1.0
+      ],
+      "metric": "probe_at",
+      "note": "late LTP is built while tag and proteins overlap",
+      "probe": "strong.l[0]",
+      "t_ms": 4990.0
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "strong.w[0]",
+        "t_ms": 4990.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "strong.w[0]",
+        "t_ms": 400.0
+      },
+      "between": [
+        0.9,
+        1.1
+      ],
+      "metric": "difference",
+      "note": "after 3.5 s the strong pathway keeps its late LTP"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 5000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 101,
+        "count_min": 99,
+        "pop": "strong_cell"
+      },
+      {
+        "count_max": 2000,
+        "count_min": 2000,
+        "pop": "strong_path"
+      },
+      {
+        "count_max": 21,
+        "count_min": 19,
+        "pop": "weak_cell"
+      },
+      {
+        "count_max": 400,
+        "count_min": 400,
+        "pop": "weak_path"
+      }
+    ]
+  },
+  "one_line": "A weak tetanus gives early LTP that fades; a strong one also triggers protein synthesis and leaves a lasting late LTP.",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "learning",
+    "memory"
+  ],
+  "title": "Early and late LTP",
+  "try_this": [
+    "Raise theta of the strong projection to 3 nS so that no tetanus can trigger protein synthesis.",
+    "Lengthen the weak tetanus step by step (t_stop of weak_path) and find the shortest one that leaves late LTP.",
+    "Set tau_early to 10000000 ms and see that early LTP no longer fades."
+  ],
+  "what_to_watch": "Probe w, e, p and l of one synapse of each projection. Both tetani raise w at once: that is early LTP. Only the strong one pushes e above theta, so proteins p are made and the late change l builds up. By 5 s the weak pathway is back at 3 nS while the strong one keeps about 1 nS more. Time is compressed: a second stands for about an hour."
+}

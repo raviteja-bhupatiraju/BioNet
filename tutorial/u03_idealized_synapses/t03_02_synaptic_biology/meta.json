@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_02_synaptic_biology",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t03_01_networks_graphs"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "steps": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "five-steps",
+      "widgets": [
+        "w_synapse_steps"
+      ],
+      "figures": [
+        "3.1"
+      ],
+      "note": "features_note: three_reversals uses extra_conditions (trace_min): needs the L-lessonfmt extensions in the runner"
+    },
+    "quantal": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "quanta"
+    },
+    "predict_reversal": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "three_reversals": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "reversal"
+    },
+    "predict_delay": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "delay": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "delay"
+    },
+    "ampa_nmda": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "glutamate"
+    },
+    "drug": {
+      "plan": [
+        "S8"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "delay",
+      "condition": "v_max of l_slow in [0, 32.75) ms",
+      "value": -65.0
+    },
+    {
+      "step": "delay",
+      "condition": "v_max of l_slow in [32.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "delay",
+      "condition": "v_max of l_ampa in [28.75, 32.75) ms",
+      "value": -64.356659
+    },
+    {
+      "step": "three_reversals",
+      "condition": "v_max of l_ampa in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "three_reversals",
+      "condition": "v_max of l_rest in [0, 60) ms",
+      "value": -65.0
+    },
+    {
+      "step": "three_reversals",
+      "condition": "v_max of l_k in [0, 60) ms",
+      "value": -65.0
+    },
+    {
+      "step": "three_reversals",
+      "condition": "v_max of l_k in [28.75, 60) ms",
+      "value": -65.005981
+    },
+    {
+      "step": "three_reversals",
+      "condition": "trace_min of l_k.v in [28.75, 60) ms",
+      "value": -65.1894
+    }
+  ]
+}

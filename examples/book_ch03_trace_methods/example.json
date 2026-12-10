@@ -1,0 +1,99 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.5"
+    ],
+    "items": [
+      "3.11"
+    ],
+    "pages": [
+      89,
+      90
+    ]
+  },
+  "book_checks": [
+    {
+      "le": 0.00001,
+      "metric": "trace_diff",
+      "note": "exponential Euler (eq. 3.15) equals the direct sum (eq. 3.11); 1e-9 relative on Float64 state",
+      "probes": [
+        "direct.g_e_obs",
+        "exp_euler.g_e_obs"
+      ]
+    },
+    {
+      "ge": 0.05,
+      "metric": "trace_diff",
+      "note": "forward Euler deviates by more than 5% of the 1 nS peak",
+      "probes": [
+        "direct.g_e_obs",
+        "fwd_euler.g_e_obs"
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_mean",
+        "probe": "fwd_euler.g_e_obs",
+        "window_ms": [
+          0,
+          200
+        ]
+      },
+      "b": {
+        "metric": "probe_mean",
+        "probe": "exp_euler.g_e_obs",
+        "window_ms": [
+          0,
+          200
+        ]
+      },
+      "between": [
+        0.7,
+        0.9
+      ],
+      "metric": "ratio",
+      "note": "forward Euler loses about 20% of the mean conductance"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 200.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "direct"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "exp_euler"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "fwd_euler"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "train"
+      }
+    ]
+  },
+  "one_line": "The same 30 Hz train through an exponential synapse computed by the direct sum, by forward Euler and by exponential Euler at a 1 ms step.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "numerics"
+  ],
+  "title": "Three ways to compute one conductance",
+  "try_this": [
+    "Set the simulation step to 0.1 ms: the forward-Euler trace almost catches up.",
+    "Increase tau_syn to 10 ms on all three synapses and compare the errors again.",
+    "Which trace would you trust for a large network, and why?"
+  ],
+  "what_to_watch": "Compare the three g_e_obs probes. The direct sum and the exponential-Euler trace are identical. The forward-Euler trace jumps to the same height at each spike but decays too fast, so it is visibly lower in between."
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_03_speed_limits",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t01_01_computing_element"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "slow_parts": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "slow"
+    },
+    "predict_ceiling": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "ceiling"
+    },
+    "ceiling": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "ceiling"
+    },
+    "move_ceiling": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "ceiling"
+    },
+    "predict_reading_time": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "reading"
+    },
+    "crowd_reads_fast": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "reading"
+    },
+    "threshold_unit": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "threshold-unit"
+    },
+    "hundred_steps": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "hundred-steps"
+    }
+  },
+  "pins": [
+    {
+      "step": "ceiling",
+      "condition": "mean_rate of cell_a in [200, 1000) ms = 455 +/- 3",
+      "value": 455.0
+    },
+    {
+      "step": "ceiling",
+      "condition": "mean_rate of cell_a in [200, 1000) ms < 500",
+      "value": 455.0
+    },
+    {
+      "step": "move_ceiling",
+      "condition": "mean_rate of cell_a in [200, 1000) ms in [180, 200]",
+      "value": 192.5
+    },
+    {
+      "step": "crowd_reads_fast",
+      "condition": "mean_rate of crowd in [0, 20) ms in [36, 64]",
+      "value": 58.0
+    },
+    {
+      "step": "crowd_reads_fast",
+      "condition": "mean_rate of single in [0, 1000) ms in [35, 65]",
+      "value": 51.0
+    }
+  ]
+}

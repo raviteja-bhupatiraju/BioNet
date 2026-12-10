@@ -1,0 +1,113 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_first_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "first",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1, 1, 1) x1"
+    },
+    "probe_first_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "first",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1, 1, 1) x2"
+    },
+    "probe_first_x3": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x3",
+        "target": "first",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1, 1, 1) x3"
+    },
+    "probe_second_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "second",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1.00000001, 1, 1) x1"
+    },
+    "probe_second_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "second",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1.00000001, 1, 1) x2"
+    },
+    "probe_second_x3": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x3",
+        "target": "second",
+        "type": "state_probe"
+      },
+      "label": "Probe: Start (1.00000001, 1, 1) x3"
+    }
+  },
+  "meta": {
+    "description": "Two starts that differ by one part in a hundred million stay together for a while and then follow completely different paths.",
+    "title": "The Lorenz system: chaos from three equations"
+  },
+  "populations": {
+    "first": {
+      "component": "book.lorenz",
+      "label": "Start (1, 1, 1)",
+      "params": {
+        "b": 2.6666666666666665,
+        "r": 28.0,
+        "sigma": 10.0,
+        "x1_0": 1.0,
+        "x2_0": 1.0,
+        "x3_0": 1.0
+      },
+      "size": 1
+    },
+    "second": {
+      "component": "book.lorenz",
+      "label": "Start (1.00000001, 1, 1)",
+      "params": {
+        "b": 2.6666666666666665,
+        "r": 28.0,
+        "sigma": 10.0,
+        "x1_0": 1.00000001,
+        "x2_0": 1.0,
+        "x3_0": 1.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 40.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

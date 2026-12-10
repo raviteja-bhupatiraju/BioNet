@@ -1,0 +1,193 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_both_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "both",
+        "type": "state_probe"
+      },
+      "label": "Probe: EPSP with shunt v"
+    },
+    "probe_exc_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "exc",
+        "type": "state_probe"
+      },
+      "label": "Probe: EPSP only v"
+    },
+    "probe_shunt_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "shunt",
+        "type": "state_probe"
+      },
+      "label": "Probe: Shunt only v"
+    },
+    "raster_spk_e": {
+      "kind": {
+        "target": {
+          "node": "spk_e",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Excitatory spike at 20 ms"
+    },
+    "raster_spk_i": {
+      "kind": {
+        "target": {
+          "node": "spk_i",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Shunting spike at 18 ms"
+    }
+  },
+  "meta": {
+    "description": "An inhibitory synapse with its battery at rest does nothing on its own, yet it cuts an excitatory PSP by more than a third.",
+    "title": "Shunting inhibition"
+  },
+  "populations": {
+    "both": {
+      "component": "book.lif_cond",
+      "label": "EPSP with shunt",
+      "params": {
+        "e_i": -65.0
+      },
+      "size": 1
+    },
+    "exc": {
+      "component": "book.lif_cond",
+      "label": "EPSP only",
+      "params": {},
+      "size": 1
+    },
+    "shunt": {
+      "component": "book.lif_cond",
+      "label": "Shunt only",
+      "params": {
+        "e_i": -65.0
+      },
+      "size": 1
+    },
+    "spk_e": {
+      "component": "bionet.single_spike",
+      "label": "Excitatory spike at 20 ms",
+      "params": {
+        "t_spike": 20.0
+      },
+      "size": 1
+    },
+    "spk_i": {
+      "component": "bionet.single_spike",
+      "label": "Shunting spike at 18 ms",
+      "params": {
+        "t_spike": 18.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "e_both": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory alpha",
+      "params": {
+        "tau_alpha": 2.0
+      },
+      "post": {
+        "node": "both",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk_e",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 3.0
+    },
+    "e_exc": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory alpha",
+      "params": {
+        "tau_alpha": 2.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk_e",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 3.0
+    },
+    "i_both": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Shunting alpha, e_i = -65 mV",
+      "params": {
+        "tau_alpha": 10.0
+      },
+      "post": {
+        "node": "both",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk_i",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 40.0
+    },
+    "i_shunt": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Shunting alpha, e_i = -65 mV",
+      "params": {
+        "tau_alpha": 10.0
+      },
+      "post": {
+        "node": "shunt",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk_i",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 40.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 100.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

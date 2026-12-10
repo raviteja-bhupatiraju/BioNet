@@ -1,0 +1,433 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_choice_a": {
+      "kind": {
+        "target": {
+          "node": "choice_a",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Choice A"
+    },
+    "raster_choice_b": {
+      "kind": {
+        "target": {
+          "node": "choice_b",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Choice B"
+    },
+    "raster_choice_c": {
+      "kind": {
+        "target": {
+          "node": "choice_c",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Choice C"
+    },
+    "raster_inhibitors": {
+      "kind": {
+        "target": {
+          "node": "inhibitors",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Inhibitors"
+    },
+    "raster_input_a": {
+      "kind": {
+        "target": {
+          "node": "input_a",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input A"
+    },
+    "raster_input_b": {
+      "kind": {
+        "target": {
+          "node": "input_b",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input B"
+    },
+    "raster_input_c": {
+      "kind": {
+        "target": {
+          "node": "input_c",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Input C"
+    }
+  },
+  "meta": {
+    "description": "Three groups compete for the same inhibitory neurons, and the one with the strongest input silences the others.",
+    "title": "Winner takes all"
+  },
+  "populations": {
+    "choice_a": {
+      "component": "bionet.lif",
+      "label": "Choice A",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "choice_b": {
+      "component": "bionet.lif",
+      "label": "Choice B",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "choice_c": {
+      "component": "bionet.lif",
+      "label": "Choice C",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "inhibitors": {
+      "component": "bionet.lif",
+      "label": "Inhibitors",
+      "params": {
+        "c_m": 100.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 10.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 10
+    },
+    "input_a": {
+      "component": "bionet.poisson",
+      "label": "Input A",
+      "params": {
+        "rate": 0.012
+      },
+      "size": 100
+    },
+    "input_b": {
+      "component": "bionet.poisson",
+      "label": "Input B",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 100
+    },
+    "input_c": {
+      "component": "bionet.poisson",
+      "label": "Input C",
+      "params": {
+        "rate": 0.008
+      },
+      "size": 100
+    }
+  },
+  "projections": {
+    "choice_a_to_inhibitors": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice A to inhibitors",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "inhibitors",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "choice_a_to_itself": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice A to itself",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_a",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "choice_b_to_inhibitors": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice B to inhibitors",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "inhibitors",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "choice_b_to_itself": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice B to itself",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_b",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "choice_c_to_inhibitors": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice C to inhibitors",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "inhibitors",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_c",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "choice_c_to_itself": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Choice C to itself",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_c",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "choice_c",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "inhibitors_to_choice_a": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inhibitors to choice A",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "choice_a",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inhibitors",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 2.0
+    },
+    "inhibitors_to_choice_b": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inhibitors to choice B",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "choice_b",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inhibitors",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 2.0
+    },
+    "inhibitors_to_choice_c": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inhibitors to choice C",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "choice_c",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inhibitors",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 2.0
+    },
+    "input_a_to_choice_a": {
+      "conn": {
+        "k": 50,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Input A to choice A",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_a",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "input_a",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "input_b_to_choice_b": {
+      "conn": {
+        "k": 50,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Input B to choice B",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_b",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "input_b",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "input_c_to_choice_c": {
+      "conn": {
+        "k": 50,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Input C to choice C",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "choice_c",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "input_c",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 11
+  }
+}

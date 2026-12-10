@@ -1,0 +1,16 @@
+[package]
+name = "bionet-lesson"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "BioNet lesson file format (JSON) and checker"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+
+[dev-dependencies]
+bionet-dsl = { path = "../bionet-dsl" }
+bionet-ref = { path = "../bionet-ref" }

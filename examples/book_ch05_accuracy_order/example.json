@@ -1,0 +1,149 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "5.10"
+    ],
+    "overlay": "book/reference/out/table5_1.csv",
+    "pages": [
+      170,
+      171,
+      172
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.0012,
+        "duration_ms": 0.06,
+        "label": "dt = 0.0012"
+      },
+      {
+        "dt_ms": 0.0006,
+        "duration_ms": 0.06,
+        "label": "dt = 0.0006"
+      },
+      {
+        "dt_ms": 0.0003,
+        "duration_ms": 0.06,
+        "label": "dt = 0.0003"
+      }
+    ],
+    "tables": [
+      "5.1"
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.2243197825,
+      "metric": "probe_at",
+      "note": "fe at dt 0.0012: exact 0.22515215 + error -8.324e-04 (within 15 % of the error)",
+      "probe": "fe.v[10]",
+      "t_ms": 0.06,
+      "tol": 0.0001248549979
+    },
+    {
+      "approx": 0.2260044033,
+      "metric": "probe_at",
+      "note": "be at dt 0.0012: exact 0.22515215 + error 8.523e-04 (within 15 % of the error)",
+      "probe": "be.v[10]",
+      "t_ms": 0.06,
+      "tol": 0.0001278381235
+    },
+    {
+      "approx": 0.2251494313,
+      "metric": "probe_at",
+      "note": "cn at dt 0.0012: exact 0.22515215 + error -2.718e-06 (within 15 % of the error)",
+      "probe": "cn.v[10]",
+      "t_ms": 0.06,
+      "tol": 4.076758766e-7
+    },
+    {
+      "approx": 0.2247257885,
+      "metric": "probe_at",
+      "note": "fe at dt 0.0006: exact 0.22515215 + error -4.264e-04 (within 15 % of the error)",
+      "probe": "fe.v[10]",
+      "run": 1,
+      "t_ms": 0.06,
+      "tol": 0.00006395409356
+    },
+    {
+      "approx": 0.2255783627,
+      "metric": "probe_at",
+      "note": "be at dt 0.0006: exact 0.22515215 + error 4.262e-04 (within 15 % of the error)",
+      "probe": "be.v[10]",
+      "run": 1,
+      "t_ms": 0.06,
+      "tol": 0.00006393203021
+    },
+    {
+      "approx": 0.2251514695,
+      "metric": "probe_at",
+      "note": "cn at dt 0.0006: exact 0.22515215 + error -6.796e-07 (within 15 % of the error)",
+      "probe": "cn.v[10]",
+      "run": 1,
+      "t_ms": 0.06,
+      "tol": 1.019439198e-7
+    },
+    {
+      "approx": 0.2249389857,
+      "metric": "probe_at",
+      "note": "fe at dt 0.0003: exact 0.22515215 + error -2.132e-04 (within 15 % of the error)",
+      "probe": "fe.v[10]",
+      "run": 2,
+      "t_ms": 0.06,
+      "tol": 0.00003197451386
+    },
+    {
+      "approx": 0.2253652759,
+      "metric": "probe_at",
+      "note": "be at dt 0.0003: exact 0.22515215 + error 2.131e-04 (within 15 % of the error)",
+      "probe": "be.v[10]",
+      "run": 2,
+      "t_ms": 0.06,
+      "tol": 0.00003196900589
+    },
+    {
+      "approx": 0.2251519792,
+      "metric": "probe_at",
+      "note": "cn at dt 0.0003: exact 0.22515215 + error -1.699e-07 (within 15 % of the error)",
+      "probe": "cn.v[10]",
+      "run": 2,
+      "t_ms": 0.06,
+      "tol": 2.548753892e-8
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 0.06,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "be"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cn"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "fe"
+      }
+    ]
+  },
+  "one_line": "Halving the step halves the error of forward and backward Euler but quarters the error of Crank-Nicolson (book Table 5.1).",
+  "schema": 1,
+  "tags": [
+    "numerics",
+    "cable"
+  ],
+  "title": "Accuracy order of FE, BE and Crank-Nicolson",
+  "try_this": [
+    "Read the measured values in the check report and compute the error ratios between runs yourself.",
+    "Why compare with the exact solution of the 21-node grid, not of the continuous rod? Because the grid error O(dx2) would hide the time error.",
+    "Average the forward and backward Euler values. How close is that to Crank-Nicolson, and why?"
+  ],
+  "what_to_watch": "The triangle rod is solved three times, at dt = 0.0012, 0.0006 and 0.0003, with forward Euler, backward Euler and Crank-Nicolson side by side. The value at x = 0.5 and t = 0.06 is compared with the exact solution of the same 21-node grid. Forward and backward Euler err in opposite directions by similar amounts, each error halving per run. The Crank-Nicolson error is far smaller and drops by four."
+}

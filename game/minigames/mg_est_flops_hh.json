@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_flops_hh",
+  "kind": "estimate",
+  "title": "Cost of a Hodgkin-Huxley cell",
+  "book": {
+    "pages": [
+      69
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_08_hh_review",
+  "question": "How many arithmetic operations does it take to simulate one Hodgkin-Huxley cell for 1 ms?",
+  "answer": 1200,
+  "unit": "operations",
+  "range": [
+    1,
+    100000
+  ],
+  "explain": "About 1200. The gates make it about a hundred times dearer than the simple model.",
+  "page": 69
+}

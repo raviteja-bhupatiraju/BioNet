@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p4_3_memory",
+  "title": "A memory that keeps itself going",
+  "version": "0.1.0",
+  "summary": "A short cue starts a group firing; a loop of links keeps it firing long after the cue is gone, and a brake keeps it calm.",
+  "misconception": {
+    "statement": "A memory must be stored somewhere, like a file, so activity that stops means the memory is gone.",
+    "why_plausible": "Computers store memories in fixed places.",
+    "correct_view": "Short-term memories can be held by persistent activity in recurrently connected groups; the group has a quiet and an active stable state.",
+    "how_attacked": "cue_only shows activity ending with the cue; build_loop closes the recurrent loop; weakest finds how strong it must be."
+  },
+  "learning_goals": ["Build a group that keeps itself firing.", "Explain persistent activity as a memory."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Goldman-Rakic PS (1995) Cellular basis of working memory. Neuron 14:477-485.",
+    "Hopfield JJ (1982) Neural networks and physical systems with emergent collective computational abilities. PNAS 79:2554-2558."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "on_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "memory",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brake",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "on_cue_to_memory",
+        "pre": "on_cue",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_memory",
+        "pre": "memory",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 80.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_brake",
+        "pre": "memory",
+        "post": "brake",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brake_to_memory",
+        "pre": "brake",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "memory", "state": "v", "neurons": [0]}]},
+  "layout": {"on_cue": [0.0, 0.0], "memory": [364.0, 0.0], "brake": [364.0, 224.0]},
+  "instruments": [
+    {"kind": "raster", "title": "Spikes", "pops": ["on_cue", "memory", "brake"]},
+    {
+      "kind": "trace",
+      "title": "One memory neuron",
+      "traces": [{"pop": "memory", "state": "v", "neurons": [0]}]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cue_only",
+      "title": "A short cue",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 100.0, "t_end_ms": 160.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "The memory group fires during the cue"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 300.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 1.0},
+            "say": "It goes quiet when the cue ends"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "At 100 ms a short cue, 50 ms long, excites the memory group. A small brake group, as in Stage 3, holds it down. Press Run. The group fires while the cue lasts, then goes quiet.",
+        "watch": "At 100 ms a short cue excites the memory group. Run it and watch what follows."
+      },
+      "proj_setup": [{"proj": "memory_to_memory", "name": "weight", "value": 0.0}],
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_loop",
+      "title": "Close the loop",
+      "body": {
+        "type": "narrative",
+        "text": "Drag from the memory group back to itself: a loop. Now the group's neurons excite each other."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0}
+      ],
+      "build": [{"proj": "memory_to_memory"}]
+    },
+    {
+      "id": "predict_loop",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "The cue still lasts from 100 to 150 ms. What will the group do after the cue ends?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It goes quiet, as before",
+            "It keeps firing on its own",
+            "It fires only while the cue lasts, but faster"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 800.0, "t_end_ms": 1000.0}}],
+        "explanation": "The cue is long gone, but the group keeps itself going. It remembers.",
+        "option_why": [
+          "Before, nothing kept it going. Now each spike excites more group neurons.",
+          "",
+          "The loop keeps working after the cue has gone. Watch the end of the run."
+        ]
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "A memory",
+      "body": {
+        "type": "narrative",
+        "text": "The cue started the firing. After that, the group's own spikes keep each other going, and the brake keeps them calm: about 45 spikes a second. The group has two steady states: quiet, and firing.\n\nWhich one it is in tells you whether the cue happened. That is a memory, held by activity alone."
+      },
+      "under_the_hood": "Your brain holds a phone number for a few seconds in a similar way: groups of neurons in the front of the brain keep firing during the delay. This kind of memory is called **working memory**. Long-term memories are stored in the links themselves (Stage 5). Real memory neurons fire 20 to 50 times a second, because brakes hold them down, and so does our model group. Its loop also uses slow links: each push lasts about 80 ms, like the slow receptors memory cells rely on, so the group can stay on without racing.\n\n**Go deeper:** Textbook lesson 1.7 and the Explore example \"Rate memory\"."
+    },
+    {
+      "id": "weakest",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "The loop is now too weak to remember. Make it just strong enough that the group still fires long after the cue.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 800.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "Long after the cue, the group is still firing"
+          }
+        ],
+        "hints": ["A stronger loop gives each neuron more help from the others.", "Go up in small steps.", "Try 0.15."],
+        "explanation": "Below some strength, the loop cannot keep itself going and the memory fades. Real memories need strong enough loops."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0}
+      ],
+      "proj_setup": [{"proj": "memory_to_memory", "name": "weight", "value": 0.08}],
+      "controls": {
+        "proj_visible": [{"proj": "memory_to_memory", "name": "weight"}],
+        "proj_changeable": [{"proj": "memory_to_memory", "name": "weight", "min": 0.0, "max": 0.3, "step": 0.01}]
+      },
+      "proj_solution": [{"proj": "memory_to_memory", "name": "weight", "value": 0.15}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "How can a group of neurons remember a cue that is already over?",
+        "model_answer": "Its neurons excite each other, so once the cue starts them firing they keep each other going."
+      }
+    }
+  ],
+  "remember": "A group that excites itself can keep firing after the cue is gone. That is a memory.",
+  "recap": [
+    "A group that excites itself can keep firing.",
+    "Its firing remembers that a cue happened.",
+    "The loop must be strong enough."
+  ],
+  "labels": {
+    "on_cue": {"text": "ON cue"},
+    "memory": {"text": "Memory"},
+    "brake": {"text": "Brake"},
+    "memory_to_memory.weight": {"text": "Loop strength", "unit": "nS"}
+  }
+}

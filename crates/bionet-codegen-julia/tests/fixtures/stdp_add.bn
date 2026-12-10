@@ -1,0 +1,29 @@
+// Codegen/engine test fixture (CONTRACT A4): additive pair STDP as a per-synapse plasticity
+// observer (no output port). With delay 1 step it reproduces the builtin bionet.exp_cond_stdp
+// weights (BNSS-1 S5); the `if tp >= t` term removes the same-step post spike, which BNSS does
+// not pair. Not a library component.
+component stdp_add : plasticity {
+  id "bionet.test.stdp_add"; version "0.1.0"; rung 1; differentiable none;
+
+  param w0        : nS = 2     [0 .. 100] live "Initial weight (receives ProjSpec.weight).";
+  param tau_plus  : ms = 20    [1 .. 200] live "Pre trace time constant.";
+  param tau_minus : ms = 20    [1 .. 200] live "Post trace time constant.";
+  param a_plus    : nS = 0.01  [0 .. 1]   live "Potentiation step per pairing.";
+  param a_minus   : nS = 0.012 [0 .. 1]   live "Depression step per pairing.";
+  param w_min     : nS = 0     [0 .. 100] live "Lower weight bound.";
+  param w_max     : nS = 5     [0 .. 100] live "Upper weight bound.";
+
+  state w  : nS = w0    "Synaptic weight.";
+  state x  : 1  = 0     "Pre trace (BNSS x_pre).";
+  state y  : 1  = 0     "Post trace (BNSS y_post).";
+  state tp : ms = -1 ms "Time stamp of the last post spike.";
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(x)/dt = -x / tau_plus;
+    d(y)/dt = -y / tau_minus;
+  }
+  on pre  { w = clamp(w - a_minus * (y - (if tp >= t then 1 else 0)), w_min, w_max); x += 1; }
+  on post { w = clamp(w + a_plus * x, w_min, w_max); y += 1; tp = t; }
+}

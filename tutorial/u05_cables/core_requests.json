@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "unit": "u05_cables",
+  "glossary_add": [
+    {
+      "term": "partial differential equation",
+      "aliases": [
+        "PDE"
+      ],
+      "short": "An equation for a quantity that changes in more than one variable, such as voltage along a cable and in time.",
+      "lessons": [
+        "t05_01_why_cables",
+        "t05_02_cable_equation"
+      ],
+      "pages": [
+        145,
+        146
+      ]
+    },
+    {
+      "term": "mesh ratio",
+      "aliases": [
+        "eta"
+      ],
+      "symbol": "η",
+      "short": "The time step divided by the grid spacing squared. Forward Euler on the heat equation needs it at most one half.",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_06_stability"
+      ],
+      "pages": [
+        163,
+        165
+      ]
+    },
+    {
+      "term": "Dirichlet boundary",
+      "aliases": [
+        "clamped end",
+        "Dirichlet boundary condition"
+      ],
+      "short": "An end of a cable whose voltage is held fixed. Charge can still flow out through it.",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        159
+      ]
+    },
+    {
+      "term": "sealed end",
+      "aliases": [
+        "von Neumann boundary condition"
+      ],
+      "short": "An end of a cable that no current can leave, so the voltage slope there is zero.",
+      "lessons": [
+        "t05_08_cn_boundaries",
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        168,
+        169
+      ]
+    },
+    {
+      "term": "ghost point",
+      "short": "An imaginary grid point beyond a sealed end, set equal to its inner neighbour so the slope is zero.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        169
+      ]
+    },
+    {
+      "term": "theta method",
+      "aliases": [
+        "theta-method"
+      ],
+      "symbol": "θ",
+      "short": "A family of solvers that weights old and new time levels: 0 is forward Euler, 1 backward Euler, 0.5 Crank-Nicolson.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        168
+      ]
+    },
+    {
+      "term": "order of accuracy",
+      "short": "How fast a solver's error shrinks with the step: first order halves it when the step halves, second order quarters it.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        170,
+        171
+      ]
+    },
+    {
+      "term": "stiff system",
+      "aliases": [
+        "stiffness"
+      ],
+      "short": "A system with very different time scales at once, such as a spike's fast rise and slow recovery.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        171
+      ]
+    },
+    {
+      "term": "Green's function",
+      "short": "The response to a single point input. On a linear system, any input pattern's response is a sum of them.",
+      "lessons": [
+        "t05_04_superposition"
+      ],
+      "pages": [
+        155
+      ]
+    },
+    {
+      "term": "Thomas algorithm",
+      "short": "A tridiagonal solver: one sweep down eliminates the lower diagonal, one sweep up substitutes back. Its cost grows linearly.",
+      "lessons": [
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        195,
+        196
+      ]
+    },
+    {
+      "term": "diagonal dominance",
+      "aliases": [
+        "diagonally dominant"
+      ],
+      "short": "Each diagonal entry of a matrix is at least the sum of the other entries in its row, in size.",
+      "lessons": [
+        "t05_13_tridiagonal",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        201,
+        236
+      ]
+    },
+    {
+      "term": "conduction velocity",
+      "aliases": [
+        "propagation speed"
+      ],
+      "unit": "mm/ms",
+      "short": "How fast a spike travels along an axon. About 0.47 mm per ms on the book's 1 um squid-type axon.",
+      "lessons": [
+        "t05_01_why_cables",
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        185,
+        186
+      ]
+    },
+    {
+      "term": "spike annihilation",
+      "short": "Two spikes meeting head-on both vanish, because the membrane behind each one is refractory.",
+      "lessons": [
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        186
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "cable equation",
+      "lessons": [
+        "t05_02_cable_equation",
+        "t05_05_fe_heat",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    {
+      "term": "length constant",
+      "lessons": [
+        "t05_03_length_constant",
+        "t06_02_compartment_length"
+      ],
+      "pages": [
+        152,
+        153,
+        207
+      ]
+    },
+    {
+      "term": "time constant",
+      "lessons": [
+        "t05_02_cable_equation",
+        "t05_03_length_constant",
+        "t05_10_constant_input"
+      ],
+      "pages": [
+        152,
+        177
+      ]
+    },
+    {
+      "term": "electrotonic length",
+      "lessons": [
+        "t05_03_length_constant"
+      ],
+      "pages": [
+        153,
+        154
+      ]
+    },
+    {
+      "term": "superposition",
+      "lessons": [
+        "t05_04_superposition"
+      ],
+      "pages": [
+        155,
+        156
+      ]
+    },
+    {
+      "term": "exponential decay",
+      "lessons": [
+        "t05_03_length_constant"
+      ],
+      "pages": [
+        154
+      ]
+    },
+    {
+      "term": "RC circuit",
+      "lessons": [
+        "t05_02_cable_equation"
+      ],
+      "pages": [
+        147
+      ]
+    },
+    {
+      "term": "forward Euler",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_06_stability",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        160,
+        165,
+        172
+      ]
+    },
+    {
+      "term": "backward Euler",
+      "lessons": [
+        "t05_07_backward_euler"
+      ],
+      "pages": [
+        166
+      ]
+    },
+    {
+      "term": "Crank-Nicolson",
+      "lessons": [
+        "t05_08_cn_boundaries",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        168,
+        175
+      ]
+    },
+    {
+      "term": "stability",
+      "lessons": [
+        "t05_06_stability",
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        165,
+        201
+      ]
+    },
+    {
+      "term": "boundary condition",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        159,
+        168
+      ]
+    },
+    {
+      "term": "tridiagonal system",
+      "lessons": [
+        "t05_07_backward_euler",
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        195,
+        196
+      ]
+    },
+    {
+      "term": "alpha function",
+      "lessons": [
+        "t05_11_alpha_input"
+      ],
+      "pages": [
+        178
+      ]
+    },
+    {
+      "term": "Hodgkin-Huxley model",
+      "lessons": [
+        "t05_01_why_cables",
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        179,
+        180
+      ]
+    },
+    {
+      "term": "gating variable",
+      "lessons": [
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        181
+      ]
+    },
+    {
+      "term": "axon",
+      "lessons": [
+        "t05_01_why_cables"
+      ],
+      "pages": [
+        145
+      ]
+    },
+    {
+      "term": "time step",
+      "lessons": [
+        "t05_06_stability",
+        "t05_11_alpha_input"
+      ],
+      "pages": [
+        165,
+        179
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure": "5.2",
+      "example": "book_ch05_electrotonic_spread"
+    },
+    {
+      "figure": "5.3",
+      "example": "book_ch05_two_sources"
+    },
+    {
+      "figure": "5.4",
+      "example": "book_ch05_segment_injection"
+    },
+    {
+      "figure": "5.5",
+      "example": "book_ch05_heat_forward_euler"
+    },
+    {
+      "figure": "5.9",
+      "example": "book_ch05_backward_euler"
+    },
+    {
+      "figure": "5.10",
+      "example": "book_ch05_crank_nicolson"
+    },
+    {
+      "figure": "5.12",
+      "example": "book_ch05_constant_input"
+    },
+    {
+      "figure": "5.13",
+      "example": "book_ch05_constant_input"
+    },
+    {
+      "figure": "5.14",
+      "example": "book_ch05_alpha_input",
+      "mode_note": "Re-created live with the book-equivalent alpha input (551.8 pA peak); fig5_14.csv uses a 1.84x smaller input (NEEDS CH56-6), so no overlay is drawn."
+    },
+    {
+      "figure": "5.16",
+      "example": "book_ch05_colliding_aps",
+      "mode_note": "t05_12 starts the spikes with end pulses instead of the book's end rows; speed 0.473 mm/ms either way."
+    },
+    {
+      "figure": "5.17",
+      "example": "book_ch05_colliding_aps"
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t05_01_why_cables",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_02_cable_equation",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_03_length_constant",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_04_superposition",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_05_fe_heat",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_06_stability",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_07_backward_euler",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_08_cn_boundaries",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_09_full_cable_solver",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_10_constant_input",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_11_alpha_input",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_12_ap_propagation",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t05_13_tridiagonal",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    }
+  ],
+  "notes": "All 13 unit-5 lessons are authored and pass julia_lessons_pass on dn1 with 98 pins. L-cable, L-ch56 and L-instruments are merged, so tiers could move from 'needs' to 'R0j' (needs []) except t05_13 (needs L-tutorial-ui for its widgets). That change must land together with the lessons' meta.json tier/needs; the unit lane will update meta.json when the core lane asks. Overlays of fig5_12.csv are not used: its y values are in 1e-10 A units (10x) and the Overlay type has no scale (NEEDS TU56-2)."
+}

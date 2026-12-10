@@ -1,0 +1,164 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.16",
+      "3.17"
+    ],
+    "pages": [
+      94,
+      95
+    ]
+  },
+  "book_checks": [
+    {
+      "ge": 10,
+      "metric": "spike_count",
+      "note": "forward Euler with g dt/C = 20 > 2: spurious spikes (the reset prevents nonfinite_state)",
+      "pop": "fe_strong",
+      "window_ms": [
+        50,
+        150
+      ]
+    },
+    {
+      "le": -100.0,
+      "metric": "probe_min",
+      "note": "forward-Euler voltage leaves the physical range",
+      "probe": "fe_strong.v",
+      "window_ms": [
+        50,
+        150
+      ]
+    },
+    {
+      "approx": 0,
+      "metric": "spike_count",
+      "note": "semi-implicit (eq. 3.23): no spurious spikes",
+      "pop": "si_strong",
+      "tol": 0
+    },
+    {
+      "ge": -90.0,
+      "metric": "probe_min",
+      "probe": "si_strong.v"
+    },
+    {
+      "le": 40.0,
+      "metric": "probe_max",
+      "probe": "si_strong.v"
+    },
+    {
+      "approx": -79.73,
+      "metric": "probe_min",
+      "note": "pulled towards e_i = -80 mV, never past it",
+      "probe": "si_strong.v",
+      "tol": 0.05
+    },
+    {
+      "expect": [
+        23,
+        60,
+        108,
+        157,
+        198,
+        226,
+        281
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "pop": "fe_mod",
+      "tol_ms": 0.5
+    },
+    {
+      "expect": [
+        23,
+        60,
+        108,
+        157,
+        198,
+        226,
+        281
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "note": "moderate input: same spikes within 2 steps (book p. 95 says identical; here 4 of 7 are identical)",
+      "pop": "si_mod",
+      "tol_ms": 2.5
+    },
+    {
+      "between": [
+        22.0,
+        23.0
+      ],
+      "metric": "probe_at",
+      "note": "eq. 3.24: interpolated spike time lies inside the step",
+      "probe": "si_mod.t_spike",
+      "t_ms": 23.0
+    },
+    {
+      "between": [
+        107.0,
+        108.0
+      ],
+      "metric": "probe_at",
+      "probe": "si_mod.t_spike",
+      "t_ms": 108.0
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "electrode"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "fe_mod"
+      },
+      {
+        "count_max": 48,
+        "count_min": 48,
+        "pop": "fe_strong"
+      },
+      {
+        "count_max": 26,
+        "count_min": 26,
+        "pop": "inputs"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "kick"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "si_mod"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "si_strong"
+      }
+    ]
+  },
+  "one_line": "A 2000 nS inhibitory conductance makes forward Euler fire nonsense spikes at 1 ms steps; the semi-implicit update stays put.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "numerics"
+  ],
+  "title": "Forward Euler versus semi-implicit synapses",
+  "try_this": [
+    "Lower the strong weight to 150 nS: below 2C/dt = 200 nS forward Euler behaves again.",
+    "Set the step to 0.1 ms. How large must the conductance be now to break forward Euler?",
+    "Probe t_spike of the moderate semi-implicit cell and compare it with the spike raster."
+  ],
+  "what_to_watch": "After the strong inhibitory spike at 50 ms, the forward-Euler cell's voltage jumps by hundreds of mV and it fires a spike every other step. The semi-implicit cell simply sits near -80 mV. With moderate input the two methods fire at the same steps."
+}

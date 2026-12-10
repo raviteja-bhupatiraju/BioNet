@@ -1,0 +1,117 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "2.20"
+    ],
+    "pages": [
+      73
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 30.0,
+      "metric": "rate_hz",
+      "note": "whole run: the sine averages out to r0",
+      "pop": "sine",
+      "tol": 0.6
+    },
+    {
+      "approx": 48.71,
+      "metric": "rate_hz",
+      "note": "first peak: mean of r(t) over the window",
+      "pop": "sine",
+      "rel_tol": 0.1,
+      "window_ms": [
+        75,
+        175
+      ]
+    },
+    {
+      "approx": 12.832,
+      "metric": "rate_hz",
+      "note": "first trough",
+      "pop": "sine",
+      "rel_tol": 0.1,
+      "window_ms": [
+        300,
+        450
+      ]
+    },
+    {
+      "approx": 48.71,
+      "metric": "rate_hz",
+      "note": "peak of the last cycle",
+      "pop": "sine",
+      "rel_tol": 0.1,
+      "window_ms": [
+        9075,
+        9175
+      ]
+    },
+    {
+      "approx": 10.0,
+      "metric": "rate_hz",
+      "note": "10 Hz before the step",
+      "pop": "step",
+      "rel_tol": 0.1,
+      "window_ms": [
+        0,
+        1000
+      ]
+    },
+    {
+      "approx": 40.0,
+      "metric": "rate_hz",
+      "note": "40 Hz right after the step",
+      "pop": "step",
+      "rel_tol": 0.1,
+      "window_ms": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "approx": 40.0,
+      "metric": "rate_hz",
+      "note": "40 Hz to the end",
+      "pop": "step",
+      "tol": 1.0,
+      "window_ms": [
+        1000,
+        10000
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 302200,
+        "count_min": 297800,
+        "pop": "sine"
+      },
+      {
+        "count_max": 186700,
+        "count_min": 183300,
+        "pop": "step"
+      }
+    ]
+  },
+  "one_line": "1000 neurons whose rate follows a 2 Hz sine and 500 whose rate jumps from 10 to 40 Hz: the population rate traces r(t).",
+  "schema": 1,
+  "tags": [
+    "noise",
+    "coding",
+    "oscillation"
+  ],
+  "title": "Poisson spike trains with a changing rate",
+  "try_this": [
+    "Raise freq to 20 Hz and see whether the raster still shows the rhythm.",
+    "Set r1 to 40 Hz, larger than r0: the rate is clipped at zero in the troughs.",
+    "Reduce the sine group to 10 neurons and try to see the rhythm by eye."
+  ],
+  "what_to_watch": "Look at the sine raster: the dots crowd together every 500 ms and thin out in between. No single neuron shows the rhythm clearly, but all of them together do. Probe r to see the rate the source uses. In the step raster the density jumps at 1 s, with no delay."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_efficacy",
+  "title": "E = N x s x K",
+  "caption": "Three knobs set a synapse's mean effect. N and s are presynaptic. K is postsynaptic.",
+  "vars": [
+    {
+      "name": "N",
+      "label": "active zones N (presynaptic)",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "value": 10
+    },
+    {
+      "name": "s",
+      "label": "release probability s (presynaptic)",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05,
+      "value": 0.2
+    },
+    {
+      "name": "K",
+      "label": "response to one quantum K (postsynaptic)",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "value": 10,
+      "unit": "pA"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "E",
+      "label": "efficacy E",
+      "expr": "N*s*K",
+      "unit": "pA",
+      "digits": 1
+    },
+    {
+      "name": "fail",
+      "label": "chance a spike releases nothing",
+      "expr": "(1 - s)^N",
+      "digits": 3
+    }
+  ]
+}

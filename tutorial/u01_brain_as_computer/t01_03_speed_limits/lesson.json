@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t01_03_speed_limits",
+  "title": "A slow computer: refractory ceiling and rate reading",
+  "version": "0.1.0",
+  "summary": "Neurons are slow parts. Measure the speed limit that the refractory period puts on firing, and move it. Then see why a crowd of neurons can report a rate far faster than one cell.",
+  "misconception": {
+    "statement": "Give a neuron enough input and it fires as fast as you like.",
+    "why_plausible": "In the integrate-and-fire picture a bigger current means a faster climb, so the rate seems to grow without end.",
+    "correct_view": "The refractory period puts a hard ceiling at 1/t_ref, 500 Hz for 2 ms; real cells sustain only 50-100 Hz. Honest caveat: in real neurons the ceiling comes from sodium channel recovery, which the model replaces with a fixed dead time.",
+    "how_attacked": "In ceiling the learner sees 455 Hz under 5000 pA, never above 500 Hz; move_ceiling moves the ceiling with t_ref."
+  },
+  "learning_goals": [
+    "Explain why the refractory period sets a ceiling of 1/t_ref.",
+    "Measure the ceiling and move it.",
+    "Explain why reading a rate from one neuron takes long and from a population is fast."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), section 1.1.2, pp. 17-18, and 'The nature of neural computation', p. 38.",
+    "McCulloch WS, Pitts W (1943) Bull Math Biophys 5:115-133.",
+    "Thorpe S, Fize D, Marlot C (1996) Nature 381:520-522."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            25.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            5000.0
+          ]
+        ]
+      },
+      {
+        "id": "single",
+        "size": 1,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.05
+          ]
+        ]
+      },
+      {
+        "id": "crowd",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.05
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "slow_parts",
+      "title": "Slow parts",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "A computer chip switches in about a billionth of a second. A spike lasts about 1 ms, a million times longer. After a spike, a neuron cannot fire again for 1 to 2 ms. This rest time is the refractory period. Axons also conduct slowly, at 1 to 100 metres per second."
+      }
+    },
+    {
+      "id": "predict_ceiling",
+      "title": "The speed limit",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          },
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell A gets an enormous input. After each spike it must rest for 2 ms. What is the highest rate it could ever reach, in spikes per second?",
+        "answer": {
+          "kind": "numeric",
+          "value": 500.0,
+          "tol": 50.0,
+          "unit": "Hz"
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "At most one spike every 2 ms. 2 ms is 0.002 s, and 1/0.002 s = 500 spikes per second, or 500 Hz."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceiling",
+      "title": "Close to, never above",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          },
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 455.0,
+              "tol": 3.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "lt",
+              "value": 500.0
+            }
+          }
+        ],
+        "on_fail": "Cell A should fire about 455 times per second, just under the 500 Hz ceiling.",
+        "explanation": "455 Hz. Each cycle is 2 ms of rest plus a tiny climb back to threshold, 2.2 ms in all. The cell gets close to 500 Hz but never passes it."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move_ceiling",
+      "title": "Move the ceiling",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "cell_a",
+            "name": "t_ref"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell_a",
+            "name": "t_ref",
+            "min": 0.5,
+            "max": 10.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "body": {
+        "type": "challenge",
+        "goal": "Make cell A fire between 180 and 200 spikes per second. Change only its refractory period.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 180.0,
+              "hi": 200.0
+            }
+          }
+        ],
+        "hints": [
+          "The ceiling is about 1 divided by the refractory time. A longer refractory time gives a lower ceiling.",
+          "1 / 0.005 s = 200. So try a refractory time of 5 ms: that allows at most 200 spikes per second."
+        ],
+        "explanation": "With a refractory time of 5 ms the cell reaches 192.5 Hz, just under its new 200 Hz ceiling. Real cortical neurons usually stay at 50 to 100 Hz."
+      },
+      "solution": [
+        {
+          "pop": "cell_a",
+          "name": "t_ref",
+          "value": 5.0
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "cell_a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predict_reading_time",
+      "title": "How long to read a rate?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "A neuron fires at random, 50 times per second on average. You may listen for only 20 ms. How many spikes do you expect to hear?",
+        "answer": {
+          "kind": "numeric",
+          "value": 1.0,
+          "tol": 0.5,
+          "unit": "spikes"
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "single",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            }
+          },
+          {
+            "metric": "mean_rate",
+            "pop": "single",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            }
+          },
+          {
+            "metric": "mean_rate",
+            "pop": "crowd",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            }
+          }
+        ],
+        "explanation": "About one spike: 50 per second times 0.02 s is 1. One spike cannot tell 40 Hz from 60 Hz. Listening to one cell, you need hundreds of ms."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "single",
+            "crowd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crowd_reads_fast",
+      "title": "A crowd answers quickly",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "crowd",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 36.0,
+              "hi": 64.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "single",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 35.0,
+              "hi": 65.0
+            }
+          }
+        ],
+        "on_fail": "The crowd's rate in the first 20 ms should be near 50 Hz. One cell needs a whole second to come that close.",
+        "explanation": "100 neurons heard for 20 ms give about 100 spikes. That is enough for a good estimate. One neuron needs a whole second for the same accuracy. That is why the brain must compute massively in parallel."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "single",
+            "crowd"
+          ]
+        },
+        {
+          "kind": "rate",
+          "pops": [
+            "crowd"
+          ],
+          "bin_ms": 20.0
+        }
+      ]
+    },
+    {
+      "id": "threshold_unit",
+      "title": "The first neuron model",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "In 1943 Warren McCulloch and Walter Pitts described a neuron as a threshold unit. Add up weighted inputs. If the sum passes a threshold, output 1, else 0. The rest of this course adds time, voltage and biology to that idea."
+      }
+    },
+    {
+      "id": "hundred_steps",
+      "title": "The 100-step puzzle",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "You can recognise a scene in about 300 ms. A neuron needs roughly 1 to 10 ms per step. What does that say about how the brain computes?",
+        "model_answer": "There is time for only about a hundred steps in a row. So the brain must work massively in parallel. It uses populations or precise timing, not long serial programs."
+      }
+    }
+  ],
+  "recap": [
+    "The refractory period caps the rate at 1/t_ref.",
+    "Reading a rate from one neuron takes hundreds of ms; a population gives it in a few ms.",
+    "The brain uses rate codes, population codes and timing codes."
+  ],
+  "quiz": [
+    {
+      "question": "A refractory period of 2 ms gives a ceiling of...",
+      "options": [
+        "50 Hz",
+        "500 Hz",
+        "5000 Hz"
+      ],
+      "correct": 1,
+      "why": "1/(2 ms) = 500 per second.",
+      "option_why": [
+        "That is a factor of ten too small. Remember that 2 ms is 0.002 seconds.",
+        "",
+        "That is a factor of ten too big. It would need a pause of only 0.2 ms."
+      ]
+    },
+    {
+      "question": "Why does the brain use many neurons for one quantity?",
+      "options": [
+        "To read rates quickly",
+        "To save energy",
+        "Because neurons are fast"
+      ],
+      "correct": 0,
+      "why": "Many noisy neurons together give a good rate estimate within a few ms.",
+      "option_why": [
+        "",
+        "Many neurons cost more energy, not less. The gain is speed, since many cells together give a rate at once.",
+        "Neurons are slow, which is the problem. One cell needs a long time to show its rate, so many cells share the job."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ],
+    "single": [
+      0.0,
+      120.0
+    ],
+    "crowd": [
+      0.0,
+      240.0
+    ]
+  },
+  "book": {
+    "pages": [
+      17,
+      18
+    ]
+  }
+}

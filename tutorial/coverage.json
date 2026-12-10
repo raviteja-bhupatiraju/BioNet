@@ -1,0 +1,1552 @@
+{
+  "schema": 1,
+  "sections": [
+    {
+      "key": "Preface incl. \"Relation to other books\"",
+      "sections": ["Preface"],
+      "pages": [7, 8],
+      "targets": [{"lesson": "t00_01_welcome", "steps": ["S1", "S5"], "note": "\"Relation to other books\" → reader card (§8.2)"}],
+      "mode": "lesson",
+      "unit": 0,
+      "note": "t00_01 (S1, S5); \"Relation to other books\" → reader card (§8.2)"
+    },
+    {
+      "key": "1 intro",
+      "sections": ["1"],
+      "pages": [11, 12],
+      "targets": [{"lesson": "t01_01_computing_element", "steps": ["S1", "S2"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_01 (S1-S2)"
+    },
+    {
+      "key": "1.1 The basic computing element",
+      "sections": ["1.1"],
+      "pages": [12, 14],
+      "targets": [{"lesson": "t01_01_computing_element"}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_01"
+    },
+    {
+      "key": "1.1.1 The Synapse",
+      "sections": ["1.1.1"],
+      "pages": [14, 17],
+      "targets": [{"lesson": "t01_02_synapse_dale", "note": "; BCM/LTP part also"}, {"lesson": "t01_07_learning_memory"}, {"lesson": "t03_11_plasticity_types"}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_02; BCM/LTP part also t01_07, t03_11"
+    },
+    {
+      "key": "1.1.2 Computing Speed",
+      "sections": ["1.1.2"],
+      "pages": [17, 18],
+      "targets": [{"lesson": "t01_03_speed_limits"}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_03"
+    },
+    {
+      "key": "1.2 The neocortex",
+      "sections": ["1.2"],
+      "pages": [18, 20],
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1", "S6"]}, {"lesson": "t01_05_columns_maps", "steps": ["big_column"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_04 (S1)"
+    },
+    {
+      "key": "1.2.1 Cortical areas",
+      "sections": ["1.2.1"],
+      "pages": [20, 23],
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S2", "S5", "S6"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_04 (S2)"
+    },
+    {
+      "key": "1.2.2 The pyramidal neuron",
+      "sections": ["1.2.2"],
+      "pages": [23, 25],
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S4"]}, {"lesson": "t01_01_computing_element", "steps": ["parts", "all_or_none"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_04 (S4)"
+    },
+    {
+      "key": "1.2.3 Corticocortical connectivity",
+      "sections": ["1.2.3"],
+      "pages": [25, 28],
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S3", "S5", "S6"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_04 (S3, S5, S6)"
+    },
+    {
+      "key": "1.2.4 Cortical networks",
+      "sections": ["1.2.4"],
+      "pages": [28, 29],
+      "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S7", "S8", "S6"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_04 (S7, S8)"
+    },
+    {
+      "key": "1.3 The minicolumn hypothesis",
+      "sections": ["1.3"],
+      "pages": [29, 30],
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2", "S8", "S4", "S5"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_05 (S2, S8)"
+    },
+    {
+      "key": "1.3.1 Columns, hypercolumns, minicolumns",
+      "sections": ["1.3.1"],
+      "pages": [30, 32],
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S1", "S2", "big_column"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_05 (S1, S2)"
+    },
+    {
+      "key": "1.3.2 Translaminar minicolumns",
+      "sections": ["1.3.2"],
+      "pages": [33, 34],
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2", "S3", "S4", "S5"], "note": "S2-S5; inhibition 15-20%"}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_05 (S2-S5; inhibition 15-20%)"
+    },
+    {
+      "key": "1.3.3 Topographic maps",
+      "sections": ["1.3.3"],
+      "pages": [34, 37],
+      "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S6", "S7"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_05 (S6, S7)"
+    },
+    {
+      "key": "1.4 Neuronal Networks: size, number, nature of computation, neural code, learning and memory, model neurons",
+      "sections": ["1.4"],
+      "pages": [37, 40],
+      "targets": [
+        {"lesson": "t01_06_population_code", "note": "size, number, 100-step, population code, Adrian"},
+        {"lesson": "t01_03_speed_limits", "note": "100-step reflection"},
+        {"lesson": "t01_07_learning_memory", "note": "learning and memory, model neurons"}
+      ],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_06 (size, number, 100-step, population code, Adrian), t01_03 (100-step reflection), t01_07 (learning and memory, model neurons)"
+    },
+    {
+      "key": "1.4.1 Synaptic transmission",
+      "sections": ["1.4.1"],
+      "pages": [39, 39],
+      "targets": [{"lesson": "t01_07_learning_memory", "note": "reader note (§8.2)"}],
+      "mode": "reading_card",
+      "unit": 1,
+      "note": "t01_07 reader note (§8.2)",
+      "exception": "Draft stub of two sentences (p. 39): it only cites von der Malsburg's proposal that fast synaptic dynamics compute. BioNet has no short-term plasticity synapse yet (book-gap item 3.20, engine lane), so there is nothing to simulate here; the t03_11 short-term widget and the t01_07 Hebbian labs carry the topic."
+    },
+    {
+      "key": "1.5 Further Reading",
+      "sections": ["1.5"],
+      "pages": [40, 40],
+      "targets": [{"lesson": "t01_07_learning_memory", "note": "reader \"Further reading\" (§8.2)"}],
+      "mode": "reading_card",
+      "unit": 1,
+      "note": "t01_07 reader \"Further reading\" (§8.2)",
+      "exception": "Back matter: a reading list of books and reviews with no model, equation or figure to simulate; it is shown as the t01_07 reader's further-reading card."
+    },
+    {
+      "key": "1.5.1 Historical landmarks",
+      "sections": ["1.5.1"],
+      "pages": [40, 40],
+      "targets": [{"lesson": "t01_07_learning_memory", "steps": ["S1", "S5", "S6", "S3"]}],
+      "mode": "lesson",
+      "unit": 1,
+      "note": "t01_07 (S1, S5, S6)"
+    },
+    {
+      "key": "2.1 Introduction",
+      "sections": ["2.1"],
+      "pages": [41, 42],
+      "targets": [{"lesson": "t02_01_charge_ohm", "steps": ["S1"]}, {"lesson": "t02_05_if_neuron"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_01 (S1), t02_05"
+    },
+    {
+      "key": "2.2 Resistor-capacitor circuits",
+      "sections": ["2.2"],
+      "pages": [42, 42],
+      "targets": [{"lesson": "t02_01_charge_ohm"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_01"
+    },
+    {
+      "key": "2.2.1 RC circuits: charge, current, voltage, resistance, conductance",
+      "sections": ["2.2.1"],
+      "pages": [42, 46],
+      "targets": [{"lesson": "t02_01_charge_ohm"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_01"
+    },
+    {
+      "key": "2.2.1 capacitance, membrane as biocapacitor",
+      "sections": ["2.2.1"],
+      "pages": [46, 48],
+      "targets": [{"lesson": "t02_02_membrane_capacitor"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_02"
+    },
+    {
+      "key": "2.2.1 Kirchhoff's laws, RC discharge",
+      "sections": ["2.2.1"],
+      "pages": [49, 51],
+      "targets": [{"lesson": "t02_03_rc_discharge"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_03"
+    },
+    {
+      "key": "2.2.1 voltage source",
+      "sections": ["2.2.1"],
+      "pages": [52, 52],
+      "targets": [{"lesson": "t02_04_rc_battery", "steps": ["S1", "S3"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_04 (S1)"
+    },
+    {
+      "key": "2.2.2 RC circuit with a voltage source",
+      "sections": ["2.2.2"],
+      "pages": [52, 53],
+      "targets": [{"lesson": "t02_04_rc_battery"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_04"
+    },
+    {
+      "key": "2.3 The integrate-and-fire neuron",
+      "sections": ["2.3"],
+      "pages": [53, 55],
+      "targets": [{"lesson": "t02_05_if_neuron"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_05"
+    },
+    {
+      "key": "2.3.1 Constant injection current",
+      "sections": ["2.3.1"],
+      "pages": [55, 56],
+      "targets": [{"lesson": "t02_05_if_neuron"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_05"
+    },
+    {
+      "key": "2.3.2 Repeated spiking",
+      "sections": ["2.3.2"],
+      "pages": [56, 56],
+      "targets": [{"lesson": "t02_06_reset_refractory", "steps": ["S1", "S2", "S4"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_06 (S1)"
+    },
+    {
+      "key": "2.3.3 Refractory period",
+      "sections": ["2.3.3"],
+      "pages": [56, 56],
+      "targets": [{"lesson": "t02_06_reset_refractory"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_06"
+    },
+    {"key": "2.3.4 Interspike interval", "sections": ["2.3.4"], "pages": [57, 59], "targets": [{"lesson": "t02_07_isi_fi"}], "mode": "lesson", "unit": 2, "note": "t02_07"},
+    {
+      "key": "2.3.5 Numerical simulation",
+      "sections": ["2.3.5"],
+      "pages": [59, 63],
+      "targets": [{"lesson": "t02_08_euler_methods"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_08"
+    },
+    {
+      "key": "2.3.6 Numerical accuracy",
+      "sections": ["2.3.6"],
+      "pages": [63, 64],
+      "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S4", "S5", "S6"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_08 (S4-S6)"
+    },
+    {
+      "key": "2.3.7 Units of measurement",
+      "sections": ["2.3.7"],
+      "pages": [64, 64],
+      "targets": [{"lesson": "t02_09_units_limits", "steps": ["S1", "S2", "S3", "S4"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_09 (S1-S4)"
+    },
+    {
+      "key": "2.4 The 'Simple Model' of Izhikevich",
+      "sections": ["2.4"],
+      "pages": [64, 65],
+      "targets": [{"lesson": "t02_09_units_limits", "steps": ["S5", "S6", "S7"]}, {"lesson": "t02_10_izhikevich_model"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_09 (S5-S7), t02_10"
+    },
+    {
+      "key": "2.4.1 Defining the model",
+      "sections": ["2.4.1"],
+      "pages": [65, 67],
+      "targets": [{"lesson": "t02_10_izhikevich_model"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_10"
+    },
+    {
+      "key": "2.4.2 A simulation of the chattering neuron",
+      "sections": ["2.4.2"],
+      "pages": [67, 69],
+      "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S1", "S2"]}, {"lesson": "t02_10_izhikevich_model", "steps": ["S7"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_11 (S1-S2), t02_10 (S7)"
+    },
+    {
+      "key": "2.4.3 Simulation step size",
+      "sections": ["2.4.3"],
+      "pages": [69, 70],
+      "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S3", "S4", "S5", "S6"]}, {"lesson": "t04_08_hh_review", "note": "costs"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_11 (S3-S6), t04_08 (costs)"
+    },
+    {
+      "key": "2.5 Generating irregular spike trains",
+      "sections": ["2.5"],
+      "pages": [70, 70],
+      "targets": [{"lesson": "t02_12_poisson_trains"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_12"
+    },
+    {
+      "key": "2.5.1 Constant average rate",
+      "sections": ["2.5.1"],
+      "pages": [71, 73],
+      "targets": [{"lesson": "t02_12_poisson_trains", "steps": ["S1", "S2", "S3", "S4", "S5", "S6"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_12 (S1-S6)"
+    },
+    {
+      "key": "2.5.2 Time-varying rate",
+      "sections": ["2.5.2"],
+      "pages": [73, 73],
+      "targets": [{"lesson": "t02_12_poisson_trains", "steps": ["S7"]}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_12 (S7)"
+    },
+    {
+      "key": "2.6 Annotated bibliography",
+      "sections": ["2.6"],
+      "pages": [73, 73],
+      "targets": [{"lesson": "t02_13_linear_ode", "steps": ["S5"]}],
+      "mode": "reading_card",
+      "unit": 2,
+      "note": "t02_13 (S5)",
+      "exception": "Back matter: an annotated list of references for chapter 2, with no model, equation or figure to simulate; shown as a reading card in t02_13."
+    },
+    {
+      "key": "2.7 / 2.7.1 Solution to first-order linear ODE",
+      "sections": ["2.7", "2.7.1"],
+      "pages": [74, 74],
+      "targets": [{"lesson": "t02_13_linear_ode"}],
+      "mode": "lesson",
+      "unit": 2,
+      "note": "t02_13"
+    },
+    {"key": "3.1 Introduction", "sections": ["3.1"], "pages": [75, 78], "targets": [{"lesson": "t03_01_networks_graphs"}], "mode": "lesson", "unit": 3, "note": "t03_01"},
+    {
+      "key": "3.2 Basic biology of synaptic transmission",
+      "sections": ["3.2"],
+      "pages": [78, 81],
+      "targets": [{"lesson": "t03_02_synaptic_biology"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_02"
+    },
+    {
+      "key": "3.3 A synaptic equivalent circuit",
+      "sections": ["3.3"],
+      "pages": [81, 81],
+      "targets": [{"lesson": "t03_03_alpha_conductance"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_03"
+    },
+    {
+      "key": "3.3.1 Events at the postsynaptic membrane",
+      "sections": ["3.3.1"],
+      "pages": [81, 82],
+      "targets": [{"lesson": "t03_03_alpha_conductance", "steps": ["S1", "S2"]}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_03 (S1)"
+    },
+    {
+      "key": "3.3.2 Basic synaptic equivalent circuit; other waveforms",
+      "sections": ["3.3.2"],
+      "pages": [82, 86],
+      "targets": [{"lesson": "t03_03_alpha_conductance"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_03"
+    },
+    {
+      "key": "3.3.3 Modeling synaptic delay",
+      "sections": ["3.3.3"],
+      "pages": [86, 86],
+      "targets": [{"lesson": "t03_04_synaptic_delay"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_04"
+    },
+    {
+      "key": "3.3.4 Temporal summation",
+      "sections": ["3.3.4"],
+      "pages": [86, 88],
+      "targets": [{"lesson": "t03_05_temporal_summation"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_05"
+    },
+    {
+      "key": "3.3.5 Conductance traces",
+      "sections": ["3.3.5"],
+      "pages": [89, 90],
+      "targets": [{"lesson": "t03_06_conductance_traces"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_06"
+    },
+    {
+      "key": "3.3.6 Multiple converging synapses",
+      "sections": ["3.3.6"],
+      "pages": [90, 91],
+      "targets": [{"lesson": "t03_07_shunting", "steps": ["S1", "S3", "S5"]}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_07 (S1)"
+    },
+    {
+      "key": "3.3.7 Excitatory, inhibitory, shunting synapses",
+      "sections": ["3.3.7"],
+      "pages": [91, 92],
+      "targets": [{"lesson": "t03_07_shunting"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_07"
+    },
+    {
+      "key": "3.3.8 Combining spike trains, synapses and a neuron",
+      "sections": ["3.3.8"],
+      "pages": [92, 94],
+      "targets": [{"lesson": "t03_08_rs_with_synapses"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_08"
+    },
+    {
+      "key": "3.3.9 Izhikevich neuron with multiple synapses; spike-time interpolation",
+      "sections": ["3.3.9"],
+      "pages": [94, 95],
+      "targets": [{"lesson": "t03_09_stable_integration"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_09"
+    },
+    {
+      "key": "3.4 Synaptic modification and patterned input",
+      "sections": ["3.4"],
+      "pages": [95, 96],
+      "targets": [{"lesson": "t03_10_hebb_ltp"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_10"
+    },
+    {
+      "key": "3.4.1 Hebb's postulate and associative learning",
+      "sections": ["3.4.1"],
+      "pages": [96, 97],
+      "targets": [{"lesson": "t03_10_hebb_ltp", "steps": ["S1", "S2"]}, {"lesson": "t01_07_learning_memory"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_10 (S1-S2), t01_07"
+    },
+    {
+      "key": "3.4.2 Initial discovery of synaptic plasticity",
+      "sections": ["3.4.2"],
+      "pages": [97, 99],
+      "targets": [{"lesson": "t03_10_hebb_ltp", "steps": ["S3", "S4", "S5", "S6", "S7"]}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_10 (S3-S7)"
+    },
+    {
+      "key": "3.4.3 Types of synaptic plasticity",
+      "sections": ["3.4.3"],
+      "pages": [99, 99],
+      "targets": [{"lesson": "t03_11_plasticity_types"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_11"
+    },
+    {"key": "3.4.4 STDP learning", "sections": ["3.4.4"], "pages": [99, 102], "targets": [{"lesson": "t03_12_stdp_rule"}], "mode": "lesson", "unit": 3, "note": "t03_12"},
+    {
+      "key": "3.4.5 Implementing STDP",
+      "sections": ["3.4.5"],
+      "pages": [102, 106],
+      "targets": [{"lesson": "t03_13_stdp_implementation"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_13"
+    },
+    {
+      "key": "3.4.6 STDP across synaptic inputs",
+      "sections": ["3.4.6"],
+      "pages": [106, 107],
+      "targets": [{"lesson": "t03_14_stdp_many_inputs"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_14"
+    },
+    {
+      "key": "3.4.7 A broader context",
+      "sections": ["3.4.7"],
+      "pages": [107, 108],
+      "targets": [{"lesson": "t03_14_stdp_many_inputs", "steps": ["S8"]}, {"lesson": "t03_12_stdp_rule", "steps": ["S7", "S3", "S6"]}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_14 (S8), t03_12 (S7)"
+    },
+    {
+      "key": "3.5 Physiological substrates; NMDA",
+      "sections": ["3.5"],
+      "pages": [108, 111],
+      "targets": [{"lesson": "t03_15_nmda_plasticity", "note": "; time-scale quotes also"}, {"lesson": "t03_11_plasticity_types"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_15; time-scale quotes also t03_11"
+    },
+    {
+      "key": "3.6 Synaptic noise, reliability, quantal release",
+      "sections": ["3.6"],
+      "pages": [111, 113],
+      "targets": [{"lesson": "t03_16_quantal_release"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_16"
+    },
+    {
+      "key": "3.6.1 A quantal model of transmitter release",
+      "sections": ["3.6.1"],
+      "pages": [113, 114],
+      "targets": [{"lesson": "t03_16_quantal_release"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_16"
+    },
+    {
+      "key": "3.7 Towards a measure of synaptic efficacy",
+      "sections": ["3.7"],
+      "pages": [114, 114],
+      "targets": [{"lesson": "t03_17_efficacy_sites"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_17"
+    },
+    {
+      "key": "3.8 Possible sites underlying plasticity",
+      "sections": ["3.8"],
+      "pages": [115, 115],
+      "targets": [{"lesson": "t03_17_efficacy_sites", "steps": ["S4", "S3", "halve"]}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_17 (S4)"
+    },
+    {
+      "key": "3.8.1 Revised equivalent circuit",
+      "sections": ["3.8.1"],
+      "pages": [115, 115],
+      "targets": [{"lesson": "t03_17_efficacy_sites", "steps": ["S3", "halve", "S5"], "note": "draft stub: the graded efficacy steps play the circuit's adjustable release sites"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_17 (S3 mean_response, halve manipulation: efficacy changed through the release sites of the revised circuit; S5 reader card for the unfinished draft text)",
+      "exception": "Draft stub (p. 115): the revised circuit is announced but never drawn. It is played through t03_17's graded efficacy steps (mean_response, halve) and as the game lab lab_circuit_detective (which of N, s and K in E = N s K is the best lever)."
+    },
+    {
+      "key": "3.9 Annotated bibliography",
+      "sections": ["3.9"],
+      "pages": [115, 115],
+      "targets": [{"lesson": "t03_17_efficacy_sites", "note": "reader"}],
+      "mode": "reading_card",
+      "unit": 3,
+      "note": "t03_17 reader",
+      "exception": "Back matter: one paragraph pointing to STDP review articles, with no model or equation to simulate; shown as a reader card in t03_17."
+    },
+    {
+      "key": "3.10 / 3.10.1 Elementary probability distributions",
+      "sections": ["3.10", "3.10.1"],
+      "pages": [115, 117],
+      "targets": [{"lesson": "t03_16_quantal_release", "steps": ["S2"], "note": "S2 widget: binomial, Poisson, Gaussian"}],
+      "mode": "lesson",
+      "unit": 3,
+      "note": "t03_16 (S2 widget: binomial, Poisson, Gaussian)"
+    },
+    {"key": "4.1 Introduction", "sections": ["4.1"], "pages": [119, 119], "targets": [{"lesson": "t04_01_patch_model"}], "mode": "lesson", "unit": 4, "note": "t04_01"},
+    {
+      "key": "4.2 Equivalent neural circuits",
+      "sections": ["4.2"],
+      "pages": [119, 120],
+      "targets": [{"lesson": "t04_01_patch_model"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_01"
+    },
+    {
+      "key": "4.3 Hodgkin-Huxley model",
+      "sections": ["4.3"],
+      "pages": [120, 120],
+      "targets": [{"lesson": "t04_02_resting_nernst", "note": "intro"}, {"lesson": "t04_04_hh_circuit"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_02 (intro), t04_04"
+    },
+    {
+      "key": "4.3.1 The resting potential",
+      "sections": ["4.3.1"],
+      "pages": [121, 123],
+      "targets": [{"lesson": "t04_02_resting_nernst"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_02"
+    },
+    {
+      "key": "4.3.2 The Nernst equation",
+      "sections": ["4.3.2"],
+      "pages": [123, 124],
+      "targets": [{"lesson": "t04_02_resting_nernst"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_02"
+    },
+    {
+      "key": "4.3.3 Generation of the AP: qualitative",
+      "sections": ["4.3.3"],
+      "pages": [124, 127],
+      "targets": [{"lesson": "t04_03_ap_story"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_03"
+    },
+    {
+      "key": "4.3.4 The HH equivalent circuit",
+      "sections": ["4.3.4"],
+      "pages": [128, 133],
+      "targets": [{"lesson": "t04_04_hh_circuit"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_04"
+    },
+    {
+      "key": "4.3.5 Numerical simulation",
+      "sections": ["4.3.5"],
+      "pages": [133, 135],
+      "targets": [{"lesson": "t04_05_gating_curves", "note": "steady-state forms"}, {"lesson": "t04_06_hh_numerics", "note": "integration"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_05 (steady-state forms), t04_06 (integration)"
+    },
+    {
+      "key": "4.3.6 Summing up the factors",
+      "sections": ["4.3.6"],
+      "pages": [135, 137],
+      "targets": [{"lesson": "t04_05_gating_curves", "steps": ["S5"]}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_05 (S5)"
+    },
+    {
+      "key": "4.4 Simulating impulse generation",
+      "sections": ["4.4"],
+      "pages": [137, 140],
+      "targets": [{"lesson": "t04_06_hh_numerics"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_06"
+    },
+    {
+      "key": "4.5 Firing rate versus input current",
+      "sections": ["4.5"],
+      "pages": [140, 141],
+      "targets": [{"lesson": "t04_07_fi_type2"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_07"
+    },
+    {
+      "key": "4.6 Annotated bibliography",
+      "sections": ["4.6"],
+      "pages": [141, 141],
+      "targets": [{"lesson": "t04_08_hh_review", "steps": ["S4"]}],
+      "mode": "reading_card",
+      "unit": 4,
+      "note": "t04_08 (S4)",
+      "exception": "Back matter: an annotated list of references for chapter 4, with no model or equation to simulate; shown as a reading card in t04_08."
+    },
+    {
+      "key": "4.7.1 Reference implementation",
+      "sections": ["4.7.1"],
+      "pages": [141, 143],
+      "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S5", "S8"]}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_06 (S5, S8)"
+    },
+    {
+      "key": "4.7.2 Background for the Nernst equation",
+      "sections": ["4.7.2"],
+      "pages": [143, 143],
+      "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S2", "S5", "S7"], "note": "appendix background, graded through the Nernst component steps"}],
+      "mode": "lesson",
+      "unit": 4,
+      "note": "t04_02 (S2 widget, S5 nernst_component and S7 rest_vs_ek graded)"
+    },
+    {"key": "5.1 Introduction", "sections": ["5.1"], "pages": [145, 146], "targets": [{"lesson": "t05_01_why_cables"}], "mode": "lesson", "unit": 5, "note": "t05_01"},
+    {
+      "key": "5.2 The linear cable equation",
+      "sections": ["5.2"],
+      "pages": [146, 147],
+      "targets": [{"lesson": "t05_02_cable_equation"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_02"
+    },
+    {
+      "key": "5.2.1 Deriving the cable equation",
+      "sections": ["5.2.1"],
+      "pages": [148, 150],
+      "targets": [{"lesson": "t05_02_cable_equation"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_02"
+    },
+    {
+      "key": "5.2.2 Physiologically convenient terms",
+      "sections": ["5.2.2"],
+      "pages": [150, 152],
+      "targets": [{"lesson": "t05_02_cable_equation", "steps": ["S6"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_02 (S6)"
+    },
+    {
+      "key": "5.2.3 Mathematically convenient terms",
+      "sections": ["5.2.3"],
+      "pages": [152, 153],
+      "targets": [{"lesson": "t05_03_length_constant"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_03"
+    },
+    {
+      "key": "5.2.4 Electrotonic length",
+      "sections": ["5.2.4"],
+      "pages": [153, 155],
+      "targets": [{"lesson": "t05_03_length_constant"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_03"
+    },
+    {
+      "key": "5.2.5 Steady state for arbitrary input",
+      "sections": ["5.2.5"],
+      "pages": [155, 157],
+      "targets": [{"lesson": "t05_04_superposition"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_04"
+    },
+    {
+      "key": "5.2.6 Unfinished",
+      "sections": ["5.2.6"],
+      "pages": [157, 158],
+      "targets": [{"lesson": "t05_04_superposition", "steps": ["S6"], "note": "S6, reading card"}],
+      "mode": "reading_card",
+      "unit": 5,
+      "note": "t05_04 (S6, reading card)",
+      "exception": "Draft stub (pp. 157-158, titled 'Unfinished') with no stated model or result, so the tutorial keeps it as a reading card in t05_04; it is played as the game lab lab_shrink_cable (scaled, fit_curve: rescale x/lambda and t/tau and every dendrite draws one curve)."
+    },
+    {
+      "key": "5.3 Numerically solving the cable equation",
+      "sections": ["5.3"],
+      "pages": [158, 159],
+      "targets": [{"lesson": "t05_05_fe_heat"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_05"
+    },
+    {"key": "5.3.1 Forward Euler", "sections": ["5.3.1"], "pages": [160, 161], "targets": [{"lesson": "t05_05_fe_heat"}], "mode": "lesson", "unit": 5, "note": "t05_05"},
+    {
+      "key": "5.3.2 Spatiotemporal grid",
+      "sections": ["5.3.2"],
+      "pages": [161, 164],
+      "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S2", "S5"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_05 (S2, S5)"
+    },
+    {
+      "key": "5.3.3 Forward-Euler pseudocode",
+      "sections": ["5.3.3"],
+      "pages": [164, 164],
+      "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S5"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_05 (S5)"
+    },
+    {
+      "key": "5.3.4 Conditional stability",
+      "sections": ["5.3.4"],
+      "pages": [165, 165],
+      "targets": [{"lesson": "t05_06_stability"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_06"
+    },
+    {
+      "key": "5.3.5 Backward Euler; Crank-Nicolson",
+      "sections": ["5.3.5"],
+      "pages": [166, 168],
+      "targets": [{"lesson": "t05_07_backward_euler"}, {"lesson": "t05_08_cn_boundaries", "steps": ["S1"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_07, t05_08 (S1)"
+    },
+    {
+      "key": "5.3.6 Sealed-end boundary conditions",
+      "sections": ["5.3.6"],
+      "pages": [168, 170],
+      "targets": [{"lesson": "t05_08_cn_boundaries"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_08"
+    },
+    {
+      "key": "5.3.7 Quality of solvers",
+      "sections": ["5.3.7"],
+      "pages": [170, 172],
+      "targets": [{"lesson": "t05_08_cn_boundaries", "steps": ["S5", "S6", "S7", "S8"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_08 (S5-S8)"
+    },
+    {
+      "key": "5.4 A solver for the full cable",
+      "sections": ["5.4"],
+      "pages": [172, 172],
+      "targets": [{"lesson": "t05_09_full_cable_solver"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_09"
+    },
+    {
+      "key": "5.4.1-5.4.3 FE, BE, CN revisited",
+      "sections": ["5.4.1", "5.4.2", "5.4.3"],
+      "pages": [172, 176],
+      "targets": [{"lesson": "t05_09_full_cable_solver"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_09"
+    },
+    {
+      "key": "5.4.4 Constant input",
+      "sections": ["5.4.4"],
+      "pages": [176, 178],
+      "targets": [{"lesson": "t05_10_constant_input"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_10"
+    },
+    {
+      "key": "5.4.5 Time-varying input",
+      "sections": ["5.4.5"],
+      "pages": [178, 179],
+      "targets": [{"lesson": "t05_11_alpha_input"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_11"
+    },
+    {
+      "key": "5.5 AP propagation equation",
+      "sections": ["5.5"],
+      "pages": [179, 180],
+      "targets": [{"lesson": "t05_12_ap_propagation"}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_12"
+    },
+    {
+      "key": "5.5.1-5.5.3 FE, BE, CN for AP propagation",
+      "sections": ["5.5.1", "5.5.2", "5.5.3"],
+      "pages": [180, 183],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4", "S6"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_12 (S1)"
+    },
+    {
+      "key": "5.5.4 Algorithm",
+      "sections": ["5.5.4"],
+      "pages": [183, 184],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S2"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_12 (S1-S2)"
+    },
+    {
+      "key": "5.5.5 Example simulation and results",
+      "sections": ["5.5.5"],
+      "pages": [185, 186],
+      "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S3", "S4", "S5", "S6", "S7"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_12 (S3-S7)"
+    },
+    {
+      "key": "5.6 Summary",
+      "sections": ["5.6"],
+      "pages": [186, 187],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S7", "S4", "S5"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_13 (S7)"
+    },
+    {
+      "key": "5.7 Annotated bibliography",
+      "sections": ["5.7"],
+      "pages": [187, 187],
+      "targets": [{"lesson": "t05_13_tridiagonal", "note": "reader"}],
+      "mode": "reading_card",
+      "unit": 5,
+      "note": "t05_13 reader",
+      "exception": "Back matter: an annotated list of references for chapter 5, with no model or equation to simulate; shown as a reader card in t05_13."
+    },
+    {
+      "key": "5.8.1-5.8.4 Source code and pseudocode",
+      "sections": ["5.8", "5.8.1", "5.8.2", "5.8.3", "5.8.4"],
+      "pages": [187, 195],
+      "targets": [
+        {"lesson": "t05_08_cn_boundaries"},
+        {"lesson": "t05_10_constant_input"},
+        {"lesson": "t05_11_alpha_input"},
+        {"lesson": "t05_12_ap_propagation", "note": "code cards"},
+        {"lesson": "t05_13_tridiagonal", "steps": ["S6"]}
+      ],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_08, t05_10, t05_11, t05_12 (code cards); t05_13 (S6)"
+    },
+    {
+      "key": "5.8.5 Tridiagonal systems",
+      "sections": ["5.8.5"],
+      "pages": [195, 200],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S1", "S2"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_13 (S1-S2)"
+    },
+    {
+      "key": "5.8.6 Asymptotic upper bound",
+      "sections": ["5.8.6"],
+      "pages": [200, 201],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S3"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_13 (S3)"
+    },
+    {
+      "key": "5.8.7 Numerical stability of matrix algorithms",
+      "sections": ["5.8.7"],
+      "pages": [201, 201],
+      "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S4"]}],
+      "mode": "lesson",
+      "unit": 5,
+      "note": "t05_13 (S4)"
+    },
+    {
+      "key": "6.1 Introduction; 6.1.1 Branching cables",
+      "sections": ["6.1", "6.1.1"],
+      "pages": [203, 204],
+      "targets": [{"lesson": "t06_01_myelin"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_01"
+    },
+    {
+      "key": "6.2 Motivating compartments: myelin",
+      "sections": ["6.2"],
+      "pages": [204, 207],
+      "targets": [{"lesson": "t06_01_myelin"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_01"
+    },
+    {
+      "key": "6.2.1 Choosing compartment length",
+      "sections": ["6.2.1"],
+      "pages": [207, 208],
+      "targets": [{"lesson": "t06_02_compartment_length"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_02"
+    },
+    {
+      "key": "6.3 Membrane equation for compartments",
+      "sections": ["6.3"],
+      "pages": [208, 211],
+      "targets": [{"lesson": "t06_03_compartment_equation"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_03"
+    },
+    {
+      "key": "6.3.1 CN for passive compartments",
+      "sections": ["6.3.1"],
+      "pages": [212, 213],
+      "targets": [{"lesson": "t06_03_compartment_equation"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_03"
+    },
+    {
+      "key": "6.3.2 Compartment geometry",
+      "sections": ["6.3.2"],
+      "pages": [214, 214],
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S2"]}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_03 (S2)"
+    },
+    {
+      "key": "6.4 Impulse propagation using compartments",
+      "sections": ["6.4"],
+      "pages": [214, 216],
+      "targets": [{"lesson": "t06_04_active_compartments"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_04"
+    },
+    {
+      "key": "6.4.1 CN for active compartments",
+      "sections": ["6.4.1"],
+      "pages": [216, 218],
+      "targets": [{"lesson": "t06_04_active_compartments"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_04"
+    },
+    {
+      "key": "6.4.2 Compartment size and accuracy",
+      "sections": ["6.4.2"],
+      "pages": [219, 220],
+      "targets": [{"lesson": "t06_05_compartment_accuracy"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_05"
+    },
+    {
+      "key": "6.5 Example: myelinated axon",
+      "sections": ["6.5"],
+      "pages": [220, 223],
+      "targets": [{"lesson": "t06_06_myelinated_axon"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_06"
+    },
+    {
+      "key": "6.5.1 Implementation notes",
+      "sections": ["6.5.1"],
+      "pages": [223, 224],
+      "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S6", "S3"]}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_06 (S6)"
+    },
+    {
+      "key": "6.5.2 Capacitance formula",
+      "sections": ["6.5.2"],
+      "pages": [225, 225],
+      "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S3", "S4", "S7"], "note": "unfinished draft: the graded myelin steps use its c_m/200 estimate"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_06 (S3 fig610 and S4 node_times run internodes with cm_scale 0.005 = 1/200, the result of the unfinished formula; S7 reader card)",
+      "exception": "Unfinished draft section (p. 225): the capacitance formula is left incomplete. Its c_m/200 result runs in t06_06's graded myelin steps (fig610, node_times), and the game lab lab_myelin_wrap races axons with 200, 20 and 2 wraps."
+    },
+    {
+      "key": "6.6 Modeling branching cables",
+      "sections": ["6.6"],
+      "pages": [225, 228],
+      "targets": [{"lesson": "t06_07_branching"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_07"
+    },
+    {
+      "key": "6.6.1 Numerically simulating branched compartments",
+      "sections": ["6.6.1"],
+      "pages": [228, 230],
+      "targets": [{"lesson": "t06_07_branching"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_07"
+    },
+    {
+      "key": "6.6.2 Subdividing segments",
+      "sections": ["6.6.2"],
+      "pages": [230, 231],
+      "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_07 (S2)"
+    },
+    {
+      "key": "6.7 Simulation example for branching compartments",
+      "sections": ["6.7"],
+      "pages": [231, 233],
+      "targets": [{"lesson": "t06_08_branched_example"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_08"
+    },
+    {
+      "key": "6.8 / 6.8.1 Hines's algorithm, Hines matrix",
+      "sections": ["6.8", "6.8.1"],
+      "pages": [233, 235],
+      "targets": [{"lesson": "t06_09_hines_algorithm"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_09"
+    },
+    {
+      "key": "6.9 / 6.9.1 Numerical stability",
+      "sections": ["6.9", "6.9.1"],
+      "pages": [235, 237],
+      "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S4"]}, {"lesson": "t05_13_tridiagonal"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_09 (S4), t05_13"
+    },
+    {
+      "key": "6.10 / 6.10.1 Summing up; soma",
+      "sections": ["6.10", "6.10.1"],
+      "pages": [237, 237],
+      "targets": [{"lesson": "t06_10_whole_neuron"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_10"
+    },
+    {
+      "key": "6.11 Annotated bibliography",
+      "sections": ["6.11"],
+      "pages": [237, 237],
+      "targets": [{"lesson": "t06_10_whole_neuron", "note": "reader"}],
+      "mode": "reading_card",
+      "unit": 6,
+      "note": "t06_10 reader",
+      "exception": "Back matter: an annotated list of references for chapter 6, with no model or equation to simulate; shown as a reader card in t06_10."
+    },
+    {
+      "key": "6.12.1 Conductance between unequal compartments",
+      "sections": ["6.12.1"],
+      "pages": [238, 238],
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S3"], "note": "S3 widget"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_03 (S3 widget)"
+    },
+    {
+      "key": "6.13 Pseudocode linear cable",
+      "sections": ["6.13"],
+      "pages": [238, 240],
+      "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S4"]}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_03 (S4)"
+    },
+    {
+      "key": "6.14 Pseudocode AP propagation",
+      "sections": ["6.14"],
+      "pages": [240, 242],
+      "targets": [{"lesson": "t06_04_active_compartments"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_04"
+    },
+    {
+      "key": "6.15 Pseudocode branching",
+      "sections": ["6.15"],
+      "pages": [243, 244],
+      "targets": [{"lesson": "t06_08_branched_example"}],
+      "mode": "lesson",
+      "unit": 6,
+      "note": "t06_08"
+    },
+    {
+      "key": "6.16, 6.16.1, 6.16.2 Alternative derivations",
+      "sections": ["6.16", "6.16.1", "6.16.2"],
+      "pages": [243, 251],
+      "targets": [{"lesson": "t06_10_whole_neuron", "steps": ["S5"], "note": "S5, reading card"}],
+      "mode": "reading_card",
+      "unit": 6,
+      "note": "t06_10 (S5, reading card)",
+      "exception": "Appendix of alternative algebraic derivations (pp. 243-251) of the compartment equations that t06_10's graded steps already simulate; a derivation has no new behaviour to run, so it is played as the sequencing minigames mg_seq_twin_a and mg_seq_twin_b and read as a card."
+    },
+    {"key": "7.1 Introduction", "sections": ["7.1"], "pages": [253, 255], "targets": [{"lesson": "t07_01_state_space"}], "mode": "lesson", "unit": 7, "note": "t07_01"},
+    {
+      "key": "7.2 Qualitative examples",
+      "sections": ["7.2"],
+      "pages": [255, 255],
+      "targets": [{"lesson": "t07_02_linear_oscillator"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_02"
+    },
+    {
+      "key": "7.2.1 Linear oscillations",
+      "sections": ["7.2.1"],
+      "pages": [255, 258],
+      "targets": [{"lesson": "t07_02_linear_oscillator"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_02"
+    },
+    {
+      "key": "7.2.2 Intrinsic nonlinear oscillations",
+      "sections": ["7.2.2"],
+      "pages": [258, 260],
+      "targets": [{"lesson": "t07_03_van_der_pol"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_03"
+    },
+    {
+      "key": "7.2.2 Neuronal excitability and bifurcations",
+      "sections": ["7.2.2"],
+      "pages": [260, 262],
+      "targets": [{"lesson": "t07_04_fhn_excitability"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_04"
+    },
+    {
+      "key": "7.2.3 Other examples",
+      "sections": ["7.2.3"],
+      "pages": [262, 263],
+      "targets": [{"lesson": "t07_05_other_systems"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_05"
+    },
+    {
+      "key": "7.3 Systems of linear ODEs",
+      "sections": ["7.3"],
+      "pages": [263, 265],
+      "targets": [{"lesson": "t07_06_linear_systems"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_06"
+    },
+    {
+      "key": "7.3.1 Homogeneous systems",
+      "sections": ["7.3.1"],
+      "pages": [265, 270],
+      "targets": [{"lesson": "t07_06_linear_systems"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_06"
+    },
+    {
+      "key": "7.4 Qualitative analysis of nonlinear systems",
+      "sections": ["7.4"],
+      "pages": [270, 270],
+      "targets": [{"lesson": "t07_07_nullclines_vdp"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_07"
+    },
+    {
+      "key": "7.4.1 The van der Pol system",
+      "sections": ["7.4.1"],
+      "pages": [270, 273],
+      "targets": [{"lesson": "t07_07_nullclines_vdp"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_07"
+    },
+    {
+      "key": "7.4.2 The FitzHugh-Nagumo system",
+      "sections": ["7.4.2"],
+      "pages": [273, 277],
+      "targets": [{"lesson": "t07_08_fhn_hopf"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_08"
+    },
+    {
+      "key": "7.5 The Izhikevich model",
+      "sections": ["7.5"],
+      "pages": [277, 278],
+      "targets": [{"lesson": "t07_09_izhikevich_hybrid"}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_09"
+    },
+    {
+      "key": "7.6 Further reading",
+      "sections": ["7.6"],
+      "pages": [278, 278],
+      "targets": [{"lesson": "t07_09_izhikevich_hybrid", "steps": ["S7"]}],
+      "mode": "reading_card",
+      "unit": 7,
+      "note": "t07_09 (S7)",
+      "exception": "Back matter: a reading list for chapter 7, with no model or equation to simulate; shown as a reading card in t07_09."
+    },
+    {
+      "key": "7.7.1-7.7.2 Matrix appendix",
+      "sections": ["7.7", "7.7.1", "7.7.2"],
+      "pages": [278, 280],
+      "targets": [{"lesson": "t07_06_linear_systems", "steps": ["S1", "S7"]}],
+      "mode": "lesson",
+      "unit": 7,
+      "note": "t07_06 (S1, S7)"
+    },
+    {
+      "key": "Bibliography, Index",
+      "sections": ["Bibliography", "Index"],
+      "pages": [281, 292],
+      "targets": [{"lesson": "t00_01_welcome", "note": "glossary.json and the reference list (plan §8.2 item 9)"}],
+      "mode": "reading_card",
+      "note": "glossary and reference list (§8.2)",
+      "exception": "Back matter of the book (pp. 281-292): the reference list and index have no content to simulate; they live on as glossary.json and the lessons' reference lists."
+    }
+  ],
+  "equations": [
+    {"equations": ["2.1-2.6"], "targets": [{"lesson": "t02_01_charge_ohm"}]},
+    {"equations": ["2.7-2.11"], "targets": [{"lesson": "t02_02_membrane_capacitor"}]},
+    {"equations": ["2.12-2.16"], "targets": [{"lesson": "t02_03_rc_discharge"}]},
+    {"equations": ["2.17-2.21"], "targets": [{"lesson": "t02_04_rc_battery"}]},
+    {"equations": ["2.22-2.26"], "targets": [{"lesson": "t02_05_if_neuron"}]},
+    {"equations": ["2.27"], "targets": [{"lesson": "t02_06_reset_refractory"}]},
+    {"equations": ["2.28-2.33"], "targets": [{"lesson": "t02_07_isi_fi"}]},
+    {"equations": ["2.34-2.45"], "targets": [{"lesson": "t02_08_euler_methods"}]},
+    {"equations": ["2.46-2.47"], "targets": [{"lesson": "t02_10_izhikevich_model"}]},
+    {"equations": ["2.48-2.49"], "targets": [{"lesson": "t02_11_izh_program_stepsize"}]},
+    {"equations": ["2.50-2.56"], "targets": [{"lesson": "t02_13_linear_ode"}]},
+    {"equations": ["3.1-3.7"], "targets": [{"lesson": "t03_03_alpha_conductance"}]},
+    {"equations": ["3.8-3.10"], "targets": [{"lesson": "t03_04_synaptic_delay"}]},
+    {"equations": ["3.11-3.12"], "targets": [{"lesson": "t03_05_temporal_summation"}]},
+    {"equations": ["3.13-3.15"], "targets": [{"lesson": "t03_06_conductance_traces"}]},
+    {"equations": ["3.16-3.17"], "targets": [{"lesson": "t03_07_shunting"}]},
+    {"equations": ["3.18-3.24"], "targets": [{"lesson": "t03_09_stable_integration"}]},
+    {"equations": ["3.25"], "targets": [{"lesson": "t03_10_hebb_ltp"}]},
+    {"equations": ["3.26-3.27"], "targets": [{"lesson": "t03_12_stdp_rule"}]},
+    {"equations": ["3.28-3.37"], "targets": [{"lesson": "t03_13_stdp_implementation"}]},
+    {"equations": ["3.38"], "targets": [{"lesson": "t03_14_stdp_many_inputs"}]},
+    {"equations": ["3.39"], "targets": [{"lesson": "t03_17_efficacy_sites"}]},
+    {"equations": ["3.40-3.45"], "targets": [{"lesson": "t03_16_quantal_release"}]},
+    {"equations": ["4.1-4.5"], "targets": [{"lesson": "t04_02_resting_nernst"}]},
+    {"equations": ["4.6-4.16"], "targets": [{"lesson": "t04_04_hh_circuit"}]},
+    {"equations": ["4.17-4.25"], "targets": [{"lesson": "t04_05_gating_curves", "note": "forms"}, {"lesson": "t04_06_hh_numerics", "note": "integration"}]},
+    {"equations": ["5.1-5.24"], "targets": [{"lesson": "t05_02_cable_equation"}]},
+    {"equations": ["5.25-5.34"], "targets": [{"lesson": "t05_03_length_constant"}]},
+    {"equations": ["5.35-5.48"], "targets": [{"lesson": "t05_04_superposition"}]},
+    {"equations": ["5.49-5.61"], "targets": [{"lesson": "t05_05_fe_heat"}]},
+    {"equations": ["5.62"], "targets": [{"lesson": "t05_06_stability"}]},
+    {"equations": ["5.63-5.68"], "targets": [{"lesson": "t05_07_backward_euler"}]},
+    {"equations": ["5.69-5.75"], "targets": [{"lesson": "t05_08_cn_boundaries"}]},
+    {"equations": ["5.76-5.90"], "targets": [{"lesson": "t05_09_full_cable_solver"}]},
+    {"equations": ["5.91-5.94"], "targets": [{"lesson": "t05_10_constant_input"}]},
+    {"equations": ["5.95-5.115"], "targets": [{"lesson": "t05_12_ap_propagation"}]},
+    {"equations": ["5.116-5.131"], "targets": [{"lesson": "t05_13_tridiagonal"}]},
+    {"equations": ["6.1-6.4"], "targets": [{"lesson": "t06_02_compartment_length"}]},
+    {"equations": ["6.5-6.30", "6.66-6.69"], "targets": [{"lesson": "t06_03_compartment_equation"}]},
+    {"equations": ["6.31-6.47"], "targets": [{"lesson": "t06_04_active_compartments"}]},
+    {"equations": ["6.48-6.54"], "targets": [{"lesson": "t06_06_myelinated_axon"}]},
+    {"equations": ["6.55-6.63"], "targets": [{"lesson": "t06_07_branching"}]},
+    {"equations": ["6.64-6.65"], "targets": [{"lesson": "t06_09_hines_algorithm"}]},
+    {"equations": ["6.70-6.104"], "targets": [{"lesson": "t06_10_whole_neuron"}]},
+    {"equations": ["7.1-7.2"], "targets": [{"lesson": "t07_01_state_space"}]},
+    {"equations": ["7.3-7.7"], "targets": [{"lesson": "t07_02_linear_oscillator"}]},
+    {"equations": ["7.8-7.11"], "targets": [{"lesson": "t07_03_van_der_pol"}]},
+    {"equations": ["7.12-7.13"], "targets": [{"lesson": "t07_04_fhn_excitability"}]},
+    {"equations": ["7.14-7.15"], "targets": [{"lesson": "t07_05_other_systems"}]},
+    {"equations": ["7.16-7.44", "7.60-7.65"], "targets": [{"lesson": "t07_06_linear_systems"}]},
+    {"equations": ["7.45-7.49"], "targets": [{"lesson": "t07_07_nullclines_vdp"}]},
+    {"equations": ["7.50-7.58"], "targets": [{"lesson": "t07_08_fhn_hopf"}]},
+    {"equations": ["7.59"], "targets": [{"lesson": "t07_09_izhikevich_hybrid"}]}
+  ],
+  "figures": [
+    {"figure": "1.1", "mode": "S", "mode_note": "shape", "targets": [{"lesson": "t01_01_computing_element", "steps": ["S3", "S4"]}]},
+    {"figure": "1.2", "mode": "D", "targets": [{"lesson": "t01_01_computing_element", "steps": ["S1"]}]},
+    {"figure": "1.3", "mode": "D", "targets": [{"lesson": "t01_02_synapse_dale", "steps": ["S1"]}]},
+    {"figure": "1.4", "mode": "D", "targets": [{"lesson": "t01_01_computing_element", "steps": ["S1"]}, {"lesson": "t06_01_myelin", "steps": ["S7"]}]},
+    {"figure": "1.5", "mode": "D", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]},
+    {"figure": "1.6", "mode": "D", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]},
+    {"figure": "1.7", "mode": "D", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S3", "S4"]}]},
+    {"figure": "1.8", "mode": "D", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S1"]}]},
+    {"figure": "1.9", "mode": "S", "mode_note": "toy", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S5", "S6"]}]},
+    {"figure": "1.10", "mode": "D", "targets": [{"lesson": "t01_04_cortex_map", "steps": ["S6", "S7"]}]},
+    {"figure": "1.11", "mode": "W", "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S1"]}]},
+    {"figure": "1.12", "mode": "D", "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2"]}]},
+    {"figure": "1.13", "mode": "D", "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S2"]}]},
+    {"figure": "1.14", "mode": "D", "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S6"]}]},
+    {"figure": "1.15", "mode": "W", "targets": [{"lesson": "t01_05_columns_maps", "steps": ["S7"]}]},
+    {"figure": "1.16", "mode": "D", "targets": [{"lesson": "t01_02_synapse_dale", "steps": ["S1"]}, {"lesson": "t03_01_networks_graphs", "steps": ["S1"]}]},
+    {"figure": "1.17", "mode": "S", "targets": [{"lesson": "t01_06_population_code", "steps": ["S5"]}]},
+    {"figure": "2.1", "mode": "D", "targets": [{"lesson": "t02_01_charge_ohm", "steps": ["S2"]}]},
+    {"figure": "2.2", "mode": "W", "targets": [{"lesson": "t02_01_charge_ohm", "steps": ["S2"]}]},
+    {"figure": "2.3", "mode": "D", "targets": [{"lesson": "t02_02_membrane_capacitor", "steps": ["S1"]}]},
+    {"figure": "2.4", "mode": "S", "targets": [{"lesson": "t02_03_rc_discharge", "steps": ["S3"]}]},
+    {"figure": "2.5", "mode": "S", "targets": [{"lesson": "t02_04_rc_battery", "steps": ["S3"]}]},
+    {"figure": "2.6", "mode": "D", "targets": [{"lesson": "t02_05_if_neuron", "steps": ["S1"]}]},
+    {"figure": "2.7", "mode": "S", "targets": [{"lesson": "t02_07_isi_fi", "steps": ["S6", "S7"]}]},
+    {"figure": "2.8", "mode": "S", "targets": [{"lesson": "t02_07_isi_fi", "steps": ["S3", "S4"]}]},
+    {"figure": "2.9", "mode": "W", "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S2"]}]},
+    {"figure": "2.10", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S3", "S5"]}]},
+    {"figure": "2.11", "mode": "S", "targets": [{"lesson": "t02_08_euler_methods", "steps": ["S5"]}]},
+    {"figure": "2.12", "mode": "S", "targets": [{"lesson": "t02_10_izhikevich_model", "steps": ["S4", "S5", "S6", "S7"]}]},
+    {
+      "figure": "2.13",
+      "mode": "S",
+      "mode_note": "code card",
+      "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S1"]}, {"lesson": "t02_10_izhikevich_model", "steps": ["S7"]}]
+    },
+    {"figure": "2.14", "mode": "S", "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S4"]}]},
+    {"figure": "2.15", "mode": "S", "targets": [{"lesson": "t02_12_poisson_trains", "steps": ["S4", "S6"]}]},
+    {"figure": "3.1", "mode": "W", "targets": [{"lesson": "t03_02_synaptic_biology", "steps": ["S1"]}]},
+    {"figure": "3.2", "mode": "D", "targets": [{"lesson": "t03_03_alpha_conductance", "steps": ["S1"]}]},
+    {"figure": "3.3", "mode": "S", "targets": [{"lesson": "t03_03_alpha_conductance", "steps": ["S5", "S6"]}, {"lesson": "t03_05_temporal_summation", "steps": ["S2"]}]},
+    {"figure": "3.4", "mode": "S", "targets": [{"lesson": "t03_05_temporal_summation", "steps": ["S4"]}]},
+    {"figure": "3.5", "mode": "S", "targets": [{"lesson": "t03_06_conductance_traces", "steps": ["S3"]}]},
+    {"figure": "3.6", "mode": "D", "targets": [{"lesson": "t03_07_shunting", "steps": ["S1"]}, {"lesson": "t03_08_rs_with_synapses", "steps": ["S1"]}]},
+    {"figure": "3.7", "mode": "S", "targets": [{"lesson": "t03_08_rs_with_synapses", "steps": ["S3", "S4"]}]},
+    {"figure": "3.8", "mode": "S", "targets": [{"lesson": "t03_12_stdp_rule", "steps": ["S3"]}]},
+    {"figure": "3.9", "mode": "S", "targets": [{"lesson": "t03_13_stdp_implementation", "steps": ["S3"]}]},
+    {"figure": "3.10", "mode": "D", "targets": [{"lesson": "t03_16_quantal_release", "steps": ["S1"]}]},
+    {"figure": "3.11", "mode": "S", "mode_note": "+W", "targets": [{"lesson": "t03_16_quantal_release", "steps": ["S2", "S5"]}]},
+    {"figure": "4.1", "mode": "D", "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S1"]}]},
+    {"figure": "4.2", "mode": "W", "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S1"]}]},
+    {"figure": "4.3", "mode": "S", "targets": [{"lesson": "t04_03_ap_story", "steps": ["S2", "S3"]}]},
+    {"figure": "4.4", "mode": "S", "targets": [{"lesson": "t04_03_ap_story", "steps": ["S5", "S6"]}, {"lesson": "t04_06_hh_numerics"}]},
+    {"figure": "4.5", "mode": "D", "targets": [{"lesson": "t04_04_hh_circuit", "steps": ["S1"]}]},
+    {"figure": "4.6", "mode": "W", "mode_note": "+S", "targets": [{"lesson": "t04_05_gating_curves", "steps": ["S3", "S6"]}]},
+    {"figure": "4.7", "mode": "W", "targets": [{"lesson": "t04_05_gating_curves", "steps": ["S5"]}]},
+    {"figure": "4.8", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S1", "S5"]}]},
+    {"figure": "4.9", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S1", "S5"]}]},
+    {"figure": "4.10", "mode": "S", "targets": [{"lesson": "t04_07_fi_type2", "steps": ["S2"]}, {"lesson": "t04_06_hh_numerics", "steps": ["S6"]}]},
+    {"figure": "4.11", "mode": "S", "mode_note": "oracle", "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S5"]}]},
+    {"figure": "4.12", "mode": "S", "mode_note": "oracle", "targets": [{"lesson": "t04_06_hh_numerics", "steps": ["S5"]}]},
+    {"figure": "5.1", "mode": "W", "targets": [{"lesson": "t05_02_cable_equation", "steps": ["S1"]}]},
+    {"figure": "5.2", "mode": "S", "targets": [{"lesson": "t05_03_length_constant", "steps": ["S4"]}]},
+    {"figure": "5.3", "mode": "S", "targets": [{"lesson": "t05_04_superposition", "steps": ["S2"]}]},
+    {"figure": "5.4", "mode": "S", "targets": [{"lesson": "t05_04_superposition", "steps": ["S4"]}]},
+    {"figure": "5.5", "mode": "S", "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S4"]}, {"lesson": "t05_06_stability", "steps": ["S2"]}]},
+    {"figure": "5.6", "mode": "W", "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S2"]}]},
+    {"figure": "5.7", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_05_fe_heat", "steps": ["S5"]}]},
+    {"figure": "5.8", "mode": "W", "targets": [{"lesson": "t05_06_stability", "steps": ["S3", "S5"]}]},
+    {"figure": "5.9", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_07_backward_euler"}]},
+    {"figure": "5.10", "mode": "S", "targets": [{"lesson": "t05_08_cn_boundaries", "steps": ["S4"]}]},
+    {"figure": "5.11", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_08_cn_boundaries"}]},
+    {"figure": "5.12", "mode": "S", "targets": [{"lesson": "t05_10_constant_input", "steps": ["S2", "S3"]}]},
+    {"figure": "5.13", "mode": "S", "targets": [{"lesson": "t05_10_constant_input", "steps": ["S3"]}]},
+    {"figure": "5.14", "mode": "S", "targets": [{"lesson": "t05_11_alpha_input", "steps": ["S2", "S3"]}, {"lesson": "t06_03_compartment_equation", "steps": ["S4"]}]},
+    {"figure": "5.15", "mode": "D", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1"]}]},
+    {"figure": "5.16", "mode": "S", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S4", "S5"]}]},
+    {"figure": "5.17", "mode": "S", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S5"]}]},
+    {"figure": "5.18", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S6"]}, {"lesson": "t05_08_cn_boundaries"}]},
+    {"figure": "5.19", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S6"]}, {"lesson": "t05_08_cn_boundaries"}]},
+    {"figure": "5.20", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_10_constant_input"}]},
+    {"figure": "5.21", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_11_alpha_input"}]},
+    {"figure": "5.22", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]},
+    {"figure": "5.23", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]},
+    {"figure": "5.24", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t05_12_ap_propagation", "steps": ["S1", "S4"]}]},
+    {"figure": "5.25", "mode": "W", "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S2"]}]},
+    {"figure": "5.26", "mode": "W", "targets": [{"lesson": "t05_13_tridiagonal", "steps": ["S2"]}]},
+    {"figure": "6.1", "mode": "D", "targets": [{"lesson": "t06_01_myelin", "steps": ["S1"]}]},
+    {"figure": "6.2", "mode": "W", "targets": [{"lesson": "t06_01_myelin", "steps": ["S2"]}]},
+    {"figure": "6.3", "mode": "D", "targets": [{"lesson": "t06_01_myelin", "steps": ["S5"]}]},
+    {"figure": "6.4", "mode": "W", "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S1"]}]},
+    {"figure": "6.5", "mode": "D", "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S3"]}]},
+    {"figure": "6.6", "mode": "D", "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S1"]}]},
+    {"figure": "6.7", "mode": "W", "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S1"]}]},
+    {"figure": "6.8", "mode": "S", "targets": [{"lesson": "t06_05_compartment_accuracy", "steps": ["S2"]}]},
+    {"figure": "6.9", "mode": "D", "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S1"]}]},
+    {"figure": "6.10", "mode": "S", "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S3"]}]},
+    {"figure": "6.11", "mode": "W", "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]},
+    {"figure": "6.12", "mode": "W", "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]},
+    {"figure": "6.13", "mode": "W", "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]},
+    {"figure": "6.14", "mode": "W", "targets": [{"lesson": "t06_07_branching", "steps": ["S2"]}]},
+    {"figure": "6.15", "mode": "S", "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]},
+    {"figure": "6.16", "mode": "W", "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]},
+    {"figure": "6.17", "mode": "W", "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]},
+    {"figure": "6.18", "mode": "W", "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"]}]},
+    {"figure": "6.19", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_03_compartment_equation", "steps": ["S4"]}]},
+    {"figure": "6.20", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_04_active_compartments", "steps": ["S3"]}]},
+    {"figure": "6.21", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]},
+    {"figure": "6.22", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]},
+    {"figure": "6.23", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]},
+    {"figure": "6.24", "mode": "S", "mode_note": "code card", "targets": [{"lesson": "t06_08_branched_example", "steps": ["S2"]}]},
+    {"figure": "7.1", "mode": "S", "targets": [{"lesson": "t07_02_linear_oscillator", "steps": ["S3"]}]},
+    {"figure": "7.2", "mode": "S", "targets": [{"lesson": "t07_03_van_der_pol", "steps": ["S3"]}]},
+    {"figure": "7.3", "mode": "S", "targets": [{"lesson": "t07_04_fhn_excitability", "steps": ["S4"]}]},
+    {"figure": "7.4", "mode": "S", "targets": [{"lesson": "t07_04_fhn_excitability", "steps": ["S3"]}]},
+    {"figure": "7.5", "mode": "S", "targets": [{"lesson": "t07_07_nullclines_vdp", "steps": ["S3"]}]},
+    {"figure": "7.6", "mode": "S", "targets": [{"lesson": "t07_08_fhn_hopf", "steps": ["S1", "S3"]}]},
+    {"figure": "7.7", "mode": "S", "mode_note": "+W", "targets": [{"lesson": "t07_08_fhn_hopf", "steps": ["S5", "S8"]}]},
+    {"figure": "7.8", "mode": "D", "targets": [{"lesson": "t07_06_linear_systems", "steps": ["S7"]}]},
+    {"figure": "7.9", "mode": "W", "targets": [{"lesson": "t07_06_linear_systems", "steps": ["S1"]}]}
+  ],
+  "tables": [
+    {
+      "table": "1.1",
+      "title": "Layer and projection target",
+      "targets": [
+        {"lesson": "t01_04_cortex_map", "steps": ["S3"], "note": "interactive table"},
+        {"lesson": "t01_05_columns_maps", "steps": ["big_column"], "note": "layered column: thalamus to layer IV, IV to II/III, II/III to V"}
+      ]
+    },
+    {"table": "2.1", "title": "Izhikevich neuron types", "targets": [{"lesson": "t02_10_izhikevich_model", "note": "component presets"}]},
+    {"table": "2.2", "title": "RS spike times at two step sizes", "targets": [{"lesson": "t02_11_izh_program_stepsize", "steps": ["S4"], "note": "checked exactly"}]},
+    {"table": "4.1", "title": "Ion concentrations and Nernst potentials", "targets": [{"lesson": "t04_02_resting_nernst", "steps": ["S3", "S4", "S5"]}]},
+    {"table": "4.2", "title": "Hodgkin-Huxley constants", "targets": [{"lesson": "t04_04_hh_circuit", "note": "bound to `bionet.hh` params"}]},
+    {"table": "5.1", "title": "Solver accuracy and stability", "targets": [{"lesson": "t05_08_cn_boundaries", "steps": ["S5"], "note": "measured orders"}]},
+    {"table": "5.2", "title": "Summary of cable constants", "targets": [{"lesson": "t05_09_full_cable_solver", "steps": ["S1"], "note": "widget"}]},
+    {"table": "6.1", "title": "Myelinated axon segments", "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S1"], "note": "editable tables"}]},
+    {"table": "6.2", "title": "Myelinated axon compartments", "targets": [{"lesson": "t06_06_myelinated_axon", "steps": ["S1"], "note": "editable tables"}]},
+    {"table": "6.3", "title": "Hines forward elimination", "targets": [{"lesson": "t06_09_hines_algorithm", "steps": ["S2"], "note": "widget replays it"}]}
+  ]
+}

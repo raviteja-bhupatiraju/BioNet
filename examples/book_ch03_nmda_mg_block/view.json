@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "dep": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        210.0
+      ]
+    },
+    "free": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        360.0
+      ]
+    },
+    "glu": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        210.0
+      ]
+    },
+    "rest": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        60.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

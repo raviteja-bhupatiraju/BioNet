@@ -1,0 +1,16 @@
+[package]
+name = "bionet-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

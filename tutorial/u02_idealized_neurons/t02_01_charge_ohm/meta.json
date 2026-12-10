@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_01_charge_ohm",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t01_01_computing_element"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "charge_current": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "charge"
+    },
+    "ohm": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "ohm",
+      "figures": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    "explore_ohm": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "ohm",
+      "widgets": [
+        "w_ohm"
+      ],
+      "requires": [
+        "widget:explorer"
+      ],
+      "note": "Plan S2 widget W-ohm; hidden until the tutorial UI has widgets."
+    },
+    "predict_ohm": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "ohm"
+    },
+    "ohm_check": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "ohm"
+    },
+    "predict_parallel": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "parallel"
+    },
+    "double_area": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "parallel"
+    },
+    "half_area": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "parallel"
+    },
+    "area_conductance": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "parallel"
+    }
+  },
+  "pins": [
+    {
+      "step": "ohm_check",
+      "condition": "v_max of cell_a in [200, 300) ms = -57 +/- 0.05",
+      "value": -57.000004
+    },
+    {
+      "step": "double_area",
+      "condition": "v_max of cell_b in [200, 300) ms = -61 +/- 0.05",
+      "value": -61.0
+    },
+    {
+      "step": "half_area",
+      "condition": "v_max of cell_b in [200, 300) ms in [-49.1, -48.9]",
+      "value": -49.000004
+    }
+  ]
+}

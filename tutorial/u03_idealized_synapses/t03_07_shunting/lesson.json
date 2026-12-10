@@ -1,0 +1,1156 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_07_shunting",
+  "title": "Many synapses: excitation, inhibition, shunting",
+  "version": "0.1.0",
+  "summary": "Synapses add up side by side. You will meet a synapse that does nothing on its own but still stops a spike. Then you will compare fast and slow inhibition.",
+  "misconception": {
+    "statement": "An inhibitory synapse must pull the voltage down.",
+    "why_plausible": "Inhibition is usually drawn as a downward IPSP, so 'no dip' seems to mean 'no inhibition'.",
+    "correct_view": "A shunting synapse (E_syn near rest) changes nothing alone, yet it can block a spike by short-circuiting excitatory current. Honest caveat: in a point neuron the shunt acts on every input equally; in real cells its position on the dendrite matters (Unit 6).",
+    "how_attacked": "predict_shunt_alone and shunt_alone show a flat line; predict_block and shunt_blocks show the same synapse stopping a spike; no_shunt brings the spike back."
+  },
+  "learning_goals": [
+    "Sum the currents of synapses with different reversal potentials (eq. 3.16, eq. 3.17).",
+    "Classify a synapse as excitatory, inhibitory or shunting from its battery.",
+    "Show that a shunting synapse is invisible alone but cuts excitation.",
+    "Contrast fast GABA_A and slow GABA_B inhibition."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Koch C (1999) Biophysics of Computation. Oxford University Press, chapter 1."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "exc",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "shunt",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "l_epsp",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_fire",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_alone",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "gaba_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "gaba_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "l_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "exc_epsp",
+        "pre": "exc",
+        "post": "l_epsp",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "shunt_epsp",
+        "pre": "shunt",
+        "post": "l_epsp",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 5.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "exc_fire",
+        "pre": "exc",
+        "post": "l_fire",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.5,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "shunt_fire",
+        "pre": "shunt",
+        "post": "l_fire",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 5.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "shunt_alone",
+        "pre": "shunt",
+        "post": "l_alone",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 5.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -65.0
+          ]
+        ]
+      },
+      {
+        "id": "gaba_a_syn",
+        "pre": "gaba_a",
+        "post": "l_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 20.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -70.0
+          ]
+        ]
+      },
+      {
+        "id": "gaba_b_syn",
+        "pre": "gaba_b",
+        "post": "l_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 5.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            50.0
+          ],
+          [
+            "e_rev",
+            -90.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "l_epsp",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_fire",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_alone",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "l_b",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "parallel_synapses",
+      "title": "Synapses side by side",
+      "body": {
+        "type": "narrative",
+        "text": "A real neuron has thousands of synapses. In the circuit each one is another branch, side by side with the others. Each branch has its own conductance G_k and its own battery E_k.\n\nThe currents simply add: I_syn = sum over k of G_k x (E_k - V). You can also write it as (sum of E_k G_k) - V x (sum of G_k). The second form shows that every open synapse, whatever its battery, adds to the total conductance.\n\nThe battery decides the job. E_k well above rest: excitatory. Well below rest: inhibitory. Close to rest: shunting.\n\nWorked numbers: 10 nS of excitation (battery 0 mV) plus a 50 nS shunt (battery -65 mV). At V = -65 mV the shunt adds 50 x 0 = 0 pA. Once excitation lifts V to -60 mV, the shunt gives 50 x (-5) = -250 pA. It pushes back against any move away from rest."
+      }
+    },
+    {
+      "id": "predict_shunt_alone",
+      "title": "Guess first: a synapse at rest",
+      "controls": {
+        "visible": [
+          {
+            "pop": "exc",
+            "name": "i_e"
+          },
+          {
+            "pop": "shunt",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Ten shunting synapses with batteries at -65 mV, exactly the listener's rest, open together: 50 nS in all. Nothing else happens. What does the voltage do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It drops",
+            "Nothing",
+            "It rises"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "The current is G x (E - V) = G x 0. The channels open, but no charge flows."
+      }
+    },
+    {
+      "id": "shunt_alone",
+      "title": "Watch: invisible alone",
+      "controls": {
+        "visible": [
+          {
+            "pop": "exc",
+            "name": "i_e"
+          },
+          {
+            "pop": "shunt",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "exc",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "shunt",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "gaba_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "gaba_b",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "shunt",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_alone",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.005
+            }
+          }
+        ],
+        "on_fail": "The listener should not move at all. Check that only the shunting senders fire. If so, please report it.",
+        "explanation": "A flat line, although 50 nS of channels opened. On its own a shunting synapse is invisible."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "l_alone",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -65.0,
+            "tol": 0.005
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_block",
+      "title": "Guess first: shunt plus excitation",
+      "controls": {
+        "visible": [
+          {
+            "pop": "exc",
+            "name": "i_e"
+          },
+          {
+            "pop": "shunt",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "25 nS of excitation alone makes l_fire spike at 33.3 ms. Now the 50 nS shunt opens at the same moment. Will l_fire still fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "The shunt makes the membrane much leakier, like a hole in a bucket you are filling. Excitatory current leaks back out through the open shunt channels before it can charge the membrane."
+      }
+    },
+    {
+      "id": "shunt_blocks",
+      "title": "Watch: the silent veto",
+      "controls": {
+        "visible": [
+          {
+            "pop": "exc",
+            "name": "i_e"
+          },
+          {
+            "pop": "shunt",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "exc",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "shunt",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "gaba_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "gaba_b",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "l_fire",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_fire",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -52.593,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_epsp",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -59.565,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "l_fire should stay silent and l_epsp should rise about 5.4 mV. Check that both sender groups get 250 pA. If so, please report it.",
+        "explanation": "l_fire stops 2.6 mV short of threshold. In l_epsp the 10 nS EPSP shrinks from 7.7 mV to 5.4 mV, a cut of 29 percent. A synapse that does nothing alone can still veto a spike. This is shunting inhibition."
+      }
+    },
+    {
+      "id": "no_shunt",
+      "title": "Try it: remove the veto",
+      "controls": {
+        "visible": [
+          {
+            "pop": "exc",
+            "name": "i_e"
+          },
+          {
+            "pop": "shunt",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "shunt",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 50.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "exc",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "gaba_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "gaba_b",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Switch the shunting senders off: set the input current of shunt to 0 pA. Run.",
+        "expect_params": [
+          {
+            "pop": "shunt",
+            "name": "i_e",
+            "value": 0.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "l_fire",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 33.3,
+              "tol": 0.3
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_epsp",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -57.339,
+              "tol": 0.05
+            }
+          }
+        ],
+        "explanation": "Without the shunt, l_fire fires at 33.3 ms and the EPSP in l_epsp is back to 7.7 mV."
+      },
+      "solution": [
+        {
+          "pop": "shunt",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "predict_gaba",
+      "title": "Guess first: fast and slow inhibition",
+      "body": {
+        "type": "prediction",
+        "prompt": "GABA opens two kinds of channel. GABA_A is fast, with a battery near rest (here -70 mV). GABA_B is slow (here 50 ms), with a battery well below rest (-90 mV). One spike reaches each. Which effect still lasts 40 ms later?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "GABA_A",
+            "GABA_B",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "GABA_B channels stay open for tens of milliseconds, so their pull lasts much longer."
+      }
+    },
+    {
+      "id": "gaba_a_b",
+      "title": "Watch: GABA_A and GABA_B",
+      "setup": [
+        {
+          "pop": "exc",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "shunt",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "gaba_a",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "gaba_b",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "gaba_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "gaba_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "l_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          }
+        ],
+        "on_fail": "Each GABA sender should fire once, at 27.8 ms. If not, please report it.",
+        "explanation": "GABA_A gives a quick dip of about 1.1 mV. By 100 ms it is almost gone. GABA_B pulls the cell down by 4.6 mV, and at 100 ms, 70 ms after its spike arrived, the cell is still 3 mV below rest. In the cortex GABA_A uses chloride channels and acts mostly as a shunt. GABA_B uses slower potassium channels and truly inhibits."
+      },
+      "run_ms": 200.0,
+      "protocol": [
+        {
+          "at_ms": 30.0,
+          "pop": "gaba_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "at_ms": 30.0,
+          "pop": "gaba_b",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "l_a",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -66.095,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "l_a",
+            "t_ms": 100.0
+          },
+          "test": {
+            "op": "approx",
+            "value": -65.065,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "l_b",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -69.624,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "l_b",
+            "t_ms": 100.0
+          },
+          "test": {
+            "op": "approx",
+            "value": -68.007,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "l_a",
+              "state": "v"
+            },
+            {
+              "pop": "l_b",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shunting_rest_dependence",
+      "title": "Think about it: it depends on the voltage",
+      "body": {
+        "type": "reflection",
+        "prompt": "Suppose the cell were already depolarised to -55 mV. What would the -65 mV synapse do on its own?",
+        "model_answer": "It would pull the voltage down toward -65 mV, so it would look inhibitory. Whether a synapse shunts, excites or inhibits depends on its battery relative to the present voltage."
+      }
+    }
+  ],
+  "recap": [
+    "Synaptic currents add: I_syn = sum of G_k (E_k - V).",
+    "Excitatory: E well above rest. Inhibitory: well below. Shunting: near rest.",
+    "A shunting synapse moves nothing alone but cuts excitation by making the membrane leaky.",
+    "GABA_A is fast and near rest; GABA_B is slow and potassium-based."
+  ],
+  "quiz": [
+    {
+      "question": "A synapse with E_syn equal to the resting potential, acting alone, changes V by...",
+      "options": [
+        "a lot",
+        "about zero"
+      ],
+      "correct": 1,
+      "why": "E_syn - V = 0, so no current flows."
+    },
+    {
+      "question": "GABA_B differs from GABA_A by being...",
+      "options": [
+        "faster",
+        "slower and potassium-based",
+        "excitatory"
+      ],
+      "correct": 1,
+      "why": "GABA_B channels open slowly and pass potassium."
+    },
+    {
+      "question": "Why does a shunt shrink an EPSP?",
+      "options": [
+        "It adds a negative current",
+        "It makes the membrane leakier, so excitatory current leaks out",
+        "It delays the spike"
+      ],
+      "correct": 1,
+      "why": "Extra open conductance means extra leak."
+    }
+  ],
+  "layout": {
+    "exc": [
+      40,
+      -200
+    ],
+    "shunt": [
+      40,
+      -60
+    ],
+    "l_epsp": [
+      300,
+      -200
+    ],
+    "l_fire": [
+      300,
+      -120
+    ],
+    "l_alone": [
+      300,
+      -40
+    ],
+    "gaba_a": [
+      40,
+      120
+    ],
+    "gaba_b": [
+      40,
+      220
+    ],
+    "l_a": [
+      300,
+      120
+    ],
+    "l_b": [
+      300,
+      220
+    ]
+  },
+  "book": {
+    "items": [
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "figures": [
+      "3.6"
+    ],
+    "pages": [
+      90,
+      91,
+      92
+    ]
+  }
+}

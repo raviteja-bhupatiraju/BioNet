@@ -1,0 +1,21 @@
+[package]
+name = "bionet-book-stim-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Test-only crate of lane L-stim: compiles the stim_* electrode components and checks the current they deliver on the Julia engine"
+autotests = false
+
+[dependencies]
+
+[dev-dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+bionet-dsl = { path = "../bionet-dsl" }
+bionet-codegen-julia = { path = "../bionet-codegen-julia" }
+bionet-host = { path = "../bionet-host" }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "unit": "u02_idealized_neurons",
+  "glossary_add": [
+    {
+      "term": "saturation voltage",
+      "aliases": [
+        "steady-state voltage",
+        "V_inf"
+      ],
+      "short": "The voltage an RC membrane settles at under a steady current: E_rest + R I.",
+      "symbol": "V_\\infty",
+      "unit": "mV",
+      "lessons": [
+        "t02_05_if_neuron",
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        56,
+        62
+      ],
+      "see": [
+        "rheobase"
+      ]
+    },
+    {
+      "term": "coefficient of variation",
+      "aliases": [
+        "CV"
+      ],
+      "short": "The spread of the interspike intervals divided by their mean. A clock has 0, a Poisson train 1.",
+      "lessons": [
+        "t02_12_poisson_trains"
+      ],
+      "pages": [
+        71
+      ]
+    },
+    {
+      "term": "spike padding",
+      "short": "A plotting trick: draw every spike up to V_peak so all spikes look equally tall.",
+      "lessons": [
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        67
+      ]
+    },
+    {
+      "term": "hybrid model",
+      "short": "A model with smooth equations between events and sudden jumps at events, like a spike reset.",
+      "lessons": [
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        70
+      ]
+    },
+    {
+      "term": "recovery variable",
+      "symbol": "U",
+      "short": "The slow second variable of the Izhikevich model. It builds up with spikes and pushes the voltage back.",
+      "unit": "pA",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66
+      ],
+      "see": [
+        "Izhikevich model"
+      ]
+    },
+    {
+      "term": "derivative",
+      "aliases": [
+        "rate of change"
+      ],
+      "short": "How fast a quantity is changing right now. dV/dt is the change in V per unit of time.",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        42
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "charge",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        42
+      ]
+    },
+    {
+      "term": "current",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        43
+      ]
+    },
+    {
+      "term": "voltage",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        43
+      ]
+    },
+    {
+      "term": "resistance",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        44
+      ]
+    },
+    {
+      "term": "conductance",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        45
+      ]
+    },
+    {
+      "term": "Ohm's law",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        44
+      ]
+    },
+    {
+      "term": "capacitance",
+      "lessons": [
+        "t02_02_membrane_capacitor"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "term": "resting potential",
+      "lessons": [
+        "t02_02_membrane_capacitor"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "term": "Kirchhoff's laws",
+      "lessons": [
+        "t02_03_rc_discharge"
+      ],
+      "pages": [
+        49
+      ]
+    },
+    {
+      "term": "RC circuit",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t02_04_rc_battery"
+      ],
+      "pages": [
+        49,
+        52
+      ]
+    },
+    {
+      "term": "exponential decay",
+      "lessons": [
+        "t02_03_rc_discharge"
+      ],
+      "pages": [
+        50
+      ]
+    },
+    {
+      "term": "time constant",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t02_04_rc_battery",
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        50,
+        53,
+        74
+      ]
+    },
+    {
+      "term": "integrate-and-fire neuron",
+      "lessons": [
+        "t02_05_if_neuron"
+      ],
+      "pages": [
+        53
+      ]
+    },
+    {
+      "term": "threshold",
+      "lessons": [
+        "t02_05_if_neuron"
+      ],
+      "pages": [
+        56
+      ]
+    },
+    {
+      "term": "rheobase",
+      "lessons": [
+        "t02_05_if_neuron",
+        "t02_07_isi_fi"
+      ],
+      "pages": [
+        58
+      ]
+    },
+    {
+      "term": "refractory period",
+      "lessons": [
+        "t02_06_reset_refractory"
+      ],
+      "pages": [
+        56
+      ]
+    },
+    {
+      "term": "interspike interval",
+      "lessons": [
+        "t02_07_isi_fi"
+      ],
+      "pages": [
+        57
+      ]
+    },
+    {
+      "term": "f-I curve",
+      "lessons": [
+        "t02_07_isi_fi"
+      ],
+      "pages": [
+        57
+      ]
+    },
+    {
+      "term": "forward Euler",
+      "lessons": [
+        "t02_08_euler_methods",
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        60,
+        67
+      ]
+    },
+    {
+      "term": "exponential Euler",
+      "lessons": [
+        "t02_08_euler_methods"
+      ],
+      "pages": [
+        62
+      ]
+    },
+    {
+      "term": "time step",
+      "lessons": [
+        "t02_08_euler_methods",
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        59,
+        69
+      ]
+    },
+    {
+      "term": "Izhikevich model",
+      "lessons": [
+        "t02_09_units_limits",
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        65
+      ]
+    },
+    {
+      "term": "regular spiking",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66
+      ]
+    },
+    {
+      "term": "intrinsic bursting",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66
+      ]
+    },
+    {
+      "term": "chattering",
+      "lessons": [
+        "t02_10_izhikevich_model",
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        66,
+        67
+      ]
+    },
+    {
+      "term": "Poisson process",
+      "lessons": [
+        "t02_12_poisson_trains"
+      ],
+      "pages": [
+        71
+      ]
+    },
+    {
+      "term": "differential equation",
+      "lessons": [
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        74
+      ]
+    },
+    {
+      "term": "capacitance",
+      "pages": [
+        46
+      ]
+    },
+    {
+      "term": "equilibrium",
+      "lessons": [
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        74
+      ]
+    },
+    {
+      "term": "equilibrium",
+      "lessons": [
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        73
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t02_03_rc_discharge",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.rc_circuit is in components/ (L-ch2 merged); engine julia."
+    },
+    {
+      "id": "t02_04_rc_battery",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "S6 uses book.rc_circuit, so the whole lesson runs on Julia (bionet.lif values are bit-identical to bionet-ref)."
+    },
+    {
+      "id": "t02_08_euler_methods",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.lif_norm_* in components/; runs uses step dt_ms (L-lessonfmt merged)."
+    },
+    {
+      "id": "t02_09_units_limits",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "S6 teaser uses bionet.izhikevich, so the lesson runs on Julia."
+    },
+    {
+      "id": "t02_10_izhikevich_model",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "book.izhikevich2007 + book.stim_step in components/."
+    },
+    {
+      "id": "t02_11_izh_program_stepsize",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "S6 instability is a narrative (expected_error not expressible, NEEDS TC2)."
+    },
+    {
+      "id": "t02_12_poisson_trains",
+      "tier_note": "Julia lesson: S6 runs book.poisson_ref (2 ms dead time) and S7 book.poisson_inhom (rate swing); lab 17_book_noise is optional practice.",
+      "tier": "R0j",
+      "needs": []
+    }
+  ],
+  "notes": "L-tutorial-u12: all 13 unit-2 lessons authored. Table 2.2's printed spike times match a simultaneous (Jacobi) V/U update, not the Gauss-Seidel order of the Fig. 2.13 listing (t02_11 shows both; reader note, consider an erratum row for p. 69). Figure 2.15 (t02_12 S4, S6) and section 2.5.2 (S7) resolve to narrative steps until a Julia companion exists."
+}

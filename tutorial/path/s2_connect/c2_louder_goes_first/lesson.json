@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "bionet.path.c2_louder_goes_first",
+  "title": "Louder goes first",
+  "version": "0.1.0",
+  "summary": "Build challenge: wire two drums to two ears so the ear with the louder drum fires first.",
+  "misconception": {
+    "statement": "A stronger input only changes how often a neuron fires, not when it first fires.",
+    "why_plausible": "Lessons so far measured spikes per second.",
+    "correct_view": "A stronger input also makes the first spike come earlier, so the timing of the first spike carries information too.",
+    "how_attacked": "The learner links the drums and compares the first spike times of the two ears."
+  },
+  "learning_goals": ["Use input strength to set which neuron fires first."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "drum_loud", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.04]]},
+      {"id": "drum_soft", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.02]]},
+      {
+        "id": "ear_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "ear_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 500.0,
+    "probes": [{"pop": "ear_a", "state": "v", "neurons": [0]}, {"pop": "ear_b", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"drum_loud": [0.0, -140.0], "drum_soft": [0.0, 140.0], "ear_a": [364.0, -140.0], "ear_b": [364.0, 140.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [{"pop": "ear_a", "state": "v", "neurons": [0]}, {"pop": "ear_b", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["drum_loud", "drum_soft", "ear_a", "ear_b"]}
+  ],
+  "steps": [
+    {
+      "id": "build_it",
+      "title": "Louder goes first",
+      "body": {
+        "type": "challenge",
+        "goal": "Two drums, two ears. The loud drum beats fast, the soft drum slowly. Link one drum to each ear so that ear A fires first and ear B fires later.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "ear_a", "window": {"t_start_ms": 0.0, "t_end_ms": 500.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "Ear A fires"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "ear_b", "window": {"t_start_ms": 0.0, "t_end_ms": 500.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "Ear B fires"
+          }
+        ],
+        "hints": [
+          "The ear with more drops per second fills up faster.",
+          "Link the loud drum to ear A and the soft drum to ear B.",
+          "If ear B never fires, make its link stronger."
+        ],
+        "explanation": "The ear that hears the louder drum gets more bumps per second, so it reaches the firing line sooner. Louder input means an earlier first spike."
+      },
+      "free_build": {"allow": ["bionet.exp_cond"], "max_pops": 4},
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {"metric": "first_spike_time", "pop": "ear_b", "window": {"t_start_ms": 0.0, "t_end_ms": 500.0}},
+          "b": {"metric": "first_spike_time", "pop": "ear_a", "window": {"t_start_ms": 0.0, "t_end_ms": 500.0}},
+          "test": {"op": "gt", "value": 2.0},
+          "say": "Ear A fires more than 2 ms before ear B"
+        }
+      ]
+    },
+    {
+      "id": "explain_it",
+      "title": "Explain it",
+      "body": {
+        "type": "reflection",
+        "prompt": "In two sentences: why does ear A fire first?",
+        "model_answer": "The loud drum sends more spikes per second, so ear A gets more bumps and fills up faster. It reaches the firing line before ear B."
+      }
+    }
+  ],
+  "remember": "A stronger push makes the first spike come sooner.",
+  "recap": ["You used the push to decide which neuron fires first."],
+  "labels": {
+    "drum_loud": {"text": "Loud drum"},
+    "drum_soft": {"text": "Soft drum"},
+    "ear_a": {"text": "Ear A"},
+    "ear_b": {"text": "Ear B"}
+  },
+  "solution_network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "drum_loud", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.04]]},
+      {"id": "drum_soft", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.02]]},
+      {
+        "id": "ear_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "ear_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "loud_to_a",
+        "pre": "drum_loud",
+        "post": "ear_a",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "soft_to_b",
+        "pre": "drum_soft",
+        "post": "ear_b",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+// Hodgkin-Huxley squid-axon patch, solved with the book's own numerics (Maida, Brain Simulation, ch. 4,
+// pp. 133-143, Figs 4.8-4.9 and the MATLAB listing 4.11-4.12): a staggered exponential-Euler map, not an
+// ODE solver. There is no dynamics block. One always-true rule applies the whole update once per step:
+// first the membrane voltage (using the conductances left by the previous step), then the six rate
+// functions, the three gates and the two conductances. Written with the sequential-effects idiom (book-gap
+// plan I3), so with dt = 0.02 ms the voltage trace reproduces the book's reference program.
+// Units are the same as bionet.hh: a 100 pF patch (1 uF/cm2 times 0.01 mm2). The book's specific values
+// (uA/cm2, mS/cm2) become pA and nS by a factor 100: 2.3 uA/cm2 = 230 pA, 120 mS/cm2 = 12000 nS.
+// phi is the temperature factor of footnote 12: 1 at the 6.3 degrees C of the original fits, 3.82 at 18.5.
+// g_na_t and g_k_t are the sodium and potassium conductances of Fig 4.4(a), kept as states so they can be probed.
+component hh_book : neuron {
+  id "book.hh_book"; version "0.1.0"; rung 5; differentiable none;
+
+  param c_m      : pF = 100     [1 .. 10000]      live "Membrane capacitance (1 uF/cm2 for a 0.01 mm2 patch).";
+  param g_na     : nS = 12000   [0 .. 100000]     live "Maximal sodium conductance (120 mS/cm2).";
+  param g_k      : nS = 3600    [0 .. 100000]     live "Maximal potassium conductance (36 mS/cm2).";
+  param g_l      : nS = 30      [0.1 .. 1000]     live "Leak conductance (0.3 mS/cm2).";
+  param e_na     : mV = 50      [0 .. 100]        live "Sodium reversal potential (squid axon value).";
+  param e_k      : mV = -77     [-120 .. -40]     live "Potassium reversal potential (squid axon value).";
+  param e_l      : mV = -54.387 [-100 .. 0]       live "Leak reversal potential (chosen so that rest is about -65 mV).";
+  param v_rest   : mV = -65     [-100 .. -40]     live "Resting potential V_r; the rate functions use V' = V - V_r.";
+  param phi      : 1  = 1       [0.1 .. 20]       live "Temperature factor for all rates: 3^((T - 6.3)/10). 1 at 6.3 C, 3.82 at 18.5 C.";
+  param v_detect : mV = 0       [-40 .. 40]       live "A spike event is emitted when v rises through this value.";
+  param v_rearm  : mV = -30     [-80 .. 0]        live "v must fall below this value before the next spike event can be emitted.";
+  param i_e      : pA = 0       [-5000 .. 100000] live "Constant injected current. 100 pA = 1 uA/cm2.";
+
+  state v       : mV = v_rest "Membrane potential V.";
+  state m       : 1  = (2.5/(exp(2.5) - 1))/((2.5/(exp(2.5) - 1)) + 4) "Sodium activation gate m (fraction open); starts at its resting steady state, 0.0529.";
+  state h       : 1  = 0.07/(0.07 + 1/(exp(3) + 1)) "Sodium inactivation gate h (fraction not inactivated); starts at its resting steady state, 0.596.";
+  state n       : 1  = (1/(10*(exp(1) - 1)))/((1/(10*(exp(1) - 1))) + 0.125) "Potassium activation gate n; starts at its resting steady state, 0.318.";
+  state g_na_t  : nS = g_na*((2.5/(exp(2.5) - 1))/((2.5/(exp(2.5) - 1)) + 4))^3*(0.07/(0.07 + 1/(exp(3) + 1))) "Sodium conductance now: g_na m^3 h.";
+  state g_k_t   : nS = g_k*((1/(10*(exp(1) - 1)))/((1/(10*(exp(1) - 1))) + 0.125))^4 "Potassium conductance now: g_k n^4.";
+  state i_inj   : pA = 0 pA "Total injected current i_syn + i_e of the last step (for plotting the input current).";
+  state v_rel   : mV = 0 mV "V' = V - V_r, the voltage relative to rest (scratch value of the update).";
+  state alpha_m : 1/ms = 0/(1 ms) "Rate at which m gates open (scratch value of the update).";
+  state beta_m  : 1/ms = 0/(1 ms) "Rate at which m gates close (scratch value of the update).";
+  state alpha_h : 1/ms = 0/(1 ms) "Rate at which h gates open (scratch value of the update).";
+  state beta_h  : 1/ms = 0/(1 ms) "Rate at which h gates close (scratch value of the update).";
+  state alpha_n : 1/ms = 0/(1 ms) "Rate at which n gates open (scratch value of the update).";
+  state beta_n  : 1/ms = 0/(1 ms) "Rate at which n gates close (scratch value of the update).";
+  state armed   : 1  = 1 "Spike latch: 1 if the next upward crossing of v_detect emits a spike, else 0.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver euler; max_dt 0.05 ms;
+
+  // One step of the book's program (stepDT, Fig 4.9 line 35-36 plus 4.8 updateRates/updatePart/updateConduct).
+  on when t >= 0 ms {
+    // updateV (eq. 4.20-4.22): exact solution of tau_v dV/dt = V_inf - V with the conductances held fixed.
+    i_inj = i_syn + i_e;
+    v = (g_na_t*e_na + g_k_t*e_k + g_l*e_l + i_inj)/(g_na_t + g_k_t + g_l)
+        + (v - (g_na_t*e_na + g_k_t*e_k + g_l*e_l + i_inj)/(g_na_t + g_k_t + g_l))*exp(-dt*(g_na_t + g_k_t + g_l)/c_m);
+    // updateRates (eq. 4.14-4.15, 0/0 limits at V' = 25 and 10 mV).
+    v_rel = v - v_rest;
+    alpha_m = phi*(if abs(25 mV - v_rel) < 0.00001 mV then 1 else ((25 mV - v_rel)/(10 mV))/(exp((25 mV - v_rel)/(10 mV)) - 1))/(1 ms);
+    alpha_n = phi*(if abs(10 mV - v_rel) < 0.00001 mV then 0.1 else ((10 mV - v_rel)/(10 mV))/(10*(exp((10 mV - v_rel)/(10 mV)) - 1)))/(1 ms);
+    alpha_h = phi*0.07*exp(-v_rel/(20 mV))/(1 ms);
+    beta_m  = phi*4*exp(-v_rel/(18 mV))/(1 ms);
+    beta_h  = phi/((exp((30 mV - v_rel)/(10 mV)) + 1)*(1 ms));
+    beta_n  = phi*0.125*exp(-v_rel/(80 mV))/(1 ms);
+    // updatePart (eq. 4.23-4.25): exponential Euler, x = x_inf + (x - x_inf) exp(-dt/tau_x), 1/tau = alpha + beta.
+    m = alpha_m/(alpha_m + beta_m) + (m - alpha_m/(alpha_m + beta_m))*exp(-dt*(alpha_m + beta_m));
+    h = alpha_h/(alpha_h + beta_h) + (h - alpha_h/(alpha_h + beta_h))*exp(-dt*(alpha_h + beta_h));
+    n = alpha_n/(alpha_n + beta_n) + (n - alpha_n/(alpha_n + beta_n))*exp(-dt*(alpha_n + beta_n));
+    // updateConduct (eq. 4.9-4.10).
+    g_na_t = g_na*m*m*m*h;
+    g_k_t = g_k*n*n*n*n;
+  }
+
+  on when v >= v_detect and armed > 0.5 { armed = 0; emit spikes; }
+  on when v < v_rearm and armed < 0.5 { armed = 1; }
+
+  doc {
+    one "The Hodgkin-Huxley model of the squid action potential, stepped with exponential Euler exactly as in the course textbook's reference program, so you can check your own simulation against the published figures.";
+    paragraph "A patch of nerve membrane holds a capacitor and three parallel branches: sodium channels, potassium channels and a small leak. Each branch is a conductance in series with a battery (its reversal potential, from the Nernst equation). The sodium and potassium conductances are not constant: they are the maximal conductance times the fraction of open gates. Sodium has three activation gates m and one inactivation gate h (fraction open m^3 h); potassium has four gates n (fraction open n^4). Each gate opens and closes at voltage-dependent rates. When the voltage rises a little, the m gates swing open quickly, sodium flows in and pushes the voltage up further: the upstroke. A moment later the h gates close the sodium channels and the slower n gates open potassium channels, which pull the voltage back down below rest. This component does not use a general ODE solver. It follows the course textbook's reference program: every time step it updates the voltage first, then the rates, gates and conductances, with the gates always half a step ahead of the voltage (a staggered update, accurate to second order in dt). With dt = 0.02 ms the trace is the published reference output. The conductances g_na_t and g_k_t are states, so you can record them and plot the two conductances.";
+    derivation "Circuit: c_m dV/dt = I_inj - [G_Na (V - E_Na) + G_K (V - E_K) + G_leak (V - E_leak)], with G_Na = gmax_Na m^3 h and G_K = gmax_K n^4. Gates: dx/dt = alpha_x (1 - x) - beta_x x for x in m, h, n, with rates in 1/ms and V' = V - V_r in mV: alpha_m = (25 - V')/(10 (exp((25 - V')/10) - 1)), alpha_h = 0.07 exp(-V'/20), alpha_n = (10 - V')/(100 (exp((10 - V')/10) - 1)), beta_m = 4 exp(-V'/18), beta_h = 1/(exp((30 - V')/10) + 1), beta_n = 0.125 exp(-V'/80). The temperature factor phi multiplies every alpha and beta. Steady state and time constant: x_inf = alpha/(alpha + beta), tau_x = 1/(alpha + beta). Numerics: with sigma1 = G_Na + G_K + G_leak and sigma2 = G_Na E_Na + G_K E_K + G_leak E_leak the voltage obeys tau_v dV/dt = V_inf - V with tau_v = c_m/sigma1 and V_inf = (sigma2 + I_inj)/sigma1. For constants this has the exact solution V -> V_inf + (V - V_inf) exp(-dt/tau_v), and the same trick (exponential Euler) is applied to each gate. One step: (1) update V with the current conductances; (2) compute the rates from the new V; (3) update m, h, n; (4) recompute the conductances. Because the gates are updated using V after its update, voltage and gates live half a step apart. Units: pF, nS, pA and mV are coherent, so c_m/sigma1 comes out in ms. Specific values times a 0.01 mm2 patch: 1 uF/cm2 = 100 pF, 120 mS/cm2 = 12000 nS, and 1 uA/cm2 = 100 pA. Resting values at V' = 0: m = 0.0529, h = 0.596, n = 0.318. A deliberate small difference from the published reference program: it gives alpha_n = 1.0 at V' = 10 mV, but the true limit of the formula is 0.1, and its code has no such special case. Here the limit 0.1 is used (it is reached only by an exact coincidence).";
+    grounding "Established: the model reproduces the squid giant axon action potential at 6.3 degrees C, including threshold, refractory period and the all-or-none shape; the parallel-conductance circuit is the template of nearly all biophysical neuron models. Limitations: squid axon channels, not mammalian neurons; independent gating particles are a fit, not a mechanism; one compartment (propagation along a cable is shown by the passive and active cables); the temperature factor is a rough Q10 rule. Numerics: the staggered exponential-Euler scheme is accurate for dt up to about 0.05 ms, much larger than a plain Euler step would allow. Measured with this component at dt = 0.02 ms: 2.2 uA/cm2 gives no spike, 2.3 gives one spike at 7.2 ms, 6.3 gives steady firing at about 52 Hz (the published figure says about 60 Hz).";
+    ref "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 119-143 (equations 4.6-4.25, Figs 4.8-4.12).";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5 (exponential Euler and staggered updating).";
+    ref "Hille B (2001) Ion Channels of Excitable Membranes, 3rd ed. Sinauer, p. 51 (temperature factor).";
+    elaborates "bionet.adex";
+    elaborates "bionet.izhikevich";
+    misconception "Simulating a differential equation means handing it to a general solver. This component solves the HH equations with a hand-built step that is exact for each piece while the others are held fixed; it works because the pieces change slowly compared with the step.";
+    misconception "The sodium current and the potassium current switch on and off together. Sodium is faster: its m gates open in a fraction of a millisecond, while h and n lag behind. This lag is what shapes the spike.";
+    misconception "A stronger stimulus makes bigger spikes. Above rheobase every spike has the same size; only the rate changes, and even the lowest sustained rate is high (about 52 Hz).";
+    experiment "Inject i_e = 220 pA (2.2 uA/cm2), then 230 pA (2.3 uA/cm2) for 100 ms. The first gives no spike, the second one spike at about 7 ms: that is the rheobase.";
+    experiment "Inject 630 pA and count the spikes in 100 ms: six, about 19 ms apart. Try 620 pA: only three spikes, then silence. Steady firing cannot start slowly.";
+    experiment "Set phi = 3.82 (18.5 degrees C) and compare the spike width with phi = 1: the spike becomes about three times narrower.";
+    experiment "Probe g_na_t and g_k_t during one spike: sodium rises and falls within about a millisecond, potassium rises later and falls much later.";
+    status "useful abstraction";
+  }
+}

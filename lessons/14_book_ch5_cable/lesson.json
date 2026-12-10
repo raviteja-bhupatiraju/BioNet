@@ -1,0 +1,906 @@
+{
+  "book": {
+    "figures": [
+      "5.2",
+      "5.5",
+      "5.16"
+    ],
+    "items": [
+      "5.1",
+      "5.2",
+      "5.5",
+      "5.7",
+      "5.10",
+      "5.14",
+      "5.15",
+      "5.16"
+    ],
+    "pages": [
+      145,
+      153,
+      158,
+      165,
+      184,
+      195
+    ]
+  },
+  "components": [
+    "bionet.cable_hh",
+    "bionet.cable_passive"
+  ],
+  "engine": "julia",
+  "id": "bionet.lesson.14_book_ch5_cable",
+  "layout": {
+    "axon": [
+      700.0,
+      120.0
+    ],
+    "dend": [
+      100.0,
+      120.0
+    ],
+    "rod": [
+      400.0,
+      120.0
+    ]
+  },
+  "learning_goals": [
+    "State the length constant lambda = sqrt(a rm / (2 rL)) and use it to predict how far a steady input spreads (37 percent at one lambda).",
+    "Explain why forward Euler on the cable is stable only while dt/dx2 stays at most one half, and why Crank-Nicolson is stable at any step.",
+    "Describe the Thomas algorithm as one sweep down and one back up a tridiagonal matrix.",
+    "Measure the conduction speed of an unmyelinated axon (0.47 mm/ms) and explain annihilation of colliding action potentials."
+  ],
+  "misconception": {
+    "correct_view": "Dendrites and axons are leaky cables. A steady input decays by a factor e every length constant (about 1 mm for a thin cortical dendrite), and fast signals decay even faster. Action potentials are the exception: they regenerate themselves as they travel.",
+    "how_attacked": "You measure the decay along a dendrite directly and change it with the radius, then compare it with an action potential that keeps its full size over 4 mm.",
+    "statement": "A neuron has one voltage, and an input anywhere on it is felt everywhere almost equally.",
+    "why_plausible": "Point-neuron models, used in most network simulations, give the whole cell one voltage, and they work well for many questions."
+  },
+  "network": {
+    "dt_ms": 0.025,
+    "pops": [
+      {
+        "component": "bionet.cable_passive",
+        "id": "dend",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            10025.0
+          ],
+          [
+            "seg1_radius_um",
+            2.0
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ],
+        "size": 401
+      },
+      {
+        "component": "bionet.cable_passive",
+        "id": "rod",
+        "params": [
+          [
+            "heat_mode",
+            1.0
+          ],
+          [
+            "nseg",
+            2.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "seg1_ncomp",
+            11.0
+          ],
+          [
+            "seg1_len_um",
+            0.55
+          ],
+          [
+            "seg1_vi0",
+            0.0
+          ],
+          [
+            "seg1_vi1",
+            0.5
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg2_parent",
+            1.0
+          ],
+          [
+            "seg2_ncomp",
+            10.0
+          ],
+          [
+            "seg2_len_um",
+            0.5
+          ],
+          [
+            "seg2_vi0",
+            0.45
+          ],
+          [
+            "seg2_vi1",
+            0.0
+          ],
+          [
+            "seg2_bc1",
+            1.0
+          ]
+        ],
+        "size": 21
+      },
+      {
+        "component": "bionet.cable_hh",
+        "id": "axon",
+        "params": [
+          [
+            "active",
+            1.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "seg1_ncomp",
+            101.0
+          ],
+          [
+            "seg1_len_um",
+            4040.0
+          ],
+          [
+            "seg1_radius_um",
+            1.0
+          ],
+          [
+            "seg1_bc0",
+            3.0
+          ],
+          [
+            "seg1_bc1",
+            3.0
+          ]
+        ],
+        "size": 101
+      }
+    ],
+    "projs": [],
+    "seed": 1
+  },
+  "quiz": [
+    {
+      "correct": 2,
+      "options": [
+        "5 mV",
+        "3.7 mV",
+        "1.4 mV",
+        "0 mV"
+      ],
+      "question": "A dendrite has lambda = 1 mm. A steady input gives 10 mV at its site. What remains 2 mm away?",
+      "why": "Two length constants: 10 mV times exp(-2) = 1.35 mV."
+    },
+    {
+      "correct": 2,
+      "options": [
+        "Nothing",
+        "Halve it",
+        "Divide it by four",
+        "Double it"
+      ],
+      "question": "You halve dx in a forward-Euler cable simulation. What must happen to dt to stay stable?",
+      "why": "The stability limit is dt <= dx2/2 (in dimensionless units), so halving dx divides the allowed dt by four."
+    },
+    {
+      "correct": 1,
+      "options": [
+        "Their currents cancel",
+        "The membrane behind each is refractory",
+        "The axon runs out of sodium",
+        "The boundary conditions absorb them"
+      ],
+      "question": "Why do two colliding action potentials annihilate?",
+      "why": "Sodium inactivation behind each wave leaves no excitable membrane for the other to enter."
+    }
+  ],
+  "recap": [
+    "A passive cable spreads a steady input as exp(-|x|/lambda); lambda = 1 mm for this lab's dendrite and grows with the square root of the radius.",
+    "Forward Euler on the cable needs dt/dx2 at most 1/2; Crank-Nicolson and backward Euler are stable at any step.",
+    "Implicit methods solve a tridiagonal system per step, in O(n) with the Thomas algorithm.",
+    "Action potentials travel at constant speed and shape (0.47 mm/ms here) and annihilate when they collide."
+  ],
+  "record": {
+    "duration_ms": 150.0,
+    "probes": [
+      {
+        "neurons": [
+          200,
+          240
+        ],
+        "pop": "dend",
+        "state": "v"
+      },
+      {
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "pop": "rod",
+        "state": "v"
+      },
+      {
+        "neurons": [
+          0,
+          12,
+          25,
+          37,
+          50,
+          75,
+          100
+        ],
+        "pop": "axon",
+        "state": "v"
+      }
+    ]
+  },
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, pp. 145-202.",
+    "Rall W (1977) Core conductor theory and cable properties of neurons. Handbook of Physiology, The Nervous System I, 39-97.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 6.",
+    "Morton KW, Mayers DF (2005) Numerical Solution of Partial Differential Equations. Cambridge University Press, chapter 2."
+  ],
+  "schema": 1,
+  "steps": [
+    {
+      "body": {
+        "text": "Until now every neuron was a single point with one voltage. Real dendrites and axons are long thin tubes, and the voltage differs from place to place. This lab treats such a tube as a cable: a core of salty cytoplasm that conducts along its length, wrapped in a membrane that leaks current out and stores charge like a capacitor.\n\nIn BioNet a cable is one population of the native component bionet.cable_passive (or bionet.cable_hh with ion channels). Each neuron of the population is one compartment, a short cylinder with a single voltage. Here the population dend is a 10 mm dendrite of radius 2 um cut into 401 compartments of 25 um, clamped at 0 mV at both ends. A steady 100 pA flows in at the middle compartment, number 200.\n\nVoltages in this lesson are measured from rest: 0 mV means resting potential. Honesty check: the membrane here is purely passive, with no channels that open or close.",
+        "type": "narrative"
+      },
+      "id": "intro",
+      "title": "A dendrite is a leaky cable"
+    },
+    {
+      "body": {
+        "answer": {
+          "kind": "numeric",
+          "tol": 0.05,
+          "unit": "of the peak",
+          "value": 0.37
+        },
+        "explanation": "About 37 percent, that is 1/e. In steady state the voltage falls off as exp(-|x|/lambda) on both sides of the input: a factor e per length constant.",
+        "prompt": "This dendrite has a length constant lambda = sqrt(a rm / (2 rL)) = 1 mm. One millimetre from the input (compartment 240), what fraction of the voltage at the input remains once everything has settled?",
+        "type": "prediction"
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "neurons": [
+            200
+          ],
+          "pop": "dend",
+          "t_ms": 150.0
+        },
+        {
+          "metric": "trace_at",
+          "neurons": [
+            240
+          ],
+          "pop": "dend",
+          "t_ms": 150.0
+        }
+      ],
+      "id": "predict_lambda",
+      "run_ms": 150.0,
+      "title": "Predict: how far does the voltage reach?"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "The input compartment reaches 7.96 mV. A millimetre away the voltage is 2.93 mV, a ratio of 0.368. The clamped ends 5 mm away hardly matter: they are five length constants away.",
+        "on_fail": "With the original settings the voltage 1 mm from the input should be 37 percent of the voltage at the input. Reload the lesson.",
+        "type": "checkpoint"
+      },
+      "extra_conditions": [
+        {
+          "den": {
+            "metric": "trace_at",
+            "neurons": [
+              200
+            ],
+            "pop": "dend",
+            "t_ms": 150.0
+          },
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "neurons": [
+              240
+            ],
+            "pop": "dend",
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.005,
+            "value": 0.3677
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "neurons": [
+              200
+            ],
+            "pop": "dend",
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.05,
+            "value": 7.956
+          }
+        }
+      ],
+      "id": "lambda_check",
+      "run_ms": 150.0,
+      "title": "Check: one length constant"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "expect_params": [
+          {
+            "name": "seg1_radius_um",
+            "pop": "dend",
+            "tol": 0.01,
+            "value": 4.0
+          }
+        ],
+        "explanation": "Now 1 mm away 49 percent remains, exp(-1/1.41). A thicker core conducts better, so the signal spreads farther. The peak itself drops to 2.8 mV: the same current now leaks out through a larger membrane area.",
+        "instruction": "Double the radius seg1_radius_um from 2 to 4 um and run. The length constant grows with the square root of the radius, so expect lambda = 1.41 mm.",
+        "type": "manipulation"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 8.0,
+            "min": 0.5,
+            "name": "seg1_radius_um",
+            "pop": "dend",
+            "step": 0.5
+          }
+        ],
+        "visible": [
+          {
+            "name": "seg1_radius_um",
+            "pop": "dend"
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "den": {
+            "metric": "trace_at",
+            "neurons": [
+              200
+            ],
+            "pop": "dend",
+            "t_ms": 150.0
+          },
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "neurons": [
+              240
+            ],
+            "pop": "dend",
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.005,
+            "value": 0.4917
+          }
+        }
+      ],
+      "id": "thicker",
+      "run_ms": 150.0,
+      "solution": [
+        {
+          "name": "seg1_radius_um",
+          "pop": "dend",
+          "value": 4.0
+        }
+      ],
+      "title": "Try: a thicker dendrite"
+    },
+    {
+      "body": {
+        "text": "To solve the cable equation on a computer, first strip it down to dV/dt = d2V/dx2, the heat equation. Put it on a rod from 0 to 1 cut into 21 grid points (dx = 0.05). The population rod does exactly that (heat_mode = 1, all numbers dimensionless). It starts as a triangle with peak 0.5 and is clamped at 0 at both ends.\n\nForward Euler updates each point from its two neighbours: V(new) = V + eta (V(left) - 2 V + V(right)), with the mesh ratio eta = dt / dx2. The parameter theta chooses the method: 0 is forward Euler, 1 is backward Euler, 0.5 is Crank-Nicolson.",
+        "type": "narrative"
+      },
+      "id": "heat",
+      "title": "From the cable to a grid of numbers"
+    },
+    {
+      "body": {
+        "answer": {
+          "correct": 2,
+          "kind": "choice",
+          "options": [
+            "Practically the same smooth decay",
+            "A slightly less accurate but smooth decay",
+            "A growing zig-zag that ends above the starting peak",
+            "The rod freezes at its starting shape"
+          ]
+        },
+        "explanation": "The zig-zag pattern. Forward Euler on this grid is stable only for eta at most one half. Above it, the shortest wiggle of the grid is amplified a little at every step.",
+        "prompt": "Forward Euler works well at dt = 0.0012 (eta = 0.48). What happens at dt = 0.0013 (eta = 0.52) after 80 steps?",
+        "type": "prediction"
+      },
+      "dt_ms": 0.0013,
+      "extra_observe": [
+        {
+          "metric": "trace_max",
+          "neurons": [
+            10
+          ],
+          "pop": "rod",
+          "window": {
+            "t_end_ms": 0.104,
+            "t_start_ms": 0.0
+          }
+        }
+      ],
+      "id": "predict_cliff",
+      "run_ms": 0.104,
+      "setup": [
+        {
+          "name": "theta",
+          "pop": "rod",
+          "value": 0.0
+        }
+      ],
+      "title": "Predict: a slightly bigger step"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "The middle point goes above the starting peak and its neighbour below zero. The answer is useless, and nothing warned you: that is why stability matters.",
+        "on_fail": "With theta = 0 and dt = 0.0013 the middle of the rod should overshoot 0.5 within 80 steps.",
+        "type": "checkpoint"
+      },
+      "dt_ms": 0.0013,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              10
+            ],
+            "pop": "rod",
+            "window": {
+              "t_end_ms": 0.104,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "neurons": [
+              9
+            ],
+            "pop": "rod",
+            "window": {
+              "t_end_ms": 0.104,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.0
+          }
+        }
+      ],
+      "id": "cliff_check",
+      "run_ms": 0.104,
+      "setup": [
+        {
+          "name": "theta",
+          "pop": "rod",
+          "value": 0.0
+        }
+      ],
+      "title": "Check: just below and just above the cliff"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "expect_params": [
+          {
+            "name": "theta",
+            "pop": "rod",
+            "tol": 0.01,
+            "value": 0.5
+          }
+        ],
+        "explanation": "Smooth again. Crank-Nicolson averages the forward and the backward Euler step and is stable at any step size. The price is a linear system per step, solved by the Thomas algorithm in a single sweep down and back up.",
+        "instruction": "Set theta to 0.5 (Crank-Nicolson) and run again with the same step dt = 0.0013.",
+        "type": "manipulation"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 1.0,
+            "min": 0.0,
+            "name": "theta",
+            "pop": "rod",
+            "step": 0.5
+          }
+        ],
+        "visible": [
+          {
+            "name": "theta",
+            "pop": "rod"
+          }
+        ]
+      },
+      "dt_ms": 0.0013,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "neurons": [
+              10
+            ],
+            "pop": "rod",
+            "window": {
+              "t_end_ms": 0.104,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "neurons": [
+              9
+            ],
+            "pop": "rod",
+            "window": {
+              "t_end_ms": 0.104,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.0
+          }
+        }
+      ],
+      "id": "cn_fix",
+      "run_ms": 0.104,
+      "setup": [
+        {
+          "name": "theta",
+          "pop": "rod",
+          "value": 0.0
+        }
+      ],
+      "solution": [
+        {
+          "name": "theta",
+          "pop": "rod",
+          "value": 0.5
+        }
+      ],
+      "title": "Try: Crank-Nicolson at the same step"
+    },
+    {
+      "body": {
+        "text": "Backward Euler and Crank-Nicolson need the new voltages of all points at once: A V(new) = D V(old). Each row of A links a point only to its two neighbours, so A is tridiagonal. The Thomas algorithm eliminates the entry below the diagonal row by row from top to bottom, then solves from the bottom row back up. That costs a handful of operations per row, O(n), instead of the O(n3) of general elimination.\n\nIt is safe because every row is diagonally dominant: the diagonal 1 + 2 theta eta is larger than the sum of the two off-diagonals 2 theta eta. Rounding errors then cannot grow.",
+        "type": "narrative"
+      },
+      "id": "thomas",
+      "title": "Solving the system in one sweep"
+    },
+    {
+      "body": {
+        "answer": {
+          "correct": 2,
+          "kind": "choice",
+          "options": [
+            "They pass through each other and reach the opposite ends",
+            "They add up to one big spike that travels on",
+            "They annihilate and the axon falls silent",
+            "They bounce back towards the ends"
+          ]
+        },
+        "explanation": "They annihilate. Behind each action potential the sodium channels are inactivated, so neither wave can enter the stretch the other has just used. Every compartment fires exactly once.",
+        "prompt": "The population axon is a 4 mm squid-type axon with Hodgkin-Huxley channels in each of its 101 compartments. Both ends are kicked at t = 0, so two action potentials start towards each other. What happens when they meet in the middle?",
+        "type": "prediction"
+      },
+      "dt_ms": 0.02,
+      "extra_observe": [
+        {
+          "level": 0.0,
+          "metric": "crossing_count",
+          "neurons": [
+            50
+          ],
+          "pop": "axon",
+          "window": {
+            "t_end_ms": 8.0,
+            "t_start_ms": 0.0
+          }
+        }
+      ],
+      "id": "predict_collision",
+      "run_ms": 8.0,
+      "title": "Predict: two action potentials meet"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "0.47 mm/ms, the same between 0.5 and 1.5 mm as anywhere else: constant speed. Timing only the arrival at 1 mm gives about 2.5 ms per mm, because it includes the start-up at the ends.",
+        "on_fail": "With the original axon the AP should travel at about 0.47 mm/ms and the middle compartment should fire once.",
+        "type": "checkpoint"
+      },
+      "dt_ms": 0.02,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "distance": 1.0,
+            "level": 0.0,
+            "metric": "crossing_velocity",
+            "neurons": [
+              12,
+              37
+            ],
+            "pop": "axon",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.005,
+            "value": 0.4726
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              50
+            ],
+            "pop": "axon",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "level": 0.0,
+            "metric": "crossing_count",
+            "neurons": [
+              100
+            ],
+            "pop": "axon",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "tol": 0.0,
+            "value": 1.0
+          }
+        }
+      ],
+      "id": "speed_check",
+      "instruments": [
+        {
+          "kind": "space_time",
+          "pop": "axon",
+          "state": "v"
+        }
+      ],
+      "run_ms": 8.0,
+      "title": "Check: speed and annihilation"
+    },
+    {
+      "body": {
+        "conditions": [],
+        "explanation": "At a radius of 2 um the speed is 0.67 mm/ms, the square root of 2 times faster. The squid's giant axon, half a millimetre thick, uses exactly this trick for its escape reflex.",
+        "goal": "Make the action potential travel at more than 0.6 mm/ms by changing only the radius of the axon.",
+        "hints": [
+          "The speed of an unmyelinated axon grows with the square root of its diameter.",
+          "Try a radius of 2 um."
+        ],
+        "type": "challenge"
+      },
+      "controls": {
+        "changeable": [
+          {
+            "max": 4.0,
+            "min": 0.5,
+            "name": "seg1_radius_um",
+            "pop": "axon",
+            "step": 0.5
+          }
+        ],
+        "visible": [
+          {
+            "name": "seg1_radius_um",
+            "pop": "axon"
+          }
+        ]
+      },
+      "dt_ms": 0.02,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "distance": 1.0,
+            "level": 0.0,
+            "metric": "crossing_velocity",
+            "neurons": [
+              12,
+              37
+            ],
+            "pop": "axon",
+            "window": {
+              "t_end_ms": 8.0,
+              "t_start_ms": 0.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 0.6
+          }
+        }
+      ],
+      "id": "faster_axon",
+      "run_ms": 8.0,
+      "solution": [
+        {
+          "name": "seg1_radius_um",
+          "pop": "axon",
+          "value": 2.0
+        }
+      ],
+      "title": "Challenge: a faster axon"
+    },
+    {
+      "body": {
+        "model_answer": "Where the membrane is depolarised, sodium channels open and current flows in. This current spreads along the core into the neighbouring compartments, the passive cable part, and charges them up to threshold, so they fire in turn. A thicker core has a smaller axial resistance, so the current spreads farther and charges the neighbours faster; the length constant grows with the square root of the radius and so does the speed.",
+        "prompt": "Nothing pushes the action potential along the axon. Using the cable and the sodium channels, explain why it moves at all, and why a thicker axon is faster.",
+        "type": "reflection"
+      },
+      "id": "wrap_up",
+      "title": "Reflect: where does the speed come from?"
+    }
+  ],
+  "summary": "Treat a dendrite as a leaky cable and measure its length constant, see why forward Euler falls off a stability cliff while Crank-Nicolson does not, and watch two action potentials collide and annihilate on a squid-type axon.",
+  "title": "Cables: how voltage spreads and how action potentials travel",
+  "version": "0.1.0"
+}

@@ -1,0 +1,148 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_ch_gs_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "ch_gs",
+        "type": "state_probe"
+      },
+      "label": "Probe: Chattering, book program (V then U) v_pad"
+    },
+    "probe_ch_jacobi_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "ch_jacobi",
+        "type": "state_probe"
+      },
+      "label": "Probe: Chattering, simultaneous update v_pad"
+    },
+    "raster_ch_gs": {
+      "kind": {
+        "target": {
+          "node": "ch_gs",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Chattering, book program (V then U)"
+    },
+    "raster_ch_jacobi": {
+      "kind": {
+        "target": {
+          "node": "ch_jacobi",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Chattering, simultaneous update"
+    }
+  },
+  "meta": {
+    "description": "A chattering Izhikevich neuron driven with 600 pA, stepped once as in the book's Python program and once with a simultaneous update.",
+    "title": "Chattering neuron stepped like the book's program"
+  },
+  "populations": {
+    "ch_gs": {
+      "component": "book.izhikevich2007_gs",
+      "label": "Chattering, book program (V then U)",
+      "params": {
+        "a": 0.03,
+        "b": 1.0,
+        "c": -40.0,
+        "c_m": 50.0,
+        "d": 150.0,
+        "i_e": 0.0,
+        "k": 1.5,
+        "v_peak": 25.0,
+        "v_rest": -60.0,
+        "v_thresh": -40.0
+      },
+      "size": 1
+    },
+    "ch_jacobi": {
+      "component": "book.izhikevich2007",
+      "label": "Chattering, simultaneous update",
+      "params": {
+        "a": 0.03,
+        "b": 1.0,
+        "c": -40.0,
+        "c_m": 50.0,
+        "d": 150.0,
+        "i_e": 0.0,
+        "k": 1.5,
+        "v_peak": 25.0,
+        "v_rest": -60.0,
+        "v_thresh": -40.0
+      },
+      "size": 1
+    },
+    "trigger": {
+      "component": "bionet.single_spike",
+      "label": "Silent trigger for the electrodes (never fires)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "stim_gs": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "600 pA from 30 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 30.0
+      },
+      "post": {
+        "node": "ch_gs",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 600.0
+    },
+    "stim_jacobi": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "600 pA from 30 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 30.0
+      },
+      "post": {
+        "node": "ch_jacobi",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 600.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 300.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_08_fhn_hopf",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_07_nullclines_vdp",
+    "t07_04_fhn_excitability",
+    "t04_07_fi_type2"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "fhn_recap": {
+      "reader_anchor": "i0"
+    },
+    "predict_stable": {
+      "reader_anchor": "i0"
+    },
+    "stable_at_0": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "i0",
+      "figures": [
+        "7.6"
+      ]
+    },
+    "predict_minus04": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "i04"
+    },
+    "unstable_at_m04": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "i04",
+      "figures": [
+        "7.6"
+      ]
+    },
+    "predict_onset_shape": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "hopf"
+    },
+    "ramp": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "hopf",
+      "figures": [
+        "7.7"
+      ]
+    },
+    "scan": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "type2_link": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "type2"
+    },
+    "trap": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "trap",
+      "widgets": [
+        "w_trap"
+      ],
+      "figures": [
+        "7.7"
+      ]
+    },
+    "why_matters": {
+      "plan": [
+        "S9"
+      ],
+      "reader_anchor": "type2"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_stable",
+      "condition": "trace_min of fhn0.x1 in [0, 40) ms",
+      "value": 1.187581
+    },
+    {
+      "step": "stable_at_0",
+      "condition": "spike_count of fhn0 in [0, 80) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "stable_at_0",
+      "condition": "trace_at of fhn0.x1 at 80 ms = 1.199408 +/- 0.002",
+      "value": 1.199408
+    },
+    {
+      "step": "stable_at_0",
+      "condition": "trace_at of fhn0.x2 at 80 ms = -0.62426 +/- 0.002",
+      "value": -0.62426
+    },
+    {
+      "step": "stable_at_0",
+      "condition": "crossing_count of fhn0.x1 in [0, 40) ms = 1 +/- 0",
+      "value": 1.0
+    },
+    {
+      "step": "stable_at_0",
+      "condition": "trace_min of fhn0.x1 in [0, 40) ms = 1.18758 +/- 0.002",
+      "value": 1.187581
+    },
+    {
+      "step": "predict_minus04",
+      "condition": "spike_count of fhnm in [0, 100) ms",
+      "value": 7.0
+    },
+    {
+      "step": "unstable_at_m04",
+      "condition": "v_max of fhnm in [0, 10) ms < 1",
+      "value": 0.939864
+    },
+    {
+      "step": "unstable_at_m04",
+      "condition": "spike_count of fhnm in [0, 100) ms >= 5",
+      "value": 7.0
+    },
+    {
+      "step": "unstable_at_m04",
+      "condition": "crossing_period of fhnm.x1 in [50, 100) ms = 11.2279 +/- 0.05",
+      "value": 11.22789
+    },
+    {
+      "step": "predict_onset_shape",
+      "condition": "first_spike_time of ramp in [0, 1200) ms",
+      "value": 915.31
+    },
+    {
+      "step": "ramp",
+      "condition": "spike_count of ramp in [0, 700) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "ramp",
+      "condition": "first_spike_time of ramp in [0, 1200) ms = 915.31 +/- 0.5",
+      "value": 915.31
+    },
+    {
+      "step": "ramp",
+      "condition": "crossing_count of ramp.x1 in [0, 900) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "ramp",
+      "condition": "trace_min of ramp.x1 in [1000, 1200) ms < -1.5",
+      "value": -1.829212
+    },
+    {
+      "step": "ramp",
+      "condition": "trace_at of ramp.i_in at 915.31 ms = -0.457655 +/- 0.003",
+      "value": -0.457655
+    },
+    {
+      "step": "scan",
+      "condition": "first x where the curve exceeds 0.5 = -0.34 +/- 0.005",
+      "value": -0.34
+    },
+    {
+      "step": "scan",
+      "condition": "curve at x = -0.32 = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "scan",
+      "condition": "curve at x = -0.34 >= 3",
+      "value": 3.0
+    }
+  ]
+}

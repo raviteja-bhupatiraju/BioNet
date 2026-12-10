@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_04_superposition",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_03_length_constant"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "intro": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "two-inputs"
+    },
+    "predict_sum": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "two-inputs"
+    },
+    "superposition": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "two-inputs",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.3"
+      ]
+    },
+    "green": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "green"
+    },
+    "predict_uniform": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "uniform"
+    },
+    "uniform": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "uniform",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.4"
+      ],
+      "note": "Uniform input via segment line current seg2_iline = 0.1 pA/um (= 1e-10 A per mm)."
+    },
+    "hit_ten": {
+      "reader_anchor": "two-inputs",
+      "note": "Bonus lab (user mandate): linearity used to scale the inputs."
+    },
+    "limits": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "limits"
+    },
+    "dimensionless": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "dimensionless"
+    },
+    "conductance_not_add": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "limits"
+    }
+  },
+  "pins": [
+    {
+      "step": "superposition",
+      "condition": "trace_at of both[240].v at 150 ms",
+      "value": 9.029236793518066,
+      "tol": 0.0018058473587036134
+    },
+    {
+      "step": "superposition",
+      "condition": "trace_at of both[200].v at 150 ms",
+      "value": 5.8509931564331055,
+      "tol": 0.0011701986312866212
+    },
+    {
+      "step": "superposition",
+      "condition": "(trace_at of both[240].v at 150 ms) - (trace_at of right[240].v at 150 ms)",
+      "value": 1.0755443572998047,
+      "tol": 0.00021510887145996096
+    },
+    {
+      "step": "superposition",
+      "condition": "(trace_at of both[160].v at 150 ms) - (trace_at of left[160].v at 150 ms)",
+      "value": 1.0755443572998047,
+      "tol": 0.00021510887145996096
+    },
+    {
+      "step": "superposition",
+      "condition": "(trace_at of both[200].v at 150 ms) / (trace_at of left[200].v at 150 ms)",
+      "value": 2.0,
+      "tol": 0.0004
+    },
+    {
+      "step": "uniform",
+      "condition": "trace_at of uniform[199, 200].v at 150 ms",
+      "value": 10.057114601135254,
+      "tol": 0.002011422920227051
+    },
+    {
+      "step": "uniform",
+      "condition": "(trace_at of uniform[119, 120].v at 150 ms) / (trace_at of uniform[199, 200].v at 150 ms)",
+      "value": 0.25092482454138193,
+      "tol": 5.018496490827639e-05
+    }
+  ]
+}

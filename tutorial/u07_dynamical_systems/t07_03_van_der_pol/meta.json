@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_03_van_der_pol",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_02_linear_oscillator"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "negative_damping": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "negative-damping"
+    },
+    "predict_converge": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "one-cycle"
+    },
+    "limit_cycle": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "one-cycle",
+      "figures": [
+        "7.2"
+      ]
+    },
+    "attractor": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "attractor"
+    },
+    "kick": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "attractor"
+    },
+    "heart": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "heart"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_converge",
+      "condition": "trace_max of vdp_in.x1 in [15, 40) ms",
+      "value": 2.023301
+    },
+    {
+      "step": "predict_converge",
+      "condition": "trace_max of vdp_out.x1 in [15, 40) ms",
+      "value": 2.023299
+    },
+    {
+      "step": "limit_cycle",
+      "condition": "v_max of vdp_in in [15, 40) ms = 2.0233 +/- 0.01",
+      "value": 2.023301
+    },
+    {
+      "step": "limit_cycle",
+      "condition": "crossing_period of vdp_in.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+      "value": 8.859094
+    },
+    {
+      "step": "limit_cycle",
+      "condition": "crossing_period of vdp_out.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+      "value": 8.859089
+    },
+    {
+      "step": "limit_cycle",
+      "condition": "trace_max of vdp_out.x1 in [15, 40) ms = 2.0233 +/- 0.01",
+      "value": 2.023299
+    },
+    {
+      "step": "limit_cycle",
+      "condition": "(trace_max of vdp_in.x1 in [15, 40) ms) - (trace_max of vdp_out.x1 in [15, 40) ms) in [-0.01, 0.01]",
+      "value": 2e-06
+    },
+    {
+      "step": "kick",
+      "condition": "v_max of vdp_far in [20, 40) ms = 2.0233 +/- 0.02",
+      "value": 2.023304
+    },
+    {
+      "step": "kick",
+      "condition": "crossing_period of vdp_far.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+      "value": 8.859099
+    }
+  ]
+}

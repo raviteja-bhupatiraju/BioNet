@@ -1,0 +1,857 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_03_alpha_conductance",
+  "title": "The synaptic equivalent circuit and the alpha function",
+  "version": "0.1.0",
+  "summary": "A synapse is a conductance in series with a battery. You will see that its current depends on the voltage, calibrate an alpha function, and compare it with an exponential shape.",
+  "misconception": {
+    "statement": "A synapse injects a fixed current.",
+    "why_plausible": "Wiring diagrams draw a synapse as an arrow carrying a signal, and many simple models do add a fixed current per spike.",
+    "correct_view": "A chemical synapse opens a conductance; the current G(E_syn - V) shrinks as V approaches E_syn. Honest caveat: for small inputs near rest the driving force changes little, so current-based models are often a fine approximation.",
+    "how_attacked": "predict_force asks for a guess; driving_force shows the same 10 nS synapse giving about 7.6 mV at rest and 5.3 mV at -45 mV."
+  },
+  "learning_goals": [
+    "Draw a synapse as a time-varying conductance in series with a battery E_syn.",
+    "Compute a postsynaptic current I_syn = G(E_syn - V) and tell an EPSC from an IPSC.",
+    "State that the alpha function peaks at tau_alpha and compute K = e G_peak / tau_alpha.",
+    "Contrast the alpha and exponential conductance shapes."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "book.alpha_cond",
+    "book.exp_cond_gen",
+    "book.lif_cond",
+    "book.dual_exp_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Koch C (1999) Biophysics of Computation. Oxford University Press.",
+    "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "src",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10.0
+          ]
+        ]
+      },
+      {
+        "id": "post_a",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "post_e",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "drv_rest",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      },
+      {
+        "id": "drv_up",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "v_rest",
+            -45.0
+          ],
+          [
+            "v_th",
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "post_d",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "alpha",
+        "pre": "src",
+        "post": "post_a",
+        "synapse": "book.alpha_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_alpha",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "expo",
+        "pre": "src",
+        "post": "post_e",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "push_rest",
+        "pre": "src",
+        "post": "drv_rest",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ]
+        ]
+      },
+      {
+        "id": "push_up",
+        "pre": "src",
+        "post": "drv_up",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ]
+        ]
+      },
+      {
+        "id": "dual",
+        "pre": "src",
+        "post": "post_d",
+        "synapse": "book.dual_exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_rise",
+            0.2
+          ],
+          [
+            "tau_decay",
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 40.0,
+    "probes": [
+      {
+        "pop": "post_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_a",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_e",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "drv_rest",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "drv_up",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_d",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "post_d",
+        "state": "g_e_obs",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "circuit",
+      "title": "A conductance with a battery",
+      "body": {
+        "type": "narrative",
+        "text": "In unit 2 we pushed a neuron with an injected current. Now a synapse does the pushing.\n\nWe draw the synapse as a new branch of the neuron's circuit (Fig. 3.2). The branch is a conductance G_syn in series with a battery E_syn. When a spike arrives, G_syn rises and falls back. While it is open, current flows through the branch.\n\nThe current is I_syn = G_syn x (E_syn - V). For an AMPA synapse E_syn is about 0 mV. The membrane equation becomes C dV/dt = -(V - E_rest)/R + I_syn. Read it as: capacitance times the rate of change of V equals the leak current plus the synaptic current. The leak pulls V back to rest; the synapse pulls V toward E_syn while G_syn is open.\n\nUnits: G_syn in nanosiemens (nS), voltages in mV, so I_syn comes out in picoamps (pA). Example: 1 nS x 65 mV = 65 pA."
+      }
+    },
+    {
+      "id": "predict_epsc_sign",
+      "title": "Guess first: EPSC or IPSC?",
+      "body": {
+        "type": "prediction",
+        "prompt": "I_syn = G x (E_syn - V). With E_syn = 0 mV and V = -65 mV, is the current positive (pushing the voltage up) or negative?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Positive: an excitatory current (EPSC)",
+            "Negative: an inhibitory current (IPSC)"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "E_syn - V = 0 - (-65) = +65 mV, so the current pushes the voltage up. That is an excitatory postsynaptic current."
+      }
+    },
+    {
+      "id": "predict_force",
+      "title": "Guess first: same synapse, two cells",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two cells get exactly the same synapse: 10 nS, battery at 0 mV. One rests at -65 mV. The other is held at -45 mV. Which one gets the bigger bump?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The cell at -65 mV",
+            "Both the same",
+            "The cell at -45 mV"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "The push is G x (E_syn - V). At -65 mV the voltage is 65 mV from the battery. At -45 mV it is only 45 mV away, so the same conductance pushes less."
+      }
+    },
+    {
+      "id": "driving_force",
+      "title": "Watch: current depends on voltage",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "drv_rest",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 11.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "drv_up",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 11.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -45.0,
+              "tol": 0.001
+            }
+          }
+        ],
+        "on_fail": "Both cells should show a bump after 11 ms, smaller for the cell at -45 mV. If not, please report it.",
+        "explanation": "The cell at rest rises by about 7.6 mV. The cell at -45 mV rises by only about 5.3 mV, although the conductance is identical. A synapse is not a current source. Its current shrinks as the voltage nears its battery."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "drv_rest",
+            "window": {
+              "t_start_ms": 11.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -57.409,
+            "tol": 0.05
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "drv_up",
+            "window": {
+              "t_start_ms": 11.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -39.745,
+            "tol": 0.05
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "drv_rest",
+              "state": "v"
+            },
+            {
+              "pop": "drv_up",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alpha",
+      "title": "The alpha function",
+      "body": {
+        "type": "narrative",
+        "text": "What shape does G_syn have? A popular choice is the alpha function: G(t) = K x t x e^(-t/tau_alpha), for t after the spike arrives.\n\nRead it as two factors. The factor t grows from zero, so G starts at zero and rises. The factor e^(-t/tau_alpha) is exponential decay: it starts at 1 and shrinks to 37 percent after one tau_alpha. Their product is a bump. K is a scale factor that sets the bump's height.\n\nIt starts at zero, rises, peaks exactly at t = tau_alpha, and decays. It falls to 1 percent of its peak after 7.64 tau_alpha. For an AMPA synapse we use tau_alpha = 0.5 ms.\n\nThe alpha function only describes the measured shape. It says nothing about molecules. A model that copies what happens without modelling how is called phenomenological."
+      }
+    },
+    {
+      "id": "predict_k",
+      "title": "Guess first: set the strength",
+      "body": {
+        "type": "prediction",
+        "prompt": "We want a peak conductance of 1 nS with tau_alpha = 0.5 ms. The peak value is G(tau_alpha) = K x tau_alpha / e. What must K be, in nS per ms?",
+        "answer": {
+          "kind": "numeric",
+          "value": 5.44,
+          "tol": 0.1,
+          "unit": "nS/ms"
+        },
+        "observe": [],
+        "explanation": "K = e x G_peak / tau_alpha = 2.718 x 1 / 0.5 = 5.44 nS per ms. BioNet's alpha synapse does this for you: its weight is the peak conductance."
+      }
+    },
+    {
+      "id": "alpha_peak",
+      "title": "Watch: the peak lands where predicted",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "post_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.687,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "The conductance should peak at 1 nS, 0.5 ms after the spike arrives at 11 ms. If not, please report it.",
+        "explanation": "The spike leaves at 10 ms and arrives at 11 ms. The conductance peaks at 1 nS at 11.5 ms, exactly tau_alpha later. The voltage rises by only about 0.3 mV. A 1 nS conductance that lasts about a millisecond moves little charge."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_a",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_a",
+            "state": "g_e_obs",
+            "t_ms": 11.5
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.001
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_a",
+            "state": "g_e_obs",
+            "t_ms": 11.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-06
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "alpha conductance",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "g_e_obs"
+            }
+          ],
+          "overlays": []
+        }
+      ],
+      "book": {
+        "items": [
+          "3.4",
+          "3.5"
+        ],
+        "figures": [
+          "3.3"
+        ],
+        "pages": [
+          84
+        ]
+      }
+    },
+    {
+      "id": "exp_shape",
+      "title": "Watch: the exponential shape",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post_e",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The exponential conductance should jump to 1 nS at 11 ms and decay. If not, please report it.",
+        "explanation": "The exponential shape G = K x e^(-t/tau) jumps to its peak at once and then decays: after one tau (0.5 ms) it is down to 37 percent. It is simpler and cheaper than the alpha function, but a little less realistic. A dual exponential lets you set the rise and the decay separately."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_e",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_e",
+            "state": "g_e_obs",
+            "t_ms": 11.5
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.3679,
+            "tol": 0.005
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "g_e_obs"
+            },
+            {
+              "pop": "post_e",
+              "state": "g_e_obs"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.6"
+        ],
+        "figures": [
+          "3.3"
+        ],
+        "pages": [
+          85
+        ]
+      }
+    },
+    {
+      "id": "dual_exp",
+      "title": "Watch: rise and decay set separately",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "post_d",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": -64.8,
+              "hi": -63.5
+            }
+          }
+        ],
+        "on_fail": "The dual exponential should rise to 1 nS about half a millisecond after the spike arrives, then decay with a 2 ms time constant. If not, please report it.",
+        "explanation": "The dual exponential is the difference of two decays, a slow one (tau_decay = 2 ms) minus a fast one (tau_rise = 0.2 ms). It starts at zero, rises fast, peaks at 1 nS about 0.51 ms after arrival and then decays slowly. Real AMPA synapses look like this. Because it lasts longer than the alpha pulse, it moves more charge and the voltage bump is larger."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "t_ms": 11.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 1e-06
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "t_ms": 11.2
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.7705,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "t_ms": 13.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.5278,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "t_ms": 15.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.1942,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_time",
+            "pop": "post_d",
+            "state": "g_e_obs",
+            "neurons": [
+              0
+            ],
+            "level": 0.5,
+            "window": {
+              "t_start_ms": 10.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 11.05,
+            "hi": 11.2
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "post_d",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "post_a",
+            "state": "v",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": 0.1
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "alpha vs dual exponential conductance",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "g_e_obs"
+            },
+            {
+              "pop": "post_d",
+              "state": "g_e_obs"
+            }
+          ]
+        },
+        {
+          "kind": "trace",
+          "title": "membrane potential",
+          "traces": [
+            {
+              "pop": "post_a",
+              "state": "v"
+            },
+            {
+              "pop": "post_d",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "component": "book.dual_exp_cond",
+          "ode": 0,
+          "caption": "slow component a"
+        },
+        {
+          "component": "book.dual_exp_cond",
+          "ode": 1,
+          "caption": "fast component b; G = a - b"
+        }
+      ],
+      "book": {
+        "items": [
+          "3.7"
+        ],
+        "pages": [
+          86
+        ]
+      }
+    },
+    {
+      "id": "phenomenological",
+      "title": "Think about it: description or mechanism?",
+      "body": {
+        "type": "reflection",
+        "prompt": "The alpha function is called a phenomenological model. What does it leave out?",
+        "model_answer": "The mechanism: transmitter release, diffusion across the cleft and binding to receptors. It only reproduces the measured shape of the conductance."
+      }
+    }
+  ],
+  "recap": [
+    "A synapse is a conductance G(t) in series with a battery E_syn.",
+    "I_syn = G (E_syn - V): positive (EPSC) when E_syn is above V.",
+    "The same conductance pushes less when the voltage is near E_syn.",
+    "The alpha function peaks at tau_alpha; K = e G_peak / tau_alpha.",
+    "The exponential shape jumps up at once and decays; the dual exponential sets rise and decay separately.",
+    "Dual exponential: G = w N (e^(-t/tau_decay) - e^(-t/tau_rise)), a slow decay minus a fast one; w is the peak and N rescales the bump so its peak equals w."
+  ],
+  "quiz": [
+    {
+      "question": "An alpha function with tau_alpha = 2 ms peaks at...",
+      "options": [
+        "0 ms",
+        "2 ms",
+        "7.64 ms"
+      ],
+      "correct": 1,
+      "why": "The alpha function always peaks at t = tau_alpha."
+    },
+    {
+      "question": "Raising V toward E_syn makes the synaptic current...",
+      "options": [
+        "bigger",
+        "smaller",
+        "unchanged"
+      ],
+      "correct": 1,
+      "why": "The driving force E_syn - V shrinks."
+    },
+    {
+      "question": "Why is the alpha function called phenomenological?",
+      "options": [
+        "It describes the shape without the mechanism",
+        "It was measured in frogs",
+        "It is exact"
+      ],
+      "correct": 0,
+      "why": "It fits the measured conductance but models no molecules."
+    }
+  ],
+  "layout": {
+    "src": [
+      40,
+      0
+    ],
+    "post_a": [
+      300,
+      -150
+    ],
+    "post_e": [
+      300,
+      -50
+    ],
+    "drv_rest": [
+      300,
+      50
+    ],
+    "drv_up": [
+      300,
+      150
+    ],
+    "post_d": [
+      2.0,
+      2.0
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.4",
+      "3.5",
+      "3.6"
+    ],
+    "figures": [
+      "3.2",
+      "3.3"
+    ],
+    "pages": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ]
+  }
+}

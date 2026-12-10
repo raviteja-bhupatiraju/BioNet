@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "w5",
+  "unit": 5,
+  "title": "Cable Coast",
+  "tagline": "Voltage spreads, fades and travels.",
+  "story": "Along the coast, voltage flows like a tide. It fades as it goes, unless a spike carries it.",
+  "color": "tab_docs",
+  "icon": "wave",
+  "pages": [
+    145,
+    202
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t05_01_why_cables",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t05_02_cable_equation",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t05_03_length_constant",
+      "kind": "level"
+    },
+    {
+      "id": "mg_est_lambda",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_03_length_constant"
+    },
+    {
+      "id": "bionet.tutorial.t05_04_superposition",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.game.lab_shrink_cable",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t05_04_superposition"
+    },
+    {
+      "id": "mg_slip_p157",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_04_superposition"
+    },
+    {
+      "id": "bionet.tutorial.t05_05_fe_heat",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig5_7",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_05_fe_heat"
+    },
+    {
+      "id": "mg_slip_p164",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_05_fe_heat"
+    },
+    {
+      "id": "bionet.tutorial.t05_06_stability",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t05_07_backward_euler",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig5_9",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_07_backward_euler"
+    },
+    {
+      "id": "bionet.tutorial.t05_08_cn_boundaries",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig5_11",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_08_cn_boundaries"
+    },
+    {
+      "id": "bionet.tutorial.t05_09_full_cable_solver",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t05_10_constant_input",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig5_20",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_10_constant_input"
+    },
+    {
+      "id": "bionet.tutorial.t05_11_alpha_input",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t05_12_ap_propagation",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.14_book_ch5_cable",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t05_12_ap_propagation"
+    },
+    {
+      "id": "mg_seq_fig5_22",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_12_ap_propagation"
+    },
+    {
+      "id": "mg_slip_p185",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_12_ap_propagation"
+    },
+    {
+      "id": "bionet.tutorial.t05_13_tridiagonal",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig5_18",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_13_tridiagonal"
+    },
+    {
+      "id": "mg_seq_thomas",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_13_tridiagonal"
+    },
+    {
+      "id": "mg_slip_p188",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t05_13_tridiagonal"
+    },
+    {
+      "id": "bionet.game.boss.b5_cable_crossing",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_total_runs",
+            "n": 6
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "all_predictions",
+          "kind": "predict_all",
+          "medal": "silver",
+          "text": "Get every prediction right"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 5",
+    "entries": [
+      {
+        "author": "Gerstner and Kistler",
+        "year": 2002,
+        "title": "Spiking Neuron Models"
+      },
+      {
+        "author": "Morton and Mayers",
+        "year": 2005,
+        "title": "Numerical Solution of Partial Differential Equations"
+      },
+      {
+        "author": "Mascagni and Sherman",
+        "year": 1998,
+        "title": "Numerical Methods for Neuronal Modeling"
+      }
+    ]
+  }
+}

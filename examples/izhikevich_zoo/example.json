@@ -1,0 +1,55 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 500.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 54,
+        "count_min": 36,
+        "pop": "chattering"
+      },
+      {
+        "count_max": 75,
+        "count_min": 55,
+        "pop": "fast_spiking"
+      },
+      {
+        "count_max": 22,
+        "count_min": 13,
+        "pop": "intrinsic_bursting"
+      },
+      {
+        "count_max": 48,
+        "count_min": 32,
+        "pop": "low_threshold"
+      },
+      {
+        "count_max": 16,
+        "count_min": 9,
+        "pop": "regular_spiking"
+      }
+    ],
+    "relations": [
+      {
+        "factor": 3.0,
+        "less": "regular_spiking",
+        "more": "fast_spiking"
+      }
+    ]
+  },
+  "one_line": "Five neurons built from the same simple equations fire in five different styles because four numbers differ.",
+  "schema": 1,
+  "tags": [
+    "firing_patterns",
+    "bursting",
+    "single_neuron"
+  ],
+  "title": "The Izhikevich zoo of firing patterns",
+  "try_this": [
+    "Change d of the regular spiking neuron from 8 to 2. Which other neuron does it start to look like?",
+    "Lower the input of every neuron to 500 pA. Do all of them still fire?",
+    "Raise c of the regular spiking neuron to -50 mV. Do bursts appear?"
+  ],
+  "what_to_watch": "All five get the same input. Regular spiking slows down after the first spikes. Intrinsic bursting starts with a quick pair of spikes and then fires singly. Chattering fires tight bursts again and again. Fast spiking fires quickly and steadily. Low-threshold spiking starts very fast and then slows down. Only a, b, c and d differ between them."
+}

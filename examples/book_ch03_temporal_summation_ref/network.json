@@ -1,0 +1,155 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_alpha_direct_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "alpha_direct",
+        "type": "state_probe"
+      },
+      "label": "Probe: Alpha, direct method g_e_obs"
+    },
+    "probe_alpha_trace_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "alpha_trace",
+        "type": "state_probe"
+      },
+      "label": "Probe: Alpha, trace method g_e_obs"
+    },
+    "probe_exp_direct_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "exp_direct",
+        "type": "state_probe"
+      },
+      "label": "Probe: Exponential, direct method g_e_obs"
+    },
+    "raster_train": {
+      "kind": {
+        "target": {
+          "node": "train",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Poisson train, 30 Hz"
+    }
+  },
+  "meta": {
+    "description": "A 30 Hz Poisson train with a 2 ms dead time drives alpha and exponential synapses; close spikes make their conductances pile up.",
+    "title": "Temporal summation of a refractory spike train"
+  },
+  "populations": {
+    "alpha_direct": {
+      "component": "book.lif_cond",
+      "label": "Alpha, direct method",
+      "params": {},
+      "size": 1
+    },
+    "alpha_trace": {
+      "component": "book.lif_cond",
+      "label": "Alpha, trace method",
+      "params": {},
+      "size": 1
+    },
+    "exp_direct": {
+      "component": "book.lif_cond",
+      "label": "Exponential, direct method",
+      "params": {},
+      "size": 1
+    },
+    "train": {
+      "component": "book.poisson_ref",
+      "label": "Poisson train, 30 Hz, 2 ms dead time",
+      "params": {
+        "rate": 0.03,
+        "seed": 1.0,
+        "t_ref": 2.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "train_ad": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Direct alpha sum",
+      "params": {
+        "kernel": 0.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "alpha_direct",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 0.7357588823428847
+    },
+    "train_at": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Alpha trace",
+      "params": {
+        "tau_alpha": 2.0
+      },
+      "post": {
+        "node": "alpha_trace",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.7357588823428847
+    },
+    "train_ed": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Direct exponential sum",
+      "params": {
+        "kernel": 1.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "exp_direct",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 200.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

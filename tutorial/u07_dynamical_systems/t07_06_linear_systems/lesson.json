@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_06_linear_systems",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Linear systems, eigenvalues and the trace-determinant map",
+  "summary": "Write a linear 2-D system as dx/dt = M x + b. Its trace and determinant give the eigenvalues, and these classify the equilibrium as a saddle, node, spiral or centre without solving anything.",
+  "misconception": {
+    "statement": "You must solve a linear system to know how it behaves.",
+    "why_plausible": "In school, understanding an equation usually means solving it.",
+    "correct_view": "The trace and determinant of M alone tell you the type: spiral, centre, node or saddle. Honest caveat: the exact trajectory still needs the eigenvectors and the start point.",
+    "how_attacked": "predict_spring_eig classifies the spring from τ and Δ; make_spiral and saddle confirm the classification by simulation."
+  },
+  "learning_goals": [
+    "Compute the trace, determinant and eigenvalues of a 2 × 2 matrix.",
+    "Classify the equilibrium from τ and Δ.",
+    "Connect each class to a phase portrait."
+  ],
+  "components": [
+    "book.linear_osc"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 263-270, 278-280.",
+    "Boyce WE, DiPrima RC (1997) Elementary Differential Equations and Boundary Value Problems, 6th ed. Wiley.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "lin",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "saddle",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            1.0
+          ],
+          [
+            "m12",
+            0.0
+          ],
+          [
+            "m21",
+            0.0
+          ],
+          [
+            "m22",
+            -1.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            0.01
+          ],
+          [
+            "x2_0",
+            1.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 20.0,
+    "probes": [
+      {
+        "pop": "lin",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lin",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "saddle",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "saddle",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "matrix_form",
+      "title": "Write it as a matrix",
+      "body": {
+        "type": "narrative",
+        "text": "A linear 2-D system is dx/dt = M x + b, with a 2 × 2 matrix M and a constant vector b. Think of M as a function: give it a point, it returns that point's arrow. Its equilibrium, where both rates are zero, is x_eq = -M⁻¹ b.\n\nThat works when M has an inverse, which means its determinant is not zero. For the spring, b = 0 and the equilibrium is the origin."
+      }
+    },
+    {
+      "id": "eigen",
+      "title": "Special directions",
+      "body": {
+        "type": "narrative",
+        "text": "A matrix usually turns arrows. Along a few special directions it only stretches them. Try solutions of the form x = ξ e^(λt). They work when M ξ = λ ξ: ξ is an eigenvector and λ an eigenvalue.\n\nFor a 2 × 2 matrix, λ = (τ ± √(τ² - 4Δ))/2. Here τ is the trace (the sum of the diagonal) and Δ the determinant, m11 m22 - m12 m21."
+      }
+    },
+    {
+      "id": "predict_spring_eig",
+      "title": "The spring's eigenvalues",
+      "body": {
+        "type": "prediction",
+        "prompt": "For the spring, M = [[0, 1], [-2, 0]], so τ = 0 and Δ = 2. Use λ = (τ ± √(τ² - 4Δ))/2. What are the eigenvalues?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "±√2, both real",
+            "±i√2, purely imaginary",
+            "0 and 2"
+          ],
+          "correct": 1
+        },
+        "explanation": "√(0 - 8) is imaginary, so λ = ±i√2: a pure rotation at angular speed √2, a centre. That is where cos(√2 t) came from."
+      },
+      "extra_observe": [
+        {
+          "metric": "crossing_period",
+          "pop": "lin",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 20.0
+          },
+          "level": 0.0
+        }
+      ]
+    },
+    {
+      "id": "trace_det_map",
+      "title": "The map of behaviours",
+      "body": {
+        "type": "narrative",
+        "text": "Picture a map with τ across and Δ up. Below the horizontal axis (Δ < 0) every point is a saddle.\n\nAbove it, the parabola τ² = 4Δ separates spirals (inside) from nodes (outside). Left of the vertical axis everything is stable, right of it unstable. On the positive vertical axis sit the centres."
+      }
+    },
+    {
+      "id": "make_spiral",
+      "title": "Make a stable spiral",
+      "controls": {
+        "visible": [
+          {
+            "pop": "lin",
+            "name": "m11"
+          },
+          {
+            "pop": "lin",
+            "name": "m12"
+          },
+          {
+            "pop": "lin",
+            "name": "m21"
+          },
+          {
+            "pop": "lin",
+            "name": "m22"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "lin",
+            "name": "m11",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.1
+          },
+          {
+            "pop": "lin",
+            "name": "m12",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.1
+          },
+          {
+            "pop": "lin",
+            "name": "m21",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.1
+          },
+          {
+            "pop": "lin",
+            "name": "m22",
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "body": {
+        "type": "challenge",
+        "goal": "Change the matrix entries so that the simulated system spirals inward: it should keep circling but shrink.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "lin",
+              "window": {
+                "t_start_ms": 15.0,
+                "t_end_ms": 20.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "lt",
+              "value": 0.2
+            }
+          }
+        ],
+        "hints": [
+          "Start from the spring, a centre with trace 0. A stable spiral needs a negative trace while τ² stays below 4Δ.",
+          "The trace is m11 + m22. Try m22 = -0.5 and keep the other entries."
+        ],
+        "explanation": "A negative trace with τ² < 4Δ gives a stable spiral. With m22 = -0.5: τ = -0.5, Δ = 2, eigenvalues -0.25 ± 1.40i. The swing shrinks by e^(-0.25 t)."
+      },
+      "solution": [
+        {
+          "pop": "lin",
+          "name": "m22",
+          "value": -0.5
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "lin",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 15.0,
+              "t_end_ms": 20.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": -0.2
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "lin",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            },
+            "level": 0.0
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "lin",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "lin",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Your system",
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "saddle",
+      "title": "A saddle",
+      "run_ms": 5.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "saddle",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.46936,
+              "tol": 0.002
+            }
+          }
+        ],
+        "on_fail": "The saddle needs M = [[1, 0], [0, -1]] and start (0.01, 1). Reload the lesson to restore it.",
+        "explanation": "Here Δ = -1 < 0: a saddle. Along x2 the state shrinks like e^(-t); along x1 it grows like e^t. From (0.01, 1), x1 reaches 1.48 by t = 5, while x2 has shrunk to 0.007."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "saddle",
+            "state": "x1",
+            "t_ms": 5.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.48413,
+            "tol": 0.002
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "saddle",
+            "state": "x2",
+            "t_ms": 5.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.006738,
+            "tol": 0.0001
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "saddle",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "saddle",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "A saddle",
+          "vector_field": true,
+          "fixed_points": true
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "Matrices compose",
+      "body": {
+        "type": "narrative",
+        "text": "Multiplying matrices means doing one transformation after another. Order matters: rotate-then-stretch is not stretch-then-rotate.\n\nThe determinant has a picture too. It is the area of the parallelogram the matrix makes from the unit square. Zero area means no inverse."
+      }
+    },
+    {
+      "id": "real_parts",
+      "title": "What decides stability?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Which part of the eigenvalues decides whether the system settles or blows up?",
+        "model_answer": "The real parts. Negative real parts mean exponential decay (stable); a positive real part means growth (unstable). Imaginary parts only add rotation."
+      }
+    }
+  ],
+  "recap": [
+    "dx/dt = M x + b; equilibrium x_eq = -M⁻¹ b.",
+    "Eigenvalues λ = (τ ± √(τ² - 4Δ))/2.",
+    "Δ < 0: saddle. Δ > 0: τ < 0 stable, τ > 0 unstable, τ = 0 centre.",
+    "τ² < 4Δ: spiral; τ² > 4Δ: node."
+  ],
+  "quiz": [
+    {
+      "question": "Δ < 0 means...",
+      "options": [
+        "A spiral",
+        "A saddle"
+      ],
+      "correct": 1,
+      "why": "A negative determinant gives two real eigenvalues of opposite signs."
+    },
+    {
+      "question": "τ < 0, Δ > 0 and τ² < 4Δ is a...",
+      "options": [
+        "Stable spiral",
+        "Unstable node"
+      ],
+      "correct": 0,
+      "why": "Complex eigenvalues with negative real part: an inward spiral."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.8",
+      "7.15"
+    ],
+    "figures": [
+      "7.8",
+      "7.9"
+    ],
+    "pages": [
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      278,
+      279,
+      280
+    ]
+  }
+}

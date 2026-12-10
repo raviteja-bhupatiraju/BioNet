@@ -1,0 +1,203 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_alpha_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_alpha",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with alpha synapse v"
+    },
+    "probe_cell_delta_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_delta",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with delta synapse v"
+    },
+    "probe_cell_exp_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_exp",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with exponential synapse v"
+    },
+    "raster_cell_alpha": {
+      "kind": {
+        "target": {
+          "node": "cell_alpha",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell with alpha synapse"
+    },
+    "raster_cell_delta": {
+      "kind": {
+        "target": {
+          "node": "cell_delta",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell with delta synapse"
+    },
+    "raster_cell_exp": {
+      "kind": {
+        "target": {
+          "node": "cell_exp",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell with exponential synapse"
+    },
+    "raster_trigger": {
+      "kind": {
+        "target": {
+          "node": "trigger",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Single spike at 20 ms"
+    }
+  },
+  "meta": {
+    "description": "One spike reaches three identical neurons through three kinds of synapse that deliver the same charge in different shapes.",
+    "title": "Three synapses, same charge, different shapes"
+  },
+  "populations": {
+    "cell_alpha": {
+      "component": "bionet.lif_curr",
+      "label": "Cell with alpha synapse",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_delta": {
+      "component": "bionet.lif_curr",
+      "label": "Cell with delta synapse",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_exp": {
+      "component": "bionet.lif_curr",
+      "label": "Cell with exponential synapse",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "trigger": {
+      "component": "bionet.single_spike",
+      "label": "Single spike at 20 ms",
+      "params": {
+        "t_spike": 20.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "trigger_to_alpha": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Alpha synapse",
+      "params": {
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "cell_alpha",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "bionet.alpha_curr",
+      "weight": 184.0
+    },
+    "trigger_to_delta": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Delta synapse",
+      "params": {},
+      "post": {
+        "node": "cell_delta",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "bionet.delta_curr",
+      "weight": 1000.0
+    },
+    "trigger_to_exp": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Exponential synapse",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "cell_exp",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr",
+      "weight": 200.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 100.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

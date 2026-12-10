@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_07_branching",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_03_compartment_equation"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "tree": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "tree"
+    },
+    "number_it": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "numbering",
+      "requires": [
+        "widget:stepper"
+      ],
+      "widgets": [
+        "w_hines_numbering"
+      ],
+      "figures": [
+        "6.11",
+        "6.12",
+        "6.13",
+        "6.14"
+      ],
+      "note": "Plan manipulation graded by the widget; narrative plus widget predictions in this format."
+    },
+    "predict_pattern": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "numbering"
+    },
+    "erratum": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "numbering"
+    },
+    "kirchhoff_branch": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "branch-point",
+      "requires": [
+        "instrument:profile"
+      ]
+    },
+    "why_post_order": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "numbering"
+    }
+  },
+  "pins": [
+    {
+      "step": "kirchhoff_branch",
+      "condition": "(trace_at of tree[39].v at 300 ms) - (trace_at of tree[40].v at 300 ms)",
+      "value": -0.2106466293334961,
+      "tol": 4.212932586669922e-05
+    },
+    {
+      "step": "kirchhoff_branch",
+      "condition": "(trace_at of tree[39].v at 300 ms) - (trace_at of tree[80].v at 300 ms)",
+      "value": 0.0757131576538086,
+      "tol": 1.514263153076172e-05
+    },
+    {
+      "step": "kirchhoff_branch",
+      "condition": "(trace_at of tree[80].v at 300 ms) - (trace_at of tree[119].v at 300 ms)",
+      "value": 1.3617541790008545,
+      "tol": 0.0002723508358001709
+    },
+    {
+      "step": "kirchhoff_branch",
+      "condition": "(trace_at of tree[60].v at 300 ms) - (trace_at of tree[100].v at 300 ms)",
+      "value": 6.292970180511475,
+      "tol": 0.001258594036102295
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_02_cable_equation",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_01_why_cables",
+    "t02_13_linear_ode"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "slices": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "slices",
+      "widgets": [
+        "w_slices"
+      ],
+      "figures": [
+        "5.1"
+      ]
+    },
+    "four_steps": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "four-steps"
+    },
+    "predict_isolated": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "isolated"
+    },
+    "isolated_rc": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "isolated",
+      "note": "Variant 'isolated' realised as a separate one-compartment population (rL cannot be made infinite)."
+    },
+    "coupled": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "coupled",
+      "requires": [
+        "instrument:profile"
+      ]
+    },
+    "units": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "units",
+      "widgets": [
+        "w_cable_units"
+      ]
+    },
+    "predict_gm": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "units"
+    },
+    "match_slice": {
+      "reader_anchor": "isolated",
+      "note": "Bonus lab (user mandate)."
+    },
+    "sign": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "four-steps"
+    }
+  },
+  "pins": [
+    {
+      "step": "isolated_rc",
+      "condition": "trace_at of slice[0].v at 200 ms",
+      "value": 1997.3038330078125,
+      "tol": 0.39946076660156254
+    },
+    {
+      "step": "isolated_rc",
+      "condition": "(trace_at of slice[0].v at 20 ms) / (trace_at of slice[0].v at 200 ms)",
+      "value": 0.6321500426019867,
+      "tol": 0.00012643000852039735
+    },
+    {
+      "step": "coupled",
+      "condition": "trace_at of cable[100].v at 200 ms",
+      "value": 19.254423141479492,
+      "tol": 0.0038508846282958985
+    },
+    {
+      "step": "coupled",
+      "condition": "(trace_at of cable[100].v at 200 ms) / (trace_at of slice[0].v at 200 ms)",
+      "value": 0.009640207375201175,
+      "tol": 1.928041475040235e-06
+    },
+    {
+      "step": "coupled",
+      "condition": "trace_at of cable[125].v at 200 ms",
+      "value": 11.304082870483398,
+      "tol": 0.0022608165740966796
+    }
+  ]
+}

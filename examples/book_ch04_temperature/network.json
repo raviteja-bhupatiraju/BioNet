@@ -1,0 +1,154 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cold_g_na_t": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_na_t",
+        "target": "cold",
+        "type": "state_probe"
+      },
+      "label": "Probe: 6.3 C sodium conductance"
+    },
+    "probe_cold_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cold",
+        "type": "state_probe"
+      },
+      "label": "Probe: 6.3 C voltage"
+    },
+    "probe_warm_g_na_t": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_na_t",
+        "target": "warm",
+        "type": "state_probe"
+      },
+      "label": "Probe: 18.5 C sodium conductance"
+    },
+    "probe_warm_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "warm",
+        "type": "state_probe"
+      },
+      "label": "Probe: 18.5 C voltage"
+    }
+  },
+  "meta": {
+    "description": "The same pulse gives a spike about 2.3 ms wide at 6.3 C and about 0.65 ms wide at 18.5 C.",
+    "title": "Temperature: a warm spike is a narrow spike"
+  },
+  "populations": {
+    "cold": {
+      "component": "book.hh_book",
+      "label": "6.3 C (phi = 1)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 0.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "electrode": {
+      "component": "bionet.single_spike",
+      "label": "Electrode source",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    },
+    "warm": {
+      "component": "book.hh_book",
+      "label": "18.5 C (phi = 3.82)",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 0.0,
+        "phi": 3.82,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "pulse_cold": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Pulse for the cold axon",
+      "params": {
+        "t_off": 0.6,
+        "t_on": 0.5
+      },
+      "post": {
+        "node": "cold",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 10000.0
+    },
+    "pulse_warm": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Pulse for the warm axon",
+      "params": {
+        "t_off": 0.6,
+        "t_on": 0.5
+      },
+      "post": {
+        "node": "warm",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 10000.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 10.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.02,
+    "seed": 1
+  }
+}

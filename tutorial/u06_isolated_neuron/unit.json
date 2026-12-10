@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "unit": 6,
+  "title": "An Isolated Biological Neuron",
+  "chapter_title": "Chapter 6: Modeling an Isolated Biological Neuron",
+  "pages": [
+    203,
+    251
+  ],
+  "summary": "Real neurons are trees of pieces with different sizes. In this unit you build compartments, wrap an axon in myelin, branch a dendrite, and assemble a whole neuron that fires.",
+  "lessons": [
+    "t06_01_myelin",
+    "t06_02_compartment_length",
+    "t06_03_compartment_equation",
+    "t06_04_active_compartments",
+    "t06_05_compartment_accuracy",
+    "t06_06_myelinated_axon",
+    "t06_07_branching",
+    "t06_08_branched_example",
+    "t06_09_hines_algorithm",
+    "t06_10_whole_neuron"
+  ],
+  "recap": [
+    "Compartments are short cylinders with their own length, radius and channels.",
+    "A compartment should be at most a tenth of lambda at 100 Hz (the d-lambda rule).",
+    "Myelin makes spikes jump from node to node, many times faster.",
+    "Hines numbering keeps a branched tree as cheap to solve as a chain.",
+    "Where an input lands on the dendrite decides whether the neuron fires."
+  ],
+  "goals": [
+    "Compute coupling conductances and choose compartment lengths.",
+    "Build a myelinated axon and a branched tree, and test them against the published figures.",
+    "Assemble a soma, dendrites and an axon into one neuron."
+  ]
+}

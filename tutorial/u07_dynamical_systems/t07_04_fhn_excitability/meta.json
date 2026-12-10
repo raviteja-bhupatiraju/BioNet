@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_04_fhn_excitability",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_03_van_der_pol"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "excitable": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "excitable"
+    },
+    "predict_two_i": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "two-inputs"
+    },
+    "rest": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "two-inputs",
+      "figures": [
+        "7.4"
+      ]
+    },
+    "fire": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "two-inputs",
+      "figures": [
+        "7.3"
+      ]
+    },
+    "bifurcation": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "bifurcation"
+    },
+    "find_edge": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "edge"
+    },
+    "rest_is_equilibrium": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "bifurcation"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_two_i",
+      "condition": "spike_count of fhn_rest in [2, 60) ms",
+      "value": 0.0
+    },
+    {
+      "step": "predict_two_i",
+      "condition": "spike_count of fhn_fire in [2, 60) ms",
+      "value": 5.0
+    },
+    {
+      "step": "rest",
+      "condition": "spike_count of fhn_rest in [2, 60) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "rest",
+      "condition": "trace_at of fhn_rest.x1 at 60 ms = 1.199408 +/- 0.005",
+      "value": 1.199408
+    },
+    {
+      "step": "rest",
+      "condition": "trace_at of fhn_rest.x2 at 60 ms = -0.62426 +/- 0.005",
+      "value": -0.62426
+    },
+    {
+      "step": "fire",
+      "condition": "spike_count of fhn_fire in [0, 60) ms = 5 +/- 0",
+      "value": 5.0
+    },
+    {
+      "step": "fire",
+      "condition": "crossing_period of fhn_fire.x1 in [15, 60) ms = 11.2279 +/- 0.05",
+      "value": 11.227885
+    },
+    {
+      "step": "fire",
+      "condition": "crossing_period of fhn_b.x1 in [15, 60) ms = 11.2279 +/- 0.05",
+      "value": 11.227881
+    },
+    {
+      "step": "fire",
+      "condition": "(trace_max of fhn_fire.x1 in [15, 60) ms) - (trace_max of fhn_b.x1 in [15, 60) ms) in [-0.01, 0.01]",
+      "value": 0.0
+    },
+    {
+      "step": "find_edge",
+      "condition": "spike_count of fhn_edge in [100, 200) ms >= 5",
+      "value": 8.0
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.5",
+      "5.6",
+      "5.7",
+      "5.8"
+    ],
+    "items": [
+      "5.5",
+      "5.6",
+      "5.7"
+    ],
+    "overlay": "book/reference/out/fig5_5_dt0p0012.csv",
+    "pages": [
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.0012,
+        "duration_ms": 0.048,
+        "label": "dt = 0.0012, 40 steps"
+      },
+      {
+        "dt_ms": 0.0013,
+        "duration_ms": 0.052,
+        "label": "dt = 0.0013, 40 steps"
+      },
+      {
+        "dt_ms": 0.0013,
+        "duration_ms": 0.104,
+        "label": "dt = 0.0013, 80 steps"
+      },
+      {
+        "dt_ms": 0.0003,
+        "duration_ms": 0.048,
+        "label": "dt = 0.0003, 160 steps"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.234324883,
+      "metric": "probe_at",
+      "note": "book Fig 5.7 listing, 15 steps, node 5",
+      "probe": "coarse.v[5]",
+      "t_ms": 0.018,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1780549701,
+      "metric": "probe_at",
+      "note": "book Fig 5.7 listing, 40 steps, node 5",
+      "probe": "coarse.v[5]",
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.3479231151,
+      "metric": "probe_at",
+      "note": "book Fig 5.7 listing, 15 steps, node 10",
+      "probe": "coarse.v[10]",
+      "t_ms": 0.018,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.2530177445,
+      "metric": "probe_at",
+      "note": "book Fig 5.7 listing, 40 steps, node 10",
+      "probe": "coarse.v[10]",
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "stable: never exceeds the initial maximum",
+      "probe": "coarse.v[10]"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "coarse.v[9]",
+        "t_ms": 0.048
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "coarse.v[10]",
+        "t_ms": 0.048
+      },
+      "between": [
+        -0.06,
+        0.0
+      ],
+      "metric": "difference",
+      "note": "smooth: neighbour of the peak slightly lower, no zig-zag"
+    },
+    {
+      "approx": 0.2775102612,
+      "metric": "probe_at",
+      "note": "oracle: dt = 0.0013, 40 steps, node 10",
+      "probe": "coarse.v[10]",
+      "run": 1,
+      "t_ms": 0.052,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.2057842883,
+      "metric": "probe_at",
+      "note": "oracle: dt = 0.0013, 40 steps, node 9",
+      "probe": "coarse.v[9]",
+      "run": 1,
+      "t_ms": 0.052,
+      "tol": 0.000012
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "coarse.v[10]",
+        "t_ms": 0.052
+      },
+      "approx": 0.071726,
+      "b": {
+        "metric": "probe_at",
+        "probe": "coarse.v[9]",
+        "t_ms": 0.052
+      },
+      "metric": "difference",
+      "note": "book Fig 5.5b: neighbours move apart (zig-zag)",
+      "run": 1,
+      "tol": 0.00001
+    },
+    {
+      "gt": 0.5,
+      "metric": "probe_max",
+      "note": "dt = 0.0013 for 80 steps exceeds the initial maximum 0.5 (oracle 0.6023)",
+      "probe": "coarse.v[10]",
+      "run": 2
+    },
+    {
+      "lt": 0.0,
+      "metric": "probe_min",
+      "note": "and goes negative (oracle -0.3087)",
+      "probe": "coarse.v[9]",
+      "run": 2
+    },
+    {
+      "gt": 1000.0,
+      "metric": "probe_max",
+      "note": "Fig 5.8: halving dx at the same dt (eta = 1.92) explodes (oracle 1.03e+30)",
+      "probe": "fine.v[20]"
+    },
+    {
+      "approx": 0.2529852014,
+      "metric": "probe_at",
+      "note": "Fig 5.8: dt/4 = 0.0003 is stable again (oracle)",
+      "probe": "fine.v[20]",
+      "run": 3,
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.253607107,
+      "metric": "probe_at",
+      "note": "coarse grid at dt 0.0003 (oracle)",
+      "probe": "coarse.v[10]",
+      "run": 3,
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "fine.v[20]",
+        "t_ms": 0.048
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "coarse.v[10]",
+        "t_ms": 0.048
+      },
+      "between": [
+        -0.005,
+        0.005
+      ],
+      "metric": "difference",
+      "note": "both grids agree on the solution at t = 0.048",
+      "run": 3
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 0.048,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "coarse"
+      },
+      {
+        "count_max": 2000,
+        "count_min": 100,
+        "pop": "fine"
+      }
+    ]
+  },
+  "one_line": "Forward Euler is fine at dt = 0.0012 and falls apart at 0.0013: the mesh ratio dt/dx2 must stay at or below one half.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "numerics"
+  ],
+  "title": "Forward Euler on the heat equation: a stability cliff",
+  "try_this": [
+    "Compute the mesh ratio eta = dt/dx2 for each run and grid. The cliff sits at eta = 0.5 (book eq. 5.62).",
+    "Set theta to 0.5 on both rods and run 1 again: Crank-Nicolson does not care about eta.",
+    "Count how many steps the fine grid needs to reach t = 0.048 compared with the coarse one, and how much work each step is."
+  ],
+  "what_to_watch": "This is the dimensionless cable equation dV/dt = d2V/dx2 of book section 5.3, a rod from 0 to 1 that starts as a triangle and is held at 0 at both ends. Run 0 (dt = 0.0012) reproduces book Fig 5.5a: the triangle sags smoothly. Runs 1 and 2 (dt = 0.0013) grow a zig-zag that ends above the start. The fine grid (dx halved) explodes already at 0.0012 and needs dt/4 = 0.0003 (run 3, book Fig 5.8)."
+}

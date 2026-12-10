@@ -1,0 +1,40 @@
+component units_demo : neuron {
+  id "bionet.test.units_demo";
+  version "0.0.1";
+  rung 0;
+  differentiable surrogate;
+  param tau   : s     = 0.02  [0.001 .. 1] recompile "Rate time constant, written in seconds.";
+  param i0    : nA    = 0.5   "Bias current, written in nanoamperes.";
+  param g_l   : uS    = 0.01  "Leak conductance, written in microsiemens.";
+  param c     : nF    = 0.2   "Capacitance, written in nanofarads.";
+  param rate  : Hz    = 10    [0 ..] live "Drive rate, written in hertz.";
+  param f_max : kHz   = 0.2   "Rate ceiling, written in kilohertz.";
+  param e_l   : V     = -0.07 "Leak reversal, written in volts.";
+  param k     : dimensionless = 2 "Gain.";
+  param drift : mV/ms = 0     "Constant voltage drift (compound unit).";
+  state v : mV = e_l "Membrane potential.";
+  state r : Hz = 0 Hz "Smoothed rate.";
+  port in  drive  : Spikes;
+  port out spikes : Spikes;
+  solver rk4;
+  max_dt 0.0001 s;
+  dynamics {
+    d(v)/dt = (g_l*(e_l - v) + i0)/c + drift;
+    d(r)/dt = (min(f_max, k*rate*sigmoid((v - e_l)/(1 mV))) - r)/tau;
+  }
+  on spike drive { v += 2 mV; }
+  on when v >= -50 mV and not (r > f_max) {
+    v = if v > 0 mV then e_l else e_l - 5 mV;
+    emit spikes;
+    refractory 2 ms;
+  }
+  doc {
+    one "Exercises every unit and syntax form of the DSL.";
+    paragraph "Not a model of anything; a regression fixture for unit conversion and parsing.";
+    derivation "None; the equations are arbitrary but dimensionally consistent.";
+    grounding "None; test fixture.";
+    ref "bionet-dsl plan";
+    misconception "Units do not matter as long as the numbers look right.";
+    status "engineering trick";
+  }
+}

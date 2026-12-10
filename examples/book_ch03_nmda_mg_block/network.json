@@ -1,0 +1,204 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_dep_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "dep",
+        "type": "state_probe"
+      },
+      "label": "Probe: dep v"
+    },
+    "probe_free_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "free",
+        "type": "state_probe"
+      },
+      "label": "Probe: free v"
+    },
+    "probe_rest_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "rest",
+        "type": "state_probe"
+      },
+      "label": "Probe: rest v"
+    }
+  },
+  "meta": {
+    "description": "One glutamate spike barely opens NMDA channels at rest, but the same spike opens six times more in a depolarised twin.",
+    "title": "NMDA magnesium block"
+  },
+  "populations": {
+    "dep": {
+      "component": "book.lif_cond",
+      "label": "Twin held at -30 mV",
+      "params": {
+        "i_e": 437.5,
+        "v_th": 50.0
+      },
+      "size": 1
+    },
+    "free": {
+      "component": "book.lif_cond",
+      "label": "Cell at rest, no magnesium",
+      "params": {
+        "v_th": 50.0
+      },
+      "size": 1
+    },
+    "glu": {
+      "component": "bionet.single_spike",
+      "label": "Glutamate release at 150 ms",
+      "params": {
+        "t_spike": 150.0
+      },
+      "size": 1
+    },
+    "rest": {
+      "component": "book.lif_cond",
+      "label": "Cell at rest (-65 mV)",
+      "params": {
+        "v_th": 50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "ampa_dep": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "AMPA (fast)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "dep",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.5
+    },
+    "ampa_free": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "AMPA (fast)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "free",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.5
+    },
+    "ampa_rest": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "AMPA (fast)",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "rest",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 0.5
+    },
+    "nmda_dep": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "NMDA, 1 mM magnesium",
+      "params": {},
+      "post": {
+        "node": "dep",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.nmda_cond",
+      "weight": 1.0
+    },
+    "nmda_free": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "NMDA, no magnesium",
+      "params": {
+        "mg": 0.0
+      },
+      "post": {
+        "node": "free",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.nmda_cond",
+      "weight": 1.0
+    },
+    "nmda_rest": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "NMDA, 1 mM magnesium",
+      "params": {},
+      "post": {
+        "node": "rest",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "glu",
+        "port": "spikes"
+      },
+      "synapse": "book.nmda_cond",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 500.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

@@ -1,0 +1,38 @@
+// Electrode (idiom I2): a current step on [t_on, t_off). A generated synapse whose pre population is
+// a silent single_spike (t_spike = 1e7 ms). The waveform is a discrete map applied by an always-true
+// When rule (idiom I3): the rule sees te = t + dt, the time at which the neuron's next step starts,
+// and a half step of slack makes the edges robust against rounding when t_on and t_off are multiples
+// of dt. The step starting at t_on gets w, the step starting at t_off gets 0.
+component stim_step : synapse {
+  id "book.stim_step"; version "0.1.0"; rung 1; differentiable none;
+
+  param w     : pA = 300 [-10000 .. 10000] live "Amplitude of the step (set by the link's weight).";
+  param t_on  : ms = 100 [0 .. 1e6]        live "Time at which the current switches on.";
+  param t_off : ms = 400 [0 .. 1e6]        live "Time at which the current switches off again.";
+
+  state n_pre : 1 = 0 "Count of presynaptic spikes received (a placeholder; the electrode ignores spikes).";
+  state i_syn : pA = if t_on <= 0 ms and t_off > 0 ms then w else 0 pA "Current delivered to the postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { n_pre += 1; }
+  on when t >= 0 ms { i_syn = if t + 0.5*dt >= t_on and t + 0.5*dt < t_off then w else 0 pA; }
+
+  doc {
+    one "A rectangular current pulse: nothing before t_on, a constant current w from t_on until t_off, nothing afterwards.";
+    paragraph "The step is the workhorse stimulus: 300 pA for 300 ms to a leaky integrate-and-fire neuron, 600 pA from 30 ms to a chattering Izhikevich cell, 10 nA for a Hodgkin-Huxley action potential. The electrode is wired like a synapse from a silent single-spike source, but it ignores spikes: it simply writes w into the current input of its target while the clock is inside the window. The amplitude is the link's weight, and t_on and t_off are ordinary parameters. The current is applied on whole steps: the step that starts at t_on is the first one with current, the step that starts at t_off is the first without, so the pulse lasts (t_off - t_on) exactly when both are multiples of dt.";
+    derivation "Waveform: I(t) = w for t_on <= t < t_off, else 0. Implementation: after each step the rule evaluates it at te = t + dt, the start of the next step, with half a step of slack, I = w if te + dt/2 >= t_on and te + dt/2 < t_off. For a leaky integrate-and-fire neuron with tau_m = 20 ms and c_m = 250 pF the voltage during the step is v(t) = v_rest + R w (1 - exp(-(t - t_on)/tau_m)) with R w = 24 mV for w = 300 pA, until the threshold is reached (after 19.6 ms for the default threshold); the neuron integrates the held current exactly, so the response is exact up to rounding. Limits: a step that starts at t_on = 0 is delivered from the first step on; t_off <= t_on gives no current at all.";
+    grounding "Established: current steps through a recording electrode are the standard test of neuronal excitability (threshold, rheobase, firing pattern, adaptation). Abstraction: ideal current source, no electrode artefacts, edges aligned to the step of the simulation. Engineering choice: the electrode is built as a generated synapse so that every generated neuron can receive it.";
+    ref "Maida AS (2015) Brain Simulation, pp. 67-70 (Figs 2.13-2.14, 600 pA step), pp. 124-127 (Figs 4.3-4.4) and pp. 140-141 (Fig 4.10).";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press, chapter 7.";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    elaborates "book.stim_dc";
+    misconception "The pulse edges can sit anywhere in time. Edges are applied on whole steps, so with dt = 1 ms a t_on of 100.4 ms behaves like 100 ms; choose t_on and t_off as multiples of dt.";
+    misconception "The voltage jumps when the current jumps. A membrane integrates current: the voltage rises exponentially with the membrane time constant, and only the voltage slope changes at the edge.";
+    experiment "Apply 300 pA from 100 ms to 400 ms to an integrate-and-fire neuron for current synapses with v_th = 100 mV and compare v with v_rest + 24 mV (1 - exp(-(t - 100 ms)/20 ms)).";
+    experiment "Shorten the pulse to 10 ms and then to 1 ms and find the amplitude that still makes the neuron fire: short pulses need much more current.";
+    status "engineering trick";
+  }
+}

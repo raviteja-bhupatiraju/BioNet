@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t01_06_population_code",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t01_03_speed_limits"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "slow_but_many": {
+      "reader_anchor": "snapshot",
+      "note": "Added opening narrative (teaching shape: first step narrative)."
+    },
+    "predict_snapshot": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "snapshot"
+    },
+    "snapshot_rate": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "snapshot"
+    },
+    "adrian": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "adrian"
+    },
+    "predict_curve": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "adrian"
+    },
+    "adrian_curve": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "adrian",
+      "figures": [
+        "1.17"
+      ]
+    },
+    "codes": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "codes"
+    },
+    "sigmoid": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "codes"
+    }
+  },
+  "pins": [
+    {
+      "step": "snapshot_rate",
+      "condition": "mean_rate of pop in [500, 501) ms in [120, 300]",
+      "value": 210.0
+    },
+    {
+      "step": "snapshot_rate",
+      "condition": "mean_rate of pop in [0, 1000) ms in [190, 205]",
+      "value": 198.54
+    },
+    {
+      "step": "adrian_curve",
+      "condition": "spike_count of adrian_150 in [0, 1000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "adrian_curve",
+      "condition": "mean_rate of adrian_250 in [200, 1000) ms = 28.75 +/- 1.5",
+      "value": 28.75
+    },
+    {
+      "step": "adrian_curve",
+      "condition": "mean_rate of adrian_400 in [200, 1000) ms = 57.5 +/- 1.5",
+      "value": 57.5
+    },
+    {
+      "step": "adrian_curve",
+      "condition": "mean_rate of adrian_1000 in [200, 1000) ms = 135 +/- 2",
+      "value": 135.0
+    },
+    {
+      "step": "adrian_curve",
+      "condition": "mean_rate of adrian_5000 in [200, 1000) ms = 322.5 +/- 3",
+      "value": 322.5
+    }
+  ]
+}

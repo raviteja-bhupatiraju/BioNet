@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t02_05_if_neuron",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t02_04_rc_battery"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "if_circuit": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "circuit",
+      "figures": [
+        "2.6"
+      ]
+    },
+    "if_equation": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "equation"
+    },
+    "predict_fire_150": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "saturation"
+    },
+    "saturation": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "saturation"
+    },
+    "predict_rheobase": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "rheobase"
+    },
+    "around_rheobase": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "rheobase"
+    },
+    "sign_convention": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "sign"
+    },
+    "integrator": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "equation"
+    }
+  },
+  "pins": [
+    {
+      "step": "saturation",
+      "condition": "spike_count of cell_a in [0, 1000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "saturation",
+      "condition": "v_max of cell_a in [500, 1000) ms = -53 +/- 0.05",
+      "value": -53.0
+    },
+    {
+      "step": "around_rheobase",
+      "condition": "spike_count of cell_a in [0, 1000) ms <= 0",
+      "value": 0.0
+    },
+    {
+      "step": "around_rheobase",
+      "condition": "v_max of cell_a in [500, 1000) ms = -51 +/- 0.05",
+      "value": -51.0
+    },
+    {
+      "step": "around_rheobase",
+      "condition": "first_spike_time of cell_b in [0, 1000) ms = 55.5 +/- 0.3",
+      "value": 55.5
+    }
+  ]
+}

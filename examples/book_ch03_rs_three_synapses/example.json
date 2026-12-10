@@ -1,0 +1,138 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.6",
+      "3.7"
+    ],
+    "items": [
+      "3.15"
+    ],
+    "pages": [
+      92,
+      93,
+      94
+    ]
+  },
+  "book_checks": [
+    {
+      "expect": [
+        36,
+        88,
+        146,
+        210,
+        267,
+        331,
+        389
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "note": "sine + 115 pA DC only (Fig. 3.7 rows 1-2)",
+      "pop": "rs_sine",
+      "tol_ms": 0.5
+    },
+    {
+      "expect": [
+        23,
+        60,
+        108,
+        157,
+        198,
+        226,
+        281,
+        323,
+        350,
+        393
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "note": "with three synapses the spike times move (Fig. 3.7 rows 3-4)",
+      "pop": "rs_syn",
+      "tol_ms": 0.5
+    },
+    {
+      "a": {
+        "metric": "first_spike_ms",
+        "pop": "rs_sine"
+      },
+      "b": {
+        "metric": "first_spike_ms",
+        "pop": "rs_syn"
+      },
+      "ge": 1.0,
+      "metric": "difference",
+      "note": "at least one spike shifts by >= 1 ms"
+    },
+    {
+      "between": [
+        25,
+        50
+      ],
+      "metric": "spike_count",
+      "note": "3 x 30 Hz x 0.4 s = 36 expected",
+      "pop": "inputs"
+    },
+    {
+      "approx": 85.0,
+      "metric": "probe_min",
+      "note": "I_inj = 115 + 30 sin(2 pi 25 Hz t)",
+      "probe": "rs_sine.i_tot",
+      "tol": 0.01,
+      "window_ms": [
+        1,
+        400
+      ]
+    },
+    {
+      "approx": 145.0,
+      "metric": "probe_max",
+      "probe": "rs_sine.i_tot",
+      "tol": 0.01,
+      "window_ms": [
+        1,
+        400
+      ]
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 400.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "electrode"
+      },
+      {
+        "count_max": 35,
+        "count_min": 35,
+        "pop": "inputs"
+      },
+      {
+        "count_max": 7,
+        "count_min": 7,
+        "pop": "rs_sine"
+      },
+      {
+        "count_max": 10,
+        "count_min": 10,
+        "pop": "rs_syn"
+      }
+    ]
+  },
+  "one_line": "An RS Izhikevich neuron on a 25 Hz sine current, with and without three 30 Hz Poisson alpha synapses (forward Euler, 1 ms).",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "timing",
+    "oscillation"
+  ],
+  "title": "Three synapses shift an RS neuron's spikes",
+  "try_this": [
+    "Remove the synapses by setting their weight to 0 and check that both rasters become identical.",
+    "Raise the synaptic weight to 5 nS and count how many spikes move.",
+    "Set the sine amplitude to 0 and see whether the spike timing still follows a rhythm."
+  ],
+  "what_to_watch": "Compare the two rasters. The sine-only cell fires 7 spikes about 55 ms apart. With the three synapses it fires 10, and every spike time moves. Open i_tot to see the EPSCs riding on the sine."
+}

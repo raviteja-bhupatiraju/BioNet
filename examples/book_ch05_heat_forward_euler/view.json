@@ -1,0 +1,24 @@
+{
+  "nodes": {
+    "coarse": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "fine": {
+      "collapsed": false,
+      "pos": [
+        400.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

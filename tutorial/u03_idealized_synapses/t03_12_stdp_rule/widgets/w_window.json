@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_window",
+  "title": "The STDP window",
+  "caption": "Slide the time from the pre spike to the post spike. Positive means pre came first.",
+  "vars": [
+    {
+      "name": "dtp",
+      "label": "post minus pre",
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "value": 10,
+      "unit": "ms"
+    },
+    {
+      "name": "a_ltp",
+      "label": "A_ltp",
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "value": 103,
+      "unit": "%"
+    },
+    {
+      "name": "a_ltd",
+      "label": "A_ltd",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "value": 51,
+      "unit": "%"
+    },
+    {
+      "name": "t_ltp",
+      "label": "tau_ltp",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "value": 14,
+      "unit": "ms"
+    },
+    {
+      "name": "t_ltd",
+      "label": "tau_ltd",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "value": 34,
+      "unit": "ms"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "dw",
+      "label": "change in strength",
+      "expr": "dtp > 0 ? a_ltp*exp(-dtp/t_ltp) : (dtp < 0 ? -a_ltd*exp(dtp/t_ltd) : 0)",
+      "unit": "%",
+      "digits": 1
+    },
+    {
+      "name": "area_ratio",
+      "label": "LTD area / LTP area",
+      "expr": "a_ltd*t_ltd/(a_ltp*t_ltp)",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "dtp",
+      "from": -100,
+      "to": 100,
+      "n": 401
+    },
+    "series": [
+      {
+        "label": "percent change",
+        "unit": "%",
+        "expr": "dtp > 0 ? a_ltp*exp(-dtp/t_ltp) : (dtp < 0 ? -a_ltd*exp(dtp/t_ltd) : 0)"
+      }
+    ],
+    "x_label": "post - pre (ms)",
+    "y_label": "change (%)"
+  }
+}

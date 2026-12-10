@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "e_many": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        300.0
+      ]
+    },
+    "e_reliable": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        200.0
+      ]
+    },
+    "e_strong": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        400.0
+      ]
+    },
+    "e_unreliable": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    },
+    "pre": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        250.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_rc_decay",
+  "title": "An RC discharge",
+  "caption": "Change R and C. The time constant is their product. After one time constant, 37 percent of the start voltage is left.",
+  "vars": [
+    {
+      "name": "R",
+      "label": "Resistance",
+      "unit": "MOhm",
+      "min": 0.3,
+      "max": 5,
+      "step": 0.1,
+      "value": 1.2
+    },
+    {
+      "name": "C",
+      "label": "Capacitance",
+      "unit": "nF",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "value": 3
+    },
+    {
+      "name": "V0",
+      "label": "Start voltage",
+      "unit": "mV",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "value": 10
+    }
+  ],
+  "outputs": [
+    {
+      "name": "tau",
+      "label": "Time constant",
+      "unit": "ms",
+      "expr": "R*C",
+      "digits": 2
+    },
+    {
+      "name": "V_tau",
+      "label": "Voltage after one tau",
+      "unit": "mV",
+      "expr": "V0*exp(-1)",
+      "digits": 2
+    },
+    {
+      "name": "V_5tau",
+      "label": "Voltage after five tau",
+      "unit": "mV",
+      "expr": "V0*exp(-5)",
+      "digits": 3
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "tms",
+      "from": 0,
+      "to": 20,
+      "n": 201
+    },
+    "series": [
+      {
+        "label": "V(t)",
+        "unit": "mV",
+        "expr": "V0*exp(-tms/(R*C))"
+      }
+    ],
+    "x_label": "time (ms)",
+    "y_label": "voltage (mV)"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.13"
+    ],
+    "items": [
+      "2.15"
+    ],
+    "pages": [
+      67,
+      68
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        26,
+        30
+      ],
+      "metric": "spike_count",
+      "pop": "ch_gs",
+      "window_ms": [
+        0,
+        300
+      ]
+    },
+    {
+      "between": [
+        26,
+        30
+      ],
+      "metric": "spike_count",
+      "pop": "ch_jacobi",
+      "window_ms": [
+        0,
+        300
+      ]
+    },
+    {
+      "approx": 33.8,
+      "metric": "first_spike_ms",
+      "pop": "ch_gs",
+      "tol": 1.0
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 28,
+        "count_min": 26,
+        "pop": "ch_gs"
+      },
+      {
+        "count_max": 29,
+        "count_min": 27,
+        "pop": "ch_jacobi"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "A chattering Izhikevich neuron driven with 600 pA, stepped once as in the book's Python program and once with a simultaneous update.",
+  "schema": 1,
+  "tags": [
+    "firing_patterns",
+    "bursting",
+    "single_neuron"
+  ],
+  "title": "Chattering neuron stepped like the book's program",
+  "try_this": [
+    "Reduce d from 150 pA to 50 pA in both neurons. The bursts merge into continuous fast firing, about 79 spikes in 300 ms.",
+    "Lower the reset voltage c from -40 mV to -55 mV. The bursts disappear and the neuron fires regularly about every 13 ms.",
+    "Raise dt to 1 ms in the settings and see how far the two update orders now drift apart."
+  ],
+  "what_to_watch": "Open the two voltage probes. After the current switches on at 30 ms the neuron fires a first burst, then a burst of three spikes about every 32.6 ms: this is chattering. The first neuron updates V and then updates U with the new V, exactly like Fig. 2.13. The second updates both at once. The two patterns are the same and the spikes differ by well under 1 ms."
+}

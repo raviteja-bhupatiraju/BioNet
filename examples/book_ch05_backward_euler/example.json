@@ -1,0 +1,168 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.9",
+      "5.26"
+    ],
+    "items": [
+      "5.8",
+      "5.16"
+    ],
+    "pages": [
+      166,
+      167,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.0012,
+        "duration_ms": 0.048,
+        "label": "dt = 0.0012"
+      },
+      {
+        "dt_ms": 0.0025,
+        "duration_ms": 0.1,
+        "label": "dt = 0.0025"
+      },
+      {
+        "dt_ms": 0.01,
+        "duration_ms": 0.4,
+        "label": "dt = 0.01"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.1788760182,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.0012, node 5",
+      "probe": "be.v[5]",
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.2546840189,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.0012, node 10",
+      "probe": "be.v[10]",
+      "t_ms": 0.048,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "BE stays below the initial maximum",
+      "probe": "be.v[10]",
+      "run": 0
+    },
+    {
+      "le": 0.025,
+      "metric": "trace_diff",
+      "note": "at dt 0.0012 FE and BE nearly agree (oracle 0.01991)",
+      "probes": [
+        "fe.v[10]",
+        "be.v[10]"
+      ]
+    },
+    {
+      "approx": 0.1085226241,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.0025, node 5",
+      "probe": "be.v[5]",
+      "run": 1,
+      "t_ms": 0.1,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1535085937,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.0025, node 10",
+      "probe": "be.v[10]",
+      "run": 1,
+      "t_ms": 0.1,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "BE stays below the initial maximum",
+      "probe": "be.v[10]",
+      "run": 1
+    },
+    {
+      "gt": 0.5,
+      "metric": "probe_max",
+      "note": "FE at dt 0.0025 is unstable (oracle max |V| 2.36e+16)",
+      "probe": "fe.v[9]",
+      "run": 1
+    },
+    {
+      "approx": 0.006702584688,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.01, node 5",
+      "probe": "be.v[5]",
+      "run": 2,
+      "t_ms": 0.4,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.00947888617,
+      "metric": "probe_at",
+      "note": "oracle (book Fig 5.9 listing): BE, dt 0.01, node 10",
+      "probe": "be.v[10]",
+      "run": 2,
+      "t_ms": 0.4,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "BE stays below the initial maximum",
+      "probe": "be.v[10]",
+      "run": 2
+    },
+    {
+      "gt": 0.5,
+      "metric": "probe_max",
+      "note": "FE at dt 0.01 is unstable (oracle max |V| 2.41e+44)",
+      "probe": "fe.v[9]",
+      "run": 2
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 0.048,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "be"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "fe"
+      }
+    ]
+  },
+  "one_line": "Backward Euler solves a linear system each step and in return stays stable at any step size, where forward Euler blows up.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "numerics"
+  ],
+  "title": "Backward Euler: stable at any step size",
+  "try_this": [
+    "Look at backward Euler at dt = 0.01: is it still accurate, or only stable? Compare its value at t = 0.4 with the dt = 0.0012 run.",
+    "Try dt = 0.1. Backward Euler stays bounded even with a mesh ratio of 40.",
+    "Write down the matrix A of book eq. 5.67 for 5 nodes and solve it by hand with the Thomas algorithm of section 5.8.5."
+  ],
+  "what_to_watch": "Two copies of the triangle rod run side by side: forward Euler (theta 0) and backward Euler (theta 1, book Fig 5.9). At dt = 0.0012 the two curves almost coincide. At dt = 0.0025 and 0.01 forward Euler explodes while backward Euler still decays smoothly to zero. Backward Euler has to solve A V(n+1) = V(n), a tridiagonal system, every step."
+}

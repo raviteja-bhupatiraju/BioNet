@@ -1,0 +1,873 @@
+{
+  "about": "Practice version of t01_07 for the built-in engine (bionet-ref, builtin components only). The app plays it instead of lesson.json when the full (Julia) engine is not running. Same step ids as lesson.json, so the reader anchors and meta.json apply; outer_product (book.hebb_rate) is told as a narrative. Pins measured on bionet-ref (app test tutorial::practice::tests::practice_variants_play_on_ref).",
+  "note": "What differs: the memory made of rate-based synapses is described, not run, because the built-in engine has no such synapse.",
+  "lesson": {
+    "schema": 1,
+    "id": "bionet.tutorial.t01_07_learning_memory",
+    "title": "Learning lives in synapses",
+    "version": "0.1.0",
+    "summary": "Hebb proposed that a synapse grows when it helps to fire its target. Watch a timing-based rule strengthen an early input and weaken a late one, then see that use alone teaches nothing.",
+    "misconception": {
+      "statement": "A synapse gets stronger just because it is used a lot.",
+      "why_plausible": "Practice makes perfect, and 'use it or lose it' is a familiar slogan about the brain.",
+      "correct_view": "Under Hebbian rules what matters is that the input helps fire the cell: correlation and timing, not use alone. Honest caveat: real synapses also have non-Hebbian, homeostatic and short-term changes, and the timing rule here (STDP) is one model among several.",
+      "how_attacked": "learned shows the early input strengthened and the late one weakened; no_teacher shows 600 input spikes without learning."
+    },
+    "learning_goals": [
+      "State Hebb's hypothesis.",
+      "Know what LTP and LTD are.",
+      "See a timing-based learning rule decide which input drives a cell.",
+      "Say what a model neuron is."
+    ],
+    "components": [
+      "bionet.lif",
+      "bionet.exp_cond",
+      "bionet.exp_cond_stdp"
+    ],
+    "references": [
+      "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), section 1.4 'Learning and memory' and 'Model neurons', sections 1.4.1, 1.5 and 1.5.1, pp. 39-40.",
+      "Hebb DO (1949) The Organization of Behavior. Wiley.",
+      "Anderson JA (1972) Math Biosci 14:197-220. Kohonen T (1972) IEEE Trans Comput C-21:353-359.",
+      "Bliss TVP, Lomo T (1973) J Physiol 232:331-356."
+    ],
+    "network": {
+      "dt_ms": 0.1,
+      "seed": 1,
+      "pops": [
+        {
+          "id": "teacher",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              212.5
+            ]
+          ]
+        },
+        {
+          "id": "early",
+          "size": 10,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -62.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              175.0
+            ]
+          ]
+        },
+        {
+          "id": "late",
+          "size": 10,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -73.4
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              317.5
+            ]
+          ]
+        },
+        {
+          "id": "student_a",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              100.0
+            ]
+          ]
+        },
+        {
+          "id": "student_b",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              100.0
+            ]
+          ]
+        }
+      ],
+      "projs": [
+        {
+          "id": "teacher_to_a",
+          "pre": "teacher",
+          "post": "student_a",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 20.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "teacher_to_b",
+          "pre": "teacher",
+          "post": "student_b",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 20.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "early_to_a",
+          "pre": "early",
+          "post": "student_a",
+          "synapse": "bionet.exp_cond_stdp",
+          "conn": "AllToAll",
+          "weight": 0.3,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ],
+            [
+              "tau_plus",
+              20.0
+            ],
+            [
+              "tau_minus",
+              20.0
+            ],
+            [
+              "a_plus",
+              0.05
+            ],
+            [
+              "a_minus",
+              0.06
+            ],
+            [
+              "w_min",
+              0.0
+            ],
+            [
+              "w_max",
+              3.0
+            ]
+          ]
+        },
+        {
+          "id": "late_to_b",
+          "pre": "late",
+          "post": "student_b",
+          "synapse": "bionet.exp_cond_stdp",
+          "conn": "AllToAll",
+          "weight": 0.3,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ],
+            [
+              "tau_plus",
+              20.0
+            ],
+            [
+              "tau_minus",
+              20.0
+            ],
+            [
+              "a_plus",
+              0.05
+            ],
+            [
+              "a_minus",
+              0.06
+            ],
+            [
+              "w_min",
+              0.0
+            ],
+            [
+              "w_max",
+              3.0
+            ]
+          ]
+        }
+      ]
+    },
+    "record": {
+      "duration_ms": 3000.0,
+      "probes": [
+        {
+          "pop": "student_a",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "student_b",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "hebb",
+        "title": "Hebb's idea",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "In 1949 the psychologist Donald Hebb guessed how brains learn. Suppose cell A keeps helping to fire cell B. Then the link from A to B grows stronger. Memories would be stored in many such links, the synapses."
+        }
+      },
+      {
+        "id": "predict_who_learns",
+        "title": "Before or after?",
+        "controls": {
+          "visible": [
+            {
+              "pop": "teacher",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "prediction",
+          "prompt": "A teacher cell makes two students fire 20 times per second. Student A also hears helpers that fire 4 ms before the teacher. Student B hears helpers that fire 8 ms after it. All helper synapses start weak. After 2.5 s, whose helpers can fire their student without waiting for the teacher?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Both",
+              "Only the early helpers",
+              "Only the late helpers"
+            ],
+            "correct": 1
+          },
+          "observe": [
+            {
+              "metric": "first_spike_time",
+              "pop": "student_a",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 2550.0
+              }
+            },
+            {
+              "metric": "first_spike_time",
+              "pop": "student_b",
+              "window": {
+                "t_start_ms": 2500.0,
+                "t_end_ms": 2550.0
+              }
+            }
+          ],
+          "explanation": "The early helpers predicted the teacher. Their synapses grew to the maximum. The late helpers came too late and were weakened.",
+          "option_why": [
+            "Both groups fire near the teacher, so both seem to help. But timing rules reward only inputs that come before the spike.",
+            "",
+            "Coming after the teacher cannot help cause the student's spike. The rule weakens inputs that arrive too late."
+          ]
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "teacher",
+              "early",
+              "late",
+              "student_a",
+              "student_b"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "student_a",
+                "state": "v"
+              },
+              {
+                "pop": "student_b",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "learned",
+        "title": "Timing decided",
+        "controls": {
+          "visible": [
+            {
+              "pop": "teacher",
+              "name": "i_e"
+            }
+          ]
+        },
+        "setup": [
+          {
+            "pop": "teacher",
+            "name": "i_e",
+            "value": 212.5
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "first_spike_time",
+                "pop": "teacher",
+                "window": {
+                  "t_start_ms": 2500.0,
+                  "t_end_ms": 2550.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 2542.9,
+                "tol": 0.05
+              }
+            },
+            {
+              "query": {
+                "metric": "first_spike_time",
+                "pop": "student_a",
+                "window": {
+                  "t_start_ms": 2500.0,
+                  "t_end_ms": 2550.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 2541.3,
+                "tol": 0.3
+              }
+            },
+            {
+              "query": {
+                "metric": "first_spike_time",
+                "pop": "student_b",
+                "window": {
+                  "t_start_ms": 2500.0,
+                  "t_end_ms": 2550.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 2545.9,
+                "tol": 0.3
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "student_a",
+                "window": {
+                  "t_start_ms": 2500.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "ge",
+                "value": 15.0
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "student_b",
+                "window": {
+                  "t_start_ms": 2500.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 10.0,
+                "tol": 0.0
+              }
+            }
+          ],
+          "on_fail": "Late in the run, student A should fire about 1.6 ms before the teacher, and student B about 3 ms after it.",
+          "explanation": "Student A now fires on the helpers' cue, before the teacher. It also fires extra spikes. Student B still only follows the teacher. That is learning by timing."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "teacher",
+              "early",
+              "late",
+              "student_a",
+              "student_b"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "student_a",
+                "state": "v"
+              },
+              {
+                "pop": "student_b",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "no_teacher",
+        "title": "Use without success",
+        "controls": {
+          "visible": [
+            {
+              "pop": "teacher",
+              "name": "i_e"
+            }
+          ],
+          "changeable": [
+            {
+              "pop": "teacher",
+              "name": "i_e",
+              "min": 0.0,
+              "max": 400.0,
+              "step": 0.5
+            }
+          ]
+        },
+        "body": {
+          "type": "manipulation",
+          "instruction": "Switch the teacher off by setting its current to 0 pA. The early helpers still fire 600 spikes. Will anything be learned?",
+          "expect_params": [
+            {
+              "pop": "teacher",
+              "name": "i_e",
+              "value": 0.0,
+              "tol": 0.01
+            }
+          ],
+          "conditions": [
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "teacher",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "early",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 600.0,
+                "tol": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "student_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "student_b",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 3000.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.0
+              }
+            }
+          ],
+          "explanation": "Lots of use, no learning. The students never fired, so there was nothing to link the helpers to."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "teacher",
+              "early",
+              "late",
+              "student_a",
+              "student_b"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "student_a",
+                "state": "v"
+              },
+              {
+                "pop": "student_b",
+                "state": "v"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "pop": "teacher",
+            "name": "i_e",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "id": "ltp_history",
+        "title": "LTP in the lab",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "In the 1970s scientists recorded from the hippocampus. After strong stimulation, synapses stayed stronger for hours. This long-term potentiation fits Hebb's idea. How much of real learning it explains is still being studied."
+        }
+      },
+      {
+        "id": "associative_memory",
+        "title": "Memories as outer products",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "In 1972 James Anderson and Teuvo Kohonen built memories from Hebb's rule. To store a pair of patterns, add the product of their activities to every weight. Show one pattern later and its partner comes back."
+        }
+      },
+      {
+        "id": "explore_memory",
+        "title": "Store and recall",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Store two pattern pairs in the little memory below. Each one adds a Hebbian outer product to the weights. Then show it a noisy version of a pattern. Step through the recall and see which partner comes back."
+        }
+      },
+      {
+        "id": "outer_product",
+        "title": "Store two pairs, recall from a cue",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "With the full engine, this step stores two pattern pairs in a 2 x 2 memory with a rate-based Hebbian rule (the Hebbian rate rule in the palette) and recalls each partner from its cue. The built-in engine has no rate-based Hebbian synapse, so here it is told: while cue A plays, a teacher fires cell X and the A-to-X synapses grow; then cue B is paired with cell Y. Afterwards each cue alone brings back its own partner."
+        }
+      },
+      {
+        "id": "model_neuron",
+        "title": "What is a model neuron?",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "A model neuron is a mathematical description of a real neuron, simplified on purpose. Real neurons are too complex to copy fully. The next chapters build three: integrate-and-fire, Izhikevich and Hodgkin-Huxley."
+        }
+      },
+      {
+        "id": "use_vs_cause",
+        "title": "Use or cause?",
+        "controls": {},
+        "body": {
+          "type": "reflection",
+          "prompt": "Explain why 'used a lot' is not enough for a synapse to grow under a Hebbian rule.",
+          "model_answer": "The receiving cell must fire soon after the input. Growth needs a correlation or causal link between the two cells, not activity alone."
+        }
+      }
+    ],
+    "recap": [
+      "Hebb: a synapse grows when its input helps fire the cell.",
+      "LTP and LTD are lasting increases and decreases of synaptic strength.",
+      "Timing matters: inputs just before the output strengthen, inputs just after weaken.",
+      "Model neurons simplify on purpose.",
+      "Pairing a cue with a teacher stores one outer product in the weights; later the cue alone recalls its partner."
+    ],
+    "quiz": [
+      {
+        "question": "Under a timing rule, an input that arrives just after the output spike tends to...",
+        "options": [
+          "strengthen",
+          "weaken",
+          "not change"
+        ],
+        "correct": 1,
+        "why": "It could not have caused the spike, so the rule weakens it.",
+        "option_why": [
+          "Being active near the spike is not enough. An input that comes after the spike could not have caused it.",
+          "",
+          "The timing rule reacts to inputs on both sides of the spike. Late inputs get the opposite change to early ones."
+        ]
+      },
+      {
+        "question": "Anderson and Kohonen's memories store patterns in...",
+        "options": [
+          "neurons",
+          "weights, as outer products",
+          "spikes"
+        ],
+        "correct": 1,
+        "why": "Each weight adds the product of the two activities, a Hebbian outer product.",
+        "option_why": [
+          "Single neurons do not hold a memory each. The memory is spread over the connections between them.",
+          "",
+          "Spikes are brief signals that come and go. A memory must last, so it sits in something that stays changed."
+        ]
+      }
+    ],
+    "layout": {
+      "teacher": [
+        200.0,
+        120.0
+      ],
+      "early": [
+        0.0,
+        0.0
+      ],
+      "late": [
+        0.0,
+        240.0
+      ],
+      "student_a": [
+        400.0,
+        0.0
+      ],
+      "student_b": [
+        400.0,
+        240.0
+      ]
+    },
+    "book": {
+      "pages": [
+        39,
+        40
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "learned",
+      "condition": "first_spike_time of teacher in [2500, 2550) ms = 2542.9 +/- 0.05",
+      "value": 2542.9,
+      "tol": 0.001
+    },
+    {
+      "step": "learned",
+      "condition": "first_spike_time of student_a in [2500, 2550) ms = 2541.3 +/- 0.3",
+      "value": 2541.3,
+      "tol": 0.001
+    },
+    {
+      "step": "learned",
+      "condition": "first_spike_time of student_b in [2500, 2550) ms = 2545.9 +/- 0.3",
+      "value": 2545.9,
+      "tol": 0.001
+    },
+    {
+      "step": "learned",
+      "condition": "spike_count of student_a in [2500, 3000) ms >= 15",
+      "value": 20.0,
+      "tol": 0.001
+    },
+    {
+      "step": "learned",
+      "condition": "spike_count of student_b in [2500, 3000) ms = 10 +/- 0",
+      "value": 10.0,
+      "tol": 0.001
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of teacher in [0, 3000) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of early in [0, 3000) ms = 600 +/- 0",
+      "value": 600.0,
+      "tol": 0.001
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of student_a in [0, 3000) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "no_teacher",
+      "condition": "spike_count of student_b in [0, 3000) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    }
+  ]
+}

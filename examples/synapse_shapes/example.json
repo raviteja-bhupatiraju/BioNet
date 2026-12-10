@@ -1,0 +1,42 @@
+{
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 100.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell_alpha"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell_delta"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell_exp"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "One spike reaches three identical neurons through three kinds of synapse that deliver the same charge in different shapes.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "single_neuron"
+  ],
+  "title": "Three synapses, same charge, different shapes",
+  "try_this": [
+    "Double the weight of the delta synapse to 2000 pA*ms. Is the jump now 8 mV?",
+    "Set the Synapse fade time of the exponential synapse to 1 ms and then to 20 ms, keeping its weight. How do the height and width of the bump change?",
+    "Find the weight of the delta synapse that makes its neuron fire from a single spike."
+  ],
+  "what_to_watch": "Open the three voltage probes. The delta synapse makes the voltage jump up by 4 mV at once. The exponential synapse makes it rise over a few milliseconds, to a lower peak. The alpha synapse rises more slowly and peaks latest and lowest. All three carry the same charge, so the area under each bump is the same. No neuron fires: one input is not enough."
+}

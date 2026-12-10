@@ -1,0 +1,291 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_fe_mod_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "fe_mod",
+        "type": "state_probe"
+      },
+      "label": "Probe: Forward Euler, moderate input v"
+    },
+    "probe_fe_strong_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "fe_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Forward Euler, strong input v"
+    },
+    "probe_si_mod_t_spike": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "t_spike",
+        "target": "si_mod",
+        "type": "state_probe"
+      },
+      "label": "Probe: Semi-implicit, moderate input t_spike"
+    },
+    "probe_si_mod_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "si_mod",
+        "type": "state_probe"
+      },
+      "label": "Probe: Semi-implicit, moderate input v"
+    },
+    "probe_si_strong_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "si_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Semi-implicit, strong input v"
+    },
+    "raster_fe_mod": {
+      "kind": {
+        "target": {
+          "node": "fe_mod",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Forward Euler, moderate input"
+    },
+    "raster_fe_strong": {
+      "kind": {
+        "target": {
+          "node": "fe_strong",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Forward Euler, strong input"
+    },
+    "raster_si_mod": {
+      "kind": {
+        "target": {
+          "node": "si_mod",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Semi-implicit, moderate input"
+    },
+    "raster_si_strong": {
+      "kind": {
+        "target": {
+          "node": "si_strong",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Semi-implicit, strong input"
+    }
+  },
+  "meta": {
+    "description": "A 2000 nS inhibitory conductance makes forward Euler fire nonsense spikes at 1 ms steps; the semi-implicit update stays put.",
+    "title": "Forward Euler versus semi-implicit synapses"
+  },
+  "populations": {
+    "electrode": {
+      "component": "bionet.single_spike",
+      "label": "Electrode source (silent)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    },
+    "fe_mod": {
+      "component": "book.izh2007_cond",
+      "label": "Forward Euler, moderate input",
+      "params": {},
+      "size": 1
+    },
+    "fe_strong": {
+      "component": "book.izh2007_cond",
+      "label": "Forward Euler, strong input",
+      "params": {},
+      "size": 1
+    },
+    "inputs": {
+      "component": "bionet.poisson",
+      "label": "Three Poisson inputs, 30 Hz",
+      "params": {
+        "rate": 0.03
+      },
+      "size": 3
+    },
+    "kick": {
+      "component": "bionet.single_spike",
+      "label": "Strong inhibitory spike at 50 ms",
+      "params": {
+        "t_spike": 50.0
+      },
+      "size": 1
+    },
+    "si_mod": {
+      "component": "book.izh2007_cond_si",
+      "label": "Semi-implicit, moderate input",
+      "params": {},
+      "size": 1
+    },
+    "si_strong": {
+      "component": "book.izh2007_cond_si",
+      "label": "Semi-implicit, strong input",
+      "params": {},
+      "size": 1
+    }
+  },
+  "projections": {
+    "k_fe": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inhibitory alpha, 2000 nS peak",
+      "params": {
+        "tau_alpha": 20.0
+      },
+      "post": {
+        "node": "fe_strong",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "kick",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 2000.0
+    },
+    "k_si": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Inhibitory alpha, 2000 nS peak",
+      "params": {
+        "tau_alpha": 20.0
+      },
+      "post": {
+        "node": "si_strong",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "kick",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 2000.0
+    },
+    "sine_fe": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Sine 25 Hz, 30 pA on 115 pA",
+      "params": {
+        "dc": 115.0,
+        "freq": 0.025,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "fe_mod",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_sine",
+      "weight": 30.0
+    },
+    "sine_si": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Sine 25 Hz, 30 pA on 115 pA",
+      "params": {
+        "dc": 115.0,
+        "freq": 0.025,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "si_mod",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_sine",
+      "weight": 30.0
+    },
+    "syn_fe": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Three alpha synapses",
+      "params": {
+        "kernel": 0.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "fe_mod",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "inputs",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 1.4715177646857691
+    },
+    "syn_si": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Three alpha synapses",
+      "params": {
+        "kernel": 0.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "si_mod",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "inputs",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 1.4715177646857691
+    }
+  },
+  "protocol": {
+    "duration_ms": 300.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

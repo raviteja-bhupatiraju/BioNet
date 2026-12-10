@@ -1,0 +1,189 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_rs_sine_i_tot": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "i_tot",
+        "target": "rs_sine",
+        "type": "state_probe"
+      },
+      "label": "Probe: RS, sine only i_tot"
+    },
+    "probe_rs_sine_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "rs_sine",
+        "type": "state_probe"
+      },
+      "label": "Probe: RS, sine only v"
+    },
+    "probe_rs_syn_i_tot": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "i_tot",
+        "target": "rs_syn",
+        "type": "state_probe"
+      },
+      "label": "Probe: RS, sine plus synapses i_tot"
+    },
+    "probe_rs_syn_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "rs_syn",
+        "type": "state_probe"
+      },
+      "label": "Probe: RS, sine plus synapses v"
+    },
+    "raster_inputs": {
+      "kind": {
+        "target": {
+          "node": "inputs",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Three Poisson inputs, 30 Hz"
+    },
+    "raster_rs_sine": {
+      "kind": {
+        "target": {
+          "node": "rs_sine",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: RS, sine only"
+    },
+    "raster_rs_syn": {
+      "kind": {
+        "target": {
+          "node": "rs_syn",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: RS, sine plus synapses"
+    }
+  },
+  "meta": {
+    "description": "An RS Izhikevich neuron on a 25 Hz sine current, with and without three 30 Hz Poisson alpha synapses (forward Euler, 1 ms).",
+    "title": "Three synapses shift an RS neuron's spikes"
+  },
+  "populations": {
+    "electrode": {
+      "component": "bionet.single_spike",
+      "label": "Electrode source (silent)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    },
+    "inputs": {
+      "component": "bionet.poisson",
+      "label": "Three Poisson inputs, 30 Hz",
+      "params": {
+        "rate": 0.03
+      },
+      "size": 3
+    },
+    "rs_sine": {
+      "component": "book.izh2007_cond",
+      "label": "RS, sine only",
+      "params": {},
+      "size": 1
+    },
+    "rs_syn": {
+      "component": "book.izh2007_cond",
+      "label": "RS, sine plus synapses",
+      "params": {},
+      "size": 1
+    }
+  },
+  "projections": {
+    "sine_a": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Sine 25 Hz, 30 pA on 115 pA",
+      "params": {
+        "dc": 115.0,
+        "freq": 0.025,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "rs_sine",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_sine",
+      "weight": 30.0
+    },
+    "sine_b": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Sine 25 Hz, 30 pA on 115 pA",
+      "params": {
+        "dc": 115.0,
+        "freq": 0.025,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "rs_syn",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_sine",
+      "weight": 30.0
+    },
+    "syn": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Three alpha synapses, K = 2, 2 ms",
+      "params": {
+        "kernel": 0.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "rs_syn",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "inputs",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 1.4715177646857691
+    }
+  },
+  "protocol": {
+    "duration_ms": 400.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [],
+    "items": [
+      "7.6"
+    ],
+    "pages": [
+      262
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": -3.81332,
+      "metric": "probe_at",
+      "probe": "cycle.inv",
+      "t_ms": 1.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -3.81332,
+      "metric": "probe_at",
+      "probe": "cycle.inv",
+      "t_ms": 10.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -3.81332,
+      "metric": "probe_at",
+      "probe": "cycle.inv",
+      "t_ms": 20.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -3.81332,
+      "metric": "probe_at",
+      "probe": "cycle.inv",
+      "t_ms": 30.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -4.28278,
+      "metric": "probe_at",
+      "probe": "small.inv",
+      "t_ms": 1.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -4.28278,
+      "metric": "probe_at",
+      "probe": "small.inv",
+      "t_ms": 10.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -4.28278,
+      "metric": "probe_at",
+      "probe": "small.inv",
+      "t_ms": 20.0,
+      "tol": 0.0001
+    },
+    {
+      "approx": -4.28278,
+      "metric": "probe_at",
+      "probe": "small.inv",
+      "t_ms": 30.0,
+      "tol": 0.0001
+    },
+    {
+      "between": [
+        39,
+        42
+      ],
+      "metric": "probe_max",
+      "probe": "cycle.x1",
+      "window_ms": [
+        0,
+        30
+      ]
+    },
+    {
+      "between": [
+        22,
+        23.5
+      ],
+      "metric": "probe_max",
+      "probe": "small.x1",
+      "window_ms": [
+        0,
+        30
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 30.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cycle"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "small"
+      }
+    ]
+  },
+  "one_line": "Prey and predators rise and fall in a repeating cycle, predators lagging behind, on loops that depend on the start.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics"
+  ],
+  "title": "Rabbits and foxes: predator-prey cycles",
+  "try_this": [
+    "Start at (20, 10), the equilibrium, and confirm that nothing moves.",
+    "Double the predator death rate c and see how the average prey number changes.",
+    "Give the foxes a start of 15 and compare the new loop with the old one."
+  ],
+  "what_to_watch": "The fox curve x2 peaks a little after the rabbit curve x1. The large loop swings widely and slowly; the small loop is close to a sine. The state inv, the conserved quantity, stays a flat line for each loop."
+}

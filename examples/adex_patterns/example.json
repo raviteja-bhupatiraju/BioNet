@@ -1,0 +1,43 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 24,
+        "count_min": 12,
+        "pop": "adapting"
+      },
+      {
+        "count_max": 24,
+        "count_min": 13,
+        "pop": "initial_burst"
+      },
+      {
+        "count_max": 24,
+        "count_min": 12,
+        "pop": "regular_bursting"
+      },
+      {
+        "count_max": 110,
+        "count_min": 90,
+        "pop": "tonic"
+      }
+    ]
+  },
+  "one_line": "The same AdEx equations fire tonically, adapt, burst at the start or burst again and again, depending on their parameters.",
+  "schema": 1,
+  "tags": [
+    "firing_patterns",
+    "adaptation",
+    "bursting"
+  ],
+  "title": "One model, many personalities: AdEx",
+  "try_this": [
+    "Set b of the adapting neuron to 0. Does it still slow down?",
+    "Raise the Voltage after a spike of the tonic neuron to -46 mV. Does it start to burst?",
+    "Find the smallest input that makes the regular bursting neuron fire."
+  ],
+  "what_to_watch": "Each neuron uses a parameter set from a 2008 study. Tonic fires steadily at 100 spikes per second. Adapting starts fast and then slows down to long gaps. Initial burst fires three quick spikes and then settles into a slow beat. Regular bursting fires pairs of spikes again and again. Look at the voltage probes: the shapes between spikes differ too."
+}

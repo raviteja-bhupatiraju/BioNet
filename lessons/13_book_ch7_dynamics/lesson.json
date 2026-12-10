@@ -1,0 +1,1550 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.13_book_ch7_dynamics",
+  "engine": "julia",
+  "title": "Dynamical systems: swings, loops and the onset of firing",
+  "version": "0.1.0",
+  "summary": "Meet neurons as two-variable dynamical systems. A linear oscillator keeps whatever swing it was given; the van der Pol system pulls every start onto one loop; the FitzHugh-Nagumo model rests or fires depending on one input, and the change happens abruptly at full size. Predict each result before you run it.",
+  "misconception": {
+    "statement": "A neuron fires when its input passes a fixed threshold, and just above the threshold it fires slowly, then faster and faster as the input grows.",
+    "why_plausible": "The leaky integrate-and-fire neuron has exactly this behaviour: its firing rate rises smoothly from zero at the rheobase, and the f-I curves drawn in textbooks usually start at zero.",
+    "correct_view": "In a two-variable model the switch from rest to firing is a bifurcation: the resting state loses stability at a critical input. In the FitzHugh-Nagumo model (and the Hodgkin-Huxley neuron) firing then begins abruptly, with a large swing and a definite rate (Type II). Other neurons start at zero rate (Type I), so real cells come in both kinds. Honest caveat: the model's time unit is called 1 ms here but is not fitted to a real cell, and its rates (80 to 110 per second) only show the shape of the f-I curve.",
+    "how_attacked": "In predict_rate the learner guesses the rate just past the onset; observe_type2 shows about 80 events per second there against 110 far from it. observe_ramp shows the oscillation appearing at full size, and guided_near_hopf shows a large swing a hair's breadth after the critical input."
+  },
+  "learning_goals": [
+    "Describe a two-variable system by two rate equations and a phase plane, and relate the phase-plane path to the time courses of x1 and x2.",
+    "Explain why a linear oscillator keeps the swing size it was started with, and compute its period 2 pi / sqrt(2) = 4.44.",
+    "Explain what a stable limit cycle is, and why it needs nonlinearity (van der Pol, c = 3, period 8.86).",
+    "Contrast the resting (I = 0) and oscillating (I = -0.4) behaviour of the FitzHugh-Nagumo model and name the bifurcation between them (Hopf, near I = -0.3465).",
+    "State that firing can begin abruptly at a finite rate and full amplitude (Type II), and that the rate is not always monotonic in the input."
+  ],
+  "components": [
+    "book.linear_osc",
+    "book.vanderpol",
+    "book.fhn"
+  ],
+  "references": [
+    "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, pp. 253-277.",
+    "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.",
+    "van der Pol B (1926) On relaxation-oscillations. Philos Mag 2:978-992.",
+    "Hodgkin AL (1948) The local electric changes associated with repetitive action in a non-medullated axon. J Physiol 107:165-181.",
+    "Rinzel J, Ermentrout GB (1998) Analysis of neural excitability and oscillations. In: Koch C, Segev I (eds) Methods in Neuronal Modeling, 2nd edition. MIT Press, pp. 251-291.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapters 4 and 6.",
+    "Strogatz SH (2015) Nonlinear Dynamics and Chaos, 2nd edition. Westview Press, chapters 5 to 8."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "osc_a",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "osc_b",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_a",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "vdp_b",
+        "size": 1,
+        "component": "book.vanderpol",
+        "params": [
+          [
+            "c",
+            3.0
+          ],
+          [
+            "x1_0",
+            -1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_a",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "i_scale",
+            100.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_b",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "I",
+            -0.4
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "i_scale",
+            100.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fhn_ramp",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "ramp_rate",
+            -0.04
+          ],
+          [
+            "t_ramp",
+            5.0
+          ],
+          [
+            "i_scale",
+            100.0
+          ],
+          [
+            "x1_0",
+            1.2
+          ],
+          [
+            "x2_0",
+            -0.62
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "osc_a",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "osc_b",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_a",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "vdp_b",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_a",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_b",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_ramp",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fhn_ramp",
+        "state": "i_in",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Two numbers that change together",
+      "controls": {
+        "visible": [
+          {
+            "pop": "osc_a",
+            "name": "m12"
+          },
+          {
+            "pop": "osc_a",
+            "name": "m21"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "So far a neuron was one voltage plus a spike rule. This lab takes a different view: describe the neuron by a few state variables whose rates of change depend on each other, and study the shape of their motion. With two variables x1 and x2 the whole system is two rules, 'how fast x1 changes' and 'how fast x2 changes', each allowed to depend on both. Plot x2 against x1 and the system draws a path in a plane, the phase plane; plot each against time and you get the time courses you know from voltage traces.\n\nIn BioNet one time unit of these models is one millisecond and the variables are plain numbers. The simplest example is a weight on a spring: x1 is the position, x2 the velocity. In the Simple oscillator model, cell osc_a starts at (x1, x2) = (1, 0) and obeys x1' = x2, x2' = -2 x1. Cell osc_b starts at (1, 1). Honesty check: this is a toy, not a neuron. It has no spikes and no voltage. It earns its place because the same tools will describe the neuron models that follow."
+      }
+    },
+    {
+      "id": "predict_period",
+      "title": "Predict: how long is one swing?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "osc_a",
+            "name": "m12"
+          },
+          {
+            "pop": "osc_a",
+            "name": "m21"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell osc_a obeys x1' = x2 and x2' = -2 x1, starting at x1 = 1. Its solution is a cosine, cos(w t). Guess the time, in ms, after which x1 is back at its starting value 1. (Hint: the force constant 2 equals w squared.)",
+        "answer": {
+          "kind": "numeric",
+          "value": 4.44,
+          "tol": 0.15,
+          "unit": "ms"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "osc_a",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 4.35,
+              "t_end_ms": 4.55
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "osc_a",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 2.0,
+              "t_end_ms": 3.0
+            }
+          }
+        ],
+        "explanation": "Differentiating x1' = x2 once more gives x1'' = -2 x1, whose solutions are cosines and sines with w = sqrt(2) = 1.414 per ms. One swing lasts 2 pi / w = 4.44 ms. The window around 4.44 ms in the observation contains the second maximum, x1 = 1, while a window between 2 and 3 ms is still on the way back down."
+      }
+    },
+    {
+      "id": "observe_linear",
+      "title": "Observe: a swing that never changes",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 4.35,
+                "t_end_ms": 4.55
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc_b",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.2247,
+              "tol": 0.002
+            }
+          }
+        ],
+        "on_fail": "The swing sizes do not match the linear oscillator. Check that osc_a starts at (1, 0) and osc_b at (1, 1) with m12 = 1 and m21 = -2. If they do, please report the discrepancy.",
+        "explanation": "Cell osc_a is back at x1 = 1 after 4.44 ms and it is still reaching exactly 1 half a minute later: the swing never grows or fades. Cell osc_b, started with a push, swings to 1.2247 and stays there, because its energy x2 squared plus 2 x1 squared = 3 never changes. So in a linear oscillator the start fixes the swing size for ever, and any disturbance moves the system to a different swing size. That is why real oscillations cannot be linear."
+      }
+    },
+    {
+      "id": "limit_cycle_intro",
+      "title": "Make the swing size forget the start",
+      "controls": {
+        "visible": [
+          {
+            "pop": "vdp_a",
+            "name": "c"
+          },
+          {
+            "pop": "vdp_a",
+            "name": "x1_0"
+          },
+          {
+            "pop": "vdp_b",
+            "name": "x1_0"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "The van der Pol oscillator changes the friction of the spring: negative (it pumps energy in) for small swings, positive (it takes energy out) for big ones. Small swings grow, big swings shrink, and everything ends on one particular loop, the limit cycle. The cells vdp_a and vdp_b run the Self-sustained oscillator (Van der Pol) with c = 3 from two different starts, (1, 0) and (-1, 0).\n\nThe component also emits a 'spike' each time x1 rises through 1.5, once per cycle, so that cycles can be counted like firing. Honesty check: van der Pol is an electrical-circuit model from 1926, not a neuron, but its loop is a good picture of a neuron that fires regularly."
+      }
+    },
+    {
+      "id": "predict_vdp",
+      "title": "Predict: two starts, one loop?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "vdp_a",
+            "name": "x1_0"
+          },
+          {
+            "pop": "vdp_b",
+            "name": "x1_0"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell vdp_a starts at (1, 0) and cell vdp_b at (-1, 0). After 20 ms, how will their x1 curves compare?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "They keep two different swing sizes, like the linear oscillator",
+            "They settle onto the same repeating curve, one just shifted in time against the other",
+            "Both die away to zero",
+            "Both grow without limit"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "vdp_a",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 20.0,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "vdp_b",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 20.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "Both curves end on the limit cycle. Their highest value is the same, 2.02, because it is a property of the loop and not of the start; only the timing differs."
+      }
+    },
+    {
+      "id": "observe_vdp",
+      "title": "Observe: the same loop, whatever the start",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.02,
+              "tol": 0.03
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_b",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.02,
+              "tol": 0.03
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "vdp_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 4.0,
+              "hi": 5.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "vdp_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 20.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "The van der Pol cells do not settle on the expected loop. Check that both use c = 3 and that the starts are (1, 0) and (-1, 0). If they do, please report the discrepancy.",
+        "explanation": "After 20 ms both cells peak at x1 = 2.02 and repeat every 8.86 ms: 4 cycles in the window and a perfectly regular rhythm (interval variability about 0). A trajectory that is pulled back onto a loop is called a stable limit cycle; it exists only in nonlinear systems. Note the wave is not a sine: the slow stretches alternate with fast jumps, which is what makes it a useful picture of a spike."
+      }
+    },
+    {
+      "id": "guided_c",
+      "title": "Guided: a gentler nonlinearity",
+      "controls": {
+        "visible": [
+          {
+            "pop": "vdp_a",
+            "name": "c"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "vdp_a",
+            "name": "c",
+            "min": 0.5,
+            "max": 6.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "run_ms": 160.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the nonlinearity c of vdp_a from 3 to 1 and run 160 ms. The classic value is c = 3; here you see what c does.",
+        "expect_params": [
+          {
+            "pop": "vdp_a",
+            "name": "c",
+            "value": 1.0,
+            "tol": 0.01
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "vdp_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 60.0,
+                "t_end_ms": 160.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 139.0,
+              "hi": 161.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "vdp_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 60.0,
+                "t_end_ms": 160.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.01,
+              "tol": 0.03
+            }
+          }
+        ],
+        "explanation": "With c = 1 the loop is traversed faster: one cycle takes 6.66 ms instead of 8.86 ms (150 events per second instead of 113), but its height is still about 2. The nonlinearity c controls how sharp the jumps are, and so how long one cycle lasts; the amplitude comes from the cubic term and does not depend much on c."
+      },
+      "solution": [
+        {
+          "pop": "vdp_a",
+          "name": "c",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fhn_intro",
+      "title": "A neuron that rests, or fires",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_a",
+            "name": "I"
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "FitzHugh (1961) bent the van der Pol equations into the first reduced neuron model. The fast variable x1 plays the membrane potential, the slow variable x2 plays recovery, and a new input I stands for injected current. In the classic sign convention, a negative I is an inward current. The classic values are a = 0.7, b = 0.8, c = 3.\n\nCell fhn_a has I = 0 and cell fhn_b has I = -0.4. Both start at (1, 0). They are the two classic cases: rest and rhythm. Honesty check: x1 is not in millivolts and one time unit is just called 1 ms here; the model captures the logic of excitability, not the numbers of a real cell."
+      }
+    },
+    {
+      "id": "predict_fhn_rest",
+      "title": "Predict: the cell with no input",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_a",
+            "name": "I"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell fhn_a has I = 0 and starts at (1, 0), a little away from its resting point. What will it do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "It oscillates for ever, like the cell with I = -0.4",
+            "It makes at most one quick loop and then rests near (1.2, -0.62)",
+            "It does not move at all",
+            "Its x1 value runs off to infinity"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "fhn_a",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "fhn_a",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 30.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "With I = 0 the resting point is a stable spiral: nearby states spiral into it. The start (1, 0) is close enough to produce one quick excursion above 1.5 (one event) and then the cell rests at (1.199, -0.624)."
+      }
+    },
+    {
+      "id": "observe_fhn",
+      "title": "Observe: rest versus rhythm",
+      "run_ms": 60.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 10.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.1994,
+              "tol": 0.01
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_b",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 4.0,
+              "hi": 6.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "fhn_b",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_b",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 30.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.966,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The FitzHugh-Nagumo cells do not show rest and rhythm. Check that fhn_a has I = 0 and fhn_b has I = -0.4, both starting at (1, 0). If they do, please report the discrepancy.",
+        "explanation": "Cell fhn_a ends at x1 = 1.1994 and is silent after its first excursion, while cell fhn_b repeats a large swing every 11.23 ms (5 events in 60 ms). The equations are the same; only the input differs. The input has changed the stability of the resting point: for I = 0 the Jacobian has trace -1.58 and determinant 1.35 (a stable spiral), for I = -0.4 trace +0.27 and determinant 0.86 (an unstable spiral, surrounded by a limit cycle)."
+      }
+    },
+    {
+      "id": "predict_hopf",
+      "title": "Predict: where does rest become unstable?",
+      "run_ms": 160.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_a",
+            "name": "I"
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Rest is stable for I = 0 and unstable for I = -0.4. Estimate the input value I, between them, at which the resting point stops being stable. (Hint: the trace of the Jacobian is 0 there.)",
+        "answer": {
+          "kind": "numeric",
+          "value": -0.35,
+          "tol": 0.1,
+          "unit": "units of I"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "fhn_a",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 150.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "fhn_b",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 150.0
+            }
+          }
+        ],
+        "explanation": "The trace of the Jacobian is c (1 - x1^2) - b/c = 3 (1 - x1^2) - 0.267, where x1 is the resting value for the given I. It is zero for x1 = 0.955, which corresponds to I = -0.3465. This is the Hopf point. Any answer between -0.25 and -0.45 shows the right idea."
+      }
+    },
+    {
+      "id": "guided_near_hopf",
+      "title": "Guided: just before and just after the Hopf point",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_a",
+            "name": "I"
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "fhn_a",
+            "name": "I",
+            "min": -1.5,
+            "max": 0.0,
+            "step": 0.01
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I",
+            "min": -1.5,
+            "max": 0.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "run_ms": 160.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set I of fhn_a to -0.30 and I of fhn_b to -0.36, then run 160 ms. Both are close to the critical value -0.3465, one on each side.",
+        "expect_params": [
+          {
+            "pop": "fhn_a",
+            "name": "I",
+            "value": -0.3,
+            "tol": 0.005
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I",
+            "value": -0.36,
+            "tol": 0.005
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.9933,
+              "tol": 0.01
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "fhn_b",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 3.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_b",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.97,
+              "tol": 0.05
+            }
+          }
+        ],
+        "explanation": "At I = -0.30 the cell settles at rest, x1 = 0.993. At I = -0.36 it swings with a big amplitude, x1 up to 1.97. A tiny change of the input has changed the behaviour completely: this is a bifurcation, here a Hopf bifurcation. Note that the swing of fhn_b is already large, not a small wobble."
+      },
+      "solution": [
+        {
+          "pop": "fhn_a",
+          "name": "I",
+          "value": -0.3
+        },
+        {
+          "pop": "fhn_b",
+          "name": "I",
+          "value": -0.36
+        }
+      ]
+    },
+    {
+      "id": "predict_rate",
+      "title": "Predict: how fast does it start firing?",
+      "run_ms": 160.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_a",
+            "name": "I"
+          },
+          {
+            "pop": "fhn_b",
+            "name": "I"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "fhn_a",
+          "name": "I",
+          "value": -0.36
+        },
+        {
+          "pop": "fhn_b",
+          "name": "I",
+          "value": -0.8
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell fhn_a has I = -0.36, just past the onset of oscillation, and fhn_b has I = -0.8, much further. Judging from the neurons you know (LIF rate rises smoothly from zero), what does fhn_a do compared with fhn_b?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "fhn_a fires at a rate close to zero and fhn_b is much faster",
+            "fhn_a already fires at about the same rate as fhn_b (within 30 percent)",
+            "fhn_a does not fire at all",
+            "fhn_a fires faster than fhn_b"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "fhn_a",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 60.0,
+              "t_end_ms": 160.0
+            }
+          },
+          {
+            "metric": "mean_rate",
+            "pop": "fhn_b",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 60.0,
+              "t_end_ms": 160.0
+            }
+          }
+        ],
+        "explanation": "The firing of this model starts at a finite rate: about 80 events per second just after the onset against 110 much further on. Neurons whose firing starts at a finite rate and with large amplitude are called Type II; the Hodgkin-Huxley neuron is one."
+      }
+    },
+    {
+      "id": "observe_type2",
+      "title": "Observe: firing starts abruptly",
+      "setup": [
+        {
+          "pop": "fhn_a",
+          "name": "I",
+          "value": -0.36
+        },
+        {
+          "pop": "fhn_b",
+          "name": "I",
+          "value": -0.8
+        }
+      ],
+      "run_ms": 160.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "fhn_a",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 60.0,
+                "t_end_ms": 160.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 69.0,
+              "hi": 91.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "fhn_b",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 60.0,
+                "t_end_ms": 160.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 99.0,
+              "hi": 121.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_a",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 100.0,
+                "t_end_ms": 150.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.97,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The rates do not match. Check that fhn_a has I = -0.36 and fhn_b has I = -0.8, both starting at (1, 0). If they do, please report the discrepancy.",
+        "explanation": "Just past the onset (I = -0.36) the cell already fires 80 events per second with full-size swings (x1 up to 1.97). Further from the onset (I = -0.8) it fires 110 per second, only a third faster. The measured rate is quantised because it is a count of events in a 100 ms window. Model time here is not calibrated to real milliseconds; the lesson is the shape: abrupt onset, finite rate. Real Type I neurons (for example many cortical cells, modelled by the quadratic integrate-and-fire) can fire arbitrarily slowly near threshold, and real neurons come in both kinds."
+      }
+    },
+    {
+      "id": "predict_ramp",
+      "title": "Predict: the slow slide",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_ramp",
+            "name": "ramp_rate"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Cell fhn_ramp rests at (1.2, -0.62) with input I = 0. From t = 5 ms the input is lowered steadily by 0.04 per ms. At about which value of I will you see x1 start to swing with a large amplitude?",
+        "answer": {
+          "kind": "numeric",
+          "value": -0.4,
+          "tol": 0.1,
+          "unit": "units of I"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "fhn_ramp",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 13.25
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "fhn_ramp",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 16.25,
+              "t_end_ms": 23.0
+            }
+          }
+        ],
+        "explanation": "The static analysis says the rest state loses stability at I = -0.3465. A ramp does not change the picture, but the growth of the swing needs a moment, so the oscillation becomes visible a little later, around I = -0.43."
+      }
+    },
+    {
+      "id": "observe_ramp",
+      "title": "Observe: quiet, then a full-size swing",
+      "run_ms": 45.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_ramp",
+              "state": "i_in",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 13.2,
+                "t_end_ms": 13.3
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -0.33,
+              "tol": 0.01
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_ramp",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 13.25
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.2046,
+              "tol": 0.01
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fhn_ramp",
+              "state": "x1",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 16.25,
+                "t_end_ms": 23.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.7
+            }
+          }
+        ],
+        "on_fail": "The ramp response does not match. Check that fhn_ramp has I = 0, ramp_rate = -0.04 per ms and t_ramp = 5 ms, with start (1.2, -0.62). If it does, please report the discrepancy.",
+        "explanation": "Until the input has fallen to -0.33 (t = 13.25 ms) x1 only drifts quietly, staying at or below 1.2. Soon after the input passes -0.45, x1 has climbed to 1.92: the oscillation did not grow from nothing but appeared at full size. That jump in amplitude is the signature of a subcritical Hopf bifurcation. (The swing also stops again at about I = -1.4, where the resting point becomes stable once more.)"
+      }
+    },
+    {
+      "id": "hit_100hz",
+      "title": "Challenge: fire at 100 Hz",
+      "controls": {
+        "visible": [
+          {
+            "pop": "fhn_b",
+            "name": "I"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "fhn_b",
+            "name": "I",
+            "min": -1.5,
+            "max": 0.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "run_ms": 200.0,
+      "solution": [
+        {
+          "pop": "fhn_b",
+          "name": "I",
+          "value": -0.6
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Choose the input I of fhn_b so that it fires between 95 and 105 events per second, measured from 40 ms to 200 ms.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "fhn_b",
+              "neurons": [
+                0
+              ],
+              "window": {
+                "t_start_ms": 40.0,
+                "t_end_ms": 200.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 95.0,
+              "hi": 105.0
+            }
+          }
+        ],
+        "hints": [
+          "A rate of 100 per second means one swing every 10 ms. At I = -0.4 the swing takes 11.2 ms, so you need a stronger inward input (more negative I).",
+          "Try I = -0.6, then check the rate. Do not go beyond -1.4: the oscillation stops there.",
+          "There is a second answer further out: the rate first rises and then falls again as I becomes more negative, so a value near -1.15 works as well."
+        ],
+        "explanation": "The period is 11.2 ms at I = -0.4, falls to a minimum of 9.57 ms near I = -0.8 and rises again beyond that, so a period of 10 ms occurs twice: near I = -0.6 and near I = -1.15. More input does not always mean faster firing in this model."
+      }
+    },
+    {
+      "id": "reflect_abrupt",
+      "title": "Reflect: why abrupt?",
+      "body": {
+        "type": "reflection",
+        "prompt": "In your own words: why does the FitzHugh-Nagumo cell start oscillating at full size and a definite rate as the input is lowered, instead of beginning with small, slow oscillations? What does this say about a fixed firing threshold?",
+        "model_answer": "At the Hopf point the resting point changes from stable to unstable while a large stable loop already exists nearby (a subcritical Hopf bifurcation). When the resting point loses stability the state has nothing small to settle on, so it jumps to the large loop, whose size and rate are set by the equations, not by how far the input is past the critical value. So the 'threshold' is not a voltage line but the input value at which the resting state loses stability; the response is all-or-none and has a nonzero starting rate (Type II). Other neurons, with a different bifurcation, start at zero rate."
+      }
+    }
+  ],
+  "recap": [
+    "Two coupled rate equations give a phase plane; a trajectory is the path of (x1, x2) and each variable has its time course.",
+    "A linear oscillator keeps the swing size it was given; a nonlinear oscillator can pull every start onto one limit cycle.",
+    "The FitzHugh-Nagumo neuron rests for I = 0 and oscillates for I = -0.4; the change happens at a Hopf bifurcation near I = -0.3465.",
+    "At the Hopf point the oscillation appears at full size and at a finite rate (Type II), not as a slow, small one."
+  ],
+  "quiz": [
+    {
+      "question": "A system has two variables. At least how many variables does a system need before it can show chaos, as in the Lorenz equations?",
+      "options": [
+        "Two",
+        "Three",
+        "Ten",
+        "Chaos needs noise, not variables"
+      ],
+      "correct": 1,
+      "why": "In two dimensions a trajectory cannot cross itself, which rules chaos out (Poincare-Bendixson). The Lorenz system has three variables and shows chaos without any noise."
+    },
+    {
+      "question": "In the Lotka-Volterra predator-prey equations, what happens to the conserved quantity along an orbit?",
+      "options": [
+        "It grows",
+        "It shrinks",
+        "It stays constant, so each orbit is a closed loop",
+        "It oscillates with the prey"
+      ],
+      "correct": 2,
+      "why": "The quantity gamma x1 - c ln x1 + alpha x2 - a ln x2 has zero rate of change, so every orbit is a closed level curve; there is no single attracting cycle."
+    },
+    {
+      "question": "Which model shows an attracting limit cycle?",
+      "options": [
+        "The undamped linear oscillator",
+        "The Lotka-Volterra system",
+        "The van der Pol oscillator",
+        "The damped spring"
+      ],
+      "correct": 2,
+      "why": "Only the nonlinear van der Pol oscillator pulls different starts onto one loop. The linear oscillator and Lotka-Volterra keep a different loop for each start, and the damped spring decays to rest."
+    }
+  ],
+  "layout": {
+    "osc_a": [
+      100.0,
+      100.0
+    ],
+    "osc_b": [
+      100.0,
+      240.0
+    ],
+    "vdp_a": [
+      360.0,
+      100.0
+    ],
+    "vdp_b": [
+      360.0,
+      240.0
+    ],
+    "fhn_a": [
+      620.0,
+      100.0
+    ],
+    "fhn_b": [
+      620.0,
+      240.0
+    ],
+    "fhn_ramp": [
+      620.0,
+      380.0
+    ]
+  }
+}

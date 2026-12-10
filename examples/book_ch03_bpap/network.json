@@ -1,0 +1,101 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_active_v": {
+      "kind": {
+        "neurons": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "state": "v",
+        "target": "active",
+        "type": "state_probe"
+      },
+      "label": "Probe: active soma and dendrite v"
+    },
+    "probe_passive_v": {
+      "kind": {
+        "neurons": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "state": "v",
+        "target": "passive",
+        "type": "state_probe"
+      },
+      "label": "Probe: passive soma and dendrite v"
+    }
+  },
+  "meta": {
+    "description": "A spike fired at the soma travels back into a dendrite that has sodium channels, but dies out in a passive one.",
+    "title": "Back-propagating action potential"
+  },
+  "populations": {
+    "active": {
+      "component": "bionet.cable_hh",
+      "label": "Soma with an active dendrite",
+      "params": {
+        "inj1_amp": 2000.0,
+        "inj1_comp": 0.0,
+        "inj1_kind": 3.0,
+        "inj1_t0": 5.0,
+        "inj1_tau": 1.0,
+        "nseg": 2.0,
+        "rL": 100.0,
+        "seg1_len_um": 20.0,
+        "seg1_ncomp": 1.0,
+        "seg1_radius_um": 10.0,
+        "seg2_attach": 1.0,
+        "seg2_len_um": 600.0,
+        "seg2_ncomp": 30.0,
+        "seg2_parent": 1.0,
+        "seg2_radius_um": 1.0,
+        "spike_comp": 0.0,
+        "spike_thresh": 0.0,
+        "theta": 0.5
+      },
+      "size": 31
+    },
+    "passive": {
+      "component": "bionet.cable_hh",
+      "label": "Soma with a passive dendrite",
+      "params": {
+        "inj1_amp": 2000.0,
+        "inj1_comp": 0.0,
+        "inj1_kind": 3.0,
+        "inj1_t0": 5.0,
+        "inj1_tau": 1.0,
+        "nseg": 2.0,
+        "rL": 100.0,
+        "seg1_len_um": 20.0,
+        "seg1_ncomp": 1.0,
+        "seg1_radius_um": 10.0,
+        "seg2_attach": 1.0,
+        "seg2_gk_scale": 0.0,
+        "seg2_gna_scale": 0.0,
+        "seg2_len_um": 600.0,
+        "seg2_ncomp": 30.0,
+        "seg2_parent": 1.0,
+        "seg2_radius_um": 1.0,
+        "spike_comp": 0.0,
+        "spike_thresh": 0.0,
+        "theta": 0.5
+      },
+      "size": 31
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 30.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.025,
+    "seed": 1
+  }
+}

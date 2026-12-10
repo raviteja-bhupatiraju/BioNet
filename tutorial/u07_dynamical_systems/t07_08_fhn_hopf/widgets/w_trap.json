@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "field2d",
+  "id": "w_trap",
+  "title": "A trapping region",
+  "caption": "Drag the box until the flow enters it along every edge. A cycle must then live inside.",
+  "plane": "state",
+  "x": {
+    "name": "x1",
+    "label": "x1",
+    "min": -5,
+    "max": 5
+  },
+  "y": {
+    "name": "x2",
+    "label": "x2",
+    "min": -5,
+    "max": 5
+  },
+  "dx": "3*(x1 - x1^3/3 + x2 - 0.4)",
+  "dy": "-(x1 + 0.8*x2 - 0.7)/3",
+  "vector_field": true,
+  "nullclines": true,
+  "fixed_points": true,
+  "starts": [
+    {
+      "x": 0.95,
+      "y": -0.25
+    },
+    {
+      "x": 3,
+      "y": 3
+    }
+  ],
+  "integrate": {
+    "dt": 0.01,
+    "t_max": 60
+  },
+  "region": {
+    "x": [
+      -2.5,
+      2.5
+    ],
+    "y": [
+      -1.5,
+      2.5
+    ],
+    "draggable": true
+  }
+}

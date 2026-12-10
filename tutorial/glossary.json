@@ -1,0 +1,3149 @@
+{
+  "schema": 1,
+  "terms": [
+    {
+      "term": "100-step constraint",
+      "short": "Slow neurons leave time for only about 100 sequential steps in a fast decision, so the brain must work in parallel.",
+      "lessons": [
+        "t01_03_speed_limits"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "active zone",
+      "aliases": [
+        "active zones",
+        "release site"
+      ],
+      "short": "A spot in the axon terminal where docked vesicles can release transmitter.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        78,
+        114
+      ]
+    },
+    {
+      "term": "adaptive exponential integrate-and-fire",
+      "aliases": [
+        "AdEx"
+      ],
+      "short": "An integrate-and-fire neuron with an exponential spike upswing and a slow current that tires it out."
+    },
+    {
+      "term": "after-hyperpolarisation",
+      "aliases": [
+        "after-hyperpolarization",
+        "AHP"
+      ],
+      "short": "The dip below rest after a spike, caused by potassium channels that close slowly.",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        127
+      ]
+    },
+    {
+      "term": "all-or-none",
+      "short": "A spike either happens in full or not at all. Its size does not grow with the input.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        38
+      ],
+      "aliases": [
+        "all or none"
+      ]
+    },
+    {
+      "term": "alpha function",
+      "aliases": [
+        "α-function",
+        "alpha synapse"
+      ],
+      "short": "A smooth bump that rises and falls. It is a common shape for a synaptic conductance.",
+      "symbol": "\\alpha(t)",
+      "lessons": [
+        "t03_03_alpha_conductance",
+        "t03_05_temporal_summation",
+        "t05_11_alpha_input"
+      ],
+      "pages": [
+        82,
+        87,
+        178
+      ],
+      "see": [
+        "synaptic conductance"
+      ]
+    },
+    {
+      "term": "AMPA receptor",
+      "aliases": [
+        "AMPA channel",
+        "AMPA"
+      ],
+      "short": "A fast glutamate channel that passes sodium and potassium. Its reversal potential is near 0 mV.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        81,
+        82
+      ]
+    },
+    {
+      "term": "autonomous system",
+      "short": "A dynamical system whose rules do not depend explicitly on time.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        254
+      ]
+    },
+    {
+      "term": "axon",
+      "short": "The long output fibre of a neuron that carries spikes to other cells.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t05_01_why_cables",
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        13,
+        145
+      ],
+      "see": [
+        "dendrite"
+      ]
+    },
+    {
+      "term": "back-propagating action potential",
+      "aliases": [
+        "BPAP"
+      ],
+      "short": "A spike that travels from the cell body back into the dendrites.",
+      "lessons": [
+        "t03_15_nmda_plasticity"
+      ],
+      "pages": [
+        110
+      ]
+    },
+    {
+      "term": "backward Euler",
+      "short": "A step-by-step method that uses the slope at the end of the step. It stays stable for large steps.",
+      "lessons": [
+        "t05_07_backward_euler"
+      ],
+      "pages": [
+        166
+      ],
+      "see": [
+        "Crank-Nicolson"
+      ]
+    },
+    {
+      "term": "balanced excitation",
+      "short": "A state in which the average input sits just below threshold, so the cell fires on fluctuations.",
+      "lessons": [
+        "t03_14_stdp_many_inputs"
+      ],
+      "pages": [
+        106,
+        107
+      ],
+      "aliases": [
+        "balance"
+      ]
+    },
+    {
+      "term": "BCM rule",
+      "short": "A learning rule with a sliding threshold: activity above it strengthens a synapse, below it weakens it.",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        17
+      ],
+      "see": [
+        "plasticity"
+      ]
+    },
+    {
+      "term": "bifurcation",
+      "short": "A sudden change in behaviour, such as rest turning into rhythm, as a parameter crosses a value.",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        260,
+        261,
+        276
+      ]
+    },
+    {
+      "term": "binomial distribution",
+      "short": "The chances of k successes in n independent tries with the same probability each time.",
+      "lessons": [
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        113,
+        116
+      ],
+      "see": [
+        "Poisson process"
+      ]
+    },
+    {
+      "term": "bistable",
+      "aliases": [
+        "flip-flop",
+        "two stable states"
+      ],
+      "short": "Having two states that each keep themselves going, such as quiet and firing, so a cue can switch between them.",
+      "see": [
+        "working memory"
+      ]
+    },
+    {
+      "term": "boundary condition",
+      "aliases": [
+        "Dirichlet"
+      ],
+      "short": "A rule for what happens at the ends of a cable, for example a fixed voltage or no current.",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_08_cn_boundaries",
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        159,
+        168,
+        232
+      ]
+    },
+    {
+      "term": "built-in engine",
+      "aliases": [
+        "practice engine"
+      ],
+      "short": "A small simulator built into BioNet. It runs only the simplest components, exactly like the full engine does."
+    },
+    {
+      "term": "burst",
+      "aliases": [
+        "bursts",
+        "bursting"
+      ],
+      "short": "A quick run of spikes followed by a pause."
+    },
+    {
+      "term": "cable equation",
+      "short": "Describes how voltage spreads and leaks along a thin passive fibre such as a dendrite.",
+      "lessons": [
+        "t05_02_cable_equation",
+        "t05_05_fe_heat",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "see": [
+        "length constant"
+      ]
+    },
+    {
+      "term": "capacitance",
+      "aliases": [
+        "capacitor"
+      ],
+      "short": "How much charge a capacitor stores per volt. The cell membrane acts as a capacitor.",
+      "symbol": "C",
+      "unit": "pF",
+      "lessons": [
+        "t02_02_membrane_capacitor"
+      ],
+      "pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "term": "central pattern generator",
+      "aliases": [
+        "CPG"
+      ],
+      "short": "A circuit that makes a rhythm, such as walking or breathing, on its own, without rhythmic input.",
+      "see": [
+        "half-centre oscillator"
+      ]
+    },
+    {
+      "term": "centre",
+      "aliases": [
+        "center"
+      ],
+      "short": "An equilibrium surrounded by nested closed orbits; neutrally stable.",
+      "lessons": [
+        "t07_02_linear_oscillator",
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        257
+      ]
+    },
+    {
+      "term": "chaos",
+      "aliases": [
+        "chaotic"
+      ],
+      "short": "Bounded, deterministic motion that is so sensitive to the start that its details cannot be predicted.",
+      "lessons": [
+        "t07_05_other_systems"
+      ],
+      "pages": [
+        263
+      ]
+    },
+    {
+      "term": "charge",
+      "aliases": [
+        "electric charge"
+      ],
+      "short": "A property of particles such as ions. Moving charge is an electric current.",
+      "symbol": "Q",
+      "unit": "C",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        42,
+        43
+      ],
+      "see": [
+        "current"
+      ]
+    },
+    {
+      "term": "chattering",
+      "aliases": [
+        "CH"
+      ],
+      "short": "A firing pattern of fast, repeated bursts.",
+      "lessons": [
+        "t02_10_izhikevich_model",
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        66,
+        67
+      ],
+      "see": [
+        "Izhikevich model"
+      ]
+    },
+    {
+      "term": "coefficient of variation",
+      "aliases": [
+        "CV"
+      ],
+      "short": "The spread of the interspike intervals divided by their mean. A clock has 0, a Poisson train 1.",
+      "lessons": [
+        "t02_12_poisson_trains"
+      ],
+      "pages": [
+        71
+      ]
+    },
+    {
+      "term": "coincidence detector",
+      "short": "A neuron that fires only when inputs arrive at almost the same moment, because each input's bump fades within a few milliseconds."
+    },
+    {
+      "term": "compartment",
+      "aliases": [
+        "compartmental model"
+      ],
+      "short": "A short piece of a neuron treated as having one voltage.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_02_compartment_length",
+        "t06_03_compartment_equation",
+        "t06_05_compartment_accuracy"
+      ],
+      "pages": [
+        203,
+        206,
+        208,
+        219
+      ]
+    },
+    {
+      "term": "conditioning",
+      "aliases": [
+        "classical conditioning",
+        "Pavlov"
+      ],
+      "short": "Learning that a cue predicts something: after a bell is paired with food, the bell alone triggers drooling.",
+      "see": [
+        "Learn link"
+      ]
+    },
+    {
+      "term": "conductance",
+      "short": "How easily current flows; the inverse of resistance.",
+      "symbol": "G",
+      "unit": "nS",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        45
+      ],
+      "see": [
+        "resistance"
+      ]
+    },
+    {
+      "term": "conductance model",
+      "short": "A neuron model built from ion channels and batteries, in which the spike emerges from voltage-gated conductances.",
+      "lessons": [
+        "t04_01_patch_model"
+      ],
+      "pages": [
+        119
+      ]
+    },
+    {
+      "term": "conduction velocity",
+      "aliases": [
+        "propagation speed"
+      ],
+      "short": "How fast a spike travels along an axon. About 0.47 mm per ms on the course's 1 um squid-type axon.",
+      "unit": "mm/ms",
+      "lessons": [
+        "t05_01_why_cables",
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        185,
+        186
+      ]
+    },
+    {
+      "term": "coupling conductance",
+      "short": "The conductance per membrane area joining neighbouring compartments; 31.25 mS per cm2 for 40 um pieces of a 1 um axon.",
+      "unit": "mS/cm2",
+      "lessons": [
+        "t06_03_compartment_equation"
+      ],
+      "pages": [
+        210,
+        214
+      ]
+    },
+    {
+      "term": "Crank-Nicolson",
+      "aliases": [
+        "CN"
+      ],
+      "short": "A step-by-step method that averages the forward and backward slopes. It is stable and accurate.",
+      "lessons": [
+        "t05_08_cn_boundaries",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        167,
+        168,
+        175
+      ],
+      "see": [
+        "backward Euler"
+      ]
+    },
+    {
+      "term": "current",
+      "aliases": [
+        "electric current"
+      ],
+      "short": "The flow of charge per unit time.",
+      "symbol": "I",
+      "unit": "pA",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        43
+      ],
+      "see": [
+        "charge"
+      ]
+    },
+    {
+      "term": "d-lambda rule",
+      "aliases": [
+        "lambda_100"
+      ],
+      "short": "Make compartments at most a tenth of the length constant at 100 Hz, about 0.04 mm for a 1 um axon.",
+      "lessons": [
+        "t06_02_compartment_length"
+      ],
+      "pages": [
+        207,
+        208
+      ]
+    },
+    {
+      "term": "Dale's law",
+      "aliases": [
+        "Dale's principle"
+      ],
+      "short": "A neuron uses the same transmitter at all its synapses. So it either excites or inhibits, never both.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        16,
+        76
+      ],
+      "see": [
+        "synapse"
+      ]
+    },
+    {
+      "term": "dendrite",
+      "aliases": [
+        "dendrites"
+      ],
+      "short": "A branch of a neuron that receives input from other cells.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t05_01_why_cables",
+        "t06_07_branching",
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        13,
+        225
+      ],
+      "see": [
+        "axon"
+      ]
+    },
+    {
+      "term": "depolarisation",
+      "aliases": [
+        "depolarization",
+        "depolarise"
+      ],
+      "short": "A change of the membrane potential toward zero (less negative).",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    },
+    {
+      "term": "derivative",
+      "aliases": [
+        "rate of change"
+      ],
+      "short": "How fast a quantity is changing right now. dV/dt is the change in V per unit of time.",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        42
+      ]
+    },
+    {
+      "term": "determinant",
+      "short": "For a 2 × 2 matrix, ad - bc: the area of the unit square's image; written Δ.",
+      "symbol": "\\Delta",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        279
+      ]
+    },
+    {
+      "term": "diagonal dominance",
+      "aliases": [
+        "diagonally dominant"
+      ],
+      "short": "Each diagonal entry of a matrix is at least the sum of the other entries in its row, in size.",
+      "lessons": [
+        "t05_13_tridiagonal",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        201,
+        236
+      ]
+    },
+    {
+      "term": "differential equation",
+      "aliases": [
+        "ODE",
+        "ordinary differential equation"
+      ],
+      "short": "An equation that says how fast a quantity changes, given its present value.",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t02_13_linear_ode",
+        "t07_01_state_space"
+      ],
+      "pages": [
+        50,
+        74,
+        254
+      ]
+    },
+    {
+      "term": "diffusion",
+      "short": "Net movement of particles from where they are crowded to where they are rare.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        122
+      ]
+    },
+    {
+      "term": "Dirac delta",
+      "aliases": [
+        "delta function",
+        "unit impulse"
+      ],
+      "short": "An idealised pulse that is infinitely thin and tall, with area exactly 1.",
+      "lessons": [
+        "t03_13_stdp_implementation"
+      ],
+      "pages": [
+        105
+      ]
+    },
+    {
+      "term": "directed graph",
+      "aliases": [
+        "multigraph"
+      ],
+      "short": "Dots joined by arrows. In a neural network the dots are neurons and the arrows are synapses.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        76
+      ]
+    },
+    {
+      "term": "direction field",
+      "aliases": [
+        "vector field"
+      ],
+      "short": "Arrows drawn over the phase plane showing where the state moves next from each point.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "term": "Dirichlet boundary",
+      "aliases": [
+        "clamped end",
+        "Dirichlet boundary condition"
+      ],
+      "short": "An end of a cable whose voltage is held fixed. Charge can still flow out through it.",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        159
+      ]
+    },
+    {
+      "term": "discriminant",
+      "short": "For Ax² + Bx + C = 0, the number B² - 4AC. Real solutions exist only when it is not negative.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "drift",
+      "short": "Movement of charged particles driven by an electric field.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        123
+      ]
+    },
+    {
+      "term": "driving force",
+      "aliases": [
+        "E_syn - V"
+      ],
+      "short": "The gap between a channel's reversal potential and the present voltage. The current through an open channel is proportional to it.",
+      "lessons": [
+        "t03_01_networks_graphs",
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        84
+      ]
+    },
+    {
+      "term": "eigenvalue",
+      "short": "A number that says how fast a linear system grows, shrinks or spins along a special direction.",
+      "symbol": "\\lambda",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "eigenvector",
+      "short": "A direction that a matrix only stretches or shrinks, without turning it.",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "electrotonic length",
+      "short": "A cable length measured in units of its length constant.",
+      "symbol": "L",
+      "lessons": [
+        "t05_03_length_constant"
+      ],
+      "pages": [
+        152,
+        153,
+        154
+      ],
+      "see": [
+        "length constant"
+      ]
+    },
+    {
+      "term": "eligibility trace",
+      "short": "A fading memory, kept by a synapse, of recent spike pairings. A later reward signal turns it into a weight change."
+    },
+    {
+      "term": "EPSP",
+      "aliases": [
+        "excitatory postsynaptic potential"
+      ],
+      "short": "A small rise of the voltage in a cell caused by an excitatory synapse.",
+      "unit": "mV",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ],
+      "see": [
+        "excitatory synapse"
+      ]
+    },
+    {
+      "term": "equilibrium",
+      "aliases": [
+        "fixed point",
+        "equilibrium point"
+      ],
+      "short": "A state where nothing changes any more.",
+      "lessons": [
+        "t02_13_linear_ode",
+        "t07_02_linear_oscillator",
+        "t07_04_fhn_excitability",
+        "t07_07_nullclines_vdp",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        73,
+        74,
+        257,
+        261
+      ],
+      "see": [
+        "nullcline"
+      ]
+    },
+    {
+      "term": "excitability",
+      "aliases": [
+        "neuronal excitability"
+      ],
+      "short": "The ability to switch from rest to firing in response to input.",
+      "lessons": [
+        "t07_04_fhn_excitability"
+      ],
+      "pages": [
+        260
+      ]
+    },
+    {
+      "term": "excitatory synapse",
+      "aliases": [
+        "excitation",
+        "excitatory",
+        "Excite link"
+      ],
+      "short": "A synapse that pushes the receiving cell toward its threshold.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_07_shunting"
+      ],
+      "pages": [
+        91
+      ],
+      "see": [
+        "inhibitory synapse"
+      ]
+    },
+    {
+      "term": "exponential decay",
+      "short": "A fall that loses the same fraction in every equal step of time.",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t05_03_length_constant"
+      ],
+      "pages": [
+        50,
+        51,
+        154
+      ],
+      "see": [
+        "time constant"
+      ]
+    },
+    {
+      "term": "exponential Euler",
+      "short": "A step-by-step method that uses the exact exponential solution over each step.",
+      "lessons": [
+        "t02_08_euler_methods",
+        "t03_06_conductance_traces",
+        "t04_06_hh_numerics"
+      ],
+      "pages": [
+        60,
+        62,
+        89,
+        137
+      ],
+      "see": [
+        "forward Euler"
+      ]
+    },
+    {
+      "term": "f-I curve",
+      "aliases": [
+        "f-I",
+        "firing-rate curve"
+      ],
+      "short": "A curve of firing rate against injected current. It starts at the rheobase.",
+      "lessons": [
+        "t02_07_isi_fi",
+        "t04_07_fi_type2"
+      ],
+      "pages": [
+        57,
+        58,
+        141
+      ],
+      "see": [
+        "rheobase"
+      ]
+    },
+    {
+      "term": "firing rate",
+      "aliases": [
+        "rate",
+        "spike rate",
+        "spikes per second"
+      ],
+      "short": "How many spikes a neuron fires per second, measured in hertz.",
+      "symbol": "r",
+      "unit": "Hz",
+      "lessons": [
+        "t00_01_welcome",
+        "t01_03_speed_limits",
+        "t01_06_population_code",
+        "t02_07_isi_fi"
+      ],
+      "pages": [
+        18,
+        38,
+        58
+      ],
+      "see": [
+        "interspike interval"
+      ]
+    },
+    {
+      "term": "FitzHugh-Nagumo model",
+      "aliases": [
+        "FHN"
+      ],
+      "short": "A two-variable model of excitability: a fast voltage-like variable and a slow recovery variable.",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        260
+      ]
+    },
+    {
+      "term": "forward Euler",
+      "aliases": [
+        "Euler method",
+        "Euler's method"
+      ],
+      "short": "A way to solve a differential equation step by step by following the present slope.",
+      "lessons": [
+        "t02_08_euler_methods",
+        "t02_11_izh_program_stepsize",
+        "t03_06_conductance_traces",
+        "t03_09_stable_integration",
+        "t05_05_fe_heat",
+        "t05_06_stability",
+        "t05_09_full_cable_solver"
+      ],
+      "pages": [
+        59,
+        60,
+        67,
+        90,
+        94,
+        160,
+        165,
+        172
+      ],
+      "see": [
+        "exponential Euler"
+      ]
+    },
+    {
+      "term": "full engine",
+      "short": "BioNet's complete simulator. It runs on Julia, a scientific programming language, and has every component."
+    },
+    {
+      "term": "GABA",
+      "aliases": [
+        "GABA_A",
+        "GABA_B"
+      ],
+      "short": "The main inhibitory transmitter of the cortex. GABA_A channels are fast; GABA_B channels are slow.",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        92
+      ]
+    },
+    {
+      "term": "gating variable",
+      "aliases": [
+        "gating particle",
+        "gate"
+      ],
+      "short": "A number between 0 and 1 that says how open a group of channels is.",
+      "symbol": "m, h, n",
+      "lessons": [
+        "t04_04_hh_circuit",
+        "t04_05_gating_curves",
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        131,
+        181
+      ],
+      "see": [
+        "Hodgkin-Huxley model"
+      ]
+    },
+    {
+      "term": "ghost point",
+      "short": "An imaginary grid point beyond a sealed end, set equal to its inner neighbour so the slope is zero.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        169
+      ]
+    },
+    {
+      "term": "glial cell",
+      "aliases": [
+        "glia"
+      ],
+      "short": "A support cell of the nervous system. Some glial cells wrap axons in myelin.",
+      "lessons": [
+        "t06_01_myelin"
+      ],
+      "pages": [
+        205
+      ]
+    },
+    {
+      "term": "Green's function",
+      "short": "The response to a single point input. On a linear system, any input pattern's response is a sum of them.",
+      "lessons": [
+        "t05_04_superposition"
+      ],
+      "pages": [
+        155
+      ]
+    },
+    {
+      "term": "half-centre oscillator",
+      "aliases": [
+        "half-center oscillator"
+      ],
+      "short": "Two tiring neurons that inhibit each other and so take turns firing: a rhythm made by a pair, with no clock.",
+      "see": [
+        "central pattern generator"
+      ]
+    },
+    {
+      "term": "Hartman-Grobman theorem",
+      "short": "Near an equilibrium whose eigenvalues all have non-zero real parts, the linearised system has the same type.",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        272
+      ]
+    },
+    {
+      "term": "Hebbian learning",
+      "aliases": [
+        "Hebb's rule",
+        "Hebb's postulate",
+        "fire together, wire together"
+      ],
+      "short": "Cells that fire together strengthen their connection.",
+      "lessons": [
+        "t01_07_learning_memory",
+        "t03_10_hebb_ltp"
+      ],
+      "pages": [
+        39,
+        40,
+        96,
+        97
+      ],
+      "see": [
+        "plasticity"
+      ]
+    },
+    {
+      "term": "hertz",
+      "aliases": [
+        "Hz"
+      ],
+      "short": "Events per second. A firing rate of 40 Hz is 40 spikes per second.",
+      "lessons": [
+        "t00_01_welcome"
+      ]
+    },
+    {
+      "term": "Hines algorithm",
+      "aliases": [
+        "Hines matrix"
+      ],
+      "short": "A fast way to solve the equations of a branching neuron by numbering compartments cleverly.",
+      "lessons": [
+        "t06_07_branching",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        226,
+        233,
+        234,
+        235
+      ]
+    },
+    {
+      "term": "Hines numbering",
+      "short": "Numbering a tree's compartments depth-first, children before parents, so each row of the matrix has one parent entry.",
+      "lessons": [
+        "t06_07_branching",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        226
+      ]
+    },
+    {
+      "term": "Hodgkin-Huxley model",
+      "aliases": [
+        "HH model",
+        "HH"
+      ],
+      "short": "The classic model of how sodium and potassium channels make an action potential.",
+      "lessons": [
+        "t04_01_patch_model",
+        "t04_04_hh_circuit",
+        "t04_06_hh_numerics",
+        "t05_01_why_cables",
+        "t05_12_ap_propagation",
+        "t06_04_active_compartments"
+      ],
+      "pages": [
+        120,
+        128,
+        179,
+        180,
+        214
+      ],
+      "see": [
+        "gating variable"
+      ]
+    },
+    {
+      "term": "homeostatic plasticity",
+      "short": "Slow changes that scale all synapses of a neuron together, keeping its activity in range.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "Hopf bifurcation",
+      "aliases": [
+        "Hopf point"
+      ],
+      "short": "The point where a steady rest state turns unstable and a small, steady rhythm starts.",
+      "lessons": [
+        "t07_08_fhn_hopf"
+      ],
+      "see": [
+        "bifurcation"
+      ]
+    },
+    {
+      "term": "hybrid model",
+      "short": "A model with smooth equations between events and sudden jumps at events, like a spike reset.",
+      "lessons": [
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        70
+      ]
+    },
+    {
+      "term": "hybrid system",
+      "short": "A model that combines smooth dynamics with discrete jumps, such as a reset at a spike.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "hyperpolarisation",
+      "aliases": [
+        "hyperpolarization",
+        "hyperpolarise"
+      ],
+      "short": "A change of the membrane potential away from zero (more negative).",
+      "lessons": [
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        124
+      ]
+    },
+    {
+      "term": "inactivation",
+      "short": "Closing of a channel by its inactivation gate (h for sodium) while the voltage stays high.",
+      "lessons": [
+        "t04_03_ap_story",
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        126
+      ]
+    },
+    {
+      "term": "inhibitory synapse",
+      "aliases": [
+        "inhibition",
+        "inhibitory",
+        "Inhibit link",
+        "brake"
+      ],
+      "short": "A synapse that holds the receiving cell away from its threshold.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_07_shunting"
+      ],
+      "pages": [
+        91
+      ],
+      "see": [
+        "excitatory synapse"
+      ]
+    },
+    {
+      "term": "integrate-and-fire neuron",
+      "aliases": [
+        "IF neuron",
+        "LIF",
+        "leaky integrate-and-fire"
+      ],
+      "short": "A simple neuron model. An RC circuit charges up, and at threshold it fires and resets.",
+      "lessons": [
+        "t00_01_welcome",
+        "t02_05_if_neuron"
+      ],
+      "pages": [
+        41,
+        53
+      ],
+      "see": [
+        "threshold"
+      ]
+    },
+    {
+      "term": "interneuron",
+      "aliases": [
+        "middle neuron"
+      ],
+      "short": "A neuron between others in a circuit. Inhibitory interneurons turn excitement into a brake, as in the knee-jerk reflex.",
+      "see": [
+        "reflex"
+      ]
+    },
+    {
+      "term": "internode",
+      "short": "The myelin-wrapped stretch of axon between two nodes of Ranvier, about 2 mm in the course's model.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        205,
+        220
+      ]
+    },
+    {
+      "term": "interspike interval",
+      "aliases": [
+        "ISI"
+      ],
+      "short": "The time between two spikes in a row of the same neuron.",
+      "symbol": "T",
+      "unit": "ms",
+      "lessons": [
+        "t02_07_isi_fi"
+      ],
+      "pages": [
+        57
+      ],
+      "see": [
+        "firing rate"
+      ]
+    },
+    {
+      "term": "intrinsic bursting",
+      "aliases": [
+        "IB",
+        "intrinsic burster"
+      ],
+      "short": "A firing pattern that starts with a burst of spikes, then fires single spikes.",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66,
+        67
+      ],
+      "see": [
+        "Izhikevich model"
+      ]
+    },
+    {
+      "term": "ion channel",
+      "aliases": [
+        "channel"
+      ],
+      "short": "A protein pore in the membrane that lets certain ions through.",
+      "lessons": [
+        "t04_01_patch_model",
+        "t04_02_resting_nernst",
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        44,
+        125
+      ]
+    },
+    {
+      "term": "IPSP",
+      "aliases": [
+        "inhibitory postsynaptic potential"
+      ],
+      "short": "A small drop of the voltage in a cell caused by an inhibitory synapse.",
+      "unit": "mV",
+      "lessons": [
+        "t01_02_synapse_dale"
+      ],
+      "pages": [
+        16
+      ],
+      "see": [
+        "inhibitory synapse"
+      ]
+    },
+    {
+      "term": "isopotential",
+      "short": "Having one voltage throughout. A compartment is assumed isopotential.",
+      "lessons": [
+        "t06_05_compartment_accuracy"
+      ],
+      "pages": [
+        219
+      ]
+    },
+    {
+      "term": "isopotential compartment",
+      "aliases": [],
+      "short": "A patch of membrane small enough that its voltage is the same everywhere inside it.",
+      "lessons": [
+        "t04_01_patch_model"
+      ],
+      "pages": [
+        120
+      ],
+      "see": [
+        "compartment"
+      ]
+    },
+    {
+      "term": "Izhikevich model",
+      "aliases": [
+        "simple model",
+        "Izhikevich neuron"
+      ],
+      "short": "A two-variable neuron model that reproduces many cortical firing patterns at low cost.",
+      "lessons": [
+        "t02_09_units_limits",
+        "t02_10_izhikevich_model",
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        65,
+        277
+      ]
+    },
+    {
+      "term": "Jacobian",
+      "aliases": [
+        "Jacobian matrix"
+      ],
+      "short": "The matrix of slopes of a system near a point. It tells whether an equilibrium is stable.",
+      "symbol": "J",
+      "lessons": [
+        "t07_07_nullclines_vdp",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        272
+      ],
+      "see": [
+        "equilibrium"
+      ]
+    },
+    {
+      "term": "Kirchhoff's laws",
+      "aliases": [
+        "Kirchoff's laws"
+      ],
+      "short": "Currents into a junction add to zero, and voltages around a loop add to zero.",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t06_07_branching"
+      ],
+      "pages": [
+        49,
+        227
+      ]
+    },
+    {
+      "term": "leak",
+      "aliases": [
+        "leaky"
+      ],
+      "short": "Charge trickling out through the neuron's skin. The higher the voltage, the faster it leaks, so a weak push never reaches the firing line.",
+      "see": [
+        "push"
+      ]
+    },
+    {
+      "term": "Learn link",
+      "aliases": [
+        "learning link"
+      ],
+      "short": "A link whose strength changes with use: it grows when its sender fires just before the listener and shrinks when it fires just after.",
+      "see": [
+        "STDP"
+      ]
+    },
+    {
+      "term": "length constant",
+      "aliases": [
+        "lambda",
+        "space constant"
+      ],
+      "short": "The distance over which a steady voltage on a cable falls to 37 percent.",
+      "symbol": "\\lambda",
+      "unit": "mm",
+      "lessons": [
+        "t05_03_length_constant",
+        "t06_02_compartment_length"
+      ],
+      "pages": [
+        152,
+        153,
+        207
+      ],
+      "see": [
+        "cable equation"
+      ]
+    },
+    {
+      "term": "ligand-gated channel",
+      "aliases": [
+        "ligand-gated channels"
+      ],
+      "short": "An ion channel that opens when a chemical, such as a transmitter, binds to it.",
+      "lessons": [
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        80
+      ]
+    },
+    {
+      "term": "limit cycle",
+      "short": "A closed loop in the phase plane that nearby trajectories approach. It is a stable rhythm.",
+      "lessons": [
+        "t07_03_van_der_pol"
+      ],
+      "pages": [
+        259
+      ]
+    },
+    {
+      "term": "long-term depression",
+      "aliases": [
+        "LTD"
+      ],
+      "short": "A lasting decrease in synaptic strength after certain patterns of activity.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_10_hebb_ltp",
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        17,
+        98,
+        99
+      ],
+      "see": [
+        "long-term potentiation"
+      ]
+    },
+    {
+      "term": "long-term potentiation",
+      "aliases": [
+        "LTP"
+      ],
+      "short": "A lasting increase in synaptic strength after strong or paired activity.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t01_07_learning_memory",
+        "t03_10_hebb_ltp",
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        17,
+        40,
+        98,
+        99
+      ],
+      "see": [
+        "long-term depression"
+      ]
+    },
+    {
+      "term": "Lotka-Volterra equations",
+      "aliases": [
+        "predator-prey equations"
+      ],
+      "short": "Two equations for predators and prey whose populations cycle with a lag.",
+      "lessons": [
+        "t07_05_other_systems"
+      ],
+      "pages": [
+        262
+      ]
+    },
+    {
+      "term": "McCulloch-Pitts neuron",
+      "aliases": [
+        "threshold unit"
+      ],
+      "short": "A 1943 model neuron that outputs 1 when its weighted input sum passes a threshold, else 0.",
+      "lessons": [
+        "t01_03_speed_limits"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "term": "membrane",
+      "aliases": [
+        "cell membrane"
+      ],
+      "short": "The thin fatty skin that wraps a cell. It keeps ions apart, so a voltage can build up across it.",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "membrane potential",
+      "aliases": [
+        "membrane voltage"
+      ],
+      "short": "The voltage across the cell membrane, inside minus outside. At rest it is about -65 to -70 mV.",
+      "symbol": "V",
+      "unit": "mV",
+      "lessons": [
+        "t00_01_welcome",
+        "t02_02_membrane_capacitor",
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        48,
+        121
+      ],
+      "see": [
+        "resting potential"
+      ]
+    },
+    {
+      "term": "mesh ratio",
+      "aliases": [
+        "eta"
+      ],
+      "short": "The time step divided by the grid spacing squared. Forward Euler on the heat equation needs it at most one half.",
+      "symbol": "η",
+      "lessons": [
+        "t05_05_fe_heat",
+        "t05_06_stability"
+      ],
+      "pages": [
+        163,
+        165
+      ]
+    },
+    {
+      "term": "millisecond",
+      "aliases": [
+        "ms"
+      ],
+      "short": "A thousandth of a second. A spike lasts about 1 ms.",
+      "lessons": [
+        "t00_01_welcome"
+      ]
+    },
+    {
+      "term": "millivolt",
+      "aliases": [
+        "mV"
+      ],
+      "short": "A thousandth of a volt. Neuron voltages are tens of millivolts.",
+      "lessons": [
+        "t00_01_welcome"
+      ]
+    },
+    {
+      "term": "minicolumn",
+      "aliases": [
+        "cortical column",
+        "column"
+      ],
+      "short": "A thin vertical group of cortical neurons that tend to respond alike.",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "term": "model neuron",
+      "short": "A mathematical description of a real neuron, simplified on purpose.",
+      "lessons": [
+        "t01_07_learning_memory"
+      ],
+      "pages": [
+        40
+      ]
+    },
+    {
+      "term": "myelin",
+      "aliases": [
+        "myelinated axon"
+      ],
+      "short": "A fatty wrapping around an axon that speeds up spikes.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        204,
+        205,
+        220
+      ],
+      "see": [
+        "saltatory conduction"
+      ]
+    },
+    {
+      "term": "nanoampere",
+      "aliases": [
+        "nA"
+      ],
+      "short": "A thousand picoamperes, or a billionth of an ampere."
+    },
+    {
+      "term": "nanosiemens",
+      "aliases": [
+        "nS"
+      ],
+      "short": "A unit of conductance: how easily charge flows. In BioNet a conductance weight is in nS."
+    },
+    {
+      "term": "neocortex",
+      "aliases": [
+        "cortex",
+        "cerebral cortex"
+      ],
+      "short": "The folded outer sheet of the brain, about six cell layers thick.",
+      "lessons": [
+        "t01_04_cortex_map"
+      ],
+      "pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "term": "Nernst equation",
+      "aliases": [
+        "Nernst potential"
+      ],
+      "short": "Gives the voltage at which one kind of ion stops flowing, from its concentrations inside and outside.",
+      "symbol": "E",
+      "unit": "mV",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        123
+      ],
+      "see": [
+        "resting potential"
+      ]
+    },
+    {
+      "term": "neuron",
+      "aliases": [
+        "nerve cell",
+        "neurons"
+      ],
+      "short": "A cell that collects electrical signals and sends spikes to other cells. It is the basic unit of the brain.",
+      "lessons": [
+        "t00_01_welcome",
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        12,
+        13
+      ],
+      "see": [
+        "spike",
+        "synapse"
+      ]
+    },
+    {
+      "term": "neurotransmitter",
+      "aliases": [
+        "transmitter"
+      ],
+      "short": "A chemical released at a synapse that opens channels in the receiving cell.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        16,
+        79
+      ],
+      "see": [
+        "synapse"
+      ]
+    },
+    {
+      "term": "NMDA receptor",
+      "aliases": [
+        "NMDA"
+      ],
+      "short": "A synaptic channel that opens only when transmitter is bound and the cell is already depolarized.",
+      "lessons": [
+        "t03_15_nmda_plasticity"
+      ],
+      "pages": [
+        81,
+        109
+      ]
+    },
+    {
+      "term": "node",
+      "short": "An equilibrium that trajectories enter (stable) or leave (unstable) without circling.",
+      "lessons": [
+        "t07_06_linear_systems",
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        269
+      ]
+    },
+    {
+      "term": "node of Ranvier",
+      "aliases": [
+        "nodes of Ranvier"
+      ],
+      "short": "A short bare gap between myelin wraps, packed with sodium channels, where the spike is regenerated.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        205
+      ]
+    },
+    {
+      "term": "nullcline",
+      "short": "A curve in the phase plane where one variable stops changing.",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        270
+      ],
+      "see": [
+        "equilibrium"
+      ]
+    },
+    {
+      "term": "Ohm's law",
+      "short": "Voltage equals current times resistance.",
+      "symbol": "V = IR",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        44
+      ],
+      "see": [
+        "resistance"
+      ]
+    },
+    {
+      "term": "One spike",
+      "aliases": [
+        "single spike"
+      ],
+      "short": "A shelf part that fires exactly one spike at a set time, like pressing a button once."
+    },
+    {
+      "term": "order of accuracy",
+      "short": "How fast a solver's error shrinks with the step: first order halves it when the step halves, second order quarters it.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        170,
+        171
+      ]
+    },
+    {
+      "term": "paired-pulse ratio",
+      "aliases": [
+        "PPR"
+      ],
+      "short": "The second response of a quick pair of spikes divided by the first. Above 1 means facilitation, below 1 depression.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "partial derivative",
+      "short": "The slope of a function of several variables when only one of them changes.",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        272
+      ]
+    },
+    {
+      "term": "partial differential equation",
+      "aliases": [
+        "PDE"
+      ],
+      "short": "An equation for a quantity that changes in more than one variable, such as voltage along a cable and in time.",
+      "lessons": [
+        "t05_01_why_cables",
+        "t05_02_cable_equation"
+      ],
+      "pages": [
+        145,
+        146
+      ]
+    },
+    {
+      "term": "phase plane",
+      "aliases": [
+        "phase portrait",
+        "state space"
+      ],
+      "short": "A plot of one state variable against another. A trajectory traces how the state moves.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ],
+      "see": [
+        "nullcline"
+      ]
+    },
+    {
+      "term": "picoampere",
+      "aliases": [
+        "pA"
+      ],
+      "short": "A trillionth of an ampere. Inputs to one model neuron are hundreds of picoamperes.",
+      "lessons": [
+        "t00_01_welcome"
+      ]
+    },
+    {
+      "term": "picofarad",
+      "aliases": [
+        "pF"
+      ],
+      "short": "A unit of capacitance: how much charge a membrane stores per volt. A small neuron has a few hundred pF."
+    },
+    {
+      "term": "plasticity",
+      "aliases": [
+        "synaptic plasticity"
+      ],
+      "short": "The ability of synapses to change their strength with use.",
+      "lessons": [
+        "t01_07_learning_memory",
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        78,
+        96,
+        99
+      ],
+      "see": [
+        "Hebbian learning",
+        "STDP"
+      ]
+    },
+    {
+      "term": "Poincaré-Bendixson theorem",
+      "short": "In the plane, a region without equilibria that traps all trajectories contains a limit cycle.",
+      "lessons": [
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        276
+      ]
+    },
+    {
+      "term": "Poisson process",
+      "aliases": [
+        "Poisson spike train",
+        "Poisson"
+      ],
+      "short": "A random process where events happen independently at a constant average rate.",
+      "lessons": [
+        "t00_01_welcome",
+        "t02_12_poisson_trains"
+      ],
+      "pages": [
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "term": "population code",
+      "aliases": [
+        "population coding"
+      ],
+      "short": "Information carried by the activity of many neurons together rather than one.",
+      "lessons": [
+        "t01_06_population_code"
+      ],
+      "pages": [
+        37,
+        38
+      ]
+    },
+    {
+      "term": "postsynaptic",
+      "aliases": [
+        "postsynaptic neuron"
+      ],
+      "short": "Describes the neuron that receives a signal across a synapse.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "term": "postsynaptic current",
+      "aliases": [
+        "PSC",
+        "EPSC",
+        "IPSC"
+      ],
+      "short": "The current a synapse drives into the receiving cell: conductance times (E_syn - V).",
+      "lessons": [
+        "t03_03_alpha_conductance"
+      ],
+      "pages": [
+        85
+      ]
+    },
+    {
+      "term": "presynaptic",
+      "aliases": [
+        "presynaptic neuron"
+      ],
+      "short": "Describes the neuron that sends a signal across a synapse.",
+      "lessons": [
+        "t03_01_networks_graphs"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "term": "PSTH",
+      "aliases": [
+        "peri-stimulus time histogram",
+        "population rate"
+      ],
+      "short": "Spike counts in short time bins, averaged over neurons or trials. It shows the firing rate over time.",
+      "see": [
+        "firing rate"
+      ]
+    },
+    {
+      "term": "push",
+      "short": "A steady current fed into a neuron. More push fills it with charge faster, so it fires more often.",
+      "unit": "pA",
+      "see": [
+        "threshold"
+      ]
+    },
+    {
+      "term": "pyramidal neuron",
+      "aliases": [
+        "pyramidal cell"
+      ],
+      "short": "The main excitatory cell of the cortex, with a cone-shaped body and a long apical dendrite.",
+      "lessons": [
+        "t01_04_cortex_map"
+      ],
+      "pages": [
+        23
+      ]
+    },
+    {
+      "term": "Q10",
+      "aliases": [
+        "temperature factor"
+      ],
+      "short": "The factor by which a rate grows for a 10 °C rise in temperature; about 3 for channel gating.",
+      "lessons": [
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        132
+      ]
+    },
+    {
+      "term": "quadratic integrate-and-fire",
+      "aliases": [
+        "QIF"
+      ],
+      "short": "A neuron whose voltage follows a parabola, so above a soft threshold it runs away into a spike."
+    },
+    {
+      "term": "quantal release",
+      "aliases": [
+        "quantum",
+        "quanta"
+      ],
+      "short": "Transmitter is released in fixed packets, one vesicle at a time, and each release is a matter of chance.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        80,
+        113
+      ],
+      "see": [
+        "binomial distribution"
+      ]
+    },
+    {
+      "term": "random seed",
+      "aliases": [
+        "seed"
+      ],
+      "short": "The start number of the random-number generator. The same seed and network give exactly the same spikes."
+    },
+    {
+      "term": "Random spikes",
+      "aliases": [
+        "random rain"
+      ],
+      "short": "A shelf part that fires spikes at random moments at a set average rate: the model of input from many other neurons.",
+      "see": [
+        "Poisson process"
+      ]
+    },
+    {
+      "term": "raster plot",
+      "aliases": [
+        "raster"
+      ],
+      "short": "A plot with one dot per spike. Each row is one neuron and time runs to the right.",
+      "lessons": [
+        "t00_01_welcome"
+      ],
+      "see": [
+        "spike"
+      ]
+    },
+    {
+      "term": "rate code",
+      "aliases": [
+        "frequency code"
+      ],
+      "short": "Information carried by how many spikes a neuron fires per second.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        18,
+        38
+      ],
+      "see": [
+        "firing rate"
+      ]
+    },
+    {
+      "term": "RC circuit",
+      "short": "A resistor and a capacitor together. It is the simplest model of a patch of membrane.",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t02_04_rc_battery",
+        "t05_02_cable_equation"
+      ],
+      "pages": [
+        49,
+        52,
+        147
+      ],
+      "see": [
+        "time constant"
+      ]
+    },
+    {
+      "term": "receptive field",
+      "short": "The part of the sensory world that changes a neuron's firing.",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        36
+      ]
+    },
+    {
+      "term": "recovery variable",
+      "short": "The slow second variable of the Izhikevich model. It builds up with spikes and pushes the voltage back.",
+      "symbol": "U",
+      "unit": "pA",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66
+      ],
+      "see": [
+        "Izhikevich model"
+      ]
+    },
+    {
+      "term": "reflex",
+      "short": "A fast, automatic response carried by a short circuit from a sensor to a muscle, with no thinking in between.",
+      "see": [
+        "interneuron"
+      ]
+    },
+    {
+      "term": "refractory period",
+      "aliases": [
+        "refractory",
+        "rest after a spike"
+      ],
+      "short": "A short time after a spike when a neuron cannot fire again.",
+      "symbol": "t_{ref}",
+      "unit": "ms",
+      "lessons": [
+        "t01_03_speed_limits",
+        "t02_06_reset_refractory",
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        17,
+        56,
+        124
+      ]
+    },
+    {
+      "term": "regular spiking",
+      "aliases": [
+        "RS"
+      ],
+      "short": "A firing pattern with single spikes that slow down a little over time.",
+      "lessons": [
+        "t02_10_izhikevich_model"
+      ],
+      "pages": [
+        66,
+        67
+      ],
+      "see": [
+        "Izhikevich model"
+      ]
+    },
+    {
+      "term": "relaxation oscillation",
+      "short": "An oscillation with slow drifts and fast jumps, like the van der Pol cycle for large c.",
+      "lessons": [
+        "t07_03_van_der_pol"
+      ],
+      "pages": [
+        258
+      ]
+    },
+    {
+      "term": "release probability",
+      "short": "The chance that one active zone releases a vesicle when a spike arrives.",
+      "lessons": [
+        "t03_16_quantal_release",
+        "t03_17_efficacy_sites"
+      ],
+      "pages": [
+        112,
+        113
+      ]
+    },
+    {
+      "term": "resistance",
+      "short": "How strongly something opposes current. Higher resistance means less current for the same voltage.",
+      "symbol": "R",
+      "unit": "MΩ",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        44
+      ],
+      "see": [
+        "Ohm's law",
+        "conductance"
+      ]
+    },
+    {
+      "term": "resonate-and-fire",
+      "short": "A neuron whose voltage rings after a kick. It fires best for inputs at its own rhythm."
+    },
+    {
+      "term": "resting potential",
+      "short": "The membrane potential of a neuron that gets no input.",
+      "symbol": "V_{rest}",
+      "unit": "mV",
+      "lessons": [
+        "t02_02_membrane_capacitor",
+        "t02_05_if_neuron",
+        "t04_01_patch_model",
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        48,
+        54,
+        121
+      ],
+      "see": [
+        "Nernst equation"
+      ]
+    },
+    {
+      "term": "reversal potential",
+      "aliases": [
+        "E_rev"
+      ],
+      "short": "The voltage at which a synaptic or ion current is zero and changes direction.",
+      "symbol": "E_{syn}",
+      "unit": "mV",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_02_synaptic_biology",
+        "t03_03_alpha_conductance",
+        "t03_07_shunting",
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        81,
+        83,
+        91,
+        123
+      ]
+    },
+    {
+      "term": "rheobase",
+      "short": "The smallest steady current that makes a neuron fire.",
+      "symbol": "I_{rh}",
+      "unit": "pA",
+      "lessons": [
+        "t02_05_if_neuron",
+        "t02_07_isi_fi",
+        "t04_06_hh_numerics",
+        "t04_07_fi_type2"
+      ],
+      "pages": [
+        58,
+        140
+      ],
+      "see": [
+        "f-I curve"
+      ]
+    },
+    {
+      "term": "runaway excitation",
+      "aliases": [
+        "runaway",
+        "positive feedback"
+      ],
+      "short": "Neurons that excite each other drive each other harder and harder until all fire flat out, unless inhibition holds them back.",
+      "see": [
+        "balanced excitation"
+      ]
+    },
+    {
+      "term": "saddle",
+      "aliases": [
+        "saddle point"
+      ],
+      "short": "An equilibrium with one attracting and one repelling direction; always unstable.",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        269
+      ]
+    },
+    {
+      "term": "saddle-node bifurcation",
+      "short": "A bifurcation in which two equilibria, one stable and one saddle, merge and disappear.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "saltatory conduction",
+      "short": "Spikes jump from one gap in the myelin to the next.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        205,
+        206
+      ],
+      "see": [
+        "myelin"
+      ]
+    },
+    {
+      "term": "saturation voltage",
+      "aliases": [
+        "steady-state voltage",
+        "V_inf"
+      ],
+      "short": "The voltage an RC membrane settles at under a steady current: E_rest + R I.",
+      "symbol": "V_\\infty",
+      "unit": "mV",
+      "lessons": [
+        "t02_05_if_neuron",
+        "t02_13_linear_ode"
+      ],
+      "pages": [
+        56,
+        62
+      ],
+      "see": [
+        "rheobase"
+      ]
+    },
+    {
+      "term": "sealed end",
+      "aliases": [
+        "von Neumann boundary condition"
+      ],
+      "short": "An end of a cable that no current can leave, so the voltage slope there is zero.",
+      "lessons": [
+        "t05_08_cn_boundaries",
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        168,
+        169
+      ]
+    },
+    {
+      "term": "semi-implicit method",
+      "aliases": [
+        "semi-implicit update"
+      ],
+      "short": "A step that treats one dangerous term with the new value and the rest with the old one, to stay stable.",
+      "lessons": [
+        "t03_09_stable_integration"
+      ],
+      "pages": [
+        94,
+        95
+      ]
+    },
+    {
+      "term": "short-term plasticity",
+      "aliases": [
+        "facilitation",
+        "short-term depression"
+      ],
+      "short": "Changes in synaptic strength that last less than about a second after a burst.",
+      "lessons": [
+        "t03_11_plasticity_types"
+      ],
+      "pages": [
+        99
+      ]
+    },
+    {
+      "term": "shunting inhibition",
+      "aliases": [
+        "shunting"
+      ],
+      "short": "Inhibition whose reversal potential sits near rest. It barely moves the voltage but cancels excitation.",
+      "lessons": [
+        "t03_07_shunting"
+      ],
+      "pages": [
+        92
+      ]
+    },
+    {
+      "term": "sodium-potassium pump",
+      "aliases": [
+        "ion pump"
+      ],
+      "short": "A membrane protein that spends energy to move sodium out and potassium in, keeping the gradients.",
+      "lessons": [
+        "t04_02_resting_nernst"
+      ],
+      "pages": [
+        125
+      ]
+    },
+    {
+      "term": "soma",
+      "aliases": [
+        "cell body"
+      ],
+      "short": "The cell body of a neuron, where inputs come together.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t06_10_whole_neuron"
+      ],
+      "pages": [
+        13,
+        237
+      ]
+    },
+    {
+      "term": "specific conductance",
+      "aliases": [
+        "specific capacitance"
+      ],
+      "short": "Conductance per unit area of membrane, for example 120 mS/cm² for sodium.",
+      "lessons": [
+        "t04_04_hh_circuit"
+      ],
+      "pages": [
+        129
+      ]
+    },
+    {
+      "term": "spike",
+      "aliases": [
+        "action potential",
+        "AP",
+        "spikes"
+      ],
+      "short": "A short, all-or-none voltage pulse, about 1 ms long. Every spike of a neuron looks the same.",
+      "lessons": [
+        "t00_01_welcome",
+        "t01_01_computing_element",
+        "t01_06_population_code",
+        "t04_03_ap_story"
+      ],
+      "pages": [
+        12,
+        38,
+        41,
+        124
+      ],
+      "see": [
+        "threshold"
+      ]
+    },
+    {
+      "term": "spike annihilation",
+      "short": "Two spikes meeting head-on both vanish, because the membrane behind each one is refractory.",
+      "lessons": [
+        "t05_12_ap_propagation"
+      ],
+      "pages": [
+        186
+      ]
+    },
+    {
+      "term": "spike padding",
+      "short": "A plotting trick: draw every spike up to V_peak so all spikes look equally tall.",
+      "lessons": [
+        "t02_11_izh_program_stepsize"
+      ],
+      "pages": [
+        67
+      ]
+    },
+    {
+      "term": "spike-time interpolation",
+      "aliases": [
+        "interpolation"
+      ],
+      "short": "Estimating when the voltage crossed the spike peak inside a time step, using a straight line.",
+      "lessons": [
+        "t03_09_stable_integration"
+      ],
+      "pages": [
+        95
+      ]
+    },
+    {
+      "term": "spiral",
+      "aliases": [
+        "focus"
+      ],
+      "short": "An equilibrium that trajectories circle into (stable) or out of (unstable).",
+      "lessons": [
+        "t07_06_linear_systems",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        268
+      ]
+    },
+    {
+      "term": "stability",
+      "aliases": [
+        "numerical stability"
+      ],
+      "short": "A method is stable when small errors shrink instead of growing at each step.",
+      "lessons": [
+        "t05_06_stability",
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        165,
+        201
+      ],
+      "see": [
+        "forward Euler"
+      ]
+    },
+    {
+      "term": "stable equilibrium",
+      "aliases": [
+        "stable fixed point",
+        "asymptotically stable"
+      ],
+      "short": "A resting state the system returns to after a small push; nearby trajectories flow into it.",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        268
+      ]
+    },
+    {
+      "term": "staggered update",
+      "aliases": [
+        "leapfrog"
+      ],
+      "short": "Updating gates and voltage half a step apart (leapfrog), which makes a method second-order accurate.",
+      "lessons": [
+        "t04_06_hh_numerics"
+      ],
+      "pages": [
+        138
+      ]
+    },
+    {
+      "term": "state variable",
+      "aliases": [
+        "state"
+      ],
+      "short": "One of the numbers that together describe a system completely at one moment.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        253
+      ]
+    },
+    {
+      "term": "STDP",
+      "aliases": [
+        "spike-timing-dependent plasticity"
+      ],
+      "short": "A learning rule in which the order of pre and post spikes decides whether a synapse grows or shrinks.",
+      "lessons": [
+        "t03_12_stdp_rule",
+        "t03_13_stdp_implementation",
+        "t03_14_stdp_many_inputs"
+      ],
+      "pages": [
+        99,
+        100,
+        102,
+        106
+      ],
+      "see": [
+        "Hebbian learning"
+      ]
+    },
+    {
+      "term": "Steady beat",
+      "aliases": [
+        "regular input"
+      ],
+      "short": "A shelf part that fires spikes like a clock, at exactly the same interval every time."
+    },
+    {
+      "term": "steady state",
+      "aliases": [
+        "x∞",
+        "m_inf"
+      ],
+      "short": "The value a gate or voltage would settle at if everything else stayed fixed, such as m∞.",
+      "lessons": [
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        134
+      ]
+    },
+    {
+      "term": "step function",
+      "aliases": [
+        "Heaviside function",
+        "unit step function"
+      ],
+      "short": "H(x) is 0 for negative x and 1 otherwise. It switches a curve on at a chosen time.",
+      "lessons": [
+        "t03_04_synaptic_delay"
+      ],
+      "pages": [
+        86
+      ]
+    },
+    {
+      "term": "stiff system",
+      "aliases": [
+        "stiffness"
+      ],
+      "short": "A system with very different time scales at once, such as a spike's fast rise and slow recovery.",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        171
+      ]
+    },
+    {
+      "term": "superposition",
+      "aliases": [
+        "superposition principle"
+      ],
+      "short": "In a linear system the response to two inputs is the sum of the separate responses.",
+      "lessons": [
+        "t05_04_superposition"
+      ],
+      "pages": [
+        155,
+        156
+      ]
+    },
+    {
+      "term": "surrogate gradient",
+      "short": "A smooth stand-in for the all-or-nothing slope of a spike. It is used only when a spiking network is trained by gradient descent."
+    },
+    {
+      "term": "synapse",
+      "aliases": [
+        "synapses"
+      ],
+      "short": "A contact where one neuron passes its signal to another. Most use a chemical messenger.",
+      "lessons": [
+        "t01_02_synapse_dale",
+        "t03_01_networks_graphs",
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        14,
+        75
+      ],
+      "see": [
+        "neurotransmitter"
+      ]
+    },
+    {
+      "term": "synaptic cleft",
+      "aliases": [
+        "cleft"
+      ],
+      "short": "The narrow gap, about 20 nm wide, between the sending terminal and the receiving membrane.",
+      "lessons": [
+        "t03_02_synaptic_biology"
+      ],
+      "pages": [
+        79
+      ]
+    },
+    {
+      "term": "synaptic conductance",
+      "aliases": [
+        "conductance trace"
+      ],
+      "short": "How open the channels of a synapse are at a given moment. It jumps after a spike, then decays.",
+      "symbol": "g_{syn}",
+      "unit": "nS",
+      "lessons": [
+        "t03_03_alpha_conductance",
+        "t03_06_conductance_traces",
+        "t03_13_stdp_implementation"
+      ],
+      "pages": [
+        82,
+        89
+      ],
+      "see": [
+        "alpha function"
+      ]
+    },
+    {
+      "term": "synaptic delay",
+      "aliases": [
+        "delay"
+      ],
+      "short": "The time from a spike in the sending cell to the response in the receiving cell.",
+      "symbol": "d",
+      "unit": "ms",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_04_synaptic_delay"
+      ],
+      "pages": [
+        83,
+        86
+      ]
+    },
+    {
+      "term": "synaptic efficacy",
+      "aliases": [
+        "synaptic strength",
+        "weight"
+      ],
+      "short": "How strongly one synapse affects the receiving cell. In BioNet a conductance weight is in nS.",
+      "symbol": "w",
+      "unit": "nS",
+      "lessons": [
+        "t03_01_networks_graphs",
+        "t03_17_efficacy_sites"
+      ],
+      "pages": [
+        77,
+        83,
+        114
+      ]
+    },
+    {
+      "term": "synfire chain",
+      "aliases": [
+        "chain of groups"
+      ],
+      "short": "Groups linked in a line so that a volley fired by one group sets off the next, like falling dominoes.",
+      "see": [
+        "volley"
+      ]
+    },
+    {
+      "term": "temporal code",
+      "short": "Information carried by the exact timing of spikes, not only their rate.",
+      "lessons": [
+        "t01_01_computing_element",
+        "t01_06_population_code"
+      ],
+      "pages": [
+        18,
+        39
+      ]
+    },
+    {
+      "term": "temporal summation",
+      "short": "Responses to spikes that come close in time add up.",
+      "lessons": [
+        "t03_05_temporal_summation"
+      ],
+      "pages": [
+        86
+      ]
+    },
+    {
+      "term": "tetanus",
+      "aliases": [
+        "tetanic stimulation"
+      ],
+      "short": "A short burst of rapid stimulation, used to induce long-term potentiation.",
+      "lessons": [
+        "t03_10_hebb_ltp"
+      ],
+      "pages": [
+        97,
+        98
+      ]
+    },
+    {
+      "term": "tetrodotoxin",
+      "aliases": [
+        "TTX"
+      ],
+      "short": "A puffer-fish poison that blocks voltage-gated sodium channels.",
+      "lessons": [
+        "t06_04_active_compartments"
+      ],
+      "pages": [
+        215
+      ]
+    },
+    {
+      "term": "theta method",
+      "aliases": [
+        "theta-method"
+      ],
+      "short": "A family of solvers that weights old and new time levels: 0 is forward Euler, 1 backward Euler, 0.5 Crank-Nicolson.",
+      "symbol": "θ",
+      "lessons": [
+        "t05_08_cn_boundaries"
+      ],
+      "pages": [
+        168
+      ]
+    },
+    {
+      "term": "Thomas algorithm",
+      "short": "A tridiagonal solver: one sweep down eliminates the lower diagonal, one sweep up substitutes back. Its cost grows linearly.",
+      "lessons": [
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        195,
+        196
+      ]
+    },
+    {
+      "term": "threshold",
+      "aliases": [
+        "firing threshold",
+        "spike threshold",
+        "firing line"
+      ],
+      "short": "The voltage at which a neuron fires a spike. BioNet calls it the firing line. In the simple model it is a fixed number.",
+      "symbol": "V_{th}",
+      "unit": "mV",
+      "lessons": [
+        "t00_01_welcome",
+        "t02_05_if_neuron"
+      ],
+      "pages": [
+        53,
+        56
+      ],
+      "see": [
+        "spike"
+      ]
+    },
+    {
+      "term": "time constant",
+      "aliases": [
+        "tau"
+      ],
+      "short": "How fast an RC circuit settles. After one time constant it has moved 63 percent of the way.",
+      "symbol": "\\tau",
+      "unit": "ms",
+      "lessons": [
+        "t02_03_rc_discharge",
+        "t02_04_rc_battery",
+        "t02_05_if_neuron",
+        "t02_13_linear_ode",
+        "t04_05_gating_curves",
+        "t05_02_cable_equation",
+        "t05_03_length_constant",
+        "t05_10_constant_input"
+      ],
+      "pages": [
+        50,
+        53,
+        74,
+        135,
+        152,
+        177
+      ],
+      "see": [
+        "RC circuit"
+      ]
+    },
+    {
+      "term": "time step",
+      "aliases": [
+        "step size",
+        "dt"
+      ],
+      "short": "The small slice of time a simulation moves forward at each update.",
+      "symbol": "\\Delta t",
+      "unit": "ms",
+      "lessons": [
+        "t00_01_welcome",
+        "t02_08_euler_methods",
+        "t02_11_izh_program_stepsize",
+        "t05_06_stability",
+        "t05_11_alpha_input"
+      ],
+      "pages": [
+        59,
+        69,
+        165,
+        179
+      ]
+    },
+    {
+      "term": "Tiring neuron",
+      "aliases": [
+        "adaptation",
+        "spike-frequency adaptation",
+        "adapting neuron"
+      ],
+      "short": "A neuron that gets a little tired with every spike, so under a steady push it starts fast and then slows down.",
+      "see": [
+        "half-centre oscillator"
+      ]
+    },
+    {
+      "term": "topographic map",
+      "short": "An arrangement in which neighbouring neurons respond to neighbouring points of the world.",
+      "lessons": [
+        "t01_05_columns_maps"
+      ],
+      "pages": [
+        34
+      ]
+    },
+    {
+      "term": "trace",
+      "short": "Trace (of a matrix): the sum of its diagonal entries. For 2 × 2 systems it is written τ.",
+      "symbol": "\\tau",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "trajectory",
+      "aliases": [
+        "orbit"
+      ],
+      "short": "The path a state traces through the phase plane as time runs.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "term": "tridiagonal system",
+      "aliases": [
+        "tridiagonal matrix"
+      ],
+      "short": "A set of equations where each unknown links only to its two neighbours. It is quick to solve.",
+      "lessons": [
+        "t05_07_backward_euler",
+        "t05_13_tridiagonal"
+      ],
+      "pages": [
+        195,
+        196
+      ]
+    },
+    {
+      "term": "trigger zone",
+      "aliases": [
+        "axon hillock"
+      ],
+      "short": "The spot where the axon leaves the soma. A spike starts here when the voltage gets high enough.",
+      "lessons": [
+        "t01_01_computing_element"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "term": "type I neuron",
+      "aliases": [
+        "type I excitability"
+      ],
+      "short": "A neuron whose firing starts at an arbitrarily low rate as the input grows.",
+      "lessons": [
+        "t04_07_fi_type2",
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        141
+      ],
+      "see": [
+        "type II neuron"
+      ]
+    },
+    {
+      "term": "type II neuron",
+      "aliases": [
+        "type 2 excitability"
+      ],
+      "short": "A neuron that starts firing at a clearly non-zero rate once input crosses the rheobase.",
+      "lessons": [
+        "t04_07_fi_type2",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        140,
+        141
+      ],
+      "see": [
+        "f-I curve"
+      ]
+    },
+    {
+      "term": "unsupervised learning",
+      "short": "Learning without a teacher: a neuron finds which of its inputs fire together, using only the timing rule of its links.",
+      "see": [
+        "STDP"
+      ]
+    },
+    {
+      "term": "van der Pol oscillator",
+      "aliases": [
+        "van der Pol"
+      ],
+      "short": "An oscillator whose friction pumps small swings up and damps large ones, so it keeps one size.",
+      "lessons": [
+        "t07_03_van_der_pol",
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        258
+      ],
+      "see": [
+        "limit cycle"
+      ]
+    },
+    {
+      "term": "vesicle",
+      "aliases": [
+        "vesicles",
+        "synaptic vesicle"
+      ],
+      "short": "A tiny bubble in the axon terminal that holds about 5,000 transmitter molecules.",
+      "lessons": [
+        "t03_02_synaptic_biology",
+        "t03_16_quantal_release"
+      ],
+      "pages": [
+        79,
+        80
+      ]
+    },
+    {
+      "term": "volley",
+      "short": "Many neurons of a group firing together at nearly the same moment."
+    },
+    {
+      "term": "voltage",
+      "aliases": [
+        "potential difference"
+      ],
+      "short": "The push that drives current between two points.",
+      "symbol": "V",
+      "unit": "mV",
+      "lessons": [
+        "t02_01_charge_ohm"
+      ],
+      "pages": [
+        43,
+        44
+      ],
+      "see": [
+        "membrane potential"
+      ]
+    },
+    {
+      "term": "voltage clamp",
+      "short": "An experiment that holds the membrane at a chosen voltage and measures the current needed.",
+      "lessons": [
+        "t04_03_ap_story",
+        "t04_05_gating_curves"
+      ],
+      "pages": [
+        126
+      ]
+    },
+    {
+      "term": "voltage trace",
+      "aliases": [
+        "recording",
+        "traces"
+      ],
+      "short": "A recorded curve of a value, such as the voltage, over time."
+    },
+    {
+      "term": "winner-take-all",
+      "aliases": [
+        "referee",
+        "shared inhibition"
+      ],
+      "short": "Groups that share one inhibitory referee: it pushes all of them down, so only the group with the strongest input keeps firing."
+    },
+    {
+      "term": "working memory",
+      "aliases": [
+        "persistent activity"
+      ],
+      "short": "Holding something in mind for seconds by keeping a group of neurons firing after the cue is gone.",
+      "see": [
+        "bistable"
+      ]
+    }
+  ]
+}

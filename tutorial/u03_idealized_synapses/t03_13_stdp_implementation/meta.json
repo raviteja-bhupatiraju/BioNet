@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_13_stdp_implementation",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_12_stdp_rule",
+    "t03_06_conductance_traces"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "events": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "direct"
+    },
+    "predict_peak": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "fig39": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "direct",
+      "figures": [
+        "3.9"
+      ],
+      "note": "deviation: the alignment of weight steps with spikes is checked at two instants (K rises between 13 and 14 ms at the first post spike, falls between 39 and 40 ms at a pre spike) and K is unchanged at 12 ms after the first pre spike, instead of a weight_steps_aligned metric (not in bionet-lesson). The first peak is read on the synapse's own conductance (projection probe g_e), since post g_e_obs also carries the teacher's drive"
+    },
+    "delta": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "trace-method",
+      "widgets": [
+        "w_delta"
+      ],
+      "note": "erratum: p104"
+    },
+    "direct_equals_trace": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "trace-method",
+      "note": "trace_rmse is not a metric; the check compares the last K, the mean K and the conductance peak of both methods (measured difference 0 on Julia)"
+    },
+    "efficiency": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "predict_same": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "fig39",
+      "condition": "spike_count of pre",
+      "value": 7.0,
+      "tol": 0.0
+    },
+    {
+      "step": "fig39",
+      "condition": "trace_max of k_direct.g_e",
+      "value": 1.471518,
+      "tol": 1e-05
+    },
+    {
+      "step": "fig39",
+      "condition": "(trace_at of k_direct.w at 14 ms)",
+      "value": 1.548043,
+      "tol": 1e-05
+    },
+    {
+      "step": "fig39",
+      "condition": "(trace_at of k_direct.w at 40 ms)",
+      "value": -0.867411,
+      "tol": 1e-05
+    },
+    {
+      "step": "direct_equals_trace",
+      "condition": "spike_count of post_trace",
+      "value": 6.0,
+      "tol": 0.0
+    },
+    {
+      "step": "direct_equals_trace",
+      "condition": "(trace_last of k_direct.w",
+      "value": 0.0,
+      "tol": 1e-09
+    }
+  ]
+}

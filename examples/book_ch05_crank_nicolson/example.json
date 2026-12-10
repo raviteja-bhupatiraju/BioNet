@@ -1,0 +1,181 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.10",
+      "5.11",
+      "5.18",
+      "5.19"
+    ],
+    "items": [
+      "5.10",
+      "5.9"
+    ],
+    "overlay": "book/reference/out/fig5_10_cn_dt0p0012.csv",
+    "pages": [
+      167,
+      168,
+      169,
+      170,
+      171,
+      187,
+      188,
+      189
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.0012,
+        "duration_ms": 0.6,
+        "label": "dt = 0.0012"
+      },
+      {
+        "dt_ms": 0.0025,
+        "duration_ms": 1.25,
+        "label": "dt = 0.0025"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.1489772981,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 15 steps, node 0",
+      "probe": "rod.v[0]",
+      "t_ms": 0.018,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.3504724007,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 15 steps, node 10",
+      "probe": "rod.v[10]",
+      "t_ms": 0.018,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.234424799,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 100 steps, node 0",
+      "probe": "rod.v[0]",
+      "t_ms": 0.12,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1876063862,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 100 steps, node 10",
+      "probe": "rod.v[10]",
+      "t_ms": 0.12,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.07649242232,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 500 steps, node 0",
+      "probe": "rod.v[0]",
+      "t_ms": 0.6,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0540888472,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0012, 500 steps, node 10",
+      "probe": "rod.v[10]",
+      "t_ms": 0.6,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "stable",
+      "probe": "rod.v[0]",
+      "run": 0
+    },
+    {
+      "approx": 0.2029524715,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 15 steps, node 0",
+      "probe": "rod.v[0]",
+      "run": 1,
+      "t_ms": 0.0375,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.2897115751,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 15 steps, node 10",
+      "probe": "rod.v[10]",
+      "run": 1,
+      "t_ms": 0.0375,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1804657185,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 100 steps, node 0",
+      "probe": "rod.v[0]",
+      "run": 1,
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.128836902,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 100 steps, node 10",
+      "probe": "rod.v[10]",
+      "run": 1,
+      "t_ms": 0.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01539744365,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 500 steps, node 0",
+      "probe": "rod.v[0]",
+      "run": 1,
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.01088763682,
+      "metric": "probe_at",
+      "note": "book Figs 5.10-5.11 listing: dt 0.0025, 500 steps, node 10",
+      "probe": "rod.v[10]",
+      "run": 1,
+      "t_ms": 1.25,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.5,
+      "metric": "probe_max",
+      "note": "stable",
+      "probe": "rod.v[0]",
+      "run": 1
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 0.6,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "rod"
+      }
+    ]
+  },
+  "one_line": "Crank-Nicolson averages forward and backward Euler; with a sealed left end the triangle drains only through the right end.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "numerics"
+  ],
+  "title": "Crank-Nicolson with a sealed end",
+  "try_this": [
+    "Compare the values after 100 steps in run 0 (t = 0.12) and after 48 steps of run 1 (t = 0.12): both are accurate.",
+    "Set theta to 1 and compare: backward Euler drains a little more slowly at the same dt because of its first-order error.",
+    "Change the left boundary seg1_bc0 from 2 (ghost point) to 1 (clamped) and see the left half drain too."
+  ],
+  "what_to_watch": "The book's Crank-Nicolson program (Figs 5.11, 5.18, 5.19): theta = 0.5, the left end sealed with the ghost-point trick of eq. 5.75, the right end clamped at 0. Run 0 uses dt = 0.0012, run 1 dt = 0.0025, both for 500 steps (book Fig 5.10a and b). The left end keeps a flat slope while the voltage leaks out at the right."
+}

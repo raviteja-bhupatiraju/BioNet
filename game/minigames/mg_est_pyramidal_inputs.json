@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_pyramidal_inputs",
+  "kind": "estimate",
+  "title": "Inputs to one cell",
+  "book": {
+    "pages": [
+      37
+    ]
+  },
+  "lesson": "bionet.tutorial.t01_06_population_code",
+  "question": "A pyramidal cell in the cortex listens to many synapses. At most, about how many inputs can it have?",
+  "answer": 40000,
+  "unit": "synapses",
+  "range": [
+    10,
+    100000000.0
+  ],
+  "explain": "Up to about 40 000. Each cell mixes a huge number of messages before it decides to fire.",
+  "page": 37
+}

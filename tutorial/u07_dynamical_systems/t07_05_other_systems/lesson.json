@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_05_other_systems",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Predators, prey and chaos",
+  "summary": "Two famous systems beyond neurons. Lotka-Volterra predators and prey cycle with a lag, around closed orbits. The three-dimensional Lorenz system is chaotic: twins that start almost together soon go their own way.",
+  "misconception": {
+    "statement": "A deterministic system is always predictable.",
+    "why_plausible": "If the rules contain no randomness, it seems that knowing the start lets you compute the future forever.",
+    "correct_view": "Chaotic systems are deterministic, yet tiny differences grow exponentially, so the long-term details cannot be predicted in practice. Honest caveat: statistical features, such as the shape of the attractor, remain predictable.",
+    "how_attacked": "predict_lorenz and chaos run two Lorenz systems that differ by 1e-8 and end far apart."
+  },
+  "learning_goals": [
+    "See lagged oscillations in a population model.",
+    "See sensitive dependence on initial conditions in a 3-D system.",
+    "Explain why chaos needs at least three dimensions."
+  ],
+  "components": [
+    "book.lotka_volterra",
+    "book.lorenz"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 262-263.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley.",
+    "Lorenz EN (1963) Deterministic nonperiodic flow. J Atmos Sci 20:130-141."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "lv",
+        "size": 1,
+        "component": "book.lotka_volterra",
+        "params": [
+          [
+            "a",
+            1.0
+          ],
+          [
+            "alpha",
+            0.5
+          ],
+          [
+            "c",
+            1.0
+          ],
+          [
+            "gamma",
+            0.5
+          ],
+          [
+            "x1_0",
+            2.0
+          ],
+          [
+            "x2_0",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "lz1",
+        "size": 1,
+        "component": "book.lorenz",
+        "params": [
+          [
+            "sigma",
+            10.0
+          ],
+          [
+            "r",
+            28.0
+          ],
+          [
+            "b",
+            2.6666666666666665
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            1.0
+          ],
+          [
+            "x3_0",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "lz2",
+        "size": 1,
+        "component": "book.lorenz",
+        "params": [
+          [
+            "sigma",
+            10.0
+          ],
+          [
+            "r",
+            28.0
+          ],
+          [
+            "b",
+            2.6666666666666665
+          ],
+          [
+            "x1_0",
+            1.00000001
+          ],
+          [
+            "x2_0",
+            1.0
+          ],
+          [
+            "x3_0",
+            1.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 40.0,
+    "probes": [
+      {
+        "pop": "lv",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lv",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lv",
+        "state": "inv",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lz1",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lz1",
+        "state": "x3",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lz2",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "rabbits_foxes",
+      "title": "Rabbits and foxes",
+      "body": {
+        "type": "narrative",
+        "text": "Many rabbits feed many foxes. More foxes eat more rabbits. Fewer rabbits starve the foxes. Then the rabbits recover.\n\nBoth populations cycle, with the foxes lagging behind. Lotka and Volterra wrote this as two equations."
+      }
+    },
+    {
+      "id": "predict_lag",
+      "title": "Who comes first?",
+      "body": {
+        "type": "prediction",
+        "prompt": "We start with 2 rabbits and 1 fox. Which population reaches 3 first?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The rabbits",
+            "The foxes",
+            "Both at the same time"
+          ],
+          "correct": 0
+        },
+        "explanation": "The rabbits grow first, because there are few foxes. The foxes follow more than a time unit later."
+      },
+      "extra_observe": [
+        {
+          "metric": "crossing_time",
+          "pop": "lv",
+          "state": "x1",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 10.0
+          },
+          "level": 3.0
+        },
+        {
+          "metric": "crossing_time",
+          "pop": "lv",
+          "state": "x2",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 10.0
+          },
+          "level": 3.0
+        }
+      ]
+    },
+    {
+      "id": "lv_cycle",
+      "title": "The cycle",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "lv",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.51286,
+              "tol": 0.01
+            }
+          }
+        ],
+        "on_fail": "The predator-prey system should start with 2 rabbits and 1 fox (a = c = 1, alpha = gamma = 0.5). Reload the lesson to restore it.",
+        "explanation": "The rabbits peak first; the foxes cross the same level more than a time unit later. A quantity built from both populations stays constant to better than 1e-4, so every orbit is closed."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "lv",
+            "state": "inv",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "b": {
+            "metric": "trace_min",
+            "pop": "lv",
+            "state": "inv",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.0001
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_time",
+            "pop": "lv",
+            "state": "x2",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            },
+            "level": 3.0
+          },
+          "b": {
+            "metric": "crossing_time",
+            "pop": "lv",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            },
+            "level": 3.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 1.3,
+            "hi": 1.35
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Rabbits and foxes",
+          "traces": [
+            {
+              "pop": "lv",
+              "state": "x1"
+            },
+            {
+              "pop": "lv",
+              "state": "x2"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/ch7_lotka.csv",
+              "x_col": "t",
+              "y_col": "x1",
+              "label": "reference, prey"
+            },
+            {
+              "csv": "book/reference/out/ch7_lotka.csv",
+              "x_col": "t",
+              "y_col": "x2",
+              "label": "reference, predators"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "lv",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "lv",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Predator-prey plane",
+          "vector_field": true
+        }
+      ]
+    },
+    {
+      "id": "predict_lorenz",
+      "title": "Twins",
+      "body": {
+        "type": "prediction",
+        "prompt": "Two Lorenz systems start 0.00000001 apart. After 40 time units, how far apart are they?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Still about 0.00000001",
+            "About as far apart as the attractor is wide"
+          ],
+          "correct": 1
+        },
+        "explanation": "The tiny difference grows exponentially: it keeps doubling, so 1e-8 becomes large after a few dozen doublings. By t = 40 the twins are on different sides of the attractor."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "lz1",
+          "state": "x1",
+          "t_ms": 40.0
+        },
+        {
+          "metric": "trace_at",
+          "pop": "lz2",
+          "state": "x1",
+          "t_ms": 40.0
+        }
+      ]
+    },
+    {
+      "id": "chaos",
+      "title": "Sensitive dependence",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "lz1",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 40.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "lt",
+              "value": 30.0
+            }
+          }
+        ],
+        "on_fail": "The two Lorenz systems need sigma = 10, r = 28, b = 8/3 and starts that differ by 1e-8 in x1. Reload the lesson to restore them.",
+        "explanation": "The state stays inside a bounded region, yet the twins drift apart: together to seven decimals at t = 10, about 6 apart at t = 40. Deterministic does not mean predictable."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "lz1",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 40.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": -30.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "pop": "lz1",
+            "state": "x1",
+            "t_ms": 10.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "lz2",
+            "state": "x1",
+            "t_ms": 10.0
+          },
+          "test": {
+            "op": "between",
+            "lo": -1e-05,
+            "hi": 1e-05
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_at",
+            "pop": "lz1",
+            "state": "x1",
+            "t_ms": 40.0
+          },
+          "b": {
+            "metric": "trace_at",
+            "pop": "lz2",
+            "state": "x1",
+            "t_ms": 40.0
+          },
+          "test": {
+            "op": "lt",
+            "value": -1.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Twin Lorenz systems",
+          "traces": [
+            {
+              "pop": "lz1",
+              "state": "x1"
+            },
+            {
+              "pop": "lz2",
+              "state": "x1"
+            }
+          ]
+        },
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "lz1",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "lz1",
+            "state": "x3",
+            "neuron": 0
+          },
+          "title": "The Lorenz attractor (x1, x3)"
+        }
+      ]
+    },
+    {
+      "id": "why_3d",
+      "title": "Why three dimensions?",
+      "body": {
+        "type": "narrative",
+        "text": "In a plane, trajectories cannot cross. So they can only settle, cycle, or run off.\n\nChaos needs room to fold: at least three dimensions. Chaotic processes may occur in the brain."
+      }
+    },
+    {
+      "id": "weather",
+      "title": "Forecasts",
+      "body": {
+        "type": "reflection",
+        "prompt": "Lorenz built his model for weather. What does it say about long-range forecasts?",
+        "model_answer": "Small measurement errors grow quickly, so detailed long-range forecasts are impossible. The overall character, the shape of the attractor, is still predictable."
+      }
+    }
+  ],
+  "recap": [
+    "Lotka-Volterra: predator and prey cycle, the predators lagging.",
+    "A conserved quantity makes every Lotka-Volterra orbit closed.",
+    "Lorenz: bounded but chaotic; tiny differences grow.",
+    "Chaos needs at least three dimensions."
+  ],
+  "quiz": [
+    {
+      "question": "Chaos can occur in a 2-D autonomous system.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "why": "In the plane trajectories cannot cross, which rules chaos out."
+    },
+    {
+      "question": "In Lotka-Volterra the predator peak comes...",
+      "options": [
+        "Before the prey peak",
+        "After the prey peak"
+      ],
+      "correct": 1,
+      "why": "Foxes need many rabbits first; their numbers rise after the rabbits'."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.6",
+      "7.7"
+    ],
+    "pages": [
+      262,
+      263
+    ]
+  }
+}

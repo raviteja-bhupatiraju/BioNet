@@ -1,0 +1,37 @@
+// Electrode (idiom I2): a linear current ramp on [t_on, t_off). Same half-step edge convention as
+// stim_step; the value inside the window is evaluated at te = t + dt, the start of the neuron's next
+// step, so it is exact on the step grid.
+component stim_ramp : synapse {
+  id "book.stim_ramp"; version "0.1.0"; rung 1; differentiable none;
+
+  param w     : pA    = 0   [-10000 .. 10000] live "Current at t_on, the start of the ramp (set by the link's weight).";
+  param t_on  : ms    = 0   [0 .. 1e6]        live "Time at which the ramp starts.";
+  param t_off : ms    = 1000 [0 .. 1e6]       live "Time at which the current switches off.";
+  param slope : pA/ms = 1   [-1000 .. 1000]   live "Rate of change of the current.";
+
+  state n_pre : 1 = 0 "Count of presynaptic spikes received (a placeholder; the electrode ignores spikes).";
+  state i_syn : pA = if t_on <= 0 ms and t_off > 0 ms then w + slope*(0 ms - t_on) else 0 pA "Current delivered to the postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { n_pre += 1; }
+  on when t >= 0 ms { i_syn = if t + 0.5*dt >= t_on and t + 0.5*dt < t_off then w + slope*(t - t_on) else 0 pA; }
+
+  doc {
+    one "A current that grows (or shrinks) linearly with time from t_on to t_off, the stimulus for slowly sweeping a neuron through its threshold.";
+    paragraph "A slow ramp tests what a neuron does when the input changes gradually: a spiking neuron starts to fire once the current crosses its rheobase, and a Hodgkin-Huxley or FitzHugh-Nagumo cell passes through a bifurcation at a current value that can be read off the time of the first spike. Fast ramps behave differently from slow ones because the neuron lags behind its steady state. This electrode is wired like a synapse from a silent single-spike source and ignores spikes. It starts at w at the time t_on and changes by slope pA every millisecond, until t_off, when it drops to zero. A negative slope gives a falling ramp.";
+    derivation "Waveform: I(t) = w + slope (t - t_on) for t_on <= t < t_off, else 0. It is evaluated at te = t + dt, the start of the neuron's next step, so the value in the step starting at time t_n is exactly w + slope (t_n - t_on). Example: slope = 0.5 pA/ms from w = 0 reaches the rheobase of the default integrate-and-fire neuron for current synapses, 187.5 pA, after 375 ms; a slow ramp makes the neuron fire a little later than that because the membrane lags the current by about tau_m = 20 ms, which adds about slope tau_m = 10 pA of delay in the current at which firing starts.";
+    grounding "Established: slowly rising current ramps are used experimentally to measure the current threshold and to distinguish integrator from resonator neurons, whose threshold depends on the slope of the ramp (Izhikevich 2007). Abstraction: ideal linear current without noise. Engineering choice: built as a generated synapse so that every generated neuron can receive it.";
+    ref "Maida AS (2015) Brain Simulation, pp. 276-277 (Fig 7.7a, Hopf bifurcation under a slow current ramp).";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press, chapters 3 and 7.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    elaborates "book.stim_step";
+    misconception "A neuron starts to fire exactly when the ramp reaches its rheobase. Because of the membrane lag, and for some neurons because of slow variables, the first spike comes later and at a higher current, the more so the faster the ramp.";
+    misconception "The ramp stops at its last value. It ends abruptly at t_off, where the current drops to zero.";
+    experiment "Ramp an integrate-and-fire neuron for current synapses from 0 pA with slope 0.5 pA/ms and note the current at the first spike; repeat with slope 5 pA/ms and compare how far it overshoots the rheobase of 187.5 pA.";
+    experiment "Use a negative slope from a large starting amplitude and watch the neuron stop firing as the current falls through its threshold.";
+    status "engineering trick";
+  }
+}

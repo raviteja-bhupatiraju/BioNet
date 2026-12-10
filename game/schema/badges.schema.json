@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-game/badges.schema.json",
+  "title": "game/badges.json: static badges (§6, §13.5); world:<id> and boss:<b> badges are generated from the world files",
+  "type": "object", "additionalProperties": false, "required": ["schema", "badges"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "badges": {"type": "array", "items": {"$ref": "#/$defs/badge"}}
+  },
+  "$defs": {
+    "badge": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "desc", "category", "xp", "trigger"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/badge_id"},
+        "title": {"$ref": "common.schema.json#/$defs/learner_text"},
+        "desc": {"$ref": "common.schema.json#/$defs/learner_text", "description": "Says plainly what you did."},
+        "category": {"type": "string", "enum": ["campaign", "practice", "codex", "discovery"]},
+        "xp": {"type": "integer", "enum": [25, 50, 100]},
+        "hidden": {"type": "boolean", "description": "Discovery riddles: shows ??? and the riddle until earned."},
+        "riddle": {"$ref": "common.schema.json#/$defs/learner_text"},
+        "page": {"$ref": "common.schema.json#/$defs/page"},
+        "world": {"$ref": "common.schema.json#/$defs/world_id"},
+        "level": {"$ref": "common.schema.json#/$defs/lesson_id", "description": "Level offered by the discovery card (Try the level)."},
+        "trigger": {"$ref": "#/$defs/trigger"}
+      }
+    },
+    "trigger": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "of", "at_least"],
+         "properties": {"kind": {"const": "count"}, "at_least": {"type": "integer", "minimum": 1},
+                        "of": {"type": "string", "enum": ["levels_done", "bosses_done", "total_stars", "three_star_levels", "clean_levels", "first_preds_right", "first_quiz_right", "review_right", "myth_cleared", "best_streak", "daily_done", "medals", "gold_medals", "glossary", "figures_passed", "equations", "tables", "errata", "reading", "sequence_solved", "examples_opened"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "world"], "properties": {"kind": {"const": "world_done"}, "world": {"$ref": "common.schema.json#/$defs/world_id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "id"], "properties": {"kind": {"const": "level_done"}, "id": {"$ref": "common.schema.json#/$defs/lesson_id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "fraction"], "properties": {"kind": {"const": "coverage"}, "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "id"],
+         "properties": {"kind": {"const": "detector"}, "id": {"type": "string", "enum": ["first_run", "first_spike_sandbox", "first_action_potential", "builder", "refractory_ceiling", "synfire_chain", "ei_balance", "burster", "limit_cycle", "hopf_found", "butterfly", "kaboom", "stable_cn", "collision", "saltatory", "big_network"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": {"kind": {"const": "event"}, "name": {"type": "string", "enum": ["skip_ahead", "figure_match", "saver"]}}}
+      ]
+    }
+  }
+}

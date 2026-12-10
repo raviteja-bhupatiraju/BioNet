@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_11_plasticity_types",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t03_10_hebb_ltp"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "three_kinds": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "three-kinds",
+      "widgets": [
+        "w_timescales"
+      ]
+    },
+    "short_term": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "short-term",
+      "widgets": [
+        "w_stp"
+      ]
+    },
+    "predict_homeostasis": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "bounds_as_brake": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "brake",
+      "note": "the lesson now runs on Julia (book.stp_tm); a weight view of this step could use projection probes (lesson t03_10 shows weights)"
+    },
+    "memory_vs_stability": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "predict_ppr": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "short-term"
+    },
+    "paired_pulse": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "short-term",
+      "note": "gap 3.20 (Gap-B): Tsodyks-Markram synapse book.stp_tm (the book gives no model); values pinned on Julia"
+    },
+    "turn_around": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "short-term"
+    }
+  },
+  "pins": [
+    {
+      "step": "bounds_as_brake",
+      "condition": "spike_count of student_a in [2500, 3000) ms",
+      "value": 20.0
+    },
+    {
+      "step": "bounds_as_brake",
+      "condition": "spike_count of student_b in [2500, 3000) ms",
+      "value": 10.0
+    },
+    {
+      "step": "lower_ceiling",
+      "condition": "spike_count of student_a in [2500, 3000) ms",
+      "value": 10.0
+    },
+    {
+      "step": "lower_ceiling",
+      "condition": "spike_count of teacher in [2500, 3000) ms",
+      "value": 10.0
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "(trace_at of dep.amp at 50 ms) / (trace_at of dep.amp at 30 ms)",
+      "value": 0.512345,
+      "tol": 0.000512
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "(trace_at of fac.amp at 50 ms) / (trace_at of fac.amp at 30 ms)",
+      "value": 1.728079,
+      "tol": 0.001728
+    },
+    {
+      "step": "paired_pulse",
+      "condition": "(trace_at of dep.amp at 1030 ms) / (trace_at of dep.amp at 30 ms)",
+      "value": 0.699514,
+      "tol": 0.0007
+    },
+    {
+      "step": "turn_around",
+      "condition": "(trace_at of dep.amp at 50 ms) / (trace_at of dep.amp at 30 ms)",
+      "value": 1.698608,
+      "tol": 0.001699
+    }
+  ]
+}

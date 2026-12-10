@@ -1,0 +1,68 @@
+// Early and late LTP (book pp. 110-111) as a two-timescale weight rule in the spirit of synaptic tagging and
+// capture (Frey and Morris 1997; Clopath, Ziegler, Vasilaki, Busing and Gerstner 2008). The book describes
+// the biology and gives no equations. Kind plasticity (one instance per synapse, CONTRACT A4). Pre-before-post
+// pairing builds an early change e (a tag) that decays with tau_early; while e exceeds theta, plasticity-related
+// proteins p are made (relaxing with tau_p); proteins and tag together build the late change l, which does not
+// decay. w = w0 + e + l. Time is compressed: the defaults let one second of simulation stand for about an hour.
+// Exponential conductance output g_e onto book.lif_cond. The maps of e, p and l are explicit one-step maps in
+// an always-true event rule (idiom I3), the conductance and the presynaptic trace are exact decays.
+component ltp_early_late : plasticity {
+  id "book.ltp_early_late"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS = 3    [0 .. 1000]    live "Baseline weight before any learning (set by the link's weight).";
+  param tau_syn   : ms = 2    [0.1 .. 100]   live "Decay time constant of the synaptic conductance (AMPA-like).";
+  param tau_pre   : ms = 20   [1 .. 200]     live "Decay time constant of the presynaptic trace (pairing window).";
+  param a_early   : nS = 0.01 [0 .. 10]      live "Early-LTP increment per postsynaptic spike per unit of presynaptic trace.";
+  param e_max     : nS = 5    [0 .. 1000]    live "Upper bound of the early change.";
+  param tau_early : ms = 1000 [1 .. 1e7]     live "Decay time constant of early LTP (compressed: 1 s here stands for about an hour).";
+  param theta     : nS = 0.8  [0 .. 1000]    live "Early change above which the synapse triggers protein synthesis.";
+  param tau_p     : ms = 300  [1 .. 1e7]     live "Time constant with which the protein level follows the trigger.";
+  param tau_late  : ms = 1000 [1 .. 1e7]     live "Time constant of capture: how fast tagged synapses turn proteins into late LTP.";
+  param l_max     : nS = 1    [0 .. 1000]    live "Upper bound of the late change.";
+
+  state w     : nS = w0   "Total weight w0 + e + l: the conductance jump of one presynaptic spike.";
+  state x_pre : 1  = 0    "Presynaptic trace: jumps by 1 at each presynaptic spike and decays with tau_pre.";
+  state e     : nS = 0 nS "Early LTP (the tag): grows at pre-before-post pairings and decays with tau_early.";
+  state p     : 1  = 0    "Plasticity-related protein level, 0 to 1: rises toward 1 while e exceeds theta.";
+  state l     : nS = 0 nS "Late LTP: built while tag and proteins are both present; it does not decay.";
+  state g_e   : nS = 0 nS "Conductance of this synapse: jumps by w at each presynaptic spike and decays with tau_syn.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(g_e)/dt = -g_e/tau_syn;
+    d(x_pre)/dt = -x_pre/tau_pre;
+  }
+
+  on when t >= 0 ms {
+    p = p + (heaviside(e - theta) - p)*(1 - exp(-dt/tau_p));
+    l = min(l + dt*p*e/tau_late, l_max);
+    e = e*exp(-dt/tau_early);
+    w = w0 + e + l;
+  }
+
+  on pre { g_e += w; x_pre += 1; }
+
+  on post { e = min(e + a_early*x_pre, e_max); w = w0 + e + l; }
+
+  doc {
+    one "A synapse with two layers of memory: a quick early strengthening (early LTP) that fades, and a late strengthening (late LTP) that appears only after strong stimulation and then stays.";
+    paragraph "LTP is first induced at the synapse: calcium through NMDA channels (the NMDA synapse) starts a chemical chain that strengthens it at once. That early LTP is not permanent and fades within about an hour. To last, the synapse must be rebuilt with new proteins, made in the cell body on orders from the nucleus and carried back to the synapse; that late LTP can take days to be expressed. Here every pre-before-post pairing adds to the early change e, which decays with tau_early. If the stimulation is strong enough to push e above theta, the synapse calls for proteins: the protein level p rises toward 1. A synapse that still carries its early tag captures the proteins and converts them into the late change l, which never decays. A weak tetanus therefore gives only early LTP that vanishes; a strong tetanus gives early LTP plus a lasting late LTP. The weight used for transmission is w = w0 + e + l. Time is compressed so that the whole story fits into seconds.";
+    derivation "Rules: on post, e <- min(e + a_early x_pre, e_max) (x_pre = sum of exp(-(t - t_i)/tau_pre) over recent presynaptic spikes, so only pre-before-post pairings count); every step, p <- p + (H(e - theta) - p)(1 - exp(-dt/tau_p)), l <- min(l + dt p e/tau_late, l_max), e <- e exp(-dt/tau_early). Weak tetanus (20 pre spikes at 100 Hz, each followed by a post spike 1-2 ms later): x_pre at a post spike is about 2.4, so e grows by about 0.024 nS per spike, minus its decay, to about 0.4 nS, below theta = 0.8 nS: p stays 0, l stays 0 and e decays back with tau_early (to 2 percent after 4 s). Strong tetanus (100 spikes in 1 s): e approaches 0.024/(1 - exp(-10/1000)) = 2.4 nS and reaches about 1.5 nS by the end, so it exceeds theta for over a second; p rises toward 1 and l saturates near l_max = 1 nS. Late weight change: l = integral p e dt/tau_late, bounded by l_max.";
+    grounding "Established: early LTP needs no protein synthesis and decays within 1-3 h; late LTP needs transcription and translation and lasts many hours to days; a weak stimulus that gives only early LTP can be converted to late LTP if a strong stimulus elsewhere on the cell provides proteins (synaptic tagging and capture, Frey and Morris 1997; Redondo and Morris 2011). Abstraction: one tag variable doubles as the early weight change, proteins are a single cell-wide number computed per synapse (no sharing between synapses here), there is no LTD, no reconsolidation and no turnover, and the time constants are compressed by orders of magnitude so that a lesson can run them.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 110-111 (induction and expression, early-LTP and late-LTP).";
+    ref "Frey U, Morris RGM (1997) Synaptic tagging and long-term potentiation. Nature 385:533-536.";
+    ref "Clopath C, Ziegler L, Vasilaki E, Busing L, Gerstner W (2008) Tag-trigger-consolidation: a model of early and late long-term-potentiation and depression. PLoS Comput Biol 4:e1000248.";
+    ref "Redondo RL, Morris RGM (2011) Making memories last: the synaptic tagging and capture hypothesis. Nat Rev Neurosci 12:17-30.";
+    elaborates "book.hebb_rate";
+    misconception "LTP is one process that simply lasts. Early LTP is a fast, temporary modification; lasting LTP needs a second, slower process with new proteins.";
+    misconception "Every potentiated synapse becomes permanent. Only changes strong enough to trigger protein synthesis, or tagged synapses that capture proteins, are consolidated.";
+    misconception "The model's seconds are real seconds. The time constants are compressed so that the lesson fits in a few seconds; in the brain early LTP lasts about an hour and late LTP days.";
+    experiment "Give one pathway a weak tetanus (0.2 s at 100 Hz) and another a strong one (1 s at 100 Hz) and record w: the weak change is gone after 5 s, the strong one keeps about 1 nS.";
+    experiment "Raise theta above 2.4 nS: now even the strong tetanus leaves no late LTP.";
+    experiment "Set tau_early to 1e7 ms: early LTP no longer fades, and the difference between the two phases disappears.";
+    status "useful abstraction";
+  }
+}

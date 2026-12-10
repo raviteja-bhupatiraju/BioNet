@@ -1,0 +1,8 @@
+{"schema": 1, "id": "mg_seq_fig2_10", "kind": "sequence", "title": "Put the program in order",
+ "book": {"pages": [62], "figures": ["2.10"]}, "lesson": "bionet.lesson.01_lif",
+ "prompt": "These are the steps of the integrate-and-fire program. Put them in order.",
+ "cards": ["Set the constants: tau, threshold, input.", "Start the voltage at rest.",
+           "For each time step: move the voltage one exact step toward R times I.",
+           "If the voltage passed threshold: write down the spike time.", "Reset the voltage.",
+           "After the loop: plot voltage against time."],
+ "explain": "The exact step uses the exponential, so the step size does not change the result."}

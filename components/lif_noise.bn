@@ -1,0 +1,48 @@
+// Leaky integrate-and-fire neuron with membrane noise, Euler-Maruyama (optional book item 3.34, the small
+// fluctuations of Fig. 3.10). Forward Euler: v += f dt + sigma sqrt(2 dt/tau_m) xi with xi = rand_normal,
+// written as the drift term sigma*sqrt(2/(tau_m*dt))*xi so that the euler solver multiplies it by dt.
+// Without input the voltage is an Ornstein-Uhlenbeck process with stationary standard deviation sigma.
+component lif_noise : neuron {
+  id "book.lif_noise"; version "0.1.0"; rung 4; differentiable none;
+
+  param tau_m   : ms = 20  [1 .. 200]      live "Membrane time constant.";
+  param c_m     : pF = 250 [1 .. 10000]    live "Membrane capacitance.";
+  param v_rest  : mV = -65 [-100 .. 0]     live "Resting potential (reversal potential of the leak).";
+  param v_reset : mV = -70 [-100 .. 0]     live "Membrane potential right after a spike; must stay below v_th.";
+  param v_th    : mV = -50 [-100 .. 20]    live "Spike threshold.";
+  param t_ref   : ms = 2   [0 .. 50]       live "Absolute refractory period: v is held at v_reset.";
+  param i_e     : pA = 0   [-5000 .. 5000] live "Constant injected (bias) current.";
+  param sigma   : mV = 1   [0 .. 20]       live "Standard deviation of the voltage noise at rest.";
+  param seed    : 1  = 1   [0 .. 1e9]      live "Random seed: the start number of this group's random numbers. Give every group its own value.";
+
+  state v : mV = v_rest "Membrane potential.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver euler; max_dt 1 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + (i_syn + i_e)/c_m + sigma*sqrt(2/(tau_m*dt))*rand_normal(seed);
+  }
+
+  on when v >= v_th { v = v_reset; emit spikes; refractory t_ref; }
+
+  doc {
+    one "A leaky integrate-and-fire neuron whose voltage jitters randomly around its resting value, like a real membrane with ion channels that open and close at random.";
+    paragraph "A real membrane is never perfectly quiet. Its ion channels open and close at random, and thousands of tiny synaptic inputs arrive all the time, so the voltage wobbles by a fraction of a millivolt to a few millivolts. In real recordings these wobbles make the PSPs look ragged. This neuron adds such noise to the leaky integrate-and-fire model. In every time step the voltage gets a random kick drawn from a bell curve (a normal distribution) whose size is chosen so that, without input, the voltage fluctuates around v_rest with standard deviation sigma. The kicks are independent from step to step and from neuron to neuron. Inputs, threshold, reset and refractory period work as in the leaky integrate-and-fire neuron. With noise, a neuron can fire even when its average input is below threshold.";
+    derivation "Stochastic differential equation: dv = [(v_rest - v)/tau_m + (i_syn + i_e)/c_m] dt + sigma sqrt(2/tau_m) dW, an Ornstein-Uhlenbeck process with stationary mean v_rest + R (i_syn + i_e), R = tau_m/c_m, and stationary variance sigma^2. Euler-Maruyama step: v_(n+1) = v_n + f(v_n) dt + sigma sqrt(2 dt/tau_m) xi_n with xi_n standard normal (rand_normal, Box-Muller from the counter-based generator). The euler solver computes v + dt times the right-hand side, so the noise term is written as sigma sqrt(2/(tau_m dt)) xi. Discrete stationary variance: sigma^2 (2 dt/tau_m)/(1 - (1 - dt/tau_m)^2) = sigma^2/(1 - dt/(2 tau_m)), 0.25 percent above sigma^2 at dt = 0.1 ms and tau_m = 20 ms. Forward Euler is stable for dt < 2 tau_m. Units: sigma in mV, sqrt(2/(tau_m dt)) in 1/ms, so the term is in mV/ms.";
+    grounding "Established: membrane potential fluctuations from stochastic channel gating and background synaptic input (Mason et al. 1991; Destexhe et al. 2003); with noise, integrate-and-fire neurons fire irregularly below the deterministic threshold current. Abstraction: white Gaussian noise with a constant amplitude; real channel noise is coloured and depends on voltage, and synaptic background noise is often conductance-based. Engineering: Euler-Maruyama with one normal draw per neuron and step from a counter-based generator; the noise is held constant over the step (also if the solver were changed to rk4).";
+    ref "Maida AS (2015) Brain Simulation, section 3.6, pp. 111-112 (Fig. 3.10, PSP variability).";
+    ref "Mason A, Nicoll A, Stratford K (1991) Synaptic transmission between individual pyramidal neurons of the rat visual cortex in vitro. J Neurosci 11:72-84.";
+    ref "Destexhe A, Rudolph M, Pare D (2003) The high-conductance state of neocortical neurons in vivo. Nat Rev Neurosci 4:739-751.";
+    ref "Kloeden PE, Platen E (1992) Numerical Solution of Stochastic Differential Equations. Springer, chapter 9.";
+    ref "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 8.";
+    elaborates "bionet.lif_curr";
+    misconception "Noise only blurs what a neuron does. A noisy neuron also fires for inputs below its threshold and responds more smoothly to slow input changes.";
+    misconception "The noise term can be integrated like any other term. Its size must scale with the square root of dt, otherwise the result changes with the step size.";
+    experiment "Set i_e = 0 and sigma = 1 mV and measure the standard deviation of v over 10 s; repeat with dt halved: it stays 1 mV.";
+    experiment "Set i_e = 140 pA (mean voltage 3.8 mV below threshold) and raise sigma from 0 to 3 mV: the neuron starts to fire irregularly.";
+    status "useful abstraction";
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_flops_if",
+  "kind": "estimate",
+  "title": "Cost of an integrate-and-fire cell",
+  "book": {
+    "pages": [
+      69
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_08_hh_review",
+  "question": "How many arithmetic operations does it take to simulate one integrate-and-fire cell for 1 ms?",
+  "answer": 5,
+  "unit": "operations",
+  "range": [
+    1,
+    100000
+  ],
+  "explain": "About 5. The integrate-and-fire cell is the cheapest model in the course.",
+  "page": 69
+}

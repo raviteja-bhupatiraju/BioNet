@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p64",
+  "kind": "spot_the_slip",
+  "title": "Check the product",
+  "book": {
+    "pages": [
+      64
+    ]
+  },
+  "lesson": "bionet.tutorial.t02_09_units_limits",
+  "page": 64,
+  "claim": "The textbook multiplies 7 nA by 7 megaohm and writes 47 mV.",
+  "quote_words": 0,
+  "question": {
+    "kind": "numeric",
+    "prompt": "What is 7 nA times 7 megaohm, in mV?",
+    "answer": 49,
+    "tol": 0.5,
+    "unit": "mV"
+  },
+  "correction": "7 times 7 is 49. So the steady voltage is 49 mV above rest."
+}

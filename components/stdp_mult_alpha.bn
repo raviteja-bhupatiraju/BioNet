@@ -1,0 +1,70 @@
+// The book's STDP rule (eqs. 3.26-3.27) by the trace method (eqs. 3.30-3.37) on an alpha-function synapse
+// (Figs. 3.8-3.9). Kind plasticity: one instance per synapse (CONTRACT A4). The weight w is the book's K_syn,
+// the amplitude of G(t) = K t exp(-t/tau_alpha), so K = 2 and tau_alpha = 2 ms give a 1.47 nS peak.
+// Multiplicative: Delta K = Delta w * K. Timing (docs/plans/l-plasticity.md 3.3): on pre at the arrival step
+// with t = step start, on post with t = the post spike's stamp; with delay = dt the pairing lag is exact.
+// The conductance always uses the current K (book p. 104), so g_e is refreshed whenever w changes.
+component stdp_mult_alpha : plasticity {
+  id "book.stdp_mult_alpha"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS/ms = 2    [0 .. 1000] live "Initial K_syn of every synapse (set by the link's weight).";
+  param tau_alpha : ms    = 2    [0.05 .. 200] live "Time to peak of the alpha conductance.";
+  param a_ltp     : 1     = 103  [0 .. 1000] live "Maximum strengthening A_ltp, in percent of K (default 103).";
+  param tau_ltp   : ms    = 14   [0.5 .. 500] live "Time constant of the strengthening side of the window.";
+  param a_ltd     : 1     = 51   [0 .. 100]  live "Maximum weakening A_ltd, in percent of K (default 51); at most 100.";
+  param tau_ltd   : ms    = 34   [0.5 .. 500] live "Time constant of the weakening side of the window.";
+  param k_min     : nS/ms = 0    [0 .. 1000] live "Lower hard bound K_min.";
+  param k_max     : nS/ms = 1000 [0 .. 1000] live "Upper hard bound K_max.";
+  param soft      : 1     = 0    [0 .. 1]    live "0 = multiplicative rule (strengthening proportional to K); 1 = proportional to K_max - K (soft bound).";
+
+  state w   : nS/ms = w0         "Synaptic strength K_syn.";
+  state ltp : 1     = 0          "LTP trace: jumps by A_ltp/100 at each presynaptic spike.";
+  state ltd : 1     = 0          "LTD trace: jumps by A_ltd/100 at each postsynaptic spike.";
+  state y   : 1     = 0          "Alpha helper: jumps by 1 at each presynaptic spike and decays with tau_alpha.";
+  state kern : ms   = 0 ms       "Alpha kernel sum, sum of (t - t_i) exp(-(t - t_i)/tau_alpha) over past presynaptic spikes.";
+  state g_e : nS    = 0 nS       "Conductance of this synapse, G = K kern.";
+  state tp  : ms    = -1e9 ms    "Time of the last postsynaptic spike (-1e9 ms = none yet).";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(ltp)/dt = -ltp/tau_ltp;
+    d(ltd)/dt = -ltd/tau_ltd;
+    d(y)/dt = -y/tau_alpha;
+  }
+
+  on when t >= 0 ms { kern = kern*exp(-dt/tau_alpha) + dt*y; g_e = w*kern; }
+
+  on pre {
+    w = clamp(w - w*(ltd - (if tp > t - 0.5*dt then a_ltd/100 else 0)), k_min, k_max);
+    ltp += a_ltp/100; y += 1; g_e = w*kern;
+  }
+
+  on post {
+    w = clamp(w + ltp*((1 - soft)*w + soft*(k_max - w)), k_min, k_max);
+    ltd += a_ltd/100; tp = t; g_e = w*kern;
+  }
+
+  doc {
+    one "A synapse that learns from spike timing: an input that fires just before the cell strengthens by up to 103 percent, one that fires just after weakens by up to 51 percent.";
+    paragraph "This is the standard STDP rule on the alpha-function synapse. Its weight w is called K here: the amplitude of the conductance G(t) = K t exp(-t/tau_alpha). Every presynaptic spike leaves a decaying memory, the LTP trace; every postsynaptic spike leaves another, the LTD trace. When the cell fires, K grows by K times the LTP trace, so inputs that arrived a few ms earlier, and may have helped, get stronger (pre before post, the right side of the STDP window). When an input spike arrives, K shrinks by K times the LTD trace, so inputs that come just after the cell fired get weaker (left side). Changes are proportions of K (multiplicative), effects of many pairs add, and hard bounds K_min and K_max stop runaway growth. The conductance always uses the current K, so a change can appear in the middle of a waveform.";
+    derivation "Window: one pair with lag d = t_post - t_pre changes K by the factor 1 + Delta w, Delta w = (A_ltp/100) e^{-d/tau_ltp} for d > 0 and -(A_ltd/100) e^{d/tau_ltd} for d < 0 (d = 10 ms: +50.4 percent; d = -10 ms: -38.0 percent). Traces: d ltp/dt = -ltp/tau_ltp with ltp -> ltp + A_ltp/100 at each pre spike, and d ltd/dt = -ltd/tau_ltd with ltd -> ltd + A_ltd/100 at each post spike, integrated exactly (exponential Euler). Updates: at a post spike K -> K + K ltp, at a pre spike K -> K - K ltd, then K is clipped to [K_min, K_max]. This equals the direct sums over spike pairs (the STDP synapse that lists spike pairs). Note: K + ltp would be additive; K + K ltp is what makes it agree with the direct sums. A pre and a post spike in the same step do not pair (the window has no d = 0 case): the same-step post increment is removed from ltd. Alpha kernel: y jumps by 1 at a pre spike and decays with tau_alpha; kern <- kern e^{-dt/tau_alpha} + dt y after each step's decay, which gives kern = (t - t_i) e^{-(t - t_i)/tau_alpha} exactly at the grid, so G = K kern is the alpha function with peak K tau_alpha/e (K = 2, tau_alpha = 2 ms: 1.4715 nS). soft = 1 replaces K by (K_max - K) in the strengthening step (weight-dependent rule).";
+    grounding "Established: pairing experiments in many synapses show potentiation for pre-before-post and depression for post-before-pre within tens of ms; the default window (tau 14 and 34 ms, 103 and 51 percent) idealises rat visual cortex data of Froemke and Dan (2002). Abstraction: one pair-based window with linear summation of pairs; real plasticity also depends on rate, voltage, triplets of spikes and neuromodulators, and changes appear over minutes, not instantly. Engineering: two traces per synapse instead of spike lists (Morrison et al. 2008); weight changes are applied at spike times of the step grid.";
+    ref "Maida AS (2015) Brain Simulation, Chapter 3, section 3.4.4-3.4.5, pp. 99-106 (eqs. 3.26-3.37, Figs. 3.8-3.9).";
+    ref "Froemke RC, Dan Y (2002) Spike-timing-dependent synaptic modification induced by natural spike trains. Nature 416:433-438.";
+    ref "Morrison A, Diesmann M, Gerstner W (2008) Phenomenological models of synaptic plasticity based on spike timing. Biol Cybern 98:459-478.";
+    ref "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 18:10464-10472.";
+    ref "van Rossum MCW, Bi GQ, Turrigiano GG (2000) Stable Hebbian learning from spike timing-dependent plasticity. J Neurosci 20:8812-8821.";
+    elaborates "book.alpha_cond";
+    simplifies "book.stdp_mult_direct";
+    misconception "STDP strengthens every input that is active when the cell fires. Order matters: an input 10 ms before the spike grows by half, one 10 ms after shrinks by over a third.";
+    misconception "The trace method is an approximation of the direct method. With exact exponential decay both give the same K at every step.";
+    misconception "A multiplicative rule can make a synapse negative. Each pair removes at most 51 percent of K; only many summed pairs could overshoot, and the lower bound K_min stops that.";
+    experiment "Pair one pre spike at 200 ms with one post spike at 210 ms (w0 = 1) and read K at the end: 1.504, the right side of the STDP window (pre before post).";
+    experiment "Drive the cell with a 29 ms presynaptic train and a separate teacher and watch K rise at post spikes and fall at pre spikes.";
+    experiment "Set soft = 1 and k_max = 2 w0 in a network with many inputs and compare the weight histogram with soft = 0.";
+    status "useful abstraction";
+  }
+}

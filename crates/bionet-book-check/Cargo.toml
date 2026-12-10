@@ -1,0 +1,27 @@
+[package]
+name = "bionet-book-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Headless checker for the book content: runs examples/book_* and lessons/1N_book_* on the Julia engine and evaluates book_checks"
+autotests = false
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+bionet-host = { path = "../bionet-host" }
+bionet-dsl = { path = "../bionet-dsl" }
+bionet-doc = { path = "../bionet-doc" }
+bionet-lesson = { path = "../bionet-lesson" }
+bionet-analysis = { path = "../bionet-analysis" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[[bin]]
+name = "bionet-book-check"
+path = "src/bin/bionet-book-check.rs"
+test = false
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

@@ -1,0 +1,28 @@
+[package]
+name = "bionet-content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "BioNet content checks: the component library (components/*.bn) and the example networks (examples/<slug>/)"
+autotests = false
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+bionet-dsl = { path = "../bionet-dsl" }
+bionet-doc = { path = "../bionet-doc" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+bionet-ref = { path = "../bionet-ref" }
+bionet-codegen-julia = { path = "../bionet-codegen-julia" }
+
+[[bin]]
+name = "bionet-content-bundles"
+path = "src/bin/bionet-content-bundles.rs"
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

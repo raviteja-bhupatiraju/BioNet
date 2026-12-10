@@ -1,0 +1,29 @@
+// Codegen test fixture (CONTRACT A1): rand_* and idx/pop_size inside exp_euler ODEs (hoisted and per-instance coefficients), an init and
+// an event. Not a library component.
+component noisy_lif : neuron {
+  id "bionet.test.noisy_lif"; version "0.1.0"; rung 2; differentiable none;
+
+  param seed   : 1  = 11  [0 .. 1e9]   live "Random seed.";
+  param tau_m  : ms = 20  [1 .. 200]   live "Membrane time constant.";
+  param v_rest : mV = -65 [-90 .. -40] live "Resting potential.";
+  param v_th   : mV = -50 [-70 .. 0]   live "Spike threshold.";
+  param sigma  : mV = 2   [0 .. 20]    live "Noise amplitude.";
+  param drive  : mV = 10  [0 .. 50]    live "Shared drive, split over the population.";
+  param spread : mV = 0.1 [0 .. 1]     recompile "Resting-potential spread across instances.";
+  param c_m    : pF = 250 [10 .. 1000] recompile "Membrane capacitance.";
+
+  state v : mV = v_rest + spread * idx + sigma * rand_normal(seed) "Membrane potential.";
+  state w : mV = 0 mV "Low-pass filtered shared drive.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exp_euler; max_dt 0.5 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest + spread * idx + sigma * rand_normal(seed) + w - v) / tau_m + i_syn / c_m;
+    d(w)/dt = (drive * rand_shared(seed) * 100 / pop_size - w) / tau_m;
+  }
+
+  on when v >= v_th { v = v_rest + sigma * rand_uniform(seed); emit spikes; refractory 2 ms; }
+}

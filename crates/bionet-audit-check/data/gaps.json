@@ -1,0 +1,1444 @@
+{
+ "schema": 1,
+ "about": "L-audit coverage audit of tutorial/nnBook2015_main.pdf (Maida, Brain Simulation) against BioNet. One row per book-gap Appendix A item. status: playable = a graded interactive step (prediction/checkpoint/manipulation/challenge) runs the item; proxy = graded step exists but uses a stand-in model; partial = part of the item is graded, part is reading/widget; widget = only a pure-UI widget or minigame; reading = narrative/reflection or a sandbox example only; missing = nothing, or the planned node is absent; hidden = graded step exists but is hidden by meta.json requires. Evidence: tNN_..#step (tutorial lesson step), lab:<lessons dir>#step, boss:<id>#step, glab:<game lab>#step, example:<examples dir>, mg:<minigame id>; a leading '?' marks a planned node that is still absent. crates/bionet-audit-check verifies every evidence ref and that the recorded status matches the step kinds.",
+ "items": [
+  {
+   "id": "1.1",
+   "title": "Stereotyped all-or-none AP shape",
+   "pages": "p.12 Fig 1.1, p.38",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_01_computing_element#all_or_none",
+    "t01_01_computing_element#below_threshold"
+   ]
+  },
+  {
+   "id": "1.2",
+   "title": "Refractory period caps the rate (≈500 Hz); sustainable 50–100 Hz",
+   "pages": "p.17",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_03_speed_limits#ceiling",
+    "t01_03_speed_limits#move_ceiling"
+   ]
+  },
+  {
+   "id": "1.3",
+   "title": "Rate code needs ≥10 ms; population coding from 1-ms snapshots of 100 neurons",
+   "pages": "p.17–18, 38",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_06_population_code#snapshot_rate",
+    "t01_03_speed_limits#crowd_reads_fast",
+    "boss:b1_calm_cortex#m3_snapshot"
+   ]
+  },
+  {
+   "id": "1.4",
+   "title": "Adrian's monotonic saturating rate vs intensity",
+   "pages": "p.38–39 Fig 1.17",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_06_population_code#adrian_curve",
+    "t02_07_isi_fi#fi_sweep"
+   ]
+  },
+  {
+   "id": "1.5",
+   "title": "BCM sliding threshold (quote)",
+   "pages": "p.16",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "lab:16_book_ch3_plasticity#ltp_ltd"
+   ]
+  },
+  {
+   "id": "1.6",
+   "title": "Recurrent excitation saturates; tonic inhibition stabilizes (15–20% inhibitory)",
+   "pages": "p.31–33",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_05_columns_maps#balanced",
+    "t01_05_columns_maps#no_brakes",
+    "boss:b1_calm_cortex#m1_tame"
+   ]
+  },
+  {
+   "id": "1.7",
+   "title": "Center-surround receptive fields",
+   "pages": "p.34–36 Fig 1.15",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t01_05_columns_maps#rf_spot",
+    "t01_05_columns_maps#rf_ring",
+    "t01_05_columns_maps#rf_flood",
+    "t01_05_columns_maps#explore_rf"
+   ]
+  },
+  {
+   "id": "1.8",
+   "title": "Orientation columns, topographic maps",
+   "pages": "p.30–36 Figs 1.11–1.13",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "mg:mg_cortex_explorer",
+    "t01_05_columns_maps#columns"
+   ],
+   "gap": "descriptive item: orientation columns and maps are explored with the w_cortex_layers diagram (t01_05 columns/minicolumns steps, Cortex Explorer hunt) and narrative; no graded step (the big_column and rf_* steps grade the column and receptive-field parts)",
+   "fix": "optional: an orientation-map simulation, or record an exception for this descriptive item",
+   "lane": "widget"
+  },
+  {
+   "id": "1.9",
+   "title": "Traub thalamocortical column (3500 neurons)",
+   "pages": "p.33",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t01_05_columns_maps#big_column"
+   ]
+  },
+  {
+   "id": "1.10",
+   "title": "Hebb; Anderson/Kohonen outer-product associative memory",
+   "pages": "p.40",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t01_07_learning_memory#outer_product",
+    "t01_07_learning_memory#learned",
+    "t01_07_learning_memory#explore_memory"
+   ]
+  },
+  {
+   "id": "2.1",
+   "title": "Ohm's law, series/parallel R and G (eqs 2.1–2.6)",
+   "pages": "p.43–46 Fig 2.2",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t02_01_charge_ohm#ohm_check",
+    "t02_01_charge_ohm#double_area",
+    "t02_01_charge_ohm#half_area"
+   ]
+  },
+  {
+   "id": "2.2",
+   "title": "Membrane as capacitor; Q = CV, I = C dV/dt (2.7–2.11)",
+   "pages": "p.46–48 Fig 2.3",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t02_02_membrane_capacitor#slope_check",
+    "t02_02_membrane_capacitor#bigger_c"
+   ]
+  },
+  {
+   "id": "2.3",
+   "title": "RC discharge V0·e^{−t/τ}, τ = 3.6 ms cat motoneuron (2.12–2.16)",
+   "pages": "p.49–51 Fig 2.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_03_rc_discharge#decay",
+    "t02_03_rc_discharge#match_tau",
+    "lab:10_book_ch2#rc_check"
+   ]
+  },
+  {
+   "id": "2.4",
+   "title": "RC charging with battery E(1 − e^{−t/τ}); V(0) = 2E case (2.17–2.21)",
+   "pages": "p.51–53 Fig 2.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_04_rc_battery#charge_curve",
+    "t02_04_rc_battery#start_above",
+    "lab:10_book_ch2#battery"
+   ]
+  },
+  {
+   "id": "2.5",
+   "title": "IF circuit; constant-injection closed form (2.22–2.26)",
+   "pages": "p.53–56 Fig 2.6",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_05_if_neuron#saturation",
+    "t02_05_if_neuron#around_rheobase"
+   ]
+  },
+  {
+   "id": "2.6",
+   "title": "Repeated spiking with reset; refractory period (2.27, §2.3.3)",
+   "pages": "p.56",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_06_reset_refractory#clamp",
+    "t02_06_reset_refractory#tref_sweep"
+   ]
+  },
+  {
+   "id": "2.7",
+   "title": "ISI formula T = τ·ln(RI/(RI − V_th)), with t_ref; rheobase V_th/R (2.28–2.32)",
+   "pages": "p.57–58",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_07_isi_fi#isi_tau",
+    "t02_07_isi_fi#add_tref",
+    "boss:b2_spike_sculptor#m1_forty_hz"
+   ]
+  },
+  {
+   "id": "2.8",
+   "title": "f-I curves with and without refractory period: linear vs saturating",
+   "pages": "p.57 Fig 2.7",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_07_isi_fi#fi_two_curves",
+    "t02_07_isi_fi#fi_sweep"
+   ]
+  },
+  {
+   "id": "2.9",
+   "title": "Normalized IF: V_th = 1 − 1/e gives ISI = τ; 1 − 1/e² gives 2τ",
+   "pages": "p.58–59 Fig 2.8",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_07_isi_fi#isi_tau",
+    "t02_07_isi_fi#isi_2tau",
+    "lab:10_book_ch2#two_tau"
+   ]
+  },
+  {
+   "id": "2.10",
+   "title": "Forward-Euler method (2.34–2.36)",
+   "pages": "p.59–60 Fig 2.9",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_08_euler_methods#spike_times"
+   ]
+  },
+  {
+   "id": "2.11",
+   "title": "Exponential Euler; Python program (2.37–2.44)",
+   "pages": "p.60–63 Fig 2.10",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_08_euler_methods#spike_times",
+    "t02_08_euler_methods#smaller_step"
+   ]
+  },
+  {
+   "id": "2.12",
+   "title": "FE vs EE error vs exact; spike times 2.26 vs 2.30 s",
+   "pages": "p.63–64 Fig 2.11",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_08_euler_methods#spike_times",
+    "t02_08_euler_methods#smaller_step"
+   ]
+  },
+  {
+   "id": "2.13",
+   "title": "Units realism (τ = 56 ms example)",
+   "pages": "p.64",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_09_units_limits#real_units"
+   ]
+  },
+  {
+   "id": "2.14",
+   "title": "Izhikevich 2007 simple model (2.46–2.47), Table 2.1 RS/IB/CH",
+   "pages": "p.64–67 Fig 2.12",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_10_izhikevich_model#rs",
+    "t02_10_izhikevich_model#ib",
+    "t02_10_izhikevich_model#ch",
+    "t02_10_izhikevich_model#make_burster"
+   ]
+  },
+  {
+   "id": "2.15",
+   "title": "Chattering program: FE, dt 0.1, 600 pA from 30 ms, spike padding",
+   "pages": "p.67–68 Fig 2.13",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_10_izhikevich_model#ch",
+    "t02_11_izh_program_stepsize#fine_step"
+   ]
+  },
+  {
+   "id": "2.16",
+   "title": "Step-size robustness dt 1 vs 0.01; Table 2.2 spike times; flop costs",
+   "pages": "p.69–70 Fig 2.14",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_11_izh_program_stepsize#fine_step",
+    "t02_11_izh_program_stepsize#coarse_step",
+    "boss:b2_spike_sculptor#m2_big_step"
+   ]
+  },
+  {
+   "id": "2.17",
+   "title": "Cost per ms: IF 5, simple model 13, HH 1200 flops",
+   "pages": "p.69",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "mg:mg_est_flops_if",
+    "mg:mg_est_flops_izh",
+    "mg:mg_est_flops_hh",
+    "t04_08_hh_review#costs"
+   ],
+   "gap": "cost per ms is only estimated in minigames; lessons cannot measure compute cost: SimResults and the lesson format expose spikes and traces but no engine stats (time or operations per neuron-step), so a graded step comparing the three models' cost is not expressible",
+   "fix": "expose engine Stats (ns per neuron-step) as an instrument or an XMetric, then turn t04_08#costs into a graded 'race' step (IF < Izhikevich << HH)",
+   "lane": "instrument",
+   "exception": "Gap-A (2026-11-14): no content-only fix; t04_08#three_models already runs IF, Izhikevich and HH side by side on the same drive, but the cost itself needs an engine-stats instrument or metric (lane instrument / lesson format)"
+  },
+  {
+   "id": "2.18",
+   "title": "Homogeneous Poisson by Bernoulli per step (25 Hz, dt 1)",
+   "pages": "p.71–73",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_12_poisson_trains#poisson_stats"
+   ]
+  },
+  {
+   "id": "2.19",
+   "title": "Poisson with 2 ms refractory period, 30 Hz, repeated trials",
+   "pages": "p.71–73 Fig 2.15",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_12_poisson_trains#refractory_poisson",
+    "lab:17_book_noise#dead_time",
+    "lab:17_book_noise#longer_dead_time",
+    "t03_05_temporal_summation#refractory_train"
+   ]
+  },
+  {
+   "id": "2.20",
+   "title": "Inhomogeneous Poisson r(t)",
+   "pages": "p.73",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t02_12_poisson_trains#inhomogeneous",
+    "example:book_ch02_inhom_poisson"
+   ]
+  },
+  {
+   "id": "2.21",
+   "title": "Linear first-order ODE solution (2.50–2.56)",
+   "pages": "p.74",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t02_13_linear_ode#formula_check"
+   ]
+  },
+  {
+   "id": "2.22",
+   "title": "Irregular spiking arises from network inputs",
+   "pages": "p.57–58, 71–72",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "boss:b2_spike_sculptor#m3_irregular",
+    "t03_14_stdp_many_inputs#balanced"
+   ]
+  },
+  {
+   "id": "3.1",
+   "title": "Convergent/divergent/recurrent connectivity; multigraph",
+   "pages": "p.75–76",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_01_networks_graphs#divergence",
+    "t03_01_networks_graphs#one_crowd",
+    "t03_01_networks_graphs#two_crowds"
+   ]
+  },
+  {
+   "id": "3.2",
+   "title": "Dale's law; 80/20 E/I; balance",
+   "pages": "p.76–77",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t01_02_synapse_dale#epsp_ipsp",
+    "t01_05_columns_maps#balanced",
+    "boss:b1_calm_cortex#predict_dale"
+   ]
+  },
+  {
+   "id": "3.3",
+   "title": "Strategic placement of inhibition near the soma (veto)",
+   "pages": "p.77–78",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_15_nmda_plasticity#veto",
+    "example:book_ch03_dendritic_veto",
+    "boss:b6_build_neuron#m3_site",
+    "t03_01_networks_graphs#veto"
+   ]
+  },
+  {
+   "id": "3.4",
+   "title": "IF + conductance synapse with battery (3.4–3.6)",
+   "pages": "p.81–85 Fig 3.2",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_03_alpha_conductance#driving_force"
+   ]
+  },
+  {
+   "id": "3.5",
+   "title": "α-function conductance, τα = 0.5 ms, K = e·Gpeak/τα (3.1–3.3)",
+   "pages": "p.82–85 Fig 3.3a",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_03_alpha_conductance#alpha_peak"
+   ]
+  },
+  {
+   "id": "3.6",
+   "title": "Exponential conductance waveform (3.7)",
+   "pages": "p.85 Fig 3.3c",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_03_alpha_conductance#exp_shape"
+   ]
+  },
+  {
+   "id": "3.7",
+   "title": "Dual-exponential conductance",
+   "pages": "p.86",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_03_alpha_conductance#dual_exp",
+    "example:book_ch03_exp_waveform"
+   ]
+  },
+  {
+   "id": "3.8",
+   "title": "Synaptic delay via Heaviside shift (3.8–3.10)",
+   "pages": "p.86",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_04_synaptic_delay#shifted",
+    "t03_04_synaptic_delay#align"
+   ]
+  },
+  {
+   "id": "3.9",
+   "title": "Temporal summation of 2 APs 1 ms apart",
+   "pages": "p.84 Fig 3.3b,d",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_05_temporal_summation#pair_sum",
+    "lab:11_book_ch3_synapses#two"
+   ]
+  },
+  {
+   "id": "3.10",
+   "title": "Temporal summation of a Poisson train, direct method (3.11–3.12)",
+   "pages": "p.86–88 Fig 3.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_05_temporal_summation#train_sum",
+    "t03_05_temporal_summation#refractory_train"
+   ]
+  },
+  {
+   "id": "3.11",
+   "title": "Conductance traces: EE vs FE vs direct (3.13–3.15)",
+   "pages": "p.89–90 Fig 3.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_06_conductance_traces#three_methods",
+    "t03_06_conductance_traces#fine_step"
+   ]
+  },
+  {
+   "id": "3.12",
+   "title": "Multiple converging synapses with own E_syn (3.16–3.17)",
+   "pages": "p.90–91",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_02_synaptic_biology#three_reversals",
+    "t03_07_shunting#shunt_blocks"
+   ]
+  },
+  {
+   "id": "3.13",
+   "title": "Excitatory, inhibitory and shunting synapses; shunting inhibition",
+   "pages": "p.91–92",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_07_shunting#shunt_alone",
+    "t03_07_shunting#shunt_blocks",
+    "lab:11_book_ch3_synapses#shunt_alone"
+   ]
+  },
+  {
+   "id": "3.14",
+   "title": "GABA_A (Cl, shunting) vs GABA_B (slow K)",
+   "pages": "p.92",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_07_shunting#gaba_a_b",
+    "lab:11_book_ch3_synapses#battery"
+   ]
+  },
+  {
+   "id": "3.15",
+   "title": "RS + 3 α synapses + sine 25 Hz/30 pA + 115 pA DC, FE dt 1",
+   "pages": "p.92–94 Figs 3.6–3.7",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_08_rs_with_synapses#baseline",
+    "t03_08_rs_with_synapses#synapses_shift"
+   ]
+  },
+  {
+   "id": "3.16",
+   "title": "Semi-implicit update of the synaptic term (3.18–3.23)",
+   "pages": "p.94–95",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_09_stable_integration#blowup",
+    "t03_09_stable_integration#same_when_moderate",
+    "lab:11_book_ch3_synapses#stiff"
+   ]
+  },
+  {
+   "id": "3.17",
+   "title": "Spike-time linear interpolation (3.24)",
+   "pages": "p.95",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_09_stable_integration#t_spike"
+   ]
+  },
+  {
+   "id": "3.18",
+   "title": "Rate Hebb Δw ∝ r_pre·r_post (3.25)",
+   "pages": "p.98",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_10_hebb_ltp#runaway",
+    "lab:16_book_ch3_plasticity#ltp_ltd"
+   ]
+  },
+  {
+   "id": "3.19",
+   "title": "LTP by tetanus (Bliss-Lømo), LTD by low frequency",
+   "pages": "p.97–98",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_10_hebb_ltp#tetanus",
+    "t03_10_hebb_ltp#tetanus_weights"
+   ]
+  },
+  {
+   "id": "3.20",
+   "title": "Short-term facilitation/depression",
+   "pages": "p.99, 108",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_11_plasticity_types#paired_pulse",
+    "t03_11_plasticity_types#turn_around",
+    "example:book_ch03_short_term_plasticity",
+    "t03_11_plasticity_types#short_term"
+   ]
+  },
+  {
+   "id": "3.21",
+   "title": "Homeostatic plasticity",
+   "pages": "p.99, 109",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_11_plasticity_types#bounds_as_brake",
+    "lab:16_book_ch3_plasticity#ltp_ltd"
+   ]
+  },
+  {
+   "id": "3.22",
+   "title": "STDP pair window, multiplicative: τltp 14, τltd 34, A 103/51 % (3.26–3.27)",
+   "pages": "p.99–102 Fig 3.8",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_12_stdp_rule#window_sweep",
+    "lab:16_book_ch3_plasticity#window"
+   ]
+  },
+  {
+   "id": "3.23",
+   "title": "STDP direct (3.28–3.29) vs trace (3.30–3.37), one α synapse, K0 = 2",
+   "pages": "p.102–106 Fig 3.9",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_13_stdp_implementation#fig39",
+    "t03_13_stdp_implementation#direct_equals_trace",
+    "lab:16_book_ch3_plasticity#single"
+   ]
+  },
+  {
+   "id": "3.24",
+   "title": "Hard bounds K_min/K_max",
+   "pages": "p.102",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_12_stdp_rule#bounded"
+   ]
+  },
+  {
+   "id": "3.25",
+   "title": "Song et al.: 1000 excitatory STDP + 200 inhibitory at 10 Hz; balanced excitation",
+   "pages": "p.106–107",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_14_stdp_many_inputs#balanced",
+    "lab:16_book_ch3_plasticity#song",
+    "boss:b3_learning_synapse#m1_balance"
+   ]
+  },
+  {
+   "id": "3.26",
+   "title": "Song latency reduction",
+   "pages": "p.107",
+   "core": true,
+   "status": "partial",
+   "evidence": [
+    "lab:16_book_ch3_plasticity#song"
+   ],
+   "gap": "latency reduction is graded only in lab 16; tutorial t03_14 plan step S7 (latency) was never authored and t03_14 does not link lab 16",
+   "fix": "author t03_14 S7 `latency` (or link lab 16 from t03_14 meta.labs)",
+   "lane": "content"
+  },
+  {
+   "id": "3.27",
+   "title": "Song correlation-based modification",
+   "pages": "p.107",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "lab:16_book_ch3_plasticity#song",
+    "boss:b3_learning_synapse#m2_correlation"
+   ],
+   "gap": "tutorial t03_14 plan steps S4 (bimodal) and S6 (correlation) not authored (covered by lab 16 and boss b3)",
+   "fix": "author t03_14 S4/S6 or link lab 16",
+   "lane": "content"
+  },
+  {
+   "id": "3.28",
+   "title": "Inverted / anti-Hebbian STDP",
+   "pages": "p.107–108",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "lab:16_book_ch3_plasticity#anti"
+   ]
+  },
+  {
+   "id": "3.29",
+   "title": "NMDA Mg block, AMPA + NMDA PSD",
+   "pages": "p.109–111",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_15_nmda_plasticity#coincidence",
+    "t03_15_nmda_plasticity#mg_free",
+    "example:book_ch03_nmda_mg_block",
+    "t03_15_nmda_plasticity#one_vs_many",
+    "t03_15_nmda_plasticity#and_gate"
+   ]
+  },
+  {
+   "id": "3.30",
+   "title": "Back-propagating AP",
+   "pages": "p.110",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_15_nmda_plasticity#bpap_dendrite",
+    "example:book_ch03_bpap",
+    "t03_15_nmda_plasticity#bpap"
+   ]
+  },
+  {
+   "id": "3.31",
+   "title": "Early vs late LTP",
+   "pages": "p.110–111",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_15_nmda_plasticity#early_late_lab",
+    "example:book_ch03_early_late_ltp",
+    "t03_15_nmda_plasticity#early_late"
+   ]
+  },
+  {
+   "id": "3.32",
+   "title": "Quantal release, binomial N, p (Fig 3.11); binomial/Poisson/Gaussian (§3.10.1)",
+   "pages": "p.111–117",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_16_quantal_release#simulated_release",
+    "t03_16_quantal_release#reliable_synapse",
+    "lab:17_book_noise#failures"
+   ]
+  },
+  {
+   "id": "3.33",
+   "title": "Efficacy E = N·s·K (3.39)",
+   "pages": "p.114",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t03_17_efficacy_sites#mean_response",
+    "t03_17_efficacy_sites#halve"
+   ]
+  },
+  {
+   "id": "3.34",
+   "title": "PSP variability with channel noise",
+   "pages": "p.111–112 Fig 3.10",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t03_16_quantal_release#psp_spread",
+    "t03_16_quantal_release#simulated_release",
+    "example:book_ch03_quantal"
+   ]
+  },
+  {
+   "id": "4.1",
+   "title": "Resting potential, diffusion vs drift",
+   "pages": "p.121–123 Figs 4.1–4.2",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "t04_02_resting_nernst#diffusion_drift"
+   ],
+   "gap": "descriptive item: diffusion against drift is shown only by the w_diffusion diagram and the narrative at t04_02#diffusion_drift; no graded step, because the balance is graded quantitatively by the Nernst steps of item 4.2",
+   "fix": "optional: an ion-flux simulation of the two-compartment salt-water picture, or record an exception for this descriptive item",
+   "lane": "widget"
+  },
+  {
+   "id": "4.2",
+   "title": "Nernst equation; Table 4.1 E_Na 55.2, E_K −75.9 mV (4.2–4.5)",
+   "pages": "p.123–124",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_02_resting_nernst#nernst_component",
+    "t04_02_resting_nernst#rest_vs_ek",
+    "lab:12_book_ch4_hh#nernst_check",
+    "boss:b4_squid_axon#predict_ek"
+   ]
+  },
+  {
+   "id": "4.3",
+   "title": "Increasing current steps; threshold (Fig 4.3)",
+   "pages": "p.124–126",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_03_ap_story#threshold_like"
+   ]
+  },
+  {
+   "id": "4.4",
+   "title": "AP with g_Na and g_K time courses; 100 µA/cm² for 0.1 ms pulse",
+   "pages": "p.127, 140 Fig 4.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_03_ap_story#gate_order",
+    "t04_03_ap_story#single_pulse"
+   ]
+  },
+  {
+   "id": "4.5",
+   "title": "HH circuit, specific units, Table 4.2 (4.6–4.10)",
+   "pages": "p.128–131 Fig 4.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_04_hh_circuit#no_na",
+    "t04_04_hh_circuit#k_effects"
+   ]
+  },
+  {
+   "id": "4.6",
+   "title": "Gating kinetics α/β (4.11–4.15); Q10 = 3 factor 3.82",
+   "pages": "p.131–133",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_03_ap_story#q10_width",
+    "t04_04_hh_circuit#no_na",
+    "t04_04_hh_circuit#gates",
+    "example:book_ch04_temperature"
+   ]
+  },
+  {
+   "id": "4.7",
+   "title": "m∞, h∞, n∞ and τ vs V′ (4.23–4.25)",
+   "pages": "p.134–136 Fig 4.6",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_05_gating_curves#vclamp_points",
+    "t04_05_gating_curves#vclamp_sweep"
+   ]
+  },
+  {
+   "id": "4.8",
+   "title": "Equation-flow diagram",
+   "pages": "p.136 Fig 4.7",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "t04_05_gating_curves#flow"
+   ],
+   "gap": "the equation-flow loop (voltage -> rates -> gates -> conductances -> voltage, Fig 4.7) is a diagram: w_flow in the narrative step t04_05#flow; a dependency graph has no simulated quantity to grade, and the loop's dynamics are graded by the HH steps of items 4.3-4.7",
+   "fix": "optional: an L-instruments dependency-graph view of a component's equations, or record an exception for this diagram-only item",
+   "lane": "instrument"
+  },
+  {
+   "id": "4.9",
+   "title": "Staggered exponential-Euler HH (σ1, σ2; Figs 4.8–4.9)",
+   "pages": "p.133–140",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_06_hh_numerics#book_vs_rk4"
+   ]
+  },
+  {
+   "id": "4.10",
+   "title": "MATLAB reference implementation",
+   "pages": "p.141–143 Figs 4.11–4.12",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_06_hh_numerics#book_vs_matlab"
+   ]
+  },
+  {
+   "id": "4.11",
+   "title": "Rheobase 2.3 µA/cm²; 6.3 sustained ≈60 Hz; 3× ≈90 Hz",
+   "pages": "p.140–141 Fig 4.10",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_06_hh_numerics#rheobase_book",
+    "t04_07_fi_type2#onset_jump",
+    "t04_07_fi_type2#triple",
+    "lab:12_book_ch4_hh#rheobase_check",
+    "boss:b4_squid_axon#m2_sixty_hz"
+   ]
+  },
+  {
+   "id": "4.12",
+   "title": "Type II f-I curve",
+   "pages": "p.141",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_07_fi_type2#fi_sweep",
+    "boss:b4_squid_axon#m3_jump"
+   ]
+  },
+  {
+   "id": "4.13",
+   "title": "Absolute and relative refractory periods",
+   "pages": "p.124, 127",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_03_ap_story#paired_pulse",
+    "t04_03_ap_story#fresh_threshold",
+    "t04_03_ap_story#relative_refractory",
+    "t04_03_ap_story#refractory"
+   ]
+  },
+  {
+   "id": "4.14",
+   "title": "After-hyperpolarization",
+   "pages": "p.127",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t04_03_ap_story#single_pulse"
+   ]
+  },
+  {
+   "id": "5.1",
+   "title": "Linear cable equation, derivation, physiological/mathematical forms, λ, τ (5.1–5.30)",
+   "pages": "p.146–153 Fig 5.1",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_02_cable_equation#isolated_rc",
+    "t05_02_cable_equation#coupled"
+   ]
+  },
+  {
+   "id": "5.2",
+   "title": "Electrotonic length; point injection steady state e^{−\\",
+   "pages": "x\\",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_03_length_constant#exp_decay",
+    "t05_03_length_constant#thicker",
+    "lab:14_book_ch5_cable#lambda_check",
+    "boss:b5_cable_crossing#predict_lambda"
+   ]
+  },
+  {
+   "id": "5.3",
+   "title": "Superposition of 2 point sources at ±1 mm (5.37)",
+   "pages": "p.155–156 Fig 5.3",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_04_superposition#superposition"
+   ]
+  },
+  {
+   "id": "5.4",
+   "title": "Uniform injection over −1..1 mm (cosh + exponential tails)",
+   "pages": "p.156–157 Fig 5.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_04_superposition#uniform"
+   ]
+  },
+  {
+   "id": "5.5",
+   "title": "FE on the heat equation; triangle initial condition; Δt 0.0012 stable vs 0.0013 unstable",
+   "pages": "p.158–161 Fig 5.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_05_fe_heat#fe_run",
+    "t05_06_stability#unstable",
+    "lab:14_book_ch5_cable#cliff_check"
+   ]
+  },
+  {
+   "id": "5.6",
+   "title": "Spatiotemporal grid; matrix form V^{n+1} = D·V^n",
+   "pages": "p.161–164 Figs 5.6–5.7",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_05_fe_heat#flat",
+    "t05_05_fe_heat#matrix"
+   ]
+  },
+  {
+   "id": "5.7",
+   "title": "Conditional stability η ≤ 1/2; refining Δx forces Δt/4",
+   "pages": "p.165–166 Fig 5.8",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_06_stability#find_limit",
+    "t05_06_stability#fine_unstable",
+    "t05_06_stability#fine_stable"
+   ]
+  },
+  {
+   "id": "5.8",
+   "title": "Backward Euler, unconditionally stable",
+   "pages": "p.166–168 Figs 5.9, 5.26",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_07_backward_euler#be_stable",
+    "t05_07_backward_euler#accurate_big"
+   ]
+  },
+  {
+   "id": "5.9",
+   "title": "Sealed-end (Neumann) vs Dirichlet boundary conditions",
+   "pages": "p.168–170",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_08_cn_boundaries#cn_sealed"
+   ]
+  },
+  {
+   "id": "5.10",
+   "title": "Crank-Nicolson; Table 5.1 accuracy",
+   "pages": "p.170–172 Figs 5.10–5.11",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_08_cn_boundaries#orders_a",
+    "t05_08_cn_boundaries#orders_b",
+    "t05_08_cn_boundaries#cn_wiggles"
+   ]
+  },
+  {
+   "id": "5.11",
+   "title": "Full linear cable FE/BE/CN with injection (Table 5.2)",
+   "pages": "p.172–176",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_09_full_cable_solver#fe_ok",
+    "t05_09_full_cable_solver#fe_bad",
+    "t05_09_full_cable_solver#cn_big_step"
+   ]
+  },
+  {
+   "id": "5.12",
+   "title": "Two-point constant input to steady state; FE 0.0062 ms vs CN 0.31 ms; τ = 20 ms",
+   "pages": "p.176–178 Figs 5.12–5.13, 5.20",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_10_constant_input#steady",
+    "t05_10_constant_input#time_courses",
+    "boss:b5_cable_crossing#m1_stable"
+   ]
+  },
+  {
+   "id": "5.13",
+   "title": "α-current injection at center of a 6 mm cable; 0/1/2 mm traces; 2.5/10 ms snapshots",
+   "pages": "p.178–179 Figs 5.14, 5.21",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_11_alpha_input#fig514a",
+    "t05_11_alpha_input#fig514b",
+    "t05_11_alpha_input#big_step"
+   ]
+  },
+  {
+   "id": "5.14",
+   "title": "AP propagation equation (5.95) with FE/BE/CN; vectorized HH + CN",
+   "pages": "p.179–185, 193–194 Figs 5.22–5.24",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_12_ap_propagation#propagation",
+    "t05_12_ap_propagation#bigger_step"
+   ]
+  },
+  {
+   "id": "5.15",
+   "title": "Colliding APs on a 4 mm axon; annihilation; velocity ≈ 0.4 mm/ms; constant shape",
+   "pages": "p.184–186 Figs 5.15–5.17",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_12_ap_propagation#annihilation",
+    "lab:14_book_ch5_cable#speed_check",
+    "boss:b5_cable_crossing#m2_collide"
+   ]
+  },
+  {
+   "id": "5.16",
+   "title": "Thomas tridiagonal solver; O-notation; diagonal dominance",
+   "pages": "p.195–202 Fig 5.25",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_13_tridiagonal#huge_step",
+    "t05_13_tridiagonal#scaling"
+   ]
+  },
+  {
+   "id": "5.17",
+   "title": "§5.2.6 \"Unfinished\"",
+   "pages": "p.157",
+   "core": false,
+   "status": "playable",
+   "evidence": [
+    "t05_04_superposition#dimensionless",
+    "glab:lab_shrink_cable#scaled",
+    "glab:lab_shrink_cable#fit_curve"
+   ]
+  },
+  {
+   "id": "6.1",
+   "title": "Myelin, saltatory conduction motivation",
+   "pages": "p.204–207 Figs 6.1–6.3",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_01_myelin#compare",
+    "t06_01_myelin#demyelinate"
+   ]
+  },
+  {
+   "id": "6.2",
+   "title": "Choosing compartment length; centered vs shifted compartments",
+   "pages": "p.207–209 Fig 6.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_02_compartment_length#convergence",
+    "boss:b6_build_neuron#m1_comp_length"
+   ]
+  },
+  {
+   "id": "6.3",
+   "title": "Compartment membrane equation; conductance between unequal compartments (§6.12.1)",
+   "pages": "p.208–214, 238 Fig 6.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_03_compartment_equation#equals_grid",
+    "t06_03_compartment_equation#thick_thin"
+   ]
+  },
+  {
+   "id": "6.4",
+   "title": "CN for passive compartments, reproducing Fig 5.14",
+   "pages": "p.212–214, 239 Fig 6.19",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_03_compartment_equation#equals_grid"
+   ]
+  },
+  {
+   "id": "6.5",
+   "title": "Active HH compartments with CN",
+   "pages": "p.214–219 Figs 6.6–6.7, 6.20",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_04_active_compartments#same_speed",
+    "t06_04_active_compartments#ttx"
+   ]
+  },
+  {
+   "id": "6.6",
+   "title": "Compartment-size accuracy (one 0.2 mm compartment)",
+   "pages": "p.219 Fig 6.8",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_05_compartment_accuracy#distorted",
+    "t06_05_compartment_accuracy#shrink_it"
+   ]
+  },
+  {
+   "id": "6.7",
+   "title": "Myelinated axon: 189 compartments, Tables 6.1–6.2, nodes with 10× g",
+   "pages": "p.220–225 Figs 6.9–6.10",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_06_myelinated_axon#fig610",
+    "t06_06_myelinated_axon#node_times",
+    "t06_06_myelinated_axon#failure",
+    "lab:15_book_ch6_compartments#myelin_check"
+   ]
+  },
+  {
+   "id": "6.8",
+   "title": "Branching cables, Hines numbering, adjacency matrices",
+   "pages": "p.225–231 Figs 6.11–6.14",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_07_branching#kirchhoff_branch"
+   ]
+  },
+  {
+   "id": "6.9",
+   "title": "Branched passive example: 4 × 40 compartments, injection at 61, Dirichlet vs sealed",
+   "pages": "p.231–232 Fig 6.15",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_08_branched_example#fig615",
+    "t06_08_branched_example#continuity"
+   ]
+  },
+  {
+   "id": "6.10",
+   "title": "Hines algorithm, O(n) elimination",
+   "pages": "p.233–236 Figs 6.16–6.18, Table 6.3",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_09_hines_algorithm#dense_equal"
+   ]
+  },
+  {
+   "id": "6.11",
+   "title": "Numerical stability, diagonal dominance (6.65)",
+   "pages": "p.235–237",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t05_13_tridiagonal#huge_step"
+   ]
+  },
+  {
+   "id": "6.12",
+   "title": "Assembling a neuron: soma + dendrites + axon",
+   "pages": "p.237",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t06_10_whole_neuron#near_fires",
+    "t06_10_whole_neuron#far_input",
+    "lab:15_book_ch6_compartments#neuron_check"
+   ]
+  },
+  {
+   "id": "6.13",
+   "title": "Pseudocode appendices and alternative derivations",
+   "pages": "p.238–251 Figs 6.21–6.24",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "mg:mg_seq_fig6_21",
+    "mg:mg_seq_twin_a",
+    "mg:mg_seq_twin_b",
+    "t06_10_whole_neuron#delta_v"
+   ],
+   "gap": "the book's pseudocode appendices and the delta-V re-derivation (pp. 238-251, Figs 6.21-6.24) are covered only by the ordering minigames mg_seq_fig6_21, mg_seq_twin_a and mg_seq_twin_b and the narrative t06_10#delta_v; no graded step, since both derivations give the same equations the compartment lessons already grade",
+   "fix": "optional: an L-harness oracle that runs the delta-V form against the standard form and a checkpoint asserting identical traces, or record an exception for these appendices",
+   "lane": "widget"
+  },
+  {
+   "id": "7.1",
+   "title": "2-D system notation; phase plane, trajectories (7.1–7.2)",
+   "pages": "p.253–255",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_01_state_space#trajectory"
+   ]
+  },
+  {
+   "id": "7.2",
+   "title": "Mass-spring damped oscillator (7.3–7.5)",
+   "pages": "p.255–256",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_02_linear_oscillator#damping"
+   ]
+  },
+  {
+   "id": "7.3",
+   "title": "Undamped linear oscillator, cos(√2 t) (7.6–7.7)",
+   "pages": "p.256–257 Fig 7.1",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_02_linear_oscillator#fig71",
+    "lab:13_book_ch7_dynamics#observe_linear"
+   ]
+  },
+  {
+   "id": "7.4",
+   "title": "Van der Pol c = 3, limit cycle (7.8–7.11)",
+   "pages": "p.258–259 Fig 7.2",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_03_van_der_pol#limit_cycle",
+    "t07_03_van_der_pol#kick"
+   ]
+  },
+  {
+   "id": "7.5",
+   "title": "FitzHugh-Nagumo: limit cycle at I = −0.4, fixed point at I = 0 (7.12–7.13)",
+   "pages": "p.259–262 Figs 7.3–7.4",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_04_fhn_excitability#rest",
+    "t07_04_fhn_excitability#fire"
+   ]
+  },
+  {
+   "id": "7.6",
+   "title": "Lotka-Volterra (7.14)",
+   "pages": "p.262",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_05_other_systems#lv_cycle"
+   ]
+  },
+  {
+   "id": "7.7",
+   "title": "Lorenz chaos (7.15)",
+   "pages": "p.263",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_05_other_systems#chaos"
+   ]
+  },
+  {
+   "id": "7.8",
+   "title": "Linear systems: equilibrium −M⁻¹b, eigenvalues, τ/Δ classification",
+   "pages": "p.263–270",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_06_linear_systems#make_spiral",
+    "t07_06_linear_systems#saddle"
+   ]
+  },
+  {
+   "id": "7.9",
+   "title": "Nullclines and equilibria (van der Pol)",
+   "pages": "p.270–271 Fig 7.5",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_07_nullclines_vdp#equilibrium"
+   ]
+  },
+  {
+   "id": "7.10",
+   "title": "Jacobian; van der Pol eigenvalues 2.62/0.38, unstable node",
+   "pages": "p.272–273",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_07_nullclines_vdp#classify"
+   ]
+  },
+  {
+   "id": "7.11",
+   "title": "FHN nullclines; stable spiral at I = 0, unstable at I = −0.4",
+   "pages": "p.273–276 Fig 7.6",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_08_fhn_hopf#stable_at_0",
+    "t07_08_fhn_hopf#unstable_at_m04"
+   ]
+  },
+  {
+   "id": "7.12",
+   "title": "Hopf bifurcation under a slow I ramp",
+   "pages": "p.276–277 Fig 7.7a",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_08_fhn_hopf#ramp",
+    "t07_08_fhn_hopf#scan",
+    "boss:b7_hopf_hunter#m1_hopf"
+   ]
+  },
+  {
+   "id": "7.13",
+   "title": "Poincaré-Bendixson trapping region",
+   "pages": "p.276–277 Fig 7.7b",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "t07_08_fhn_hopf#trap"
+   ],
+   "gap": "the Poincaré-Bendixson trapping region (Fig 7.7b) is explored only with the w_trap field2d widget in the narrative step t07_08#trap; the lesson format has no metric for 'the flow enters the drawn region on every edge', so no graded step",
+   "fix": "add a region-overlay instrument or an inflow metric for a user-drawn box so t07_08#trap can become a checkpoint, or record an exception",
+   "lane": "instrument"
+  },
+  {
+   "id": "7.14",
+   "title": "Izhikevich model as a hybrid system",
+   "pages": "p.277–278",
+   "core": true,
+   "status": "playable",
+   "evidence": [
+    "t07_09_izhikevich_hybrid#onset",
+    "t07_09_izhikevich_hybrid#resonator"
+   ]
+  },
+  {
+   "id": "7.15",
+   "title": "Matrix appendix (composition, inverse, determinant)",
+   "pages": "p.278–280 Figs 7.8–7.9",
+   "core": false,
+   "status": "widget",
+   "evidence": [
+    "t07_06_linear_systems#composition"
+   ],
+   "gap": "the matrix appendix (composition, inverse, determinant, Figs 7.8-7.9) is pure math shown with the w_matrix2 explorer in the narrative step t07_06#composition; it involves no simulation, so there is no run to grade",
+   "fix": "optional: a prediction step on the determinant or the inverse of a given 2 x 2 matrix, or record an exception for this math appendix",
+   "lane": "widget"
+  }
+ ],
+ "hidden_steps": [],
+ "game_missing_nodes": [],
+ "reading_cards_without_exception": [],
+ "narrative_only_rows": [],
+ "stale_needs": [],
+ "unauthored_plan_steps": [
+  "t03_14_stdp_many_inputs:S4",
+  "t03_14_stdp_many_inputs:S6",
+  "t03_14_stdp_many_inputs:S7"
+ ]
+}

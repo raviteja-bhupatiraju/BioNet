@@ -1,0 +1,9 @@
+component bad : neuron {
+  id "bionet.test.bad"; version "0.0.1"; rung 1;
+  solver euler; max_dt 0.1 ms;
+  param tau : ms = 10 [100 .. 1] "Time constant.";
+  state v : mV = 0 mV "Voltage.";
+  dynamics {
+    d(v)/dt = -v/tau;
+  }
+}

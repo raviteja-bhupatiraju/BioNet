@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b5_cable_crossing",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_lambda": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "m1_stable": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "predict_collision": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m2_collide": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "m3_speed": {
+      "plan": [
+        "M3"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_lambda",
+      "condition": "trace_at of dend[200].v at 150",
+      "value": 7.955637,
+      "tol": 0.001
+    },
+    {
+      "step": "predict_lambda",
+      "condition": "trace_at of dend[240].v at 150",
+      "value": 2.925496,
+      "tol": 0.001
+    },
+    {
+      "step": "m1_stable",
+      "condition": "crossing_velocity of axon[25, 75].v",
+      "value": 0.439754,
+      "tol": 0.0005
+    },
+    {
+      "step": "m2_collide",
+      "condition": "crossing_time of axon[100].v",
+      "value": 0.469406,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_speed",
+      "condition": "crossing_velocity of axon[25, 75].v",
+      "value": 0.472894,
+      "tol": 0.0005
+    },
+    {
+      "step": "proof",
+      "condition": "trace_max of axon[75].v",
+      "value": 37.942051,
+      "tol": 0.001
+    }
+  ]
+}

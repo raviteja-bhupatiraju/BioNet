@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_nernst",
+  "title": "Nernst potential",
+  "caption": "Slide the concentrations and the temperature. Only the ratio of the concentrations matters.",
+  "vars": [
+    {
+      "name": "T",
+      "label": "Temperature",
+      "unit": "K",
+      "min": 273,
+      "max": 320,
+      "step": 1,
+      "value": 293
+    },
+    {
+      "name": "z",
+      "label": "Valence",
+      "unit": "",
+      "min": -2,
+      "max": 2,
+      "step": 1,
+      "value": 1
+    },
+    {
+      "name": "c_out",
+      "label": "Outside",
+      "unit": "mM",
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "value": 20,
+      "bind": {
+        "pop": "k",
+        "name": "c_out"
+      }
+    },
+    {
+      "name": "c_in",
+      "label": "Inside",
+      "unit": "mM",
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "value": 400,
+      "bind": {
+        "pop": "k",
+        "name": "c_in"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "E",
+      "label": "Nernst potential E",
+      "unit": "mV",
+      "expr": "abs(z) < 0.5 ? 0 : 8.31*T/(96000*z)*1000*ln(c_out/c_in)",
+      "digits": 1
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "c_out",
+      "from": 1,
+      "to": 600,
+      "n": 300
+    },
+    "series": [
+      {
+        "label": "E",
+        "unit": "mV",
+        "expr": "abs(z) < 0.5 ? 0 : 8.31*T/(96000*z)*1000*ln(c_out/c_in)"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "ek",
+      "prompt": "Set 20 mM outside and 400 mM inside. What is E in mV?",
+      "answer": {
+        "value": -76,
+        "tol": 1,
+        "unit": "mV"
+      }
+    }
+  ]
+}

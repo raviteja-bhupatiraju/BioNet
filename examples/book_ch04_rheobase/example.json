@@ -1,0 +1,164 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.10",
+      "4.11"
+    ],
+    "items": [
+      "4.11",
+      "4.10"
+    ],
+    "overlay": "book/reference/out/fig4_11.csv",
+    "pages": [
+      140,
+      141,
+      142
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "i_2_2",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "pop": "i_2_3",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "approx": 7.24,
+      "metric": "first_spike_ms",
+      "neuron": 0,
+      "pop": "i_2_3",
+      "tol": 0.1
+    },
+    {
+      "between": [
+        3,
+        3
+      ],
+      "metric": "spike_count",
+      "pop": "i_6_2",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "expect": [
+        2.56,
+        21.14,
+        40.06,
+        59.12,
+        78.2,
+        97.3
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "pop": "i_6_3",
+      "tol_ms": 0.05,
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "between": [
+        18.0,
+        21.0
+      ],
+      "metric": "isi_mean",
+      "pop": "i_6_3",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "between": [
+        8,
+        10
+      ],
+      "metric": "spike_count",
+      "pop": "i_18_9",
+      "window_ms": [
+        0,
+        100
+      ]
+    },
+    {
+      "csv": "book/reference/out/fig4_11.csv",
+      "max_abs": 0.0001,
+      "metric": "reference_trace",
+      "probe": "i_2_3.v"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 100.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 10,
+        "count_min": 8,
+        "pop": "i_18_9"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "i_2_2"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "i_2_3"
+      },
+      {
+        "count_max": 3,
+        "count_min": 3,
+        "pop": "i_6_2"
+      },
+      {
+        "count_max": 6,
+        "count_min": 6,
+        "pop": "i_6_3"
+      }
+    ]
+  },
+  "one_line": "At 2.3 uA/cm2 the squid axon fires one spike; from 6.3 uA/cm2 it fires steadily, never slower than about 52 Hz.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron",
+    "f_i_curve"
+  ],
+  "title": "Rheobase and the lowest sustained firing rate",
+  "try_this": [
+    "Run the 2.3 neuron for 100 ms and see that one spike is all it ever gives. Then run the 6.3 neuron and measure the time between spikes.",
+    "Compare 6.3 and 18.9 uA/cm2. The current is three times larger. By how much does the firing rate increase?",
+    "Find the current between 2.3 and 6.3 uA/cm2 that gives exactly two spikes in 100 ms."
+  ],
+  "what_to_watch": "Five neurons receive constant currents of 2.2, 2.3, 6.2, 6.3 and 18.9 uA/cm2 (220 to 1890 pA). 2.2 gives nothing. 2.3 is the rheobase and gives one spike. 6.2 gives three spikes and then stops. 6.3 is the smallest current that fires steadily: six spikes in 100 ms."
+}

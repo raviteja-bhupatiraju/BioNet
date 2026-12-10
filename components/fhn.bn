@@ -1,0 +1,56 @@
+// Book chapter 7, eq. 7.12-7.13 (pp. 259-262, Figs 7.3, 7.4, 7.7a): FitzHugh-Nagumo model,
+// x1' = c (x1 - x1^3/3 + x2 + I), x2' = -(x1 + b x2 - a)/c, with a = 0.7, b = 0.8, c = 3. The input is
+// I + ramp_rate (t - t_ramp) for t > t_ramp, plus i_syn/i_scale; a spike event marks every upstroke of x1.
+component fhn : neuron {
+  id "book.fhn"; version "0.1.0"; rung 3; differentiable none;
+
+  param a         : 1    = 0.7   [0 .. 2]        live "Parameter a of the recovery equation for x2: moves the linear nullcline sideways.";
+  param b         : 1    = 0.8   [0 .. 2]        live "Parameter b of the recovery equation for x2: slope of the linear nullcline.";
+  param c         : 1    = 3     [0.5 .. 10]     live "Time-scale ratio c: x1 is c times faster than x2.";
+  param I         : 1    = 0     [-3 .. 3]       live "Constant input. It decides between rest and rhythm: I = -0.4 oscillates, I = 0 rests.";
+  param ramp_rate : 1/ms = 0     [-1 .. 1]       live "Slope of an optional linear ramp added to I after t_ramp; 0 means no ramp.";
+  param t_ramp    : ms   = 0     [0 .. 1000]     live "Time at which the ramp starts.";
+  param i_scale   : pA   = 100   [1 .. 10000]    live "Current that corresponds to one unit of I when the input port i_syn is used.";
+  param x1_0      : 1    = 1     [-5 .. 5]       live "Start value of x1 (used when the simulation starts or restarts).";
+  param x2_0      : 1    = 0     [-5 .. 5]       live "Start value of x2 (used when the simulation starts or restarts).";
+  param x_detect  : 1    = 1.5   [-3 .. 3]       live "A spike event is emitted when x1 rises through this value.";
+  param x_rearm   : 1    = 0     [-3 .. 3]       live "x1 must fall below this value before the next spike event can be emitted.";
+
+  state x1    : 1 = x1_0 "Fast variable, the model of the membrane potential.";
+  state x2    : 1 = x2_0 "Slow recovery variable.";
+  state i_in  : 1 = I    "Total input actually applied (I plus the ramp plus the scaled i_syn); recorded for plots.";
+  state armed : 1 = 1    "Spike latch: 1 if the next upward crossing of x_detect emits a spike event, else 0.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver rk4; max_dt 0.02 ms;
+
+  dynamics {
+    d(x1)/dt = c*(x1 - x1*x1*x1/3 + x2 + I + ramp_rate*max(0 ms, t - t_ramp) + i_syn/i_scale)/(1 ms);
+    d(x2)/dt = -(x1 + b*x2 - a)/(c*(1 ms));
+  }
+
+  on when t >= 0 ms { i_in = I + ramp_rate*max(0 ms, t - t_ramp) + i_syn/i_scale; }
+  on when x1 >= x_detect and armed > 0.5 { armed = 0; emit spikes; }
+  on when x1 < x_rearm and armed < 0.5 { armed = 1; }
+
+  doc {
+    one "The first reduced model of a spiking neuron: a fast voltage-like variable and a slow recovery variable that rests for weak input and oscillates for stronger input.";
+    paragraph "In 1961 Richard FitzHugh showed that the four-variable Hodgkin-Huxley model can be boiled down to two variables without losing the essence of excitability. The fast variable x1 plays the membrane potential. The slow variable x2 plays recovery: it follows x1 sluggishly and pushes back. The input I is the knob. With I = 0 the system sits at a stable resting point near (1.2, -0.62), and a nudge produces one loop and a return to rest. With I = -0.4 the resting point has become unstable and the system runs round a limit cycle for ever, like a neuron firing steadily. Slowly sliding I from 0 to more negative values (the ramp) shows the exact moment the rest state loses its stability: the oscillation starts at full size, not small, and at a definite frequency, which is called a Hopf bifurcation. The sign convention here is that a negative I is an inward current. One time unit is one millisecond. The component also accepts a current input i_syn, scaled by i_scale, and emits a spike event at every upstroke.";
+    derivation "Model: dx1/dt = c (x1 - x1^3/3 + x2 + I), dx2/dt = -(x1 + b x2 - a)/c, with a = 0.7, b = 0.8, c = 3. Nullclines: x2 = x1^3/3 - x1 - I (cubic) and x2 = (a - x1)/b (line). Equilibrium: both nullclines meet where x1^3/3 + 0.25 x1 - 0.875 - I = 0 (a single real root). I = 0: x_eq = (1.199, -0.624). I = -0.4: x_eq = (0.907, -0.258). Jacobian J = [[c (1 - x1^2), c], [-1/c, -b/c]]. At I = 0 trace -1.58 and determinant 1.35: a stable spiral. At I = -0.4 trace 0.268 and determinant 0.857: an unstable spiral surrounded by a limit cycle of period 11.23 time units. The trace crosses 0 at I = -0.3465 (linear Hopf point); it crosses 0 again at I = -1.40, so the equilibrium is unstable, and the system oscillates, only for I between about -1.40 and -0.3465. The published values tau = -1.34, Delta = 1.04 and tau = 0.51, Delta = 0.99 come from using b/c = 0.027 (0.08/3) where the equations give 0.8/3 = 0.267, so they differ from the numbers above, but the equilibria and the stability types (stable, unstable spiral) agree. Ramp: I(t) = I + ramp_rate (t - t_ramp) for t > t_ramp. A slow downward ramp from I = 0 delays the visible onset a little beyond the Hopf point (slow passage), then x1 jumps to the full oscillation (subcritical-looking jump, Type II excitability). Numerics: fourth-order Runge-Kutta, dt <= 0.02 ms. Spike events: latch armed when x1 >= x_detect.";
+    grounding "Phenomenological reduction: FitzHugh (1961) kept the qualitative properties of Hodgkin-Huxley (threshold, refractoriness, repetitive firing above a critical current) and dropped quantitative contact with experiments; x1 is not in millivolts, time is rescaled, and there is no separate sodium or potassium current. Real squid axons fire repetitively with a nonzero minimum frequency when driven above threshold, which is the Type II behaviour the model shows. Nagumo, Arimoto and Yoshizawa (1962) built an electronic circuit of the same equations.";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.12-7.13, Figs 7.3, 7.4, 7.6 and 7.7, pp. 259-262 and 273-277.";
+    ref "FitzHugh R (1961) Impulses and physiological states in theoretical models of nerve membrane. Biophys J 1:445-466.";
+    ref "Nagumo J, Arimoto S, Yoshizawa S (1962) An active pulse transmission line simulating nerve axon. Proc IRE 50:2061-2070.";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapters 4 and 5.";
+    elaborates "book.vanderpol";
+    simplifies "bionet.hh";
+    misconception "A neuron has a fixed threshold voltage below which it never fires. In FitzHugh-Nagumo what matters is the stability of the resting point, which depends on the input I and on the slow variable; the sudden onset of firing is a bifurcation, not a fixed voltage line.";
+    misconception "Oscillation starts small and grows smoothly as the input increases. Here it starts at full amplitude and a finite frequency as soon as the rest state loses stability.";
+    experiment "Run I = 0 and I = -0.4 from the starts (1, 0) and (0, 1) and compare the two time courses: limit cycle of period 11.2 ms versus a stable point (1.2, -0.62).";
+    experiment "Start from the rest state (1.2, -0.62) with I = 0 and ramp_rate = -0.02 per ms: at which value of I does x1 start to oscillate?";
+    experiment "Find the value of I between 0 and -0.4 at which the limit cycle disappears, and compare it with the Hopf point -0.3465.";
+    status "useful abstraction";
+  }
+}

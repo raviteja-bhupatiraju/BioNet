@@ -1,0 +1,194 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [],
+    "items": [
+      "7.7"
+    ],
+    "pages": [
+      263
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": -6.51201,
+      "metric": "probe_at",
+      "probe": "first.x1",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -6.51201,
+      "metric": "probe_at",
+      "probe": "second.x1",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -6.97383,
+      "metric": "probe_at",
+      "probe": "first.x2",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -6.97383,
+      "metric": "probe_at",
+      "probe": "second.x2",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 23.9242,
+      "metric": "probe_at",
+      "probe": "first.x3",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 23.9242,
+      "metric": "probe_at",
+      "probe": "second.x3",
+      "t_ms": 5.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -4.90282,
+      "metric": "probe_at",
+      "probe": "first.x1",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -4.90282,
+      "metric": "probe_at",
+      "probe": "second.x1",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -3.74341,
+      "metric": "probe_at",
+      "probe": "first.x2",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": -3.74341,
+      "metric": "probe_at",
+      "probe": "second.x2",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 24.6919,
+      "metric": "probe_at",
+      "probe": "first.x3",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 24.6919,
+      "metric": "probe_at",
+      "probe": "second.x3",
+      "t_ms": 10.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 13.4729,
+      "metric": "probe_at",
+      "probe": "first.x1",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 13.4729,
+      "metric": "probe_at",
+      "probe": "second.x1",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 12.6915,
+      "metric": "probe_at",
+      "probe": "first.x2",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 12.6915,
+      "metric": "probe_at",
+      "probe": "second.x2",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 34.3921,
+      "metric": "probe_at",
+      "probe": "first.x3",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "approx": 34.3921,
+      "metric": "probe_at",
+      "probe": "second.x3",
+      "t_ms": 20.0,
+      "tol": 0.005
+    },
+    {
+      "between": [
+        15,
+        25
+      ],
+      "metric": "probe_max",
+      "probe": "first.x1",
+      "window_ms": [
+        0,
+        40
+      ]
+    },
+    {
+      "between": [
+        15,
+        25
+      ],
+      "metric": "probe_max",
+      "probe": "second.x1",
+      "window_ms": [
+        0,
+        40
+      ]
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 40.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "first"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "second"
+      }
+    ]
+  },
+  "one_line": "Two starts that differ by one part in a hundred million stay together for a while and then follow completely different paths.",
+  "schema": 1,
+  "tags": [
+    "oscillation",
+    "dynamics"
+  ],
+  "title": "The Lorenz system: chaos from three equations",
+  "try_this": [
+    "Change the start of the second cell by 1e-4 instead of 1e-8 and see how much earlier the traces split.",
+    "Lower r from 28 to 20 and then to 10 and compare the long-term behaviour.",
+    "Plot x3 against x1 to see the two wings of the butterfly."
+  ],
+  "what_to_watch": "Both x1 traces look the same at first, then split at about 30 ms and never agree again. Each one keeps switching between positive and negative swings but never leaves the range of about +-20."
+}

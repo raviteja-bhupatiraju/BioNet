@@ -1,0 +1,918 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_11_izh_program_stepsize",
+  "engine": "julia",
+  "title": "Running the chattering program; big steps",
+  "version": "0.1.0",
+  "summary": "Read a short simulation loop and its plotting trick. Then run the regular-spiking cell with steps of 0.01 ms and 1 ms, and compare the spike times with the published ones.",
+  "misconception": {
+    "statement": "A 100 times bigger time step ruins the simulation.",
+    "why_plausible": "Numerical error grows with the step size, and 1 ms is as long as a whole spike.",
+    "correct_view": "For Izhikevich neurons the spike times shift by under 5 ms per second, because each reset restarts the error; the real danger of big steps is instability, not drift. Honest caveat: details such as the update order matter more at big steps (rs70_gs drifts 20 ms), and the upswing of a spike is not resolved at 1 ms.",
+    "how_attacked": "fine_step and coarse_step measure the 3-4 ms shifts of the published spike times and show the update order's effect."
+  },
+  "learning_goals": [
+    "Read the program loop and its update order.",
+    "Explain spike padding.",
+    "See that spike times barely change from dt = 0.01 to 1 ms, and why.",
+    "Know the risk of instability."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "book.izhikevich2007",
+    "book.izhikevich2007_gs",
+    "book.stim_step"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.4.2 and 2.4.3, pp. 67-70.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press, ch. 8."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "trigger",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "rs70",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "rs70_gs",
+        "size": 1,
+        "component": "book.izhikevich2007_gs",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "stim_rs70",
+        "pre": "trigger",
+        "post": "rs70",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 70.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "t_on",
+            100.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      },
+      {
+        "id": "stim_rs70_gs",
+        "pre": "trigger",
+        "post": "rs70_gs",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 70.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "t_on",
+            100.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "rs70",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs70_gs",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "program",
+      "title": "The program in one loop",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The program repeats four things every step. Update V with forward Euler. Update U, using the new V. Check whether V reached V_peak. If so, reset V and bump U. The short name phi = dt/C keeps the formula tidy."
+      }
+    },
+    {
+      "id": "padding",
+      "title": "Why spikes are 'padded'",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "V jumps past V_peak by a different amount each time. To draw spikes of equal height, the program plots V_peak at the spike step. It is a drawing trick, not physics. BioNet's v_pad shows exactly this padded voltage."
+      }
+    },
+    {
+      "id": "two_orders",
+      "title": "Two update orders",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Two cells run side by side here. Cell rs70_gs follows the listing: U is updated with the new V. Cell rs70 updates V and U together, both from the old values. Both get 70 pA from 100 ms on."
+      }
+    },
+    {
+      "id": "predict_dt1",
+      "title": "A huge step",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "We simulate 1 second with dt = 0.01 ms, then with dt = 1 ms, a step 100 times bigger. For cell rs70, how far will the sixth spike move?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 100 ms",
+            "Less than 5 ms",
+            "The cell stops firing"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "Less than 5 ms. Each reset puts the cell back in nearly the same state, so errors do not pile up from spike to spike.",
+        "option_why": [
+          "A bigger step does not move spikes by the step factor. Each reset puts the cell back in nearly the same state.",
+          "",
+          "A coarse step blurs the spike shape a little. It does not stop a strongly driven cell from firing."
+        ]
+      },
+      "dt_ms": 0.01,
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs70",
+              "state": "v_pad"
+            },
+            {
+              "pop": "rs70_gs",
+              "state": "v_pad"
+            }
+          ],
+          "title": "RS cell, 70 pA from 100 ms"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "rs70",
+            "rs70_gs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fine_step",
+      "title": "Published spike times, fine step",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs70",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs70_gs",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "With dt = 0.01 ms cell rs70 should match the published spike times to within 0.02 ms.",
+        "explanation": "Cell rs70 fires at 200.05, 347.85, 495.70, 643.55, 791.40 and 939.26 ms: the published spike times for the fine step. Cell rs70_gs is at most 0.14 ms away. With a small step the update order hardly matters."
+      },
+      "dt_ms": 0.01,
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs70",
+              "state": "v_pad"
+            },
+            {
+              "pop": "rs70_gs",
+              "state": "v_pad"
+            }
+          ],
+          "title": "RS cell, 70 pA from 100 ms"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "rs70",
+            "rs70_gs"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 200.05,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 347.85,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 495.7,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 3
+          },
+          "test": {
+            "op": "approx",
+            "value": 643.55,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 4
+          },
+          "test": {
+            "op": "approx",
+            "value": 791.4,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 5
+          },
+          "test": {
+            "op": "approx",
+            "value": 939.26,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 200.04,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 347.8,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 495.63,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 3
+          },
+          "test": {
+            "op": "approx",
+            "value": 643.46,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 4
+          },
+          "test": {
+            "op": "approx",
+            "value": 791.28,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 5
+          },
+          "test": {
+            "op": "approx",
+            "value": 939.12,
+            "tol": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "coarse_step",
+      "title": "Published spike times, coarse step",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs70",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rs70_gs",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "With dt = 1 ms cell rs70 should reproduce the published spike times for the coarse step: 203, 350, 499, 649, 796 and 943 ms.",
+        "explanation": "With a step 100 times bigger, cell rs70's spikes move by 3 to 4 ms, exactly as published. Cell rs70_gs, which follows the listing, drifts more: its sixth spike comes 20 ms early. So the table's numbers come from the simultaneous update, not from the program as printed."
+      },
+      "dt_ms": 1.0,
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rs70",
+              "state": "v_pad"
+            },
+            {
+              "pop": "rs70_gs",
+              "state": "v_pad"
+            }
+          ],
+          "title": "RS cell, 70 pA from 100 ms"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "rs70",
+            "rs70_gs"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 203.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 350.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 499.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 3
+          },
+          "test": {
+            "op": "approx",
+            "value": 649.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 4
+          },
+          "test": {
+            "op": "approx",
+            "value": 796.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 5
+          },
+          "test": {
+            "op": "approx",
+            "value": 943.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 0
+          },
+          "test": {
+            "op": "approx",
+            "value": 202.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 1
+          },
+          "test": {
+            "op": "approx",
+            "value": 344.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 2
+          },
+          "test": {
+            "op": "approx",
+            "value": 490.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 3
+          },
+          "test": {
+            "op": "approx",
+            "value": 631.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 4
+          },
+          "test": {
+            "op": "approx",
+            "value": 775.0,
+            "tol": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs70_gs",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            },
+            "index": 5
+          },
+          "test": {
+            "op": "approx",
+            "value": 919.0,
+            "tol": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "title": "Hybrid models",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Models like this are hybrids. Between spikes the equations are smooth. At each spike there is a jump. A bigger step shifts every neuron's spikes a little. So effects that depend on many cells, such as learning or cells firing in step together, are not much harmed."
+      }
+    },
+    {
+      "id": "instability",
+      "title": "Push too hard",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Big steps have a real danger. Give the cell a very strong input, say 5000 pA, with dt = 1 ms. One forward Euler step can then overshoot so far that V and U grow without bound. The numbers blow up and the run stops. Lesson 3.9 shows a more stable step."
+      }
+    },
+    {
+      "id": "trust",
+      "title": "When to trust big steps",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "When is a big step safe, and when not?",
+        "model_answer": "It is safe for spike timing in reset models with moderate input. It is unsafe when inputs are strong or fast, because forward Euler can become unstable."
+      }
+    }
+  ],
+  "recap": [
+    "The loop: update V, update U, check, reset.",
+    "Padding spikes to V_peak only changes the plot.",
+    "Spike times are robust from dt = 0.01 to 1 ms; watch out for instability."
+  ],
+  "quiz": [
+    {
+      "question": "With the big step, the published sixth spike moves by about...",
+      "options": [
+        "40 ms",
+        "4 ms",
+        "0 ms"
+      ],
+      "correct": 1,
+      "why": "939.3 ms versus 943 ms.",
+      "option_why": [
+        "That is a factor of ten too much. The sixth spike moves only slightly.",
+        "",
+        "A bigger step always changes the result a little. The sixth spike does move, just not far."
+      ]
+    },
+    {
+      "question": "Spike padding changes...",
+      "options": [
+        "the dynamics",
+        "only the plot"
+      ],
+      "correct": 1,
+      "why": "It replaces one plotted sample by V_peak.",
+      "option_why": [
+        "Padding is done after the simulation, for drawing. The equations and spike times stay exactly the same.",
+        ""
+      ]
+    }
+  ],
+  "layout": {
+    "trigger": [
+      0.0,
+      60.0
+    ],
+    "rs70": [
+      220.0,
+      0.0
+    ],
+    "rs70_gs": [
+      220.0,
+      120.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.13",
+      "2.14"
+    ],
+    "pages": [
+      67,
+      70
+    ]
+  }
+}

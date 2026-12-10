@@ -1,0 +1,9 @@
+# GPU environment for BioNetEngineCUDAExt (docs/plans/gpu.md D1). Not a dependency of the engine:
+# the engine pushes this directory onto LOAD_PATH at startup when it contains a Manifest.toml.
+# Install: julia --project=engine-julia/gpu -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+[deps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+
+[compat]
+CUDA = "~6.5.1"
+julia = "1.13"

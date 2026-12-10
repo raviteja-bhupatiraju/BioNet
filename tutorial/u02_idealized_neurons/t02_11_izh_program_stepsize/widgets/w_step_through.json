@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_step_through",
+  "title": "Run the chattering program by hand",
+  "caption": "Each step updates V with forward Euler, then U with the new V, then checks for a spike. Watch the numbers change.",
+  "algorithm": "izh_step_through",
+  "data": {
+    "params": {
+      "a": 0.03,
+      "b": 1.0,
+      "c": -40.0,
+      "d": 150.0,
+      "k": 1.5,
+      "v_r": -60.0,
+      "v_t": -40.0,
+      "c_m": 50.0,
+      "v_peak": 25.0
+    },
+    "v0": -60.0,
+    "u0": 0.0,
+    "i_inj": 600.0,
+    "dt": 0.1,
+    "n": 5
+  },
+  "predictions": [
+    {
+      "at_step": 1,
+      "prompt": "The cell starts at rest with 600 pA. About how much does V rise in the first 0.1 ms step?",
+      "answer": {
+        "value": 1.2,
+        "tol": 0.1,
+        "unit": "mV"
+      },
+      "explanation": "At rest the quadratic term and U are zero, so dV = dt x I/C = 0.1 x 600/50 = 1.2 mV."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_ohm",
+  "title": "Ohm's law, in series and in parallel",
+  "caption": "Set a current and two resistances. See the voltage for one resistor, for both in series, and for both in parallel.",
+  "vars": [
+    {
+      "name": "I",
+      "label": "Current",
+      "unit": "pA",
+      "min": 0,
+      "max": 500,
+      "step": 10,
+      "value": 100,
+      "glossary": "current"
+    },
+    {
+      "name": "R1",
+      "label": "Resistance 1",
+      "unit": "MOhm",
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "value": 80,
+      "glossary": "resistance"
+    },
+    {
+      "name": "R2",
+      "label": "Resistance 2",
+      "unit": "MOhm",
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "value": 80
+    }
+  ],
+  "outputs": [
+    {
+      "name": "V1",
+      "label": "Voltage across R1 alone",
+      "unit": "mV",
+      "expr": "I*R1/1000",
+      "digits": 2
+    },
+    {
+      "name": "Vs",
+      "label": "Both in series",
+      "unit": "mV",
+      "expr": "I*(R1 + R2)/1000",
+      "digits": 2
+    },
+    {
+      "name": "Rp",
+      "label": "Parallel resistance",
+      "unit": "MOhm",
+      "expr": "1/(1/R1 + 1/R2)",
+      "digits": 1
+    },
+    {
+      "name": "Vp",
+      "label": "Both in parallel",
+      "unit": "mV",
+      "expr": "I*Rp/1000",
+      "digits": 2
+    },
+    {
+      "name": "G1",
+      "label": "Conductance of R1",
+      "unit": "nS",
+      "expr": "1000/R1",
+      "digits": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "parallel_half",
+      "prompt": "Two equal 80 megaohm resistors in parallel: what is the total resistance?",
+      "answer": {
+        "value": 40,
+        "tol": 0.5,
+        "unit": "MOhm"
+      },
+      "explanation": "Conductances add: 12.5 + 12.5 = 25 nS, which is 40 megaohms."
+    }
+  ]
+}

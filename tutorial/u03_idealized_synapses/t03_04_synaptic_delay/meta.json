@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_04_synaptic_delay",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t03_02_synaptic_biology"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "heaviside": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "heaviside",
+      "widgets": [
+        "w_heaviside"
+      ]
+    },
+    "predict_shift": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "shifted": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "delayed-kernel"
+    },
+    "align": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "arrival"
+    },
+    "why_delay_matters": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "align",
+      "condition": "v_max of e_d5 in [0, 28.75) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "align",
+      "condition": "v_max of e_d1 in [0, 28.75) ms",
+      "value": -65.0
+    },
+    {
+      "step": "align",
+      "condition": "first_spike_time of s_late in [0, 60) ms",
+      "value": 27.8
+    },
+    {
+      "step": "shifted",
+      "condition": "v_max of l_d1 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "shifted",
+      "condition": "v_max of l_d3 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "shifted",
+      "condition": "v_max of l_d5 in [28.75, 60) ms",
+      "value": -64.17926
+    },
+    {
+      "step": "shifted",
+      "condition": "v_max of l_d3 in [0, 30.75) ms",
+      "value": -65.0
+    },
+    {
+      "step": "shifted",
+      "condition": "v_max of l_d5 in [0, 32.75) ms",
+      "value": -65.0
+    }
+  ]
+}

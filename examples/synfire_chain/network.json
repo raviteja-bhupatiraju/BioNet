@@ -1,0 +1,399 @@
+{
+  "groups": {},
+  "instruments": {
+    "raster_background": {
+      "kind": {
+        "target": {
+          "node": "background",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Background noise"
+    },
+    "raster_group_1": {
+      "kind": {
+        "target": {
+          "node": "group_1",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Group 1"
+    },
+    "raster_group_2": {
+      "kind": {
+        "target": {
+          "node": "group_2",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Group 2"
+    },
+    "raster_group_3": {
+      "kind": {
+        "target": {
+          "node": "group_3",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Group 3"
+    },
+    "raster_group_4": {
+      "kind": {
+        "target": {
+          "node": "group_4",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Group 4"
+    },
+    "raster_group_5": {
+      "kind": {
+        "target": {
+          "node": "group_5",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Group 5"
+    },
+    "raster_pacemaker": {
+      "kind": {
+        "target": {
+          "node": "pacemaker",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Pacemaker"
+    }
+  },
+  "meta": {
+    "description": "A volley of synchronous spikes jumps from group to group down a chain, like a wave in a stadium.",
+    "title": "Synfire chain: a wave of synchronous spikes"
+  },
+  "populations": {
+    "background": {
+      "component": "bionet.poisson",
+      "label": "Background noise",
+      "params": {
+        "rate": 0.01
+      },
+      "size": 100
+    },
+    "group_1": {
+      "component": "bionet.lif",
+      "label": "Group 1",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "group_2": {
+      "component": "bionet.lif",
+      "label": "Group 2",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "group_3": {
+      "component": "bionet.lif",
+      "label": "Group 3",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "group_4": {
+      "component": "bionet.lif",
+      "label": "Group 4",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "group_5": {
+      "component": "bionet.lif",
+      "label": "Group 5",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    },
+    "pacemaker": {
+      "component": "bionet.lif",
+      "label": "Pacemaker",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 190.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 20
+    }
+  },
+  "projections": {
+    "background_to_group_1": {
+      "conn": {
+        "k": 20,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Background to group 1",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_1",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "background",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "background_to_group_2": {
+      "conn": {
+        "k": 20,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Background to group 2",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_2",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "background",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "background_to_group_3": {
+      "conn": {
+        "k": 20,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Background to group 3",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_3",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "background",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "background_to_group_4": {
+      "conn": {
+        "k": 20,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Background to group 4",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_4",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "background",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "background_to_group_5": {
+      "conn": {
+        "k": 20,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.0,
+      "label": "Background to group 5",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_5",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "background",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "group_1_to_group_2": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Group 1 to group 2",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_2",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "group_1",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "group_2_to_group_3": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Group 2 to group 3",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_3",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "group_2",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "group_3_to_group_4": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Group 3 to group 4",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_4",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "group_3",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "group_4_to_group_5": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Group 4 to group 5",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_5",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "group_4",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "pacemaker_to_group_1": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Pacemaker to group 1",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "group_1",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pacemaker",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 3
+  }
+}

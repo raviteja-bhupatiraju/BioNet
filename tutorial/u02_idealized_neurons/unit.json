@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "unit": 2,
+  "title": "Idealized Spiking Neurons",
+  "chapter_title": "Chapter 2: Idealized Spiking Neurons",
+  "pages": [
+    41,
+    74
+  ],
+  "summary": "Build the integrate-and-fire neuron from a resistor and a capacitor. Compute when it fires and teach a computer to simulate it. Then meet the Izhikevich model and random Poisson spike trains.",
+  "lessons": [
+    "t02_01_charge_ohm",
+    "t02_02_membrane_capacitor",
+    "t02_03_rc_discharge",
+    "t02_04_rc_battery",
+    "t02_05_if_neuron",
+    "t02_06_reset_refractory",
+    "t02_07_isi_fi",
+    "t02_08_euler_methods",
+    "t02_09_units_limits",
+    "t02_10_izhikevich_model",
+    "t02_11_izh_program_stepsize",
+    "t02_12_poisson_trains",
+    "t02_13_linear_ode"
+  ],
+  "recap": [
+    "The membrane is a resistor and a capacitor side by side, with time constant tau = R C.",
+    "Add a threshold and a reset and you have the integrate-and-fire neuron.",
+    "Its interval is T = tau ln(R I/(R I - V_th)); the refractory period bends the f-I curve.",
+    "Forward Euler is simple but approximate; exponential Euler is exact for constant input.",
+    "The Izhikevich model adds a recovery variable and fires in many cortical patterns.",
+    "Poisson trains give irregular spikes with a CV near 1."
+  ],
+  "goals": [
+    "Use Ohm's law and C dV/dt = I for a membrane.",
+    "Solve the RC and integrate-and-fire equations and predict spike times.",
+    "Compare two Euler methods and the effect of the time step.",
+    "Simulate three Izhikevich cell types and Poisson spike trains."
+  ]
+}

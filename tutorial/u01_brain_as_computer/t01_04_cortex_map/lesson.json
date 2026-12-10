@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t01_04_cortex_map",
+  "title": "A tour of the cortex: sheets, areas, layers",
+  "version": "0.1.0",
+  "summary": "Tour the neocortex: two folded sheets, many areas with different jobs, six layers and the pyramidal cell. Then watch activity flow from an input through a toy V1 to V2.",
+  "misconception": {
+    "statement": "The lobes are the brain's modules.",
+    "why_plausible": "Lobes are the first brain regions people learn, and popular accounts assign functions to them.",
+    "correct_view": "Lobes are anatomical landmarks. Computation happens in many smaller areas joined into networks with feedforward and feedback paths. Honest caveat: area borders are themselves debated, and the toy two-area network here has only one feedforward path.",
+    "how_attacked": "areas and networks replace lobes with areas; two_areas shows activity passing from area to area."
+  },
+  "learning_goals": [
+    "Describe the cortex as two folded sheets 2-3 mm thick.",
+    "Tell lobes from functional areas and name V1.",
+    "List the six layers and the input layer IV; describe a pyramidal neuron.",
+    "Describe feedforward (into IV) and feedback (into I and VI) connections."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), sections 1.2-1.2.4, pp. 18-29.",
+    "Mountcastle VB (1998) Perceptual Neuroscience: The Cerebral Cortex. Harvard University Press.",
+    "Felleman DJ, Van Essen DC (1991) Cereb Cortex 1:1-47."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "lgn",
+        "size": 50,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ]
+        ]
+      },
+      {
+        "id": "v1",
+        "size": 50,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            150.0
+          ]
+        ]
+      },
+      {
+        "id": "v2",
+        "size": 50,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            150.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "lgn_to_v1",
+        "pre": "lgn",
+        "post": "v1",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 20
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "v1_to_v2",
+        "pre": "v1",
+        "post": "v2",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 20
+        },
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "v1",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "v2",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "sheets",
+      "title": "Two crumpled sheets",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The cerebral cortex is two sheets of grey matter, one per hemisphere. Each is about 2 to 3 mm thick. Together they cover about 2600 square centimetres, a bit more than four sheets of printer paper. They are folded into ridges and grooves to fit inside the skull."
+      }
+    },
+    {
+      "id": "areas",
+      "title": "Areas, not lobes",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The big lobes are landmarks, like districts on a map. Around 1909 Korbinian Brodmann found about 50 areas by looking at cells under a microscope. Later work showed that areas do different jobs. Area 17, the first visual area, is called V1."
+      }
+    },
+    {
+      "id": "layers",
+      "title": "Six layers",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Neocortex has six layers, numbered from the surface (I) to the deep side (VI). Layer IV is the main input layer. Pyramidal cells in the other layers send outputs to different targets. Layer V talks to structures below the cortex."
+      }
+    },
+    {
+      "id": "pyramidal",
+      "title": "The pyramidal neuron",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Most cortical neurons, 70 to 80 percent, are pyramidal cells. Each has one long apical dendrite and several basal ones. They are covered with tiny spines. A pyramidal cell receives 5,000 to 10,000 excitatory inputs. Its axon is the only way out of a cortical area. Local inhibitory cells, such as basket and chandelier cells, keep their axons inside the area."
+      }
+    },
+    {
+      "id": "predict_feedforward",
+      "title": "Where does input go?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Area V2 receives a feedforward connection from V1. Which layer of V2 does it enter?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Layer I",
+            "Layer IV",
+            "Layer VI"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "v1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          {
+            "metric": "first_spike_time",
+            "pop": "v2",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "Feedforward connections enter layer IV. Feedback connections enter layers I and VI (Fig. 1.9).",
+        "option_why": [
+          "Layer I, near the surface, receives feedback from higher areas. Feedforward input goes deeper.",
+          "",
+          "Layer VI is mostly an output and feedback layer. Feedforward input arrives in a middle layer."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "lgn",
+            "v1",
+            "v2"
+          ]
+        },
+        {
+          "kind": "rate",
+          "pops": [
+            "lgn",
+            "v1",
+            "v2"
+          ],
+          "bin_ms": 10.0
+        }
+      ]
+    },
+    {
+      "id": "two_areas",
+      "title": "Activity flows up the hierarchy",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "v1",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 48.75,
+              "hi": 56.1
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "v2",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 13.8,
+              "hi": 23.3
+            }
+          }
+        ],
+        "on_fail": "V1 should fire first, driven by the input, and V2 a little later.",
+        "explanation": "Spikes enter V1 first and reach V2 a few ms later. This toy has only one path. Real visual areas form a large network with many paths in both directions (Fig. 1.10)."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "lgn",
+            "v1",
+            "v2"
+          ]
+        },
+        {
+          "kind": "rate",
+          "pops": [
+            "lgn",
+            "v1",
+            "v2"
+          ],
+          "bin_ms": 10.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "first_spike_time",
+            "pop": "v2",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          "b": {
+            "metric": "first_spike_time",
+            "pop": "v1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 4.0,
+            "hi": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "networks",
+      "title": "Cortical networks",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Areas join into networks. One stream, the 'what' pathway, recognises objects. Another, the 'where' pathway, guides action. Areas talk in both directions. How the brain binds colour, motion and form into one object is still an open question."
+      }
+    },
+    {
+      "id": "binding",
+      "title": "The binding problem",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Area V4 handles colour and area V5 handles motion. Why is it surprising that you see one red ball rolling?",
+        "model_answer": "The features are computed in separate places. Something must bind them into one object. We do not fully know how."
+      }
+    }
+  ],
+  "recap": [
+    "The cortex is two folded sheets of grey matter.",
+    "Areas, not lobes, do specific jobs; V1 is the first visual area.",
+    "Six layers; layer IV receives feedforward input; pyramidal cells carry the output.",
+    "Feedforward paths enter layer IV, feedback paths enter layers I and VI."
+  ],
+  "quiz": [
+    {
+      "question": "Which layer is the main input layer of a cortical area?",
+      "options": [
+        "I",
+        "IV",
+        "VI"
+      ],
+      "correct": 1,
+      "why": "Feedforward input arrives in layer IV.",
+      "option_why": [
+        "Layer I is the thin top layer. It mostly gets feedback, not the main input.",
+        "",
+        "Layer VI is the deepest layer. It mostly sends signals back instead of taking in the main input."
+      ]
+    },
+    {
+      "question": "Which neurons send their axons out of a cortical area?",
+      "options": [
+        "Pyramidal cells",
+        "Basket cells",
+        "Chandelier cells"
+      ],
+      "correct": 0,
+      "why": "Pyramidal axons are the only way out; basket and chandelier cells are local inhibitory cells.",
+      "option_why": [
+        "",
+        "Basket cells are inhibitory cells that wrap around nearby cell bodies. Their axons stay inside the area.",
+        "Chandelier cells are local inhibitory cells. They act on nearby cells only."
+      ]
+    }
+  ],
+  "layout": {
+    "lgn": [
+      0.0,
+      0.0
+    ],
+    "v1": [
+      200.0,
+      0.0
+    ],
+    "v2": [
+      400.0,
+      0.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9",
+      "1.10"
+    ],
+    "pages": [
+      18,
+      29
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.12"
+    ],
+    "pages": [
+      90,
+      91
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": -56.03448275862069,
+      "metric": "probe_mean",
+      "note": "v_inf = (gL EL + g_e E_e)/(gL + g_e)",
+      "probe": "exc.v",
+      "tol": 0.3,
+      "window_ms": [
+        200,
+        300
+      ]
+    },
+    {
+      "approx": -69.28571428571429,
+      "metric": "probe_mean",
+      "probe": "inh.v",
+      "tol": 0.3,
+      "window_ms": [
+        200,
+        300
+      ]
+    },
+    {
+      "approx": -62.17948717948718,
+      "metric": "probe_mean",
+      "note": "eq. 3.17: sum_k E_k G_k - V sum_k G_k",
+      "probe": "both.v",
+      "tol": 0.3,
+      "window_ms": [
+        200,
+        300
+      ]
+    },
+    {
+      "approx": 2.0,
+      "metric": "probe_mean",
+      "probe": "both.g_e_obs",
+      "rel_tol": 0.02,
+      "window_ms": [
+        200,
+        300
+      ]
+    },
+    {
+      "approx": 5.0,
+      "metric": "probe_mean",
+      "probe": "both.g_i_obs",
+      "rel_tol": 0.02,
+      "window_ms": [
+        200,
+        300
+      ]
+    },
+    {
+      "approx": 0,
+      "metric": "spike_count",
+      "pop": "both",
+      "tol": 0
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "both"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "exc"
+      },
+      {
+        "count_max": 60,
+        "count_min": 60,
+        "pop": "exc_src"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "inh"
+      },
+      {
+        "count_max": 60,
+        "count_min": 60,
+        "pop": "inh_src"
+      }
+    ]
+  },
+  "one_line": "Excitatory and inhibitory conductances converge on one cell; it settles at the conductance-weighted mean of their batteries.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "inhibition",
+    "balance"
+  ],
+  "title": "Converging synapses with their own batteries",
+  "try_this": [
+    "Double the excitatory weight and predict the new voltage of the mixed cell before running.",
+    "Set e_i of the mixed cell to -65 mV. Does the inhibition still lower the voltage?",
+    "Raise the inhibitory rate and see the voltage approach -80 mV but never pass it."
+  ],
+  "what_to_watch": "Watch the three voltage probes settle. Excitation alone (2 nS on average) holds the cell near -56 mV, inhibition alone (5 nS) near -69 mV. Together the cell sits near -62 mV, the weighted mean of -65, 0 and -80 mV."
+}

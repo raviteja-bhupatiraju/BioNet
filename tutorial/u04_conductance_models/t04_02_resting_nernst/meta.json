@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_02_resting_nernst",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_01_patch_model"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "diffusion_drift": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "two-forces",
+      "widgets": [
+        "w_diffusion"
+      ],
+      "figures": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    "nernst": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "nernst",
+      "widgets": [
+        "w_nernst"
+      ]
+    },
+    "predict_ek": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "batteries"
+    },
+    "predict_ena": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "batteries"
+    },
+    "nernst_component": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "batteries"
+    },
+    "predict_rest_shift": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "rest-follows"
+    },
+    "rest_vs_ek": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "rest-follows"
+    },
+    "pump": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "pump"
+    },
+    "log_ratio": {
+      "plan": [
+        "S9"
+      ],
+      "reader_anchor": "nernst"
+    }
+  },
+  "pins": [
+    {
+      "step": "nernst_component",
+      "condition": "v_max of na in [0, 300) ms = 55.158 +/- 0.05",
+      "value": 55.157822
+    },
+    {
+      "step": "nernst_component",
+      "condition": "v_max of k in [0, 300) ms = -75.98 +/- 0.05",
+      "value": -75.980194
+    },
+    {
+      "step": "predict_rest_shift",
+      "condition": "v_max of p_90 in [200, 300) ms",
+      "value": -67.853256
+    },
+    {
+      "step": "rest_vs_ek",
+      "condition": "v_max of p_77 in [200, 300) ms = -64.9964 +/- 0.05",
+      "value": -64.996376
+    },
+    {
+      "step": "rest_vs_ek",
+      "condition": "v_max of p_90 in [200, 300) ms = -67.8533 +/- 0.05",
+      "value": -67.853256
+    },
+    {
+      "step": "rest_vs_ek",
+      "condition": "spike_count of p_60 in [0, 300) ms in [21, 21]",
+      "value": 21.0
+    }
+  ]
+}

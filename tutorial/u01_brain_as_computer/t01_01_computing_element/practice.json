@@ -1,0 +1,570 @@
+{
+  "about": "Practice version of t01_01 for the built-in engine (bionet-ref, builtin components only). The app plays it instead of lesson.json when the full (Julia) engine is not running. Same step ids as lesson.json, so the reader anchors and meta.json apply. Pins measured on bionet-ref (app test tutorial::practice::tests::practice_variants_play_on_ref).",
+  "note": "What differs: the cells are simple model neurons, so each spike is a reset at the threshold, not a tall voltage peak.",
+  "lesson": {
+    "schema": 1,
+    "id": "bionet.tutorial.t01_01_computing_element",
+    "title": "The neuron and its all-or-none spike",
+    "version": "0.1.0",
+    "summary": "Meet the neuron: dendrites, soma, axon and trigger zone. Then push two model neurons with two currents and see that every spike is the same standard event while the number of spikes changes.",
+    "misconception": {
+      "statement": "A bigger input makes a bigger spike.",
+      "why_plausible": "In most physical systems a harder push gives a bigger response, and analog electronics work that way.",
+      "correct_view": "In a given neuron the action potential has nearly the same shape and height every time (Adrian 1928). Input strength changes how often and when the cell fires. This practice version uses a leaky integrate-and-fire neuron, which draws every spike as the same event at a fixed threshold; the full engine shows the real spike shape of a Hodgkin-Huxley membrane.",
+      "how_attacked": "In predict_spike_size and all_or_none both cells top out at the same threshold of -50 mV while the count rises from 5 to 9 spikes in 100 ms; below_threshold shows there is no half-spike."
+    },
+    "learning_goals": [
+      "Name dendrites, soma, axon and trigger zone and say what each does.",
+      "Describe the action potential as a brief, standard voltage pulse.",
+      "Explain that information is carried by spike rate and timing, not spike size."
+    ],
+    "components": [
+      "bionet.lif"
+    ],
+    "references": [
+      "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), section 1.1, pp. 11-14, and 'The neural code', p. 38.",
+      "Adrian ED (1928) The Basis of Sensation. Norton."
+    ],
+    "network": {
+      "dt_ms": 0.1,
+      "seed": 1,
+      "pops": [
+        {
+          "id": "patch_a",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "i_e",
+              400.0
+            ]
+          ]
+        },
+        {
+          "id": "patch_b",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "i_e",
+              600.0
+            ]
+          ]
+        }
+      ],
+      "projs": []
+    },
+    "record": {
+      "duration_ms": 100.0,
+      "probes": [
+        {
+          "pop": "patch_a",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "patch_b",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "parts",
+        "title": "Three parts of a neuron",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "A neuron has three main parts. Dendrites collect input from other cells. The cell body, or soma, adds that input up. The axon carries the answer far away. The spot where the axon leaves the soma is the trigger zone."
+        }
+      },
+      {
+        "id": "numbers",
+        "title": "How many?",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "An adult human brain has about 86 billion neurons. About 16 billion of them sit in the cerebral cortex. Each one talks to thousands of others. A cell body is only 10 to 20 micrometres wide. Yet one axon can reach a metre long."
+        }
+      },
+      {
+        "id": "predict_spike_size",
+        "title": "Stronger push, bigger spike?",
+        "controls": {
+          "visible": [
+            {
+              "pop": "patch_a",
+              "name": "i_e"
+            },
+            {
+              "pop": "patch_b",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "prediction",
+          "prompt": "Here are two model neurons. Cell A gets a steady push of 400 pA. Cell B gets 600 pA. Will each spike of cell B be bigger?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Yes, much bigger.",
+              "The same size, but more of them.",
+              "Cell B will not fire at all."
+            ],
+            "correct": 1
+          },
+          "observe": [
+            {
+              "metric": "v_max",
+              "pop": "patch_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              },
+              "state": "v"
+            },
+            {
+              "metric": "v_max",
+              "pop": "patch_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              },
+              "state": "v"
+            },
+            {
+              "metric": "spike_count",
+              "pop": "patch_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            {
+              "metric": "spike_count",
+              "pop": "patch_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            }
+          ],
+          "explanation": "Look at the traces. Both cells climb to the same threshold of -50 mV, fire and start again. The stronger push makes cell B climb faster, so it fires more often. The size stays; the timing carries the message.",
+          "option_why": [
+            "A stronger push feels like it should make a bigger spike. In this model every spike is the same event at the threshold.",
+            "",
+            "More current pushes the voltage up harder, not less. If cell A fires, cell B fires too."
+          ]
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "patch_a",
+                "state": "v"
+              },
+              {
+                "pop": "patch_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          },
+          {
+            "kind": "raster",
+            "pops": [
+              "patch_a",
+              "patch_b"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "all_or_none",
+        "title": "The same spike, again and again",
+        "controls": {
+          "visible": [
+            {
+              "pop": "patch_a",
+              "name": "i_e"
+            },
+            {
+              "pop": "patch_b",
+              "name": "i_e"
+            }
+          ]
+        },
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "patch_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "between",
+                "lo": -50.5,
+                "hi": -49.9
+              }
+            },
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "patch_b",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "between",
+                "lo": -50.5,
+                "hi": -49.9
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "patch_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 5.0,
+                "tol": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "patch_b",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                }
+              },
+              "test": {
+                "op": "approx",
+                "value": 9.0,
+                "tol": 0.0
+              }
+            }
+          ],
+          "on_fail": "Both cells should top out at the threshold near -50 mV. Cell A fires 5 times and cell B 9 times in 100 ms.",
+          "explanation": "Each time the voltage reaches -50 mV the cell fires one spike and starts again from -70 mV. Every spike is the same event in both cells. Raising the input from 400 to 600 pA changed the count, not the size. The full engine draws the real spike, a pulse up to about +40 mV, and shows the same rule."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "patch_a",
+                "state": "v"
+              },
+              {
+                "pop": "patch_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          },
+          {
+            "kind": "raster",
+            "pops": [
+              "patch_a",
+              "patch_b"
+            ]
+          }
+        ],
+        "extra_conditions": [
+          {
+            "kind": "difference",
+            "a": {
+              "metric": "trace_max",
+              "pop": "patch_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "b": {
+              "metric": "trace_max",
+              "pop": "patch_b",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": -0.5,
+              "hi": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "id": "below_threshold",
+        "title": "Too weak to fire",
+        "controls": {
+          "visible": [
+            {
+              "pop": "patch_a",
+              "name": "i_e"
+            },
+            {
+              "pop": "patch_b",
+              "name": "i_e"
+            }
+          ],
+          "changeable": [
+            {
+              "pop": "patch_a",
+              "name": "i_e",
+              "min": 0.0,
+              "max": 1000.0,
+              "step": 10.0
+            }
+          ]
+        },
+        "body": {
+          "type": "manipulation",
+          "instruction": "Set the push on cell A to 150 pA and run again. What happens now?",
+          "expect_params": [
+            {
+              "pop": "patch_a",
+              "name": "i_e",
+              "value": 150.0,
+              "tol": 1.0
+            }
+          ],
+          "conditions": [
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "patch_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "v_max",
+                "pop": "patch_a",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 100.0
+                },
+                "state": "v"
+              },
+              "test": {
+                "op": "between",
+                "lo": -53.5,
+                "hi": -52.5
+              }
+            }
+          ],
+          "explanation": "Below the threshold the voltage only creeps up. It settles near -53 mV and never reaches -50 mV, so the cell never fires. Above the threshold, the full spike appears. There is no half-spike."
+        },
+        "instruments": [
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "patch_a",
+                "state": "v"
+              },
+              {
+                "pop": "patch_b",
+                "state": "v"
+              }
+            ],
+            "title": "Membrane voltage"
+          },
+          {
+            "kind": "raster",
+            "pops": [
+              "patch_a",
+              "patch_b"
+            ]
+          }
+        ],
+        "extra_conditions": [
+          {
+            "kind": "metric",
+            "query": {
+              "metric": "trace_last",
+              "pop": "patch_a",
+              "window": {
+                "t_start_ms": 90.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": -53.5,
+              "hi": -52.5
+            }
+          }
+        ],
+        "solution": [
+          {
+            "pop": "patch_a",
+            "name": "i_e",
+            "value": 150.0
+          }
+        ]
+      },
+      {
+        "id": "trigger_zone",
+        "title": "Where the decision happens",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Inputs spread from the dendrites to the soma. If the voltage at the trigger zone gets high enough, a spike starts. It runs down the axon without shrinking. Where the axon branches, every branch gets a full copy."
+        }
+      },
+      {
+        "id": "why_rate",
+        "title": "Why does the message live in timing?",
+        "controls": {},
+        "body": {
+          "type": "reflection",
+          "prompt": "If every spike looks the same, how can a neuron say 'a little' or 'a lot'?",
+          "model_answer": "By how often and exactly when it fires. A stronger input gives more spikes per second, or earlier spikes. The spike itself is just a standard pulse."
+        }
+      }
+    ],
+    "recap": [
+      "A neuron collects input in its dendrites, adds it up in the soma and sends spikes down its axon.",
+      "A spike is a brief, standard pulse that looks the same every time.",
+      "A stronger input changes how often the cell fires, not how big the spike is."
+    ],
+    "quiz": [
+      {
+        "question": "Which part of a neuron sends the spike on to other cells?",
+        "options": [
+          "The dendrite",
+          "The axon",
+          "The nucleus"
+        ],
+        "correct": 1,
+        "why": "The axon carries the spike away from the soma to other cells.",
+        "option_why": [
+          "Dendrites are the branches that collect input from other cells. They bring signals in, not out.",
+          "",
+          "The nucleus holds the cell's genes. It does not carry electrical signals to other cells."
+        ]
+      },
+      {
+        "question": "Raising the input from 400 to 600 pA mostly changes...",
+        "options": [
+          "the spike size",
+          "the spike rate",
+          "the resting voltage"
+        ],
+        "correct": 1,
+        "why": "Both cells topped out at the same threshold; the number of spikes in 100 ms went up.",
+        "option_why": [
+          "In this model every spike is the same event, so its size cannot change. The extra current shows up as more spikes.",
+          "",
+          "The resting voltage is set by the leak, not by the input. The input sets how often the cell fires."
+        ]
+      }
+    ],
+    "layout": {
+      "patch_a": [
+        0.0,
+        0.0
+      ],
+      "patch_b": [
+        0.0,
+        120.0
+      ]
+    },
+    "book": {
+      "figures": [
+        "1.1",
+        "1.2",
+        "1.4"
+      ],
+      "pages": [
+        11,
+        14
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_a in [0, 100) ms in [-50.5, -49.9]",
+      "value": -50.042938,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "v_max of patch_b in [0, 100) ms in [-50.5, -49.9]",
+      "value": -50.125122,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "spike_count of patch_a in [0, 100) ms = 5 +/- 0",
+      "value": 5.0,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "spike_count of patch_b in [0, 100) ms = 9 +/- 0",
+      "value": 9.0,
+      "tol": 0.001
+    },
+    {
+      "step": "all_or_none",
+      "condition": "(trace_max of patch_a.v in [0, 100) ms) - (trace_max of patch_b.v in [0, 100) ms) in [-0.5, 0.5]",
+      "value": 0.082184,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "spike_count of patch_a in [0, 100) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "v_max of patch_a in [0, 100) ms in [-53.5, -52.5]",
+      "value": -53.081261,
+      "tol": 0.001
+    },
+    {
+      "step": "below_threshold",
+      "condition": "trace_last of patch_a.v in [90, 100) ms in [-53.5, -52.5]",
+      "value": -53.081261,
+      "tol": 0.001
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_16_quantal_release",
+  "title": "Unreliable synapses and quantal release",
+  "version": "0.1.0",
+  "summary": "Synapses often fail to release any transmitter. You will model release as coin flips, compute binomial probabilities, and check them against 10,000 simulated spikes.",
+  "misconception": {
+    "statement": "Every presynaptic spike reliably releases transmitter.",
+    "why_plausible": "Spikes are all-or-none and look perfectly reliable, so the next stage seems reliable too.",
+    "correct_view": "Most CNS synapses have about one active zone with release probability often below 0.5; many spikes release nothing. Honest caveat: the binomial model assumes independent, identical zones and ignores short-term depression and facilitation.",
+    "how_attacked": "predict_zero and predict_five ask for binomial numbers; simulated_release counts failures and 5-quanta events in 10,000 spikes; reliable_synapse shows failures vanishing with more zones."
+  },
+  "learning_goals": [
+    "Model release at N active zones as N independent coin flips.",
+    "Compute binomial probabilities, the mean N s and the variance N s (1 - s).",
+    "Show that more active zones make a synapse more reliable.",
+    "Name the Poisson and Gaussian limits of the binomial distribution."
+  ],
+  "components": [
+    "bionet.regular_input",
+    "bionet.perfect_if",
+    "bionet.lif_curr",
+    "book.quantal_syn"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Allen C, Stevens CF (1994) An evaluation of causes for unreliability of synaptic transmission. PNAS 91:10380-10383.",
+    "Mason A, Nicoll A, Stratford K (1991) Synaptic transmission between individual pyramidal neurons of the rat visual cortex in vitro. J Neurosci 11:72-84."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "pre",
+        "size": 100,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.01
+          ],
+          [
+            "phase0",
+            0.5
+          ],
+          [
+            "t_start",
+            0.0
+          ],
+          [
+            "t_stop",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "det1",
+        "size": 100,
+        "component": "bionet.lif_curr",
+        "params": [
+          [
+            "v_th",
+            -64.5
+          ],
+          [
+            "v_reset",
+            -75.0
+          ],
+          [
+            "t_ref",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "det5",
+        "size": 100,
+        "component": "bionet.lif_curr",
+        "params": [
+          [
+            "v_th",
+            -60.5
+          ],
+          [
+            "v_reset",
+            -75.0
+          ],
+          [
+            "t_ref",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "det6",
+        "size": 100,
+        "component": "bionet.lif_curr",
+        "params": [
+          [
+            "v_th",
+            -59.5
+          ],
+          [
+            "v_reset",
+            -75.0
+          ],
+          [
+            "t_ref",
+            30.0
+          ]
+        ]
+      },
+      {
+        "id": "count",
+        "size": 100,
+        "component": "bionet.perfect_if",
+        "params": [
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "v_floor",
+            -100.0
+          ],
+          [
+            "v_reset",
+            -100.0
+          ],
+          [
+            "v_th",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "psp",
+        "size": 100,
+        "component": "bionet.lif_curr",
+        "params": [
+          [
+            "v_th",
+            0.0
+          ],
+          [
+            "v_reset",
+            -75.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "q1",
+        "pre": "pre",
+        "post": "det1",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 161.44,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            11.0
+          ]
+        ]
+      },
+      {
+        "id": "q5",
+        "pre": "pre",
+        "post": "det5",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 161.44,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            12.0
+          ]
+        ]
+      },
+      {
+        "id": "q6",
+        "pre": "pre",
+        "post": "det6",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 161.44,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            13.0
+          ]
+        ]
+      },
+      {
+        "id": "qc",
+        "pre": "pre",
+        "post": "count",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 10.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            14.0
+          ]
+        ]
+      },
+      {
+        "id": "qp",
+        "pre": "pre",
+        "post": "psp",
+        "synapse": "book.quantal_syn",
+        "conn": "OneToOne",
+        "weight": 161.44,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "n_sites",
+            10.0
+          ],
+          [
+            "p_rel",
+            0.2
+          ],
+          [
+            "tau_syn",
+            2.0
+          ],
+          [
+            "seed",
+            15.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 10000.0,
+    "probes": [
+      {
+        "pop": "count",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "pop": "psp",
+        "state": "v",
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "variable_psps",
+      "title": "Same spike, different response",
+      "body": {
+        "type": "narrative",
+        "text": "Record from one synapse and send it the same spike again and again. The responses differ. Sometimes big, sometimes small, sometimes nothing at all (Fig. 3.10, recordings by Mason and colleagues).\n\nThe small wiggles come from channels opening and closing at random. The big differences come from how much transmitter is released."
+      }
+    },
+    {
+      "id": "coins",
+      "title": "Ten coins",
+      "body": {
+        "type": "narrative",
+        "text": "Toss ten coins. How many heads? Each active zone of a synapse is like a coin. An active zone is a release site: a patch of the terminal where vesicles dock. When a spike arrives, it releases one vesicle (heads) or none (tails). Each zone releases with probability s, independently of the others. In the brain s lies between 0.1 and 0.9.\n\nThe number of released quanta k then follows the binomial distribution: P(k) = C(N, k) s^k (1 - s)^(N - k). Its mean is N s and its variance N s (1 - s).\n\nHow to read P(k): s^k (1 - s)^(N - k) is the chance of one particular pattern, with k chosen zones releasing and the rest failing. C(N, k), 'N choose k', counts how many such patterns exist. Example: C(10, 2) = 45 ways to pick 2 zones out of 10. The variance measures the spread around the mean.\n\nIn code, one spike is: k = number of i in 0..N with random() < s."
+      }
+    },
+    {
+      "id": "predict_zero",
+      "title": "Guess first: silent responses",
+      "body": {
+        "type": "prediction",
+        "prompt": "A synapse has 10 active zones. Each releases with probability 0.2. How often does a spike release nothing at all? Tip: that needs all ten zones to fail, each with probability 0.8.",
+        "answer": {
+          "kind": "numeric",
+          "value": 0.107,
+          "tol": 0.01,
+          "unit": "probability"
+        },
+        "observe": [],
+        "explanation": "P(0) = 0.8 to the power 10 = 0.107. About one spike in ten is simply ignored."
+      }
+    },
+    {
+      "id": "predict_five",
+      "title": "Guess first: five at once",
+      "body": {
+        "type": "prediction",
+        "prompt": "Same synapse. How likely is it that exactly 5 vesicles open together? There are C(10, 5) = 252 ways to choose which 5 zones release.",
+        "answer": {
+          "kind": "numeric",
+          "value": 0.026,
+          "tol": 0.003,
+          "unit": "probability"
+        },
+        "observe": [],
+        "explanation": "P(5) = 252 x 0.2^5 x 0.8^5 = 0.026, about one spike in 38."
+      }
+    },
+    {
+      "id": "simulated_release",
+      "title": "Watch: ten thousand spikes",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "pre",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10000.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "det1",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 8800.0,
+              "hi": 9050.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "det5",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 270.0,
+              "hi": 390.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "det6",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 35.0,
+              "hi": 95.0
+            }
+          }
+        ],
+        "on_fail": "The detector counts should match the binomial numbers. This depends on random release, so small differences are normal.",
+        "explanation": "A hundred senders each fire 100 times: 10,000 spikes through 10,000 synapses like the one above. Each quantum lifts a detector cell by 1 mV. Detector 1 fires when at least one quantum is released: about 89 percent of the time, so 11 percent of spikes fail. Detector 5 fires for 5 or more quanta, detector 6 for 6 or more. The difference, about 2.6 percent, is P(5). The counter cells confirm the mean of N s = 2 quanta per spike."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "spike_count",
+            "pop": "det5",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "b": {
+            "metric": "spike_count",
+            "pop": "det6",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 210.0,
+            "hi": 320.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "count",
+            "window": {
+              "t_start_ms": 9000.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -84.1,
+            "hi": -83.1
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "det1",
+            "det5",
+            "det6"
+          ]
+        },
+        {
+          "kind": "histogram",
+          "source": "trace_last",
+          "pop": "count",
+          "state": "v",
+          "bins": 30
+        }
+      ],
+      "book": {
+        "items": [
+          "3.32"
+        ],
+        "figures": [
+          "3.11"
+        ],
+        "pages": [
+          113,
+          114
+        ]
+      }
+    },
+    {
+      "id": "psp_spread",
+      "title": "Watch: one spike, a hundred different PSPs",
+      "controls": {},
+      "run_ms": 100.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "A hundred cells each get one spike through the same kind of synapse. Their PSPs should differ: some zero, most 1 to 3 mV, a few larger. If not, please report it.",
+        "explanation": "Each cell gets exactly one spike at 50 ms, through a synapse with 10 active zones that each release with probability 0.2. The PSP peaks about 5 ms later. Its size is the number of quanta released, 1 mV each, so it varies from cell to cell: about one in ten shows no PSP at all, a few show 4 mV or more. The average is N s = 2 quanta. This is the variability of Fig. 3.10."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "frac_in",
+            "pop": "psp",
+            "window": {
+              "t_start_ms": 40.0,
+              "t_end_ms": 56.05
+            },
+            "ranges": [
+              [
+                -65.05,
+                -64.95
+              ]
+            ]
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.03,
+            "hi": 0.2
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "frac_in",
+            "pop": "psp",
+            "window": {
+              "t_start_ms": 40.0,
+              "t_end_ms": 56.05
+            },
+            "ranges": [
+              [
+                -61.6,
+                -40.0
+              ]
+            ]
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.04,
+            "hi": 0.25
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "pop": "psp",
+            "window": {
+              "t_start_ms": 40.0,
+              "t_end_ms": 56.05
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -63.4,
+            "hi": -62.6
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "psp",
+            "window": {
+              "t_start_ms": 40.0,
+              "t_end_ms": 100.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": -61.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "histogram",
+          "source": "trace_last",
+          "pop": "psp",
+          "state": "v",
+          "bins": 20,
+          "window": {
+            "t_start_ms": 40.0,
+            "t_end_ms": 56.05
+          },
+          "title": "PSP peaks of 100 cells (mV)"
+        },
+        {
+          "kind": "trace",
+          "title": "ten of the PSPs",
+          "traces": [
+            {
+              "pop": "psp",
+              "state": "v",
+              "neurons": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.34"
+        ],
+        "figures": [
+          "3.10"
+        ],
+        "pages": [
+          111,
+          112
+        ]
+      }
+    },
+    {
+      "id": "predict_reliable",
+      "title": "Guess first: more active zones",
+      "body": {
+        "type": "prediction",
+        "prompt": "The calyx of Held has about 1000 active zones and never fails. If our synapse had 20 zones instead of 10, still with s = 0.2, how often would it fail completely?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 11 percent, as before",
+            "About 1 percent",
+            "Never"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "P(0) = 0.8 to the power 20 = 0.012. Each extra zone is another chance to release."
+      }
+    },
+    {
+      "id": "reliable_synapse",
+      "title": "Try it: a more reliable synapse",
+      "body": {
+        "type": "manipulation",
+        "instruction": "Give detector 1's synapses 20 active zones (n_sites = 20). Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "det1",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 9800.0
+            }
+          }
+        ],
+        "explanation": "Now almost every spike gets through: failures drop to about 1 percent. More release sites make a synapse more reliable. Its variability relative to the mean, sqrt((1 - s) / (N s)), shrinks as N grows. That is the standard deviation (square root of the variance) divided by the mean."
+      },
+      "expect_proj": [
+        {
+          "proj": "q1",
+          "name": "n_sites",
+          "value": 20.0,
+          "tol": 0.01
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "q1",
+          "name": "n_sites",
+          "value": 20.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "q1",
+            "name": "n_sites"
+          },
+          {
+            "proj": "q1",
+            "name": "p_rel"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "q1",
+            "name": "n_sites",
+            "min": 1.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "proj": "q1",
+            "name": "p_rel",
+            "min": 0.05,
+            "max": 0.95,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "why_unreliable",
+      "title": "Noise as a feature",
+      "body": {
+        "type": "narrative",
+        "text": "Most synapses in the brain have only one active zone. They fail more often than they succeed. Why would evolution allow this?\n\nNoise can be useful. It gives the brain a free random number generator for search and sampling. And a synapse can be weakened by releasing less often, not only by releasing less."
+      }
+    },
+    {
+      "id": "redundancy",
+      "title": "Think about it: living with one active zone",
+      "body": {
+        "type": "reflection",
+        "prompt": "Most cortical synapses have a single active zone. How can the brain work reliably with such synapses?",
+        "model_answer": "Through redundancy. Many synapses and many neurons carry the same signal, so the average over a population is reliable even when single synapses are not."
+      }
+    }
+  ],
+  "recap": [
+    "Release at N zones with probability s each follows Bin(N, s).",
+    "P(0) = (1 - s)^N; mean N s; variance N s (1 - s).",
+    "More zones, fewer failures: the calyx of Held never fails.",
+    "Most cortical synapses have one zone and are unreliable; populations make up for it.",
+    "The same spike gives a different PSP each time: zero, one or several quanta."
+  ],
+  "quiz": [
+    {
+      "question": "N = 10, s = 0.5: the mean number of quanta released is...",
+      "options": [
+        "2",
+        "5",
+        "10"
+      ],
+      "correct": 1,
+      "why": "Mean = N s = 5."
+    },
+    {
+      "question": "A typical CNS (central nervous system: brain and spinal cord) synapse has about...",
+      "options": [
+        "1 active zone",
+        "1000 active zones"
+      ],
+      "correct": 0,
+      "why": "Most central synapses have a single active zone."
+    },
+    {
+      "question": "For large N, the binomial distribution looks like...",
+      "options": [
+        "a Gaussian bell curve",
+        "a straight line"
+      ],
+      "correct": 0,
+      "why": "With many sites the count is a sum of many small chances, and such sums form a bell curve."
+    }
+  ],
+  "layout": {
+    "pre": [
+      40,
+      0
+    ],
+    "det1": [
+      300,
+      -150
+    ],
+    "det5": [
+      300,
+      -50
+    ],
+    "det6": [
+      300,
+      50
+    ],
+    "count": [
+      300,
+      150
+    ],
+    "psp": [
+      2.0,
+      3.0
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.30",
+      "3.31",
+      "3.32"
+    ],
+    "figures": [
+      "3.10",
+      "3.11"
+    ],
+    "pages": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117
+    ]
+  }
+}

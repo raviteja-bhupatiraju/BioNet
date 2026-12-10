@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b4_squid_axon",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_ek": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_rheobase": {
+      "plan": [
+        "S2"
+      ],
+      "requires": [
+        "instrument:sweep_curve"
+      ]
+    },
+    "m1_rheobase": {
+      "plan": [
+        "M1"
+      ]
+    },
+    "m2_sixty_hz": {
+      "plan": [
+        "M2"
+      ]
+    },
+    "predict_jump": {
+      "plan": [
+        "M3"
+      ]
+    },
+    "m3_jump": {
+      "plan": [
+        "M3"
+      ],
+      "requires": [
+        "instrument:sweep_curve"
+      ]
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_ek",
+      "condition": "v_max of k[0] in [0, 10)",
+      "value": -75.980194,
+      "tol": 0.001
+    },
+    {
+      "step": "m1_rheobase",
+      "condition": "first_spike_time of patch in [0, 100)",
+      "value": 7.24,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_sixty_hz",
+      "condition": "spike_count of patch in [0, 100)",
+      "value": 6.0,
+      "tol": 0.0
+    },
+    {
+      "step": "m3_jump",
+      "condition": "x where the curve first reaches 5",
+      "value": 622.0,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_jump",
+      "condition": "x where the curve first reaches 45",
+      "value": 638.0,
+      "tol": 0.001
+    },
+    {
+      "step": "proof",
+      "condition": "v_max of patch[0] in [0, 150)",
+      "value": 39.506187,
+      "tol": 0.001
+    }
+  ]
+}

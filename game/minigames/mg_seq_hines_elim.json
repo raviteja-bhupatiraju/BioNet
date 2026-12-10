@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "mg_seq_hines_elim",
+  "kind": "sequence",
+  "title": "Hines: going up the tree",
+  "book": {
+    "pages": [
+      235
+    ],
+    "tables": [
+      "6.3"
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_09_hines_algorithm",
+  "prompt": "These steps remove entries on a tree, from the leaves to the root. Put them in order.",
+  "cards": [
+    "Number the tree so each parent has a higher number than its children.",
+    "Start at compartment 1, a leaf.",
+    "Use its row to remove its entry from its parent's row.",
+    "Update the parent's diagonal and right side.",
+    "Move to the next compartment and repeat.",
+    "End at the root: its row now has one unknown."
+  ],
+  "explain": "With this numbering no new entries appear. The whole tree is solved in one sweep."
+}

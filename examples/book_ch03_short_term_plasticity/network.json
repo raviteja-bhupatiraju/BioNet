@@ -1,0 +1,115 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_dep_cell_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "dep_cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: depressing target v"
+    },
+    "probe_fac_cell_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "fac_cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: facilitating target v"
+    }
+  },
+  "meta": {
+    "description": "The same burst of five spikes fades at a depressing synapse and grows at a facilitating one, and both recover within a second.",
+    "title": "Short-term depression and facilitation"
+  },
+  "populations": {
+    "burst": {
+      "component": "bionet.burst_input",
+      "label": "Bursts of 5 spikes at 50 Hz, one per second",
+      "params": {
+        "burst_rate": 0.001,
+        "intra_rate": 0.05,
+        "n_spikes": 5.0,
+        "phase0": 0.98
+      },
+      "size": 1
+    },
+    "dep_cell": {
+      "component": "book.lif_cond",
+      "label": "Target of a depressing synapse",
+      "params": {
+        "v_th": 50.0
+      },
+      "size": 1
+    },
+    "fac_cell": {
+      "component": "book.lif_cond",
+      "label": "Target of a facilitating synapse",
+      "params": {
+        "v_th": 50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "dep": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Depressing: U 0.5, recovery 800 ms",
+      "params": {
+        "tau_fac": 1.0,
+        "tau_rec": 800.0,
+        "u_se": 0.5
+      },
+      "post": {
+        "node": "dep_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "burst",
+        "port": "spikes"
+      },
+      "synapse": "book.stp_tm",
+      "weight": 2.0
+    },
+    "fac": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Facilitating: U 0.1, facilitation 1 s",
+      "params": {
+        "tau_fac": 1000.0,
+        "tau_rec": 100.0,
+        "u_se": 0.1
+      },
+      "post": {
+        "node": "fac_cell",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "burst",
+        "port": "spikes"
+      },
+      "synapse": "book.stp_tm",
+      "weight": 10.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1200.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

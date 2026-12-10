@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/widgets/sim_mini.schema.json",
+  "title": "Widget kind 'sim_mini': a referenced examples/* network in a small embedded canvas with one plot (no grading)",
+  "description": "example names a directory under examples/ with network.json. plot.pop and every changeable pop must be populations of that network.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "id", "title", "example", "run_ms", "plot"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "sim_mini"},
+    "id": {"$ref": "../common.schema.json#/$defs/widget_id"},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "example": {"type": "string", "pattern": "^[a-z0-9_A-Z]+$"},
+    "run_ms": {"type": "number", "exclusiveMinimum": 0, "maximum": 100000},
+    "plot": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "pop"],
+      "properties": {
+        "kind": {"enum": ["trace", "raster"]},
+        "pop": {"type": "string"},
+        "state": {"type": "string", "description": "trace only (default v)."},
+        "neuron": {"type": "integer", "minimum": 0}
+      }
+    },
+    "changeable": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["pop", "name", "min", "max", "step"],
+        "properties": {"pop": {"type": "string"}, "name": {"type": "string"}, "min": {"type": "number"}, "max": {"type": "number"}, "step": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    }
+  }
+}

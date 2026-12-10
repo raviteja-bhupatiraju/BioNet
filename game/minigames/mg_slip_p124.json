@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p124",
+  "kind": "spot_the_slip",
+  "title": "Two values for one battery",
+  "book": {
+    "pages": [
+      124
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_02_resting_nernst",
+  "page": 124,
+  "claim": "The textbook says the potassium battery is about -80 mV. Its own Nernst calculation gives another number.",
+  "quote_words": 0,
+  "question": {
+    "kind": "numeric",
+    "prompt": "With 20 mM potassium outside and 400 mM inside at 20 degrees C, what is the potassium reversal potential in mV?",
+    "answer": -75.9,
+    "tol": 0.5,
+    "unit": "mV"
+  },
+  "correction": "25.4 mV times ln(20 / 400) is about -75.9 mV. Use the calculated value."
+}

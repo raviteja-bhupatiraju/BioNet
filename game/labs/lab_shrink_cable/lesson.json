@@ -1,0 +1,824 @@
+{
+  "schema": 1,
+  "id": "bionet.game.lab_shrink_cable",
+  "title": "Shrink the Cable",
+  "version": "0.1.0",
+  "summary": "A short lab about cable units. Three dendrites of very different thickness give very different voltages. Measured in their own length and time constants, they all draw one and the same curve.",
+  "misconception": {
+    "statement": "A thick dendrite and a thin one need different cable equations, so their voltage profiles have different shapes.",
+    "why_plausible": "Their raw voltages differ eight-fold or more, and their length constants differ too.",
+    "correct_view": "Measure distance in units of lambda and time in units of tau, and every passive cable obeys the same equation. Only the scale changes, not the shape. Honest caveat: this holds for passive cables with current input; channels and conductance synapses break the simple scaling.",
+    "how_attacked": "raw shows peaks of about 64, 8 and 1 mV. scaled shows that one lambda away each cable has fallen to the same 37 percent, and at t = tau/4 each has reached the same fraction of its final value."
+  },
+  "learning_goals": [
+    "Compute lambda for dendrites of different radius.",
+    "Rescale distance by lambda and time by tau.",
+    "Show that rescaled passive cables fall on one curve."
+  ],
+  "components": [
+    "bionet.cable_passive"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, section 5.2.6, eqs. 5.45-5.48, pp. 157-158; section 5.2, pp. 150-155."
+  ],
+  "engine": "julia",
+  "network": {
+    "dt_ms": 0.25,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "thin",
+        "size": 401,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            5012.5
+          ],
+          [
+            "seg1_radius_um",
+            0.5
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "mid",
+        "size": 401,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            10025.0
+          ],
+          [
+            "seg1_radius_um",
+            2.0
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "thick",
+        "size": 401,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            20050.0
+          ],
+          [
+            "seg1_radius_um",
+            8.0
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ]
+      },
+      {
+        "id": "mystery",
+        "size": 401,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            10025.0
+          ],
+          [
+            "seg1_radius_um",
+            0.5
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 150.0,
+    "probes": [
+      {
+        "pop": "thin",
+        "state": "v",
+        "neurons": [
+          200,
+          240,
+          280
+        ]
+      },
+      {
+        "pop": "mid",
+        "state": "v",
+        "neurons": [
+          200,
+          240,
+          280
+        ]
+      },
+      {
+        "pop": "thick",
+        "state": "v",
+        "neurons": [
+          200,
+          240,
+          280
+        ]
+      },
+      {
+        "pop": "mystery",
+        "state": "v",
+        "neurons": [
+          200,
+          240,
+          280
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "thin": [
+      100.0,
+      -120.0
+    ],
+    "mid": [
+      100.0,
+      -40.0
+    ],
+    "thick": [
+      100.0,
+      40.0
+    ],
+    "mystery": [
+      100.0,
+      120.0
+    ]
+  },
+  "book": {
+    "items": [
+      "5.17"
+    ],
+    "pages": [
+      157,
+      158
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage under each electrode",
+      "traces": [
+        {
+          "pop": "thin",
+          "state": "v",
+          "neurons": [
+            200
+          ]
+        },
+        {
+          "pop": "mid",
+          "state": "v",
+          "neurons": [
+            200
+          ]
+        },
+        {
+          "pop": "thick",
+          "state": "v",
+          "neurons": [
+            200
+          ]
+        },
+        {
+          "pop": "mystery",
+          "state": "v",
+          "neurons": [
+            200
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Three dendrites",
+      "body": {
+        "type": "narrative",
+        "text": "Three dendrites share one membrane, so they share one time constant: tau = 20 ms. They differ only in radius: 0.5, 2 and 8 um. The length constant grows with the square root of the radius, so lambda is 0.5, 1 and 2 mm.\n\nEach dendrite is 10 lambda long and cut into 401 compartments. So in every one of them, compartment 200 is the middle and 40 compartments make one lambda. Each gets 100 pA in the middle."
+      }
+    },
+    {
+      "id": "predict_raw",
+      "title": "Predict: raw voltages",
+      "body": {
+        "type": "prediction",
+        "prompt": "All three get the same 100 pA in the middle. Which one shows the biggest voltage under the electrode?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "thin (0.5 um)",
+            "mid (2 um)",
+            "thick (8 um)",
+            "All the same"
+          ],
+          "correct": 0
+        },
+        "observe": [],
+        "explanation": "The thin one. Its core resistance is high and the current has little membrane to leak through nearby. Its peak is about 64 mV, the mid one 8 mV and the thick one only 1 mV."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "thin",
+          "neurons": [
+            200
+          ],
+          "t_ms": 150.0
+        },
+        {
+          "metric": "trace_at",
+          "pop": "mid",
+          "neurons": [
+            200
+          ],
+          "t_ms": 150.0
+        },
+        {
+          "metric": "trace_at",
+          "pop": "thick",
+          "neurons": [
+            200
+          ],
+          "t_ms": 150.0
+        }
+      ]
+    },
+    {
+      "id": "raw",
+      "title": "Check: raw voltages",
+      "run_ms": 150.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Run the lab as it is, for the full 150 ms.",
+        "explanation": "Eight times thinner gives eight times more voltage here, because the input resistance grows as the radius to the power -3/2. In millivolts the three cables look nothing alike."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "mid",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 7.5,
+            "hi": 8.5
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "mid",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 7.5,
+            "hi": 8.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict_scaled",
+      "title": "Predict: in lambda units",
+      "body": {
+        "type": "prediction",
+        "prompt": "Now divide each voltage by its own peak, and measure distance in its own lambda. One lambda from the input, how do thin and thick compare?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The thin one has fallen further",
+            "The thick one has fallen further",
+            "Both have fallen to the same 37 percent"
+          ],
+          "correct": 2
+        },
+        "observe": [],
+        "explanation": "Both fall to exp(-1) = 37 percent one lambda away. In lambda units the shape is the same for every cable."
+      }
+    },
+    {
+      "id": "scaled",
+      "title": "Check: one curve",
+      "run_ms": 150.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Run the lab as it is, for the full 150 ms.",
+        "explanation": "At compartment 240, one lambda out, every cable is at 37 percent of its peak; at compartment 280, two lambdas out, at 13.5 percent. In time, after tau/4 = 5 ms each has reached the same 52 percent of its final voltage. Distance in lambdas and time in taus: one curve."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              240
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.3679,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "mid",
+            "neurons": [
+              240
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "mid",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.3679,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              240
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.3679,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              280
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.1353,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              280
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.1353,
+            "tol": 0.005
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              200
+            ],
+            "t_ms": 5.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thin",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.52,
+            "tol": 0.02
+          }
+        },
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              200
+            ],
+            "t_ms": 5.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "thick",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.52,
+            "tol": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "one_equation",
+      "title": "Why it works",
+      "body": {
+        "type": "narrative",
+        "text": "Write x-hat = x / lambda and t-hat = t / tau. After the chain rule, lambda and tau cancel out of the cable equation.\n\nWhat is left has no length constant and no time constant at all. So one solution, drawn in lambdas and taus, fits every passive cable. You only stretch the axes."
+      }
+    },
+    {
+      "id": "fit_curve",
+      "title": "Challenge: join the curve",
+      "controls": {
+        "visible": [
+          {
+            "pop": "mystery",
+            "name": "seg1_radius_um"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "mystery",
+            "name": "seg1_radius_um",
+            "min": 0.5,
+            "max": 8.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "run_ms": 150.0,
+      "body": {
+        "type": "challenge",
+        "goal": "The mystery dendrite is 10 mm long with 401 compartments, like mid. Choose its radius so that compartment 240, 1 mm from the input, is one lambda away: 37 percent of the peak.",
+        "conditions": [],
+        "hints": [
+          "Lambda grows with the square root of the radius. You need lambda = 1 mm.",
+          "The mid dendrite has lambda = 1 mm. What is its radius?"
+        ],
+        "explanation": "A radius of 2 um gives lambda = 1 mm, so this cable now falls on the common curve with compartment numbers as lambda units."
+      },
+      "solution": [
+        {
+          "pop": "mystery",
+          "name": "seg1_radius_um",
+          "value": 2.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "trace_at",
+            "pop": "mystery",
+            "neurons": [
+              240
+            ],
+            "t_ms": 150.0
+          },
+          "den": {
+            "metric": "trace_at",
+            "pop": "mystery",
+            "neurons": [
+              200
+            ],
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.3679,
+            "tol": 0.015
+          }
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Your turn",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why is it useful that every passive cable obeys the same equation in lambda and tau units?",
+        "model_answer": "One solution, or one test of a solver, covers every cable. To get real numbers for a new dendrite you only compute its lambda and tau and stretch the axes."
+      }
+    }
+  ],
+  "recap": [
+    "lambda grows with the square root of the radius; tau = r_m c_m does not depend on it.",
+    "Raw voltages of thin and thick cables differ a lot.",
+    "In units of lambda and tau every passive cable draws the same curve."
+  ],
+  "quiz": [
+    {
+      "question": "A dendrite four times thicker has a length constant...",
+      "options": [
+        "four times longer",
+        "twice as long",
+        "the same"
+      ],
+      "correct": 1,
+      "why": "lambda grows with the square root of the radius: sqrt(4) = 2."
+    },
+    {
+      "question": "One lambda from a steady input, the voltage is about what fraction of its peak?",
+      "options": [
+        "37 percent",
+        "50 percent",
+        "13 percent"
+      ],
+      "correct": 0,
+      "why": "exp(-1) = 0.37."
+    },
+    {
+      "question": "Which two quantities disappear from the rescaled cable equation?",
+      "options": [
+        "lambda and tau",
+        "V and x",
+        "r_m and the input"
+      ],
+      "correct": 0,
+      "why": "Distance is measured in lambdas and time in taus, so both cancel."
+    }
+  ]
+}

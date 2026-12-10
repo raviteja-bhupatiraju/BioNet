@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_scale",
+  "title": "Powers of ten in a brain",
+  "caption": "Pick a structure and compare its size with a cell body. Sizes span more than eight powers of ten.",
+  "vars": [
+    {
+      "name": "k",
+      "label": "Structure: 1 membrane, 2 synaptic cleft, 3 cell body, 4 long axon",
+      "unit": "",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 3
+    }
+  ],
+  "consts": [
+    {
+      "name": "membrane_nm",
+      "value": 7,
+      "unit": "nm"
+    },
+    {
+      "name": "cleft_nm",
+      "value": 20,
+      "unit": "nm"
+    },
+    {
+      "name": "soma_nm",
+      "value": 15000,
+      "unit": "nm"
+    },
+    {
+      "name": "axon_nm",
+      "value": 1000000000.0,
+      "unit": "nm"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "size_nm",
+      "label": "Size",
+      "unit": "nm",
+      "expr": "k < 1.5 ? membrane_nm : (k < 2.5 ? cleft_nm : (k < 3.5 ? soma_nm : axon_nm))",
+      "digits": 0
+    },
+    {
+      "name": "vs_soma",
+      "label": "Times a cell body",
+      "unit": "",
+      "expr": "size_nm/soma_nm",
+      "digits": 4
+    },
+    {
+      "name": "decades",
+      "label": "Powers of ten above 1 nm",
+      "unit": "",
+      "expr": "ln(size_nm)/ln(10)",
+      "digits": 1
+    }
+  ]
+}

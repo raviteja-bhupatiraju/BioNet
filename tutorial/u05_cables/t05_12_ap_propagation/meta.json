@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_12_ap_propagation",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_08_cn_boundaries",
+    "t04_06_hh_numerics"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "active_cable": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "active-cable",
+      "figures": [
+        "5.15",
+        "5.22",
+        "5.23",
+        "5.24"
+      ]
+    },
+    "predict_decouple": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "decouple"
+    },
+    "decouple": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "decouple",
+      "note": "Plan narrative turned into a lab (user mandate): coupling ~0 via r_L = 1e6."
+    },
+    "predict_collision": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "collision"
+    },
+    "propagation": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "collision",
+      "requires": [
+        "instrument:space_time"
+      ],
+      "figures": [
+        "5.16"
+      ]
+    },
+    "annihilation": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "collision",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.16",
+        "5.17"
+      ]
+    },
+    "bigger_step": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "robust",
+      "note": "Plan manipulation realised as a checkpoint with dt_ms 0.1."
+    },
+    "thicker_faster": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "robust"
+    },
+    "one_way": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "robust"
+    }
+  },
+  "pins": [
+    {
+      "step": "propagation",
+      "condition": "crossing_velocity of axon[12, 37].v in [0, 8) ms",
+      "value": 0.4728231014100472,
+      "tol": 9.456462028200944e-05
+    },
+    {
+      "step": "propagation",
+      "condition": "(trace_max of axon[25].v in [0, 8) ms) - (trace_max of axon[37].v in [0, 8) ms)",
+      "value": -0.01087188720703125,
+      "tol": 2.1743774414062502e-06
+    },
+    {
+      "step": "propagation",
+      "condition": "trace_min of axon[25].v in [3, 8) ms",
+      "value": -75.93756866455078,
+      "tol": 0.015187513732910158
+    },
+    {
+      "step": "annihilation",
+      "condition": "crossing_time of axon[50].v in [0, 8) ms",
+      "value": 4.44225877530246,
+      "tol": 0.0008884517550604921
+    },
+    {
+      "step": "annihilation",
+      "condition": "(trace_max of axon[50].v in [0, 8) ms) - (trace_max of axon[25].v in [0, 8) ms)",
+      "value": 4.126102447509766,
+      "tol": 0.0008252204895019532
+    },
+    {
+      "step": "bigger_step",
+      "condition": "crossing_velocity of axon[12, 37].v in [0, 8) ms",
+      "value": 0.4635429390740397,
+      "tol": 9.270858781480794e-05
+    }
+  ]
+}

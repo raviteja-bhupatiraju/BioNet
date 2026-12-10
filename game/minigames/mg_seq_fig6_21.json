@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig6_21",
+  "kind": "sequence",
+  "title": "Branching compartments",
+  "book": {
+    "pages": [
+      242,
+      243,
+      244
+    ],
+    "figures": [
+      "6.21",
+      "6.22",
+      "6.23",
+      "6.24"
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_08_branched_example",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Number the compartments so every child comes before its parent.",
+    "Store each compartment's parent in a list.",
+    "Fill the diagonal from each compartment's own terms.",
+    "Put the coupling to the parent in its row and column.",
+    "Add the input at its compartment.",
+    "Solve the tree system each step."
+  ],
+  "explain": "A branch point simply has more than one child. The matrix stays almost as simple as for a cable."
+}

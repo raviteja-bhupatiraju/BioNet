@@ -1,0 +1,57 @@
+{
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 600.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 2,
+        "count_min": 1,
+        "pop": "cell_alpha"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cell_dc"
+      },
+      {
+        "count_max": 5,
+        "count_min": 3,
+        "pop": "cell_pulses"
+      },
+      {
+        "count_max": 4,
+        "count_min": 2,
+        "pop": "cell_ramp"
+      },
+      {
+        "count_max": 9,
+        "count_min": 5,
+        "pop": "cell_sine"
+      },
+      {
+        "count_max": 12,
+        "count_min": 10,
+        "pop": "cell_step"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "One silent source drives six electrodes that inject a constant, step, pulse, ramp, alpha or sine current into six identical cells.",
+  "schema": 1,
+  "tags": [
+    "single_neuron",
+    "timing"
+  ],
+  "title": "Six current electrodes on identical neurons",
+  "try_this": [
+    "Raise the constant current from 150 pA to 200 pA. Above the rheobase of 187.5 pA the cell starts to fire.",
+    "Move t_on and t_off of the step electrode. Does the first spike of the cell come at the same delay after t_on?",
+    "Change the ramp slope from 0.5 to 5 pA/ms. At which current does the cell fire its first spike now?"
+  ],
+  "what_to_watch": "Open the six voltage probes. The constant current settles below threshold. The step makes the cell fire for 300 ms. Each pulse gives one spike. The ramp makes the cell fire late. The alpha pulse gives one spike. The sine makes it fire on peaks."
+}

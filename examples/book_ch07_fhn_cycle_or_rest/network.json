@@ -1,0 +1,221 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cycle_a_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "cycle_a",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = -0.4, start (1, 0) x1"
+    },
+    "probe_cycle_a_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "cycle_a",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = -0.4, start (1, 0) x2"
+    },
+    "probe_cycle_b_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "cycle_b",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = -0.4, start (0, 1) x1"
+    },
+    "probe_cycle_b_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "cycle_b",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = -0.4, start (0, 1) x2"
+    },
+    "probe_rest_a_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "rest_a",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = 0, start (1, 0) x1"
+    },
+    "probe_rest_a_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "rest_a",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = 0, start (1, 0) x2"
+    },
+    "probe_rest_b_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "rest_b",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = 0, start (0, 1) x1"
+    },
+    "probe_rest_b_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "rest_b",
+        "type": "state_probe"
+      },
+      "label": "Probe: I = 0, start (0, 1) x2"
+    },
+    "raster_cycle_a": {
+      "kind": {
+        "target": {
+          "node": "cycle_a",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = -0.4, start (1, 0)"
+    },
+    "raster_cycle_b": {
+      "kind": {
+        "target": {
+          "node": "cycle_b",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = -0.4, start (0, 1)"
+    },
+    "raster_rest_a": {
+      "kind": {
+        "target": {
+          "node": "rest_a",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 0, start (1, 0)"
+    },
+    "raster_rest_b": {
+      "kind": {
+        "target": {
+          "node": "rest_b",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: I = 0, start (0, 1)"
+    }
+  },
+  "meta": {
+    "description": "With input I = -0.4 the FitzHugh-Nagumo neuron oscillates for ever; with I = 0 it settles at rest near (1.2, -0.62).",
+    "title": "FitzHugh-Nagumo: firing or resting"
+  },
+  "populations": {
+    "cycle_a": {
+      "component": "book.fhn",
+      "label": "I = -0.4, start (1, 0)",
+      "params": {
+        "I": -0.4,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": 0.0,
+        "t_ramp": 0.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    },
+    "cycle_b": {
+      "component": "book.fhn",
+      "label": "I = -0.4, start (0, 1)",
+      "params": {
+        "I": -0.4,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": 0.0,
+        "t_ramp": 0.0,
+        "x1_0": 0.0,
+        "x2_0": 1.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    },
+    "rest_a": {
+      "component": "book.fhn",
+      "label": "I = 0, start (1, 0)",
+      "params": {
+        "I": 0.0,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": 0.0,
+        "t_ramp": 0.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    },
+    "rest_b": {
+      "component": "book.fhn",
+      "label": "I = 0, start (0, 1)",
+      "params": {
+        "I": 0.0,
+        "a": 0.7,
+        "b": 0.8,
+        "c": 3.0,
+        "i_scale": 100.0,
+        "ramp_rate": 0.0,
+        "t_ramp": 0.0,
+        "x1_0": 0.0,
+        "x2_0": 1.0,
+        "x_detect": 1.5,
+        "x_rearm": 0.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 60.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

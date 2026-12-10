@@ -1,0 +1,971 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_01_networks_graphs",
+  "title": "Neural networks as directed graphs",
+  "version": "0.1.0",
+  "summary": "Neurons and synapses form a network you can draw as dots and arrows. You will see one spike copied to three receivers. Then you will find out how many senders it takes to fire one listener.",
+  "misconception": {
+    "statement": "One spike from a neighbour makes a neuron fire.",
+    "why_plausible": "Diagrams show signals hopping from neuron to neuron, and wires in a computer pass every signal on in full.",
+    "correct_view": "A cortical excitatory synapse moves the receiver by well under 1 mV; firing takes many coincident inputs. Honest caveat: privileged synapses such as the calyx of Held do fire their target every time, and real synapses differ in size; BioNet uses one average size here.",
+    "how_attacked": "predict_crowd asks for a guess; one_crowd shows 15 senders fall short; two_crowds shows 30 succeed."
+  },
+  "learning_goals": [
+    "Describe a network as a directed graph of neurons (dots) and synapses (arrows).",
+    "Tell convergence (fan-in) from divergence (fan-out) and recurrence.",
+    "Show that one excitatory synapse is weak and that many must fire together.",
+    "State Dale's law and why a synapse cannot change its sign.",
+    "Explain why inhibition near the cell body can veto excitation."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Siegelbaum SA, Kandel ER, Sudhof TC (2013) Transmitter release. In: Principles of Neural Science, 5th ed."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "crowd_a",
+        "size": 15,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "crowd_b",
+        "size": 15,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "listener",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "hub",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "fan1",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fan2",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fan3",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "a_to_listener",
+        "pre": "crowd_a",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "b_to_listener",
+        "pre": "crowd_b",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "hub_to_fan1",
+        "pre": "hub",
+        "post": "fan1",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "hub_to_fan2",
+        "pre": "hub",
+        "post": "fan2",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "hub_to_fan3",
+        "pre": "hub",
+        "post": "fan3",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "listener",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fan1",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fan2",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "fan3",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "graph",
+      "title": "Dots and arrows",
+      "controls": {
+        "visible": [
+          {
+            "pop": "hub",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "narrative",
+        "text": "Unit 3 is about synapses, the places where neurons talk to each other.\n\nDraw each neuron as a dot. Draw each synapse as an arrow from the sender to the receiver. The result is called a directed graph. The arrows have a direction because a chemical synapse only passes signals one way.\n\nMany arrows into one dot is convergence, or fan-in. Many arrows out of one dot is divergence, or fan-out. Arrows that loop back, directly or around a circle, are recurrence. In the cortex one neuron can have about 10,000 arrows in and 10,000 out.\n\nOn the canvas, the hub sends one arrow to each of three receivers. Two crowds of 15 neurons send arrows to one listener.\n\nEach group has a knob called input current. It is a steady current, in picoamps (pA), injected into the cell. At 250 pA a sender fires one spike at 27.8 ms; at 0 it stays silent."
+      }
+    },
+    {
+      "id": "predict_fan",
+      "title": "Guess first: one spike, three branches",
+      "controls": {
+        "visible": [
+          {
+            "pop": "hub",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "crowd_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd_b",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "hub",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "The hub fires one spike at 27.8 ms. Its axon branches to fan1, fan2 and fan3. What does each receiver get?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A third of a bump each, because the spike is shared",
+            "The same full bump each",
+            "Only the first receiver gets anything"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "fan1",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "fan2",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "An axon copies its spike into every branch. Each branch reaches its own synapse, so every receiver gets the same full signal. Divergence costs the sender nothing."
+      }
+    },
+    {
+      "id": "divergence",
+      "title": "Watch: one sender, three receivers",
+      "controls": {
+        "visible": [
+          {
+            "pop": "hub",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "crowd_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd_b",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "hub",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fan1",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.001
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fan1",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fan2",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "fan3",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -64.179,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "hub",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 27.8,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The three receivers should show the same small bump. Check that the hub gets 250 pA and that the crowds are silent. If so, please report it.",
+        "explanation": "All three receivers rise from -65 mV to -64.18 mV, a bump of about 0.8 mV. Nothing happens before 28.8 ms: the spike left at 27.8 ms and the synapse adds a 1 ms delay. One spike, three identical copies."
+      }
+    },
+    {
+      "id": "predict_crowd",
+      "title": "Guess first: how many friends?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "crowd_a",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "crowd_b",
+          "name": "i_e",
+          "value": 0.0
+        },
+        {
+          "pop": "hub",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "One input lifts the listener by 0.8 mV. It needs about 15 mV to reach threshold. If one crowd of 15 senders fires together, will the listener fire? And if both crowds, 30 senders, fire together?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both times it fires",
+            "15 senders are not enough, 30 are",
+            "Neither is enough"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Simple arithmetic says 15 x 0.8 = 12 mV, which is short of 15 mV. Thirty bumps would give 24 mV, plenty. You will test both."
+      }
+    },
+    {
+      "id": "one_crowd",
+      "title": "Try it: fifteen senders",
+      "controls": {
+        "visible": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 50.0
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 50.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "hub",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Switch on crowd A: set its input current to 250 pA. Leave crowd B at 0. All 15 senders then fire together at 27.8 ms. Run.",
+        "expect_params": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e",
+            "value": 250.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "crowd_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 15.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": -53.93,
+              "tol": 0.05
+            }
+          }
+        ],
+        "explanation": "Close, but no spike. The listener climbs to about -53.9 mV, an 11 mV rise instead of 12. The bumps do not add perfectly. Each open synapse pulls the voltage toward its own battery at 0 mV, its reversal potential. The push is proportional to the gap, 0 mV minus V. This gap is called the driving force. The closer the voltage gets, the weaker the pull."
+      },
+      "solution": [
+        {
+          "pop": "crowd_a",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd_b",
+          "name": "i_e",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "two_crowds",
+      "title": "Try it: thirty senders",
+      "controls": {
+        "visible": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e"
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 50.0
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 50.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "hub",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ],
+      "body": {
+        "type": "manipulation",
+        "instruction": "Now switch on both crowds: set crowd A and crowd B to 250 pA. Run.",
+        "expect_params": [
+          {
+            "pop": "crowd_a",
+            "name": "i_e",
+            "value": 250.0,
+            "tol": 0.5
+          },
+          {
+            "pop": "crowd_b",
+            "name": "i_e",
+            "value": 250.0,
+            "tol": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 1.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "listener",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 32.0,
+              "tol": 0.3
+            }
+          }
+        ],
+        "explanation": "Now the listener fires, about 3 ms after the 30 bumps arrive. One excitatory synapse is weak. Many must act together, at nearly the same moment, to make a cell fire."
+      },
+      "solution": [
+        {
+          "pop": "crowd_a",
+          "name": "i_e",
+          "value": 250.0
+        },
+        {
+          "pop": "crowd_b",
+          "name": "i_e",
+          "value": 250.0
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "title": "Excite or inhibit, and stay that way",
+      "body": {
+        "type": "narrative",
+        "text": "Each arrow can carry a number, its weight or strength. Neuroscientists call it the synapse's efficacy.\n\nA synapse is either excitatory or inhibitory. Learning can make it stronger or weaker. It cannot flip its sign. By Dale's law, one neuron also makes the same kind of synapse everywhere. So we can speak of excitatory and inhibitory neurons.\n\nIn the cortex about 80 percent of neurons are excitatory and 20 percent inhibitory. The brain must keep the two in balance. Too much excitation gives a seizure. Too much inhibition silences thinking."
+      }
+    },
+    {
+      "id": "privileged",
+      "title": "A few giant synapses",
+      "body": {
+        "type": "narrative",
+        "text": "There are exceptions to the rule that synapses are weak. In the brainstem, the calyx of Held is a huge synapse. Every spike it receives makes the receiver fire. Such privileged synapses are rare. None is known in the cortex."
+      }
+    },
+    {
+      "id": "veto",
+      "title": "Inhibition in the right place",
+      "body": {
+        "type": "narrative",
+        "text": "Excitatory synapses are spread all over the dendrites. Inhibitory synapses often sit on the cell body, or close to it. From there a little inhibition can cancel a lot of excitation, like a veto. Lesson 3.7 shows one way this works. Unit 6 lets you build cells with real shapes."
+      }
+    },
+    {
+      "id": "multigraph",
+      "title": "Think about it: more than one arrow",
+      "body": {
+        "type": "reflection",
+        "prompt": "In the cerebellum, a single input axon called a climbing fibre makes up to 10,000 synapses on one large Purkinje cell. Why does a graph with only one arrow per pair of neurons miss something here?",
+        "model_answer": "Each of those contacts can have its own delay and can learn on its own. One arrow would merge them all into one number. You need a multigraph, with many arrows between the same two dots. Or you accept one lumped synapse and lose those details."
+      }
+    }
+  ],
+  "recap": [
+    "A network is a directed graph: neurons are dots, synapses are arrows from sender to receiver.",
+    "Fan-in is convergence, fan-out is divergence, loops are recurrence.",
+    "An axon copies its spike to every branch.",
+    "One excitatory synapse is weak: 15 together were not enough, 30 were.",
+    "A synapse keeps its sign; inhibition near the cell body acts like a veto."
+  ],
+  "quiz": [
+    {
+      "question": "The fan-in of a neuron is...",
+      "options": [
+        "the number of synapses it receives",
+        "the number of synapses it makes",
+        "the number of spikes it fires"
+      ],
+      "correct": 0,
+      "why": "Fan-in counts the arrows that point into a dot."
+    },
+    {
+      "question": "Why do 15 bumps of 0.8 mV add up to less than 12 mV?",
+      "options": [
+        "The driving force shrinks as the voltage nears the synapse's battery",
+        "The leak is switched off",
+        "Some spikes get lost"
+      ],
+      "correct": 0,
+      "why": "Each synapse pushes in proportion to E_syn - V, the gap between its battery and the voltage. As V rises, the push gets weaker."
+    },
+    {
+      "question": "Can learning turn an excitatory synapse into an inhibitory one?",
+      "options": [
+        "Yes, if the weight goes below zero",
+        "No, a synapse keeps its sign",
+        "Only in the cortex"
+      ],
+      "correct": 1,
+      "why": "Excitatory and inhibitory synapses open different channels. Learning changes strength, not sign."
+    }
+  ],
+  "layout": {
+    "crowd_a": [
+      40,
+      -60
+    ],
+    "crowd_b": [
+      40,
+      60
+    ],
+    "listener": [
+      300,
+      0
+    ],
+    "hub": [
+      40,
+      220
+    ],
+    "fan1": [
+      300,
+      160
+    ],
+    "fan2": [
+      300,
+      220
+    ],
+    "fan3": [
+      300,
+      280
+    ]
+  },
+  "book": {
+    "items": [
+      "3.1"
+    ],
+    "pages": [
+      75,
+      76,
+      77,
+      78
+    ]
+  }
+}

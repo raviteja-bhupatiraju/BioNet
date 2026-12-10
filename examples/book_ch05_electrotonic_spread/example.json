@@ -1,0 +1,206 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "5.2"
+    ],
+    "items": [
+      "5.1",
+      "5.2"
+    ],
+    "pages": [
+      146,
+      147,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 19.99843277,
+      "metric": "probe_at",
+      "note": "oracle: steady peak at the injection site",
+      "probe": "cable.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.0002019843277
+    },
+    {
+      "approx": 20.0,
+      "metric": "probe_at",
+      "note": "book Fig 5.2: Vpeak = I R_lambda / 2 = 20 mV (1 %)",
+      "probe": "cable.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.2
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[440]",
+        "t_ms": 300.0
+      },
+      "approx": 0.367889,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: V(1 mm)/V(0)",
+      "tol": 0.000012
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[440]",
+        "t_ms": 300.0
+      },
+      "approx": 0.367879,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "eq. 5.32: V(1 mm)/V(0) = exp(-1) within 1 %",
+      "rel_tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[480]",
+        "t_ms": 300.0
+      },
+      "approx": 0.135342,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: V(2 mm)/V(0)",
+      "tol": 0.000012
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[480]",
+        "t_ms": 300.0
+      },
+      "approx": 0.135335,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "eq. 5.32: V(2 mm)/V(0) = exp(-2) within 1 %",
+      "rel_tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[520]",
+        "t_ms": 300.0
+      },
+      "approx": 0.0497907,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: V(3 mm)/V(0)",
+      "tol": 0.000012
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[520]",
+        "t_ms": 300.0
+      },
+      "approx": 0.0497871,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "eq. 5.32: V(3 mm)/V(0) = exp(-3) within 1 %",
+      "rel_tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[360]",
+        "t_ms": 300.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[440]",
+        "t_ms": 300.0
+      },
+      "between": [
+        -0.0001,
+        0.0001
+      ],
+      "metric": "difference",
+      "note": "symmetric about the site"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 200.0
+      },
+      "between": [
+        -0.01,
+        0.01
+      ],
+      "metric": "difference",
+      "note": "steady state reached (tau = 20 ms)"
+    },
+    {
+      "approx": 16.09798458,
+      "metric": "probe_at",
+      "note": "oracle: backward-Euler charging at t = 20 ms",
+      "probe": "cable.v[400]",
+      "t_ms": 20.0,
+      "tol": 0.0001629798458
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cable"
+      }
+    ]
+  },
+  "one_line": "A steady current injected into a long dendrite gives 20 mV at the site, falling by a factor e every millimetre.",
+  "schema": 1,
+  "tags": [
+    "cable",
+    "compartments",
+    "biophysics"
+  ],
+  "title": "Electrotonic spread from a point source",
+  "try_this": [
+    "Double the radius to 4 um. The length constant grows by the square root of 2, so the bump widens to about 1.41 mm.",
+    "Halve gL to 0.025 mS/cm2. Both the length constant and the peak voltage grow; predict by how much before you run it.",
+    "Switch theta from 1 (backward Euler) to 0.5 (Crank-Nicolson) at this 5 ms step and look at the first few steps: the short wavelengths ring."
+  ],
+  "what_to_watch": "A 20 mm dendrite of radius 2 um is cut into 801 compartments of 25 um. 251 pA flow in at the middle compartment. After about 100 ms the voltage stops changing. At the site it is 20 mV. One length constant (1 mm) away it is 37 percent of that, two away 14 percent, three away 5 percent. Plot the probe against position to see the double-sided exponential of book Fig 5.2."
+}

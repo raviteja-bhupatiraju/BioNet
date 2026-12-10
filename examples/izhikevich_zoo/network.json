@@ -1,0 +1,196 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_chattering_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "chattering",
+        "type": "state_probe"
+      },
+      "label": "Probe: Chattering (CH) v"
+    },
+    "probe_fast_spiking_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "fast_spiking",
+        "type": "state_probe"
+      },
+      "label": "Probe: Fast spiking (FS) v"
+    },
+    "probe_intrinsic_bursting_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "intrinsic_bursting",
+        "type": "state_probe"
+      },
+      "label": "Probe: Intrinsically bursting (IB) v"
+    },
+    "probe_low_threshold_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "low_threshold",
+        "type": "state_probe"
+      },
+      "label": "Probe: Low-threshold spiking (LTS) v"
+    },
+    "probe_regular_spiking_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "regular_spiking",
+        "type": "state_probe"
+      },
+      "label": "Probe: Regular spiking (RS) v"
+    },
+    "raster_chattering": {
+      "kind": {
+        "target": {
+          "node": "chattering",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Chattering (CH)"
+    },
+    "raster_fast_spiking": {
+      "kind": {
+        "target": {
+          "node": "fast_spiking",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Fast spiking (FS)"
+    },
+    "raster_intrinsic_bursting": {
+      "kind": {
+        "target": {
+          "node": "intrinsic_bursting",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Intrinsically bursting (IB)"
+    },
+    "raster_low_threshold": {
+      "kind": {
+        "target": {
+          "node": "low_threshold",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Low-threshold spiking (LTS)"
+    },
+    "raster_regular_spiking": {
+      "kind": {
+        "target": {
+          "node": "regular_spiking",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Regular spiking (RS)"
+    }
+  },
+  "meta": {
+    "description": "Five neurons built from the same simple equations fire in five different styles because four numbers differ.",
+    "title": "The Izhikevich zoo of firing patterns"
+  },
+  "populations": {
+    "chattering": {
+      "component": "bionet.izhikevich",
+      "label": "Chattering (CH)",
+      "params": {
+        "a": 0.02,
+        "b": 0.2,
+        "c": -50.0,
+        "c_m": 100.0,
+        "d": 2.0,
+        "i_e": 1000.0,
+        "v_peak": 30.0
+      },
+      "size": 1
+    },
+    "fast_spiking": {
+      "component": "bionet.izhikevich",
+      "label": "Fast spiking (FS)",
+      "params": {
+        "a": 0.1,
+        "b": 0.2,
+        "c": -65.0,
+        "c_m": 100.0,
+        "d": 2.0,
+        "i_e": 1000.0,
+        "v_peak": 30.0
+      },
+      "size": 1
+    },
+    "intrinsic_bursting": {
+      "component": "bionet.izhikevich",
+      "label": "Intrinsically bursting (IB)",
+      "params": {
+        "a": 0.02,
+        "b": 0.2,
+        "c": -55.0,
+        "c_m": 100.0,
+        "d": 4.0,
+        "i_e": 1000.0,
+        "v_peak": 30.0
+      },
+      "size": 1
+    },
+    "low_threshold": {
+      "component": "bionet.izhikevich",
+      "label": "Low-threshold spiking (LTS)",
+      "params": {
+        "a": 0.02,
+        "b": 0.25,
+        "c": -65.0,
+        "c_m": 100.0,
+        "d": 2.0,
+        "i_e": 1000.0,
+        "v_peak": 30.0
+      },
+      "size": 1
+    },
+    "regular_spiking": {
+      "component": "bionet.izhikevich",
+      "label": "Regular spiking (RS)",
+      "params": {
+        "a": 0.02,
+        "b": 0.2,
+        "c": -65.0,
+        "c_m": 100.0,
+        "d": 8.0,
+        "i_e": 1000.0,
+        "v_peak": 30.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 500.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

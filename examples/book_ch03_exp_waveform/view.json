@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "dual": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        180.0
+      ]
+    },
+    "one": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        60.0
+      ]
+    },
+    "spk1": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        120.0
+      ]
+    },
+    "spk2": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        300.0
+      ]
+    },
+    "two": {
+      "collapsed": false,
+      "pos": [
+        320.0,
+        300.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

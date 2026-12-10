@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_06_linear_systems",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_02_linear_oscillator"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "matrix_form": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "matrix",
+      "widgets": [
+        "w_matrix2"
+      ],
+      "figures": [
+        "7.9"
+      ]
+    },
+    "eigen": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "eigen"
+    },
+    "predict_spring_eig": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "eigen"
+    },
+    "trace_det_map": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "map",
+      "widgets": [
+        "w_trace_det"
+      ],
+      "note": "place the point in each of the five named regions (saddle, stable node, stable spiral, centre, unstable spiral/node)"
+    },
+    "make_spiral": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "map"
+    },
+    "saddle": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "map"
+    },
+    "composition": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "appendix",
+      "widgets": [
+        "w_matrix2"
+      ],
+      "figures": [
+        "7.8"
+      ]
+    },
+    "real_parts": {
+      "plan": [
+        "S8"
+      ],
+      "reader_anchor": "eigen"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_spring_eig",
+      "condition": "crossing_period of lin.x1 in [0, 20) ms",
+      "value": 4.442883
+    },
+    {
+      "step": "make_spiral",
+      "condition": "v_max of lin in [15, 20) ms < 0.2",
+      "value": 0.010955
+    },
+    {
+      "step": "make_spiral",
+      "condition": "trace_min of lin.x1 in [15, 20) ms > -0.2",
+      "value": -0.01926
+    },
+    {
+      "step": "make_spiral",
+      "condition": "crossing_count of lin.x1 in [0, 20) ms >= 2",
+      "value": 4.0
+    },
+    {
+      "step": "saddle",
+      "condition": "v_max of saddle in [0, 5) ms = 1.46936 +/- 0.002",
+      "value": 1.469364
+    },
+    {
+      "step": "saddle",
+      "condition": "trace_at of saddle.x1 at 5 ms = 1.48413 +/- 0.002",
+      "value": 1.484132
+    },
+    {
+      "step": "saddle",
+      "condition": "trace_at of saddle.x2 at 5 ms = 0.006738 +/- 0.0001",
+      "value": 0.006738
+    }
+  ]
+}

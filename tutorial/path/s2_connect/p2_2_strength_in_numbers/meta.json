@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "lesson": "bionet.path.p2_2_strength_in_numbers",
+  "tier": "R0",
+  "pins": [
+    {"step": "one_crowd", "condition": "v_max of listener in [28.75, 60)", "value": -53.93, "tol": 0.05},
+    {"step": "link_b", "condition": "first_spike_time of listener in [0, 60)", "value": 32.0, "tol": 0.3}
+  ]
+}

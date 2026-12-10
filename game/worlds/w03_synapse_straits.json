@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "w3",
+  "unit": 3,
+  "title": "Synapse Straits",
+  "tagline": "Messages cross the gap, and gaps can learn.",
+  "story": "Ships of transmitter cross the straits all day. Some routes grow busy and some fade away.",
+  "color": "kind_synapse",
+  "icon": "synapse",
+  "pages": [
+    75,
+    117
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t03_01_networks_graphs",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_02_synaptic_biology",
+      "kind": "level"
+    },
+    {
+      "id": "mg_hot_synapse",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_02_synaptic_biology"
+    },
+    {
+      "id": "bionet.tutorial.t03_03_alpha_conductance",
+      "kind": "level"
+    },
+    {
+      "id": "mg_slip_p85",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_03_alpha_conductance"
+    },
+    {
+      "id": "bionet.tutorial.t03_04_synaptic_delay",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_05_temporal_summation",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_eq3_11",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_05_temporal_summation"
+    },
+    {
+      "id": "bionet.tutorial.t03_06_conductance_traces",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_07_shunting",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.02_synapses",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t03_07_shunting"
+    },
+    {
+      "id": "bionet.tutorial.t03_08_rs_with_synapses",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_09_stable_integration",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.11_book_ch3_synapses",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t03_09_stable_integration"
+    },
+    {
+      "id": "mg_seq_eq3_23",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_09_stable_integration"
+    },
+    {
+      "id": "mg_slip_p95",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_09_stable_integration"
+    },
+    {
+      "id": "bionet.tutorial.t03_10_hebb_ltp",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_11_plasticity_types",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_12_stdp_rule",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.05_stdp",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t03_12_stdp_rule"
+    },
+    {
+      "id": "mg_slip_p101",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_12_stdp_rule"
+    },
+    {
+      "id": "bionet.tutorial.t03_13_stdp_implementation",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_stdp_direct",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_13_stdp_implementation"
+    },
+    {
+      "id": "mg_seq_stdp_trace",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t03_13_stdp_implementation"
+    },
+    {
+      "id": "bionet.tutorial.t03_14_stdp_many_inputs",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_15_nmda_plasticity",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_16_quantal_release",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t03_17_efficacy_sites",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.game.lab_circuit_detective",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t03_17_efficacy_sites"
+    },
+    {
+      "id": "bionet.game.boss.b3_learning_synapse",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_total_runs",
+            "n": 8
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "tight_balance",
+          "kind": "tight",
+          "step": "m1_balance",
+          "condition": 0,
+          "tol_factor": 0.5,
+          "medal": "bronze",
+          "text": "Land the rate in the middle half of the band"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 3",
+    "entries": [
+      {
+        "author": "Markram, Gerstner and Sjostrom",
+        "year": 2011,
+        "title": "Spike-Timing-Dependent Plasticity: A Comprehensive Overview"
+      }
+    ]
+  }
+}

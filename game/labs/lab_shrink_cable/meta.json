@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.lab_shrink_cable",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "intro": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "predict_raw": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "raw": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "predict_scaled": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "scaled": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "one_equation": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "fit_curve": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "reflect": {
+      "plan": [
+        "S3"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_raw",
+      "condition": "trace_at of thin[200].v at 150 ms",
+      "value": 63.6451,
+      "tol": 0.01272902
+    },
+    {
+      "step": "predict_raw",
+      "condition": "trace_at of mid[200].v at 150 ms",
+      "value": 7.955637,
+      "tol": 0.0015911274
+    },
+    {
+      "step": "predict_raw",
+      "condition": "trace_at of thick[200].v at 150 ms",
+      "value": 0.994455,
+      "tol": 0.000198891
+    },
+    {
+      "step": "scaled",
+      "condition": "(trace_at of thin[240].v at 150 ms) / (trace_at of thin[200].v at 150 ms)",
+      "value": 0.367726,
+      "tol": 7.35452e-05
+    },
+    {
+      "step": "scaled",
+      "condition": "(trace_at of thick[240].v at 150 ms) / (trace_at of thick[200].v at 150 ms)",
+      "value": 0.367726,
+      "tol": 7.35452e-05
+    },
+    {
+      "step": "scaled",
+      "condition": "(trace_at of thin[280].v at 150 ms) / (trace_at of thin[200].v at 150 ms)",
+      "value": 0.134948,
+      "tol": 2.6989600000000003e-05
+    },
+    {
+      "step": "scaled",
+      "condition": "(trace_at of thin[200].v at 5 ms) / (trace_at of thin[200].v at 150 ms)",
+      "value": 0.517985,
+      "tol": 0.000103597
+    },
+    {
+      "step": "scaled",
+      "condition": "(trace_at of thick[200].v at 5 ms) / (trace_at of thick[200].v at 150 ms)",
+      "value": 0.517985,
+      "tol": 0.000103597
+    },
+    {
+      "step": "fit_curve",
+      "condition": "(trace_at of mystery[240].v at 150 ms) / (trace_at of mystery[200].v at 150 ms)",
+      "value": 0.367726,
+      "tol": 7.35452e-05
+    }
+  ]
+}

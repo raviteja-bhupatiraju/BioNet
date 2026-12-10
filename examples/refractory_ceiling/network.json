@@ -1,0 +1,128 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_tref_5ms_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "tref_5ms",
+        "type": "state_probe"
+      },
+      "label": "Probe: t_ref 5 ms v"
+    },
+    "raster_tref_0ms": {
+      "kind": {
+        "target": {
+          "node": "tref_0ms",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: t_ref 0 ms"
+    },
+    "raster_tref_1ms": {
+      "kind": {
+        "target": {
+          "node": "tref_1ms",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: t_ref 1 ms"
+    },
+    "raster_tref_2ms": {
+      "kind": {
+        "target": {
+          "node": "tref_2ms",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: t_ref 2 ms"
+    },
+    "raster_tref_5ms": {
+      "kind": {
+        "target": {
+          "node": "tref_5ms",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: t_ref 5 ms"
+    }
+  },
+  "meta": {
+    "description": "Four neurons get a huge input current, and the only thing that stops them firing faster is their refractory period.",
+    "title": "The refractory period caps the firing rate"
+  },
+  "populations": {
+    "tref_0ms": {
+      "component": "bionet.lif",
+      "label": "t_ref 0 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 3000.0,
+        "t_ref": 0.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "tref_1ms": {
+      "component": "bionet.lif",
+      "label": "t_ref 1 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 3000.0,
+        "t_ref": 1.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "tref_2ms": {
+      "component": "bionet.lif",
+      "label": "t_ref 2 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 3000.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "tref_5ms": {
+      "component": "bionet.lif",
+      "label": "t_ref 5 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 3000.0,
+        "t_ref": 5.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

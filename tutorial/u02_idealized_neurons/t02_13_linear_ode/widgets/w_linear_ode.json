@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_linear_ode",
+  "title": "The linear equation dv/dt = a v + b",
+  "caption": "With a negative a the curve settles at -b/a with time constant -1/a. With a positive a it runs away.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "a",
+      "unit": "1/ms",
+      "min": -0.5,
+      "max": 0.1,
+      "step": 0.01,
+      "value": -0.05
+    },
+    {
+      "name": "b",
+      "label": "b",
+      "unit": "mV/ms",
+      "min": -5,
+      "max": 5,
+      "step": 0.05,
+      "value": -2.25
+    },
+    {
+      "name": "v0",
+      "label": "Start value v0",
+      "unit": "mV",
+      "min": -80,
+      "max": 0,
+      "step": 1,
+      "value": -65
+    }
+  ],
+  "outputs": [
+    {
+      "name": "vfix",
+      "label": "Fixed point -b/a",
+      "unit": "mV",
+      "expr": "-b/a",
+      "digits": 2
+    },
+    {
+      "name": "tau",
+      "label": "Time constant -1/a",
+      "unit": "ms",
+      "expr": "-1/a",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "tms",
+      "from": 0,
+      "to": 100,
+      "n": 201
+    },
+    "series": [
+      {
+        "label": "v(t)",
+        "unit": "mV",
+        "expr": "-b/a + (v0 + b/a)*exp(a*tms)"
+      }
+    ],
+    "x_label": "time (ms)",
+    "y_label": "v (mV)"
+  },
+  "questions": [
+    {
+      "id": "lif_fixed",
+      "prompt": "The model cell has a = -0.05 per ms and b = -2.25 mV per ms. Where does it settle?",
+      "answer": {
+        "value": -45,
+        "tol": 0.5,
+        "unit": "mV"
+      },
+      "explanation": "-b/a = -(-2.25)/(-0.05) = -45 mV."
+    }
+  ]
+}

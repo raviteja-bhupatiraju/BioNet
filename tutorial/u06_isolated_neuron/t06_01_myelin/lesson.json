@@ -1,0 +1,1261 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t06_01_myelin",
+ "title": "Myelin and the need for compartments",
+ "version": "0.1.0",
+ "summary": "Wrap an axon in myelin and its spike jumps from node to node. You race a bare axon against a myelinated one, then strip one internode to see conduction fail.",
+ "misconception": {
+  "statement": "Myelin speeds spikes by making them travel inside the insulation.",
+  "why_plausible": "Insulated wires carry current along the insulation, so myelin sounds like a wire's plastic coat.",
+  "correct_view": "Myelin lowers the capacitance and the leak, so the voltage spreads passively and fast to the next node, which regenerates the spike.",
+  "how_attacked": "compare measures the speed-up; demyelinate restores one internode's capacitance and conduction fails there."
+ },
+ "learning_goals": [
+  "Explain saltatory conduction.",
+  "Contrast grid points with compartments of any size.",
+  "Measure how much faster a myelinated axon conducts."
+ ],
+ "components": [
+  "bionet.cable_hh"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 6, pp. 203-207."
+ ],
+ "network": {
+  "dt_ms": 0.02,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "bare",
+    "size": 100,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "seg1_ncomp",
+      100.0
+     ],
+     [
+      "seg1_len_um",
+      4000.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ],
+     [
+      "seg1_gna_scale",
+      2.0
+     ],
+     [
+      "seg1_gk_scale",
+      2.0
+     ],
+     [
+      "seg1_gl_scale",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "myelin",
+    "size": 189,
+    "component": "bionet.cable_hh",
+    "params": [
+     [
+      "active",
+      1.0
+     ],
+     [
+      "rL",
+      100.0
+     ],
+     [
+      "theta",
+      0.5
+     ],
+     [
+      "spike_thresh",
+      0.0
+     ],
+     [
+      "nseg",
+      21.0
+     ],
+     [
+      "seg1_ncomp",
+      40.0
+     ],
+     [
+      "seg1_len_um",
+      1600.0
+     ],
+     [
+      "seg1_radius_um",
+      2.0
+     ],
+     [
+      "seg1_gna_scale",
+      2.0
+     ],
+     [
+      "seg1_gk_scale",
+      2.0
+     ],
+     [
+      "seg1_gl_scale",
+      2.0
+     ],
+     [
+      "seg1_bc0",
+      3.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      2000.0
+     ],
+     [
+      "seg2_radius_um",
+      2.0
+     ],
+     [
+      "seg2_cm_scale",
+      0.005
+     ],
+     [
+      "seg2_gna_scale",
+      0.0
+     ],
+     [
+      "seg2_gk_scale",
+      0.0
+     ],
+     [
+      "seg2_gl_scale",
+      0.005
+     ],
+     [
+      "seg3_parent",
+      2.0
+     ],
+     [
+      "seg3_ncomp",
+      1.0
+     ],
+     [
+      "seg3_len_um",
+      3.0
+     ],
+     [
+      "seg3_radius_um",
+      2.0
+     ],
+     [
+      "seg3_gna_scale",
+      10.0
+     ],
+     [
+      "seg3_gk_scale",
+      10.0
+     ],
+     [
+      "seg3_gl_scale",
+      10.0
+     ],
+     [
+      "seg4_parent",
+      3.0
+     ],
+     [
+      "seg4_ncomp",
+      10.0
+     ],
+     [
+      "seg4_len_um",
+      2000.0
+     ],
+     [
+      "seg4_radius_um",
+      2.0
+     ],
+     [
+      "seg4_cm_scale",
+      0.005
+     ],
+     [
+      "seg4_gna_scale",
+      0.0
+     ],
+     [
+      "seg4_gk_scale",
+      0.0
+     ],
+     [
+      "seg4_gl_scale",
+      0.005
+     ],
+     [
+      "seg5_parent",
+      4.0
+     ],
+     [
+      "seg5_ncomp",
+      1.0
+     ],
+     [
+      "seg5_len_um",
+      3.0
+     ],
+     [
+      "seg5_radius_um",
+      2.0
+     ],
+     [
+      "seg5_gna_scale",
+      10.0
+     ],
+     [
+      "seg5_gk_scale",
+      10.0
+     ],
+     [
+      "seg5_gl_scale",
+      10.0
+     ],
+     [
+      "seg6_parent",
+      5.0
+     ],
+     [
+      "seg6_ncomp",
+      10.0
+     ],
+     [
+      "seg6_len_um",
+      2000.0
+     ],
+     [
+      "seg6_radius_um",
+      2.0
+     ],
+     [
+      "seg6_cm_scale",
+      0.005
+     ],
+     [
+      "seg6_gna_scale",
+      0.0
+     ],
+     [
+      "seg6_gk_scale",
+      0.0
+     ],
+     [
+      "seg6_gl_scale",
+      0.005
+     ],
+     [
+      "seg7_parent",
+      6.0
+     ],
+     [
+      "seg7_ncomp",
+      1.0
+     ],
+     [
+      "seg7_len_um",
+      3.0
+     ],
+     [
+      "seg7_radius_um",
+      2.0
+     ],
+     [
+      "seg7_gna_scale",
+      10.0
+     ],
+     [
+      "seg7_gk_scale",
+      10.0
+     ],
+     [
+      "seg7_gl_scale",
+      10.0
+     ],
+     [
+      "seg8_parent",
+      7.0
+     ],
+     [
+      "seg8_ncomp",
+      10.0
+     ],
+     [
+      "seg8_len_um",
+      2000.0
+     ],
+     [
+      "seg8_radius_um",
+      2.0
+     ],
+     [
+      "seg8_cm_scale",
+      0.005
+     ],
+     [
+      "seg8_gna_scale",
+      0.0
+     ],
+     [
+      "seg8_gk_scale",
+      0.0
+     ],
+     [
+      "seg8_gl_scale",
+      0.005
+     ],
+     [
+      "seg9_parent",
+      8.0
+     ],
+     [
+      "seg9_ncomp",
+      1.0
+     ],
+     [
+      "seg9_len_um",
+      3.0
+     ],
+     [
+      "seg9_radius_um",
+      2.0
+     ],
+     [
+      "seg9_gna_scale",
+      10.0
+     ],
+     [
+      "seg9_gk_scale",
+      10.0
+     ],
+     [
+      "seg9_gl_scale",
+      10.0
+     ],
+     [
+      "seg10_parent",
+      9.0
+     ],
+     [
+      "seg10_ncomp",
+      10.0
+     ],
+     [
+      "seg10_len_um",
+      2000.0
+     ],
+     [
+      "seg10_radius_um",
+      2.0
+     ],
+     [
+      "seg10_cm_scale",
+      0.005
+     ],
+     [
+      "seg10_gna_scale",
+      0.0
+     ],
+     [
+      "seg10_gk_scale",
+      0.0
+     ],
+     [
+      "seg10_gl_scale",
+      0.005
+     ],
+     [
+      "seg11_parent",
+      10.0
+     ],
+     [
+      "seg11_ncomp",
+      1.0
+     ],
+     [
+      "seg11_len_um",
+      3.0
+     ],
+     [
+      "seg11_radius_um",
+      2.0
+     ],
+     [
+      "seg11_gna_scale",
+      10.0
+     ],
+     [
+      "seg11_gk_scale",
+      10.0
+     ],
+     [
+      "seg11_gl_scale",
+      10.0
+     ],
+     [
+      "seg12_parent",
+      11.0
+     ],
+     [
+      "seg12_ncomp",
+      10.0
+     ],
+     [
+      "seg12_len_um",
+      2000.0
+     ],
+     [
+      "seg12_radius_um",
+      2.0
+     ],
+     [
+      "seg12_cm_scale",
+      0.005
+     ],
+     [
+      "seg12_gna_scale",
+      0.0
+     ],
+     [
+      "seg12_gk_scale",
+      0.0
+     ],
+     [
+      "seg12_gl_scale",
+      0.005
+     ],
+     [
+      "seg13_parent",
+      12.0
+     ],
+     [
+      "seg13_ncomp",
+      1.0
+     ],
+     [
+      "seg13_len_um",
+      3.0
+     ],
+     [
+      "seg13_radius_um",
+      2.0
+     ],
+     [
+      "seg13_gna_scale",
+      10.0
+     ],
+     [
+      "seg13_gk_scale",
+      10.0
+     ],
+     [
+      "seg13_gl_scale",
+      10.0
+     ],
+     [
+      "seg14_parent",
+      13.0
+     ],
+     [
+      "seg14_ncomp",
+      10.0
+     ],
+     [
+      "seg14_len_um",
+      2000.0
+     ],
+     [
+      "seg14_radius_um",
+      2.0
+     ],
+     [
+      "seg14_cm_scale",
+      0.005
+     ],
+     [
+      "seg14_gna_scale",
+      0.0
+     ],
+     [
+      "seg14_gk_scale",
+      0.0
+     ],
+     [
+      "seg14_gl_scale",
+      0.005
+     ],
+     [
+      "seg15_parent",
+      14.0
+     ],
+     [
+      "seg15_ncomp",
+      1.0
+     ],
+     [
+      "seg15_len_um",
+      3.0
+     ],
+     [
+      "seg15_radius_um",
+      2.0
+     ],
+     [
+      "seg15_gna_scale",
+      10.0
+     ],
+     [
+      "seg15_gk_scale",
+      10.0
+     ],
+     [
+      "seg15_gl_scale",
+      10.0
+     ],
+     [
+      "seg16_parent",
+      15.0
+     ],
+     [
+      "seg16_ncomp",
+      10.0
+     ],
+     [
+      "seg16_len_um",
+      2000.0
+     ],
+     [
+      "seg16_radius_um",
+      2.0
+     ],
+     [
+      "seg16_cm_scale",
+      0.005
+     ],
+     [
+      "seg16_gna_scale",
+      0.0
+     ],
+     [
+      "seg16_gk_scale",
+      0.0
+     ],
+     [
+      "seg16_gl_scale",
+      0.005
+     ],
+     [
+      "seg17_parent",
+      16.0
+     ],
+     [
+      "seg17_ncomp",
+      1.0
+     ],
+     [
+      "seg17_len_um",
+      3.0
+     ],
+     [
+      "seg17_radius_um",
+      2.0
+     ],
+     [
+      "seg17_gna_scale",
+      10.0
+     ],
+     [
+      "seg17_gk_scale",
+      10.0
+     ],
+     [
+      "seg17_gl_scale",
+      10.0
+     ],
+     [
+      "seg18_parent",
+      17.0
+     ],
+     [
+      "seg18_ncomp",
+      10.0
+     ],
+     [
+      "seg18_len_um",
+      2000.0
+     ],
+     [
+      "seg18_radius_um",
+      2.0
+     ],
+     [
+      "seg18_cm_scale",
+      0.005
+     ],
+     [
+      "seg18_gna_scale",
+      0.0
+     ],
+     [
+      "seg18_gk_scale",
+      0.0
+     ],
+     [
+      "seg18_gl_scale",
+      0.005
+     ],
+     [
+      "seg19_parent",
+      18.0
+     ],
+     [
+      "seg19_ncomp",
+      1.0
+     ],
+     [
+      "seg19_len_um",
+      3.0
+     ],
+     [
+      "seg19_radius_um",
+      2.0
+     ],
+     [
+      "seg19_gna_scale",
+      10.0
+     ],
+     [
+      "seg19_gk_scale",
+      10.0
+     ],
+     [
+      "seg19_gl_scale",
+      10.0
+     ],
+     [
+      "seg20_parent",
+      19.0
+     ],
+     [
+      "seg20_ncomp",
+      10.0
+     ],
+     [
+      "seg20_len_um",
+      2000.0
+     ],
+     [
+      "seg20_radius_um",
+      2.0
+     ],
+     [
+      "seg20_cm_scale",
+      0.005
+     ],
+     [
+      "seg20_gna_scale",
+      0.0
+     ],
+     [
+      "seg20_gk_scale",
+      0.0
+     ],
+     [
+      "seg20_gl_scale",
+      0.005
+     ],
+     [
+      "seg21_parent",
+      20.0
+     ],
+     [
+      "seg21_ncomp",
+      40.0
+     ],
+     [
+      "seg21_len_um",
+      1600.0
+     ],
+     [
+      "seg21_radius_um",
+      2.0
+     ],
+     [
+      "seg21_gna_scale",
+      2.0
+     ],
+     [
+      "seg21_gk_scale",
+      2.0
+     ],
+     [
+      "seg21_gl_scale",
+      2.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 8.0,
+  "probes": [
+   {
+    "pop": "bare",
+    "state": "v",
+    "neurons": [
+     10,
+     30,
+     99
+    ]
+   },
+   {
+    "pop": "myelin",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "bare": [
+   300.0,
+   0.0
+  ],
+  "myelin": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "6.1"
+  ],
+  "figures": [
+   "6.1",
+   "6.2",
+   "6.3"
+  ],
+  "pages": [
+   203,
+   207
+  ]
+ },
+ "steps": [
+  {
+   "id": "wrapping",
+   "title": "Wrapped in fat",
+   "body": {
+    "type": "narrative",
+    "text": "Glial cells wrap many axons in myelin, like layers of tape. Between the wraps are short gaps, the nodes of Ranvier. They are packed with sodium channels.\n\nOn the canvas: bare is a 4 mm axon without myelin. myelin is a classic 23 mm myelinated axon with nine nodes. Both are 2 um in radius."
+   }
+  },
+  {
+   "id": "jumping",
+   "title": "Hop from node to node",
+   "body": {
+    "type": "narrative",
+    "text": "Under the myelin, voltage spreads quickly and passively, like on a good cable. At the next node it is still above threshold, so a new spike fires there. The spike seems to jump."
+   }
+  },
+  {
+   "id": "predict_speedup",
+   "title": "Guess: how much faster?",
+   "body": {
+    "type": "prediction",
+    "prompt": "Same width, same channels at the nodes. How much faster does the spike cross the myelinated stretch than the bare axon?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "About 10% faster",
+      "Several times faster",
+      "Slower: the myelin gets in the way"
+     ],
+     "correct": 1
+    },
+    "explanation": "Myelin cuts the capacitance 200 times. Far less charge is needed to raise the voltage, so it races to the next node."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "The race",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the lesson network as it is.",
+    "explanation": "Bare axon conducts at about 0.73 mm per ms. Across the nodes the myelinated axon reaches about 8.7 mm per ms: twelve times faster. Its spike covers 23 mm in under 8 ms."
+   },
+   "extra_conditions": [
+    {
+     "kind": "ratio",
+     "num": {
+      "metric": "crossing_velocity",
+      "pop": "myelin",
+      "neurons": [
+       50,
+       138
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 16.024
+     },
+     "den": {
+      "metric": "crossing_velocity",
+      "pop": "myelin",
+      "neurons": [
+       10,
+       30
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 0.8
+     },
+     "test": {
+      "op": "ge",
+      "value": 5.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_velocity",
+      "pop": "bare",
+      "neurons": [
+       10,
+       30
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0,
+      "distance": 0.8
+     },
+     "test": {
+      "op": "between",
+      "lo": 0.6,
+      "hi": 0.85
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_time",
+      "pop": "myelin",
+      "neurons": [
+       188
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "lt",
+      "value": 8.0
+     }
+    }
+   ],
+   "run_ms": 8.0,
+   "instruments": [
+    {
+     "kind": "space_time",
+     "pop": "myelin",
+     "state": "v",
+     "title": "The spike jumps along the myelinated axon"
+    }
+   ]
+  },
+  {
+   "id": "demyelinate",
+   "title": "Bonus: one bad internode",
+   "controls": {
+    "visible": [
+     {
+      "pop": "myelin",
+      "name": "seg8_cm_scale"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "myelin",
+      "name": "seg8_cm_scale",
+      "min": 0.005,
+      "max": 1.0,
+      "step": 0.005
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Multiple sclerosis strips myelin away. Set \"Myelin on internode 4\" back to 1, as if its myelin were gone.",
+    "expect_params": [
+     {
+      "pop": "myelin",
+      "name": "seg8_cm_scale",
+      "value": 1.0,
+      "tol": 0.001
+     }
+    ],
+    "conditions": [],
+    "explanation": "The spike still fires at node 2 but dies before node 4. The stripped internode has 200 times more capacitance to charge. It even drains node 3 next to it: conduction block."
+   },
+   "solution": [
+    {
+     "pop": "myelin",
+     "name": "seg8_cm_scale",
+     "value": 1.0
+    }
+   ],
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "myelin",
+      "neurons": [
+       61
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "myelin",
+      "neurons": [
+       83
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "crossing_count",
+      "pop": "myelin",
+      "neurons": [
+       188
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 8.0
+      },
+      "level": 0.0
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.0,
+      "tol": 0.0
+     }
+    }
+   ],
+   "run_ms": 8.0
+  },
+  {
+   "id": "compartments_not_grid",
+   "title": "Pieces of any size",
+   "body": {
+    "type": "narrative",
+    "text": "A node is 3 um long, an internode 2000 um. A uniform grid fine enough for the nodes would waste thousands of points on the internodes. Compartments can each have their own length and properties."
+   }
+  },
+  {
+   "id": "scaling",
+   "title": "Width and speed",
+   "body": {
+    "type": "narrative",
+    "text": "Bare axons speed up with the square root of their diameter. Myelinated ones speed up in proportion to it. So a myelinated axon can be much thinner at the same speed. That saves space in the brain's white matter."
+   }
+  },
+  {
+   "id": "white_matter",
+   "title": "Why so much white matter?",
+   "body": {
+    "type": "reflection",
+    "prompt": "About a third of the human brain's volume is white matter. Explain why.",
+    "model_answer": "Long-distance connections need fast axons. Myelin makes them fast while keeping them thin, but there are very many of them, and the myelin itself takes room."
+   }
+  }
+ ],
+ "recap": [
+  "Myelin lowers the membrane's capacitance and leak.",
+  "Nodes of Ranvier regenerate the spike: saltatory conduction, here about 12 times faster.",
+  "Compartments can have any length and properties, unlike grid points."
+ ],
+ "quiz": [
+  {
+   "question": "Nodes of Ranvier are rich in...",
+   "options": [
+    "Myelin",
+    "Sodium channels",
+    "Synapses"
+   ],
+   "correct": 1,
+   "why": "They must regenerate the spike."
+  },
+  {
+   "question": "Myelinated conduction speed grows with diameter as...",
+   "options": [
+    "The square root of d",
+    "d itself",
+    "d squared"
+   ],
+   "correct": 1,
+   "why": "Proportional to d; bare axons go with the square root."
+  }
+ ]
+}

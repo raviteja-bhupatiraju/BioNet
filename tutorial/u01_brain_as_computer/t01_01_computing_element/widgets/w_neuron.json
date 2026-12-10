@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_neuron",
+  "title": "Parts of a neuron",
+  "caption": "Hover over a part to see its name and job. Input arrives on the dendrites. The answer leaves along the axon.",
+  "svg": "assets/neuron.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 1.4a (p. 17).",
+  "hotspots": [
+    {
+      "svg_id": "dendrites",
+      "label": "Dendrites",
+      "glossary": "dendrite",
+      "text": "Branches that collect input from other cells."
+    },
+    {
+      "svg_id": "soma",
+      "label": "Soma",
+      "glossary": "soma",
+      "text": "The cell body. It adds up the input."
+    },
+    {
+      "svg_id": "trigger_zone",
+      "label": "Trigger zone",
+      "text": "Where the axon leaves the soma. A spike starts here."
+    },
+    {
+      "svg_id": "axon",
+      "label": "Axon",
+      "glossary": "axon",
+      "text": "Carries the spike to other cells, a full copy into every branch."
+    },
+    {
+      "svg_id": "terminals",
+      "label": "Axon terminals",
+      "glossary": "synapse",
+      "text": "Endings that form synapses on other cells."
+    }
+  ]
+}

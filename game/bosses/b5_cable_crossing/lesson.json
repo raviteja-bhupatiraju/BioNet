@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b5_cable_crossing",
+  "title": "Cable Crossing",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "Boss of Cable Coast. Voltage fades along a passive cable but an action potential crosses an axon at full size. Keep the solver stable, make two spikes collide, and time a crossing.",
+  "misconception": {
+    "statement": "Two action potentials that meet on an axon pass through each other, like two waves on a pond.",
+    "why_plausible": "Water waves and sound waves pass through each other unchanged, and an action potential looks like a travelling wave on the plots.",
+    "correct_view": "Behind each action potential the membrane is refractory, so when two meet each runs into the other's refractory tail and both vanish. Honest caveat: the axon here is uniform and unbranched; at branch points or in very excitable membranes other things can happen.",
+    "how_attacked": "predict_collision asks what happens when two spikes meet; m2_collide launches the second spike and checks that the middle fires once and no spike comes back to either end."
+  },
+  "learning_goals": [
+    "Read the length constant: 37 percent of the voltage is left one lambda away.",
+    "Choose a stable solver for a big time step.",
+    "Show that colliding action potentials annihilate and measure the conduction speed."
+  ],
+  "components": [
+    "bionet.cable_hh",
+    "bionet.cable_passive"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 5, pp. 152-155, 165-172, 179-186; Figs 5.2, 5.15-5.17."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "axon",
+        "size": 101,
+        "component": "bionet.cable_hh",
+        "params": [
+          [
+            "active",
+            1.0
+          ],
+          [
+            "rL",
+            100.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "spike_thresh",
+            0.0
+          ],
+          [
+            "seg1_ncomp",
+            101.0
+          ],
+          [
+            "seg1_len_um",
+            4040.0
+          ],
+          [
+            "seg1_radius_um",
+            1.0
+          ],
+          [
+            "seg1_bc0",
+            3.0
+          ],
+          [
+            "seg1_bc1",
+            0.0
+          ],
+          [
+            "inj1_comp",
+            100.0
+          ],
+          [
+            "inj1_kind",
+            3.0
+          ],
+          [
+            "inj1_amp",
+            0.0
+          ],
+          [
+            "inj1_t0",
+            0.0
+          ],
+          [
+            "inj1_tau",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "dend",
+        "size": 401,
+        "component": "bionet.cable_passive",
+        "params": [
+          [
+            "rL",
+            200.0
+          ],
+          [
+            "gL",
+            0.05
+          ],
+          [
+            "e_l",
+            0.0
+          ],
+          [
+            "v_init",
+            0.0
+          ],
+          [
+            "cm",
+            1.0
+          ],
+          [
+            "spike_thresh",
+            200.0
+          ],
+          [
+            "theta",
+            0.5
+          ],
+          [
+            "seg1_ncomp",
+            401.0
+          ],
+          [
+            "seg1_len_um",
+            10025.0
+          ],
+          [
+            "seg1_radius_um",
+            2.0
+          ],
+          [
+            "seg1_bc0",
+            1.0
+          ],
+          [
+            "seg1_bc1",
+            1.0
+          ],
+          [
+            "inj1_comp",
+            200.0
+          ],
+          [
+            "inj1_amp",
+            100.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 150.0,
+    "probes": [
+      {
+        "pop": "axon",
+        "state": "v",
+        "neurons": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ]
+      },
+      {
+        "pop": "dend",
+        "state": "v",
+        "neurons": [
+          200,
+          240
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "axon": [
+      200.0,
+      0.0
+    ],
+    "dend": [
+      200.0,
+      160.0
+    ]
+  },
+  "book": {
+    "items": [
+      "5.2",
+      "5.12",
+      "5.15"
+    ],
+    "figures": [
+      "5.2",
+      "5.15",
+      "5.16"
+    ],
+    "pages": [
+      154,
+      165,
+      177,
+      184,
+      185,
+      186
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage along the axon",
+      "traces": [
+        {
+          "pop": "axon",
+          "state": "v",
+          "neurons": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ]
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the boss of Cable Coast!\n\nBelow is a passive dendrite with a steady input in its middle. Above is a 4 mm squid-type axon, cut into 101 compartments.\n\nYour missions: keep the solver calm at a big step, crash two spikes into each other, and time a crossing."
+      }
+    },
+    {
+      "id": "predict_lambda",
+      "title": "Predict: one length constant away",
+      "run_ms": 150.0,
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Dendrite at the input and 1 mm away",
+          "traces": [
+            {
+              "pop": "dend",
+              "state": "v",
+              "neurons": [
+                200,
+                240
+              ]
+            }
+          ]
+        }
+      ],
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "dend",
+          "neurons": [
+            200
+          ],
+          "t_ms": 150.0
+        },
+        {
+          "metric": "trace_at",
+          "pop": "dend",
+          "neurons": [
+            240
+          ],
+          "t_ms": 150.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "The dendrite's length constant is 1 mm. What share of the input voltage is left 1 mm away, once things settle?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 10 percent",
+            "About 37 percent",
+            "About 50 percent",
+            "About 90 percent"
+          ],
+          "correct": 1
+        },
+        "explanation": "About 37 percent: the voltage falls by a factor e for every length constant. Here 7.96 mV becomes 2.93 mV."
+      }
+    },
+    {
+      "id": "m1_stable",
+      "title": "Mission 1: a calm solver",
+      "dt_ms": 0.2,
+      "run_ms": 12.0,
+      "setup": [
+        {
+          "pop": "axon",
+          "name": "theta",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "axon",
+            "name": "theta"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "axon",
+            "name": "theta",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "axon",
+          "name": "theta",
+          "value": 0.5
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "axon",
+            "neurons": [
+              100
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 100.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "axon",
+            "neurons": [
+              100
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_velocity",
+            "pop": "axon",
+            "neurons": [
+              25,
+              75
+            ],
+            "level": 0.0,
+            "distance": 2.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.43,
+            "hi": 0.51
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "The time step is now 0.2 ms, more than ten times the forward-Euler limit. Pick theta so the spike still crosses the axon cleanly, at 0.43 to 0.51 mm per ms.",
+        "conditions": [],
+        "hints": [
+          "theta 0 is forward Euler. What happens to forward Euler at big steps?",
+          "Crank-Nicolson, theta 0.5, is stable and accurate."
+        ],
+        "explanation": "Crank-Nicolson stays calm and keeps the speed closest to the fine-step 0.47 mm per ms. Forward Euler blows up at this step. Backward Euler is stable too, but it slows the spike down."
+      }
+    },
+    {
+      "id": "predict_collision",
+      "title": "Predict: head-on",
+      "controls": {
+        "visible": [
+          {
+            "pop": "axon",
+            "name": "inj1_amp"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Two action potentials start at opposite ends and meet in the middle. What happens?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "They pass through each other",
+            "They both vanish",
+            "They bounce back"
+          ],
+          "correct": 1
+        },
+        "explanation": "They vanish. Behind each spike the membrane is refractory, so neither can move into the other's wake."
+      }
+    },
+    {
+      "id": "m2_collide",
+      "title": "Mission 2: crash two spikes",
+      "run_ms": 12.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "axon",
+            "name": "inj1_amp"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "axon",
+            "name": "inj1_amp",
+            "min": 0.0,
+            "max": 3000.0,
+            "step": 100.0
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "axon",
+          "name": "inj1_amp",
+          "value": 1000.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_time",
+            "pop": "axon",
+            "neurons": [
+              100
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 3.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "axon",
+            "neurons": [
+              50
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "axon",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_count",
+            "pop": "axon",
+            "neurons": [
+              100
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.0
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Launch a second spike from the right end too. Each end must fire once, the middle once, and nothing may come back.",
+        "conditions": [],
+        "hints": [
+          "An electrode sits in the last compartment. It gives a 1 ms pulse of inj1_amp pA.",
+          "Too weak and nothing happens. Try a few hundred pA or more."
+        ],
+        "explanation": "Both spikes met near the middle and vanished. No echo reached either end: the refractory wakes swallowed them."
+      }
+    },
+    {
+      "id": "m3_speed",
+      "title": "Mission 3: time the crossing",
+      "run_ms": 12.0,
+      "setup": [
+        {
+          "pop": "axon",
+          "name": "seg1_radius_um",
+          "value": 2.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "axon",
+            "name": "seg1_radius_um"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "axon",
+            "name": "seg1_radius_um",
+            "min": 0.5,
+            "max": 4.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "axon",
+          "name": "seg1_radius_um",
+          "value": 1.0
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_velocity",
+            "pop": "axon",
+            "neurons": [
+              25,
+              75
+            ],
+            "level": 0.0,
+            "distance": 2.0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 0.4,
+            "hi": 0.5
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "This axon is too thick and its spike too fast. Set the radius so the spike runs from 1 mm to 3 mm at 0.40 to 0.50 mm per ms.",
+        "conditions": [],
+        "hints": [
+          "Thinner axons conduct more slowly.",
+          "The course's axon has a radius of 1 um."
+        ],
+        "explanation": "About 0.47 mm per ms: 2 mm in a bit over 4 ms. Timing only the arrival at 1 mm gives about 2.5 ms per mm, because it includes the start-up."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: the shape stays",
+      "run_ms": 12.0,
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "axon",
+            "neurons": [
+              25
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "axon",
+            "neurons": [
+              75
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -2.0,
+            "hi": 2.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_max",
+            "pop": "axon",
+            "neurons": [
+              75
+            ],
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 12.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 20.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "The spike should keep its height from 1 mm to 3 mm. Reload the boss.",
+        "explanation": "The peak at 3 mm matches the peak at 1 mm to within 2 mV. Unlike passive spread, the spike renews itself as it goes."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does the voltage fade along the dendrite but not along the axon?",
+        "model_answer": "The dendrite is passive, so current leaks out as it spreads. The axon's sodium channels open in each compartment and rebuild the spike."
+      }
+    }
+  ],
+  "recap": [
+    "One length constant away, about 37 percent of a steady voltage is left.",
+    "Crank-Nicolson stays stable at big time steps; forward Euler does not.",
+    "Colliding action potentials annihilate because of refractoriness.",
+    "The course's 1 um axon conducts at about 0.47 mm per ms and the spike keeps its shape."
+  ],
+  "quiz": [
+    {
+      "question": "How much of a steady voltage is left two length constants away?",
+      "options": [
+        "About 37 percent",
+        "About 14 percent",
+        "About 74 percent"
+      ],
+      "correct": 1,
+      "why": "Each length constant multiplies by 0.37, and 0.37 times 0.37 is about 0.14."
+    },
+    {
+      "question": "Why do two colliding spikes vanish?",
+      "options": [
+        "Each runs into the other's refractory wake",
+        "They cancel like opposite charges",
+        "The solver stops them"
+      ],
+      "correct": 0,
+      "why": "Sodium channels behind a spike are inactivated for a while."
+    },
+    {
+      "question": "Which change makes an unmyelinated axon conduct faster?",
+      "options": [
+        "A thicker axon",
+        "A thinner axon",
+        "A longer axon"
+      ],
+      "correct": 0,
+      "why": "Speed grows with the square root of the radius."
+    }
+  ]
+}

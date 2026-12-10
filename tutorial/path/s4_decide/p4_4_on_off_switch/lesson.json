@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p4_4_on_off_switch",
+  "title": "The on/off switch",
+  "version": "0.1.0",
+  "summary": "An ON cue starts a memory and an OFF cue, through an inhibitory eraser, switches it off.",
+  "misconception": {
+    "statement": "A memory held by activity fades by itself, so you can't switch it off on purpose.",
+    "why_plausible": "Forgetting feels passive.",
+    "correct_view": "A bistable group can be switched off actively by inhibition at a chosen moment.",
+    "how_attacked": "stuck_on shows the memory staying on; build_off adds the inhibitory eraser; weak_eraser finds the strength needed."
+  },
+  "learning_goals": ["Build an OFF switch for a memory.", "Explain two stable states as one bit of memory."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Goldman-Rakic PS (1995) Cellular basis of working memory. Neuron 14:477-485.",
+    "Hopfield JJ (1982) Neural networks and physical systems with emergent collective computational abilities. PNAS 79:2554-2558."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "on_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "memory",
+        "size": 20,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "brake",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {"id": "off_cue", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "eraser",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "on_cue_to_memory",
+        "pre": "on_cue",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_memory",
+        "pre": "memory",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 0.15,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 80.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "memory_to_brake",
+        "pre": "memory",
+        "post": "brake",
+        "synapse": "bionet.exp_cond",
+        "conn": {"FixedInDegree": 10},
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "brake_to_memory",
+        "pre": "brake",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 15.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      },
+      {
+        "id": "off_cue_to_eraser",
+        "pre": "off_cue",
+        "post": "eraser",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "eraser_to_memory",
+        "pre": "eraser",
+        "post": "memory",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 3.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "memory", "state": "v", "neurons": [0]}]},
+  "layout": {"on_cue": [0.0, -140.0], "off_cue": [0.0, 224.0], "eraser": [252.0, 224.0], "memory": [420.0, -56.0], "brake": [700.0, -56.0]},
+  "instruments": [{"kind": "raster", "title": "Spikes", "pops": ["on_cue", "off_cue", "eraser", "memory", "brake"]}],
+  "steps": [
+    {
+      "id": "stuck_on",
+      "title": "Stuck on",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 300.0, "t_end_ms": 600.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "After the ON cue, the memory stays on"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 800.0, "t_end_ms": 1000.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "The OFF cue at 600 ms does nothing yet"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "This is the memory from the last lesson, with its brake, plus an OFF cue at 600 ms that isn't wired to anything. Press Run: once on, the memory stays on.",
+        "watch": "The memory from last time, plus an OFF cue that is not wired yet. Run it."
+      },
+      "proj_setup": [
+        {"proj": "off_cue_to_eraser", "name": "weight", "value": 0.0},
+        {"proj": "eraser_to_memory", "name": "weight", "value": 0.0}
+      ],
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0},
+        {"at_ms": 600.0, "pop": "off_cue", "name": "rate", "value": 0.2},
+        {"at_ms": 650.0, "pop": "off_cue", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_off",
+      "title": "Wire the OFF switch",
+      "body": {
+        "type": "narrative",
+        "text": "The OFF cue is made of excitatory neurons. To switch the memory off, drop the eraser group on the outline. Link the OFF cue to it, then link the eraser to the memory with the kind of link that silences it."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0},
+        {"at_ms": 600.0, "pop": "off_cue", "name": "rate", "value": 0.2},
+        {"at_ms": 650.0, "pop": "off_cue", "name": "rate", "value": 0.0}
+      ],
+      "build": [{"pop": "eraser"}, {"proj": "off_cue_to_eraser"}, {"proj": "eraser_to_memory"}]
+    },
+    {
+      "id": "predict_off",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "The ON cue comes at 100 ms and the OFF cue at 600 ms. What will the memory do after 600 ms?",
+        "answer": {"kind": "choice", "options": ["Keep firing", "Go quiet", "Fire even faster"], "correct": 1},
+        "observe": [
+          {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 300.0, "t_end_ms": 600.0}},
+          {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 700.0, "t_end_ms": 1000.0}}
+        ],
+        "explanation": "The memory goes quiet after the OFF cue. Same trick as the knee-jerk: when you only have excitement, add a middle neuron that inhibits.",
+        "option_why": [
+          "The OFF cue now excites the eraser, and the eraser is a brake on the memory.",
+          "",
+          "The eraser's link is an Inhibit link. It pushes the memory down."
+        ]
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0},
+        {"at_ms": 600.0, "pop": "off_cue", "name": "rate", "value": 0.2},
+        {"at_ms": 650.0, "pop": "off_cue", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "A switch made of neurons",
+      "body": {
+        "type": "narrative",
+        "text": "ON starts the loop, and the loop holds itself. OFF fires the eraser, whose brake stops the loop long enough to break it. Then quiet holds itself too.\n\nTwo steady states and two cues to move between them: a light switch, or one bit of memory."
+      },
+      "under_the_hood": "Engineers call a circuit with two stable states a **flip-flop**; computer memory is built from billions of them. In the brain, switching like this lets a thought be held and then dropped.\n\n**Go deeper:** Textbook lesson 1.7."
+    },
+    {
+      "id": "weak_eraser",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "The eraser is now too weak to switch the memory off. Find a strength that works.",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 300.0, "t_end_ms": 600.0}},
+            "test": {"op": "ge", "value": 10.0},
+            "say": "After the ON cue, the memory stays on"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "memory", "window": {"t_start_ms": 700.0, "t_end_ms": 1000.0}},
+            "test": {"op": "le", "value": 1.0},
+            "say": "After the OFF cue, the memory is quiet"
+          }
+        ],
+        "hints": [
+          "The eraser's brake must stop every memory neuron at once.",
+          "Go up until the memory goes quiet after 600 ms.",
+          "Try 3."
+        ],
+        "explanation": "A brake that is too weak only slows the loop down, and it picks up again. A strong one breaks it."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "on_cue", "name": "rate", "value": 0.1},
+        {"at_ms": 150.0, "pop": "on_cue", "name": "rate", "value": 0.0},
+        {"at_ms": 600.0, "pop": "off_cue", "name": "rate", "value": 0.2},
+        {"at_ms": 650.0, "pop": "off_cue", "name": "rate", "value": 0.0}
+      ],
+      "proj_setup": [{"proj": "eraser_to_memory", "name": "weight", "value": 0.2}],
+      "controls": {
+        "proj_visible": [{"proj": "eraser_to_memory", "name": "weight"}],
+        "proj_changeable": [{"proj": "eraser_to_memory", "name": "weight", "min": 0.0, "max": 10.0, "step": 0.1}]
+      },
+      "proj_solution": [{"proj": "eraser_to_memory", "name": "weight", "value": 3.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does the memory stay off after the OFF cue is over?",
+        "model_answer": "Once every memory neuron is quiet, nothing is left to excite the loop, so quiet keeps itself going just like firing did."
+      }
+    }
+  ],
+  "remember": "A braking neuron can switch a memory off. Then quiet holds itself, just like firing did.",
+  "recap": [
+    "An ON cue starts a self-sustaining group.",
+    "An inhibitory eraser switches it off.",
+    "Two stable states make one bit of memory."
+  ],
+  "labels": {
+    "on_cue": {"text": "ON cue"},
+    "memory": {"text": "Memory"},
+    "brake": {"text": "Brake"},
+    "memory_to_memory.weight": {"text": "Loop strength", "unit": "nS"},
+    "off_cue": {"text": "OFF cue"},
+    "eraser": {"text": "Eraser"},
+    "eraser_to_memory.weight": {"text": "Eraser strength", "unit": "nS"}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p185",
+  "kind": "spot_the_slip",
+  "title": "How fast is the spike?",
+  "book": {
+    "pages": [
+      185,
+      194
+    ]
+  },
+  "lesson": "bionet.tutorial.t05_12_ap_propagation",
+  "page": 185,
+  "claim": "The textbook reads about 2.5 ms per mm off a figure. The spike reaches 1 mm at 2.41 ms and 2 mm at 4.39 ms.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "What is the speed between 1 mm and 2 mm?",
+    "options": [
+      "About 0.4 mm per ms",
+      "About 0.5 mm per ms",
+      "About 2.5 mm per ms"
+    ],
+    "correct": 1
+  },
+  "correction": "1 mm in 1.98 ms is about 0.5 mm per ms. The 2.5 ms counts the start-up at the end of the axon."
+}

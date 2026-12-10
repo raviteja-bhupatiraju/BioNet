@@ -1,0 +1,32 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+────────────
+ Nextest run ID 44049e2f-a259-4d4c-8cb6-f96486cbaad4 with nextest profile: default
+    Starting 23 tests across 2 binaries
+        PASS [   0.006s] ( 1/23) bionet-tutorial-check widgets::tests::explorer_roundtrip_and_errors
+        PASS [   0.007s] ( 2/23) bionet-tutorial-check expr::tests::grammar
+        PASS [   0.007s] ( 3/23) bionet-tutorial-check text::tests::lengths
+        PASS [   0.008s] ( 4/23) bionet-tutorial-check expr::tests::errors
+        PASS [   0.010s] ( 5/23) bionet-tutorial-check reader::tests::errors
+        PASS [   0.011s] ( 6/23) bionet-tutorial-check data::tests::ids
+        PASS [   0.033s] ( 7/23) bionet-tutorial-check reader::tests::parses_all_directives
+        PASS [   0.034s] ( 8/23) bionet-tutorial-check::suite structure::figures_valid
+        PASS [   0.034s] ( 9/23) bionet-tutorial-check::suite structure::core_requests_valid
+        PASS [   0.039s] (10/23) bionet-tutorial-check::suite lessons::widget_specs_valid
+        PASS [   0.039s] (11/23) bionet-tutorial-check widgets::tests::stepper_and_field
+        PASS [   0.039s] (12/23) bionet-tutorial-check::suite structure::manifest_consistent
+        PASS [   0.040s] (13/23) bionet-tutorial-check::suite structure::schema_files_valid
+        PASS [   0.018s] (14/23) bionet-tutorial-check::suite structure::glossary_valid
+        PASS [   0.053s] (15/23) bionet-tutorial-check::suite lessons::copyright_lint
+        PASS [   0.031s] (16/23) bionet-tutorial-check::suite structure::coverage_complete
+        PASS [   0.058s] (17/23) bionet-tutorial-check::suite lessons::writing_level
+        PASS [   0.130s] (18/23) bionet-tutorial-check::suite lessons::lessons_parse_and_validate
+        PASS [   0.219s] (19/23) bionet-tutorial-check::suite lessons::tutorial_pinned_values
+        PASS [   0.250s] (20/23) bionet-tutorial-check::suite lessons::checker_rejects_wrong_runs
+        PASS [   2.042s] (21/23) bionet-tutorial-check::suite lessons::r0_lessons_pass_on_ref
+        PASS [   5.047s] (22/23) bionet-tutorial-check::suite julia::julia_runner_smoke
+        SLOW [> 60.000s] (─────) bionet-tutorial-check::suite julia::julia_lessons_pass
+        SLOW [>120.000s] (─────) bionet-tutorial-check::suite julia::julia_lessons_pass
+        SLOW [>180.000s] (─────) bionet-tutorial-check::suite julia::julia_lessons_pass
+        PASS [ 189.312s] (23/23) bionet-tutorial-check::suite julia::julia_lessons_pass
+────────────
+     Summary [ 189.313s] 23 tests run: 23 passed (1 slow), 0 skipped

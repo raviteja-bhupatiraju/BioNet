@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p85",
+  "kind": "spot_the_slip",
+  "title": "Which way does the current flow?",
+  "book": {
+    "pages": [
+      85
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_03_alpha_conductance",
+  "page": 85,
+  "claim": "On page 85 two sentences give opposite rules for when a synaptic current excites.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "A synapse with E_syn = 0 mV acts on a cell at -65 mV. What happens?",
+    "options": [
+      "Current flows in and excites the cell",
+      "Current flows out and inhibits the cell",
+      "No current flows"
+    ],
+    "correct": 0
+  },
+  "correction": "When E_syn - V is positive, the current pushes the voltage up. That is an excitatory current."
+}

@@ -1,0 +1,125 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.7"
+    ],
+    "items": [
+      "2.7",
+      "2.8"
+    ],
+    "pages": [
+      57,
+      58
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 2.6,
+      "metric": "rate_hz",
+      "pop": "plain_20",
+      "tol": 0.2,
+      "window_ms": [
+        0,
+        20000
+      ]
+    },
+    {
+      "approx": 7.1,
+      "metric": "rate_hz",
+      "pop": "plain_50",
+      "tol": 0.5,
+      "window_ms": [
+        0,
+        20000
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 20000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "plain_06"
+      },
+      {
+        "count_max": 21,
+        "count_min": 19,
+        "pop": "plain_10"
+      },
+      {
+        "count_max": 53,
+        "count_min": 51,
+        "pop": "plain_20"
+      },
+      {
+        "count_max": 84,
+        "count_min": 82,
+        "pop": "plain_30"
+      },
+      {
+        "count_max": 115,
+        "count_min": 113,
+        "pop": "plain_40"
+      },
+      {
+        "count_max": 143,
+        "count_min": 141,
+        "pop": "plain_50"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "refr_06"
+      },
+      {
+        "count_max": 17,
+        "count_min": 15,
+        "pop": "refr_10"
+      },
+      {
+        "count_max": 35,
+        "count_min": 33,
+        "pop": "refr_20"
+      },
+      {
+        "count_max": 46,
+        "count_min": 44,
+        "pop": "refr_30"
+      },
+      {
+        "count_max": 54,
+        "count_min": 52,
+        "pop": "refr_40"
+      },
+      {
+        "count_max": 60,
+        "count_min": 58,
+        "pop": "refr_50"
+      }
+    ],
+    "relations": [
+      {
+        "factor": 2.0,
+        "less": "refr_50",
+        "more": "plain_50"
+      }
+    ]
+  },
+  "one_line": "Twelve normalized neurons show a rate that grows with the current and saturates once a refractory period is added.",
+  "schema": 1,
+  "tags": [
+    "f_i_curve",
+    "refractoriness"
+  ],
+  "title": "f-I curve with and without a refractory period",
+  "try_this": [
+    "Predict the rate at 2 A without refractory period from f = 1/(tau ln(I/(I - 0.632))) = 2.6 Hz, then compare with the raster count.",
+    "Change t_ref to 100 ms in all refractory neurons and see how the saturation level moves.",
+    "Set one current just above the rheobase, for example i_e = 0.65 nA, and note how long the first spike takes."
+  ],
+  "what_to_watch": "Count the dots in each raster over the 20 s run. The pairs have the same current, but the second neuron of each pair has a 200 ms refractory period. At 0.6 A nothing fires: this is below the rheobase of 0.632 A. At 1 A the pairs differ little. At 5 A the neuron without refractory period fires more than twice as often."
+}

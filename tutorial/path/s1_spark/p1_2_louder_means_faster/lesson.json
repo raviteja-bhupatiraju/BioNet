@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p1_2_louder_means_faster",
+  "title": "Louder means faster",
+  "version": "0.1.0",
+  "summary": "Add a second neuron with a stronger push. The stronger push makes more spikes per second, not bigger spikes.",
+  "misconception": {
+    "statement": "A stronger input makes a neuron fire bigger spikes.",
+    "why_plausible": "Louder sounds and brighter lights feel bigger, and a loudspeaker makes bigger waves with more power.",
+    "correct_view": "Spikes are all or none. A stronger input raises the spike rate, not the spike size. Honest caveat: this model does not draw the spike shape; real spikes also keep their height.",
+    "how_attacked": "predict_b asks what a bigger push does; run_both shows both lines reaching the same firing line at different rates; twice sets a rate ratio."
+  },
+  "learning_goals": [
+    "Add a neuron to the bench.",
+    "Explain that spikes are all or none.",
+    "Explain that a stronger push means a higher spike rate."
+  ],
+  "components": ["bionet.lif"],
+  "references": ["Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics, ch. 1. Cambridge University Press."],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "neuron_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 250.0]
+        ]
+      },
+      {
+        "id": "neuron_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 350.0]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1200.0,
+    "probes": [{"pop": "neuron_a", "state": "v", "neurons": [0]}, {"pop": "neuron_b", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"neuron_a": [0.0, 0.0], "neuron_b": [336.0, 0.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltage",
+      "traces": [{"pop": "neuron_a", "state": "v", "neurons": [0]}, {"pop": "neuron_b", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["neuron_a", "neuron_b"]}
+  ],
+  "steps": [
+    {
+      "id": "add_b",
+      "title": "Meet neuron B",
+      "body": {
+        "type": "narrative",
+        "text": "Neuron A gets a steady push and ticks along. Let's give it a neighbour.\n\nDrag a Neuron from the shelf onto the dashed outline. Its push is set to 350. A has 250."
+      },
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}, {"pop": "neuron_b", "name": "i_e"}]},
+      "build": [{"pop": "neuron_b"}]
+    },
+    {
+      "id": "predict_b",
+      "title": "Guess first",
+      "body": {
+        "type": "prediction",
+        "prompt": "B gets a bigger push than A. What will B do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Fire bigger spikes, at the same pace",
+            "Fire faster: more spikes per second",
+            "Fire bigger and faster"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "mean_rate", "pop": "neuron_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+          {"metric": "mean_rate", "pop": "neuron_b", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}}
+        ],
+        "explanation": "B fires more often. Its spikes are not any bigger.",
+        "option_why": [
+          "That's how a loudspeaker works: more power, bigger wave. Watch the top of B's line.",
+          "",
+          "Faster, yes. But look how high each climb goes."
+        ]
+      },
+      "setup": [{"pop": "neuron_b", "name": "i_e", "value": 350.0}],
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}, {"pop": "neuron_b", "name": "i_e"}]}
+    },
+    {
+      "id": "run_both",
+      "title": "Press Run",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "mean_rate", "pop": "neuron_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+            "test": {"op": "approx", "value": 29.2, "tol": 1.5},
+            "say": "Neuron A fires about 29 times a second"
+          },
+          {
+            "query": {"metric": "mean_rate", "pop": "neuron_b", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+            "test": {"op": "approx", "value": 48.3, "tol": 2.0},
+            "say": "Neuron B fires about 48 times a second"
+          },
+          {
+            "query": {"metric": "v_max", "pop": "neuron_a", "window": {"t_start_ms": 0.0, "t_end_ms": 1200.0}},
+            "test": {"op": "between", "lo": -51.0, "hi": -49.5},
+            "say": "A's line tops out at the firing line"
+          },
+          {
+            "query": {"metric": "v_max", "pop": "neuron_b", "window": {"t_start_ms": 0.0, "t_end_ms": 1200.0}},
+            "test": {"op": "between", "lo": -51.0, "hi": -49.5},
+            "say": "B's line tops out at the same firing line"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Both lines climb to the same firing line. B just gets there sooner, every time.",
+        "watch": "Run them side by side and compare A's line with B's."
+      },
+      "setup": [{"pop": "neuron_b", "name": "i_e", "value": 350.0}],
+      "controls": {"visible": [{"pop": "neuron_a", "name": "i_e"}, {"pop": "neuron_b", "name": "i_e"}]}
+    },
+    {
+      "id": "explain",
+      "title": "All or none",
+      "body": {
+        "type": "narrative",
+        "text": "A spike is all or none: the neuron either fires a full spike or nothing. So a neuron can't say \"a lot\" with a bigger spike.\n\nIt says \"a lot\" by firing more often. Like tapping faster, not harder."
+      },
+      "under_the_hood": "This simple model only records *when* each spike happens; it does not draw the spike's shape. Real spikes keep their height too: the Textbook track shows a realistic spike, drawn in full.\n\n**Go deeper:** Textbook lessons 1.1 and 2.7."
+    },
+    {
+      "id": "twice",
+      "title": "Make it yours",
+      "live": {"window_ms": 1200.0},
+      "body": {
+        "type": "challenge",
+        "goal": "Change B's push so that B fires exactly twice as fast as A.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "neuron_b", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "Neuron B fires"
+          }
+        ],
+        "hints": [
+          "A fires about 29 times a second. What should B do?",
+          "B needs about 58. Its push is somewhere around 400.",
+          "Try 410."
+        ],
+        "explanation": "At a push of about 410, B fires about 58 times a second: twice A's 29. Notice that doubling the rate did not need double the push."
+      },
+      "setup": [{"pop": "neuron_b", "name": "i_e", "value": 350.0}],
+      "controls": {
+        "visible": [{"pop": "neuron_a", "name": "i_e"}, {"pop": "neuron_b", "name": "i_e"}],
+        "changeable": [{"pop": "neuron_b", "name": "i_e", "min": 250.0, "max": 600.0, "step": 5.0}]
+      },
+      "solution": [{"pop": "neuron_b", "name": "i_e", "value": 410.0}],
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {"metric": "mean_rate", "pop": "neuron_b", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+          "den": {"metric": "mean_rate", "pop": "neuron_a", "window": {"t_start_ms": 200.0, "t_end_ms": 1200.0}},
+          "test": {"op": "between", "lo": 1.9, "hi": 2.1},
+          "say": "B fires twice as fast as A (1.9 to 2.1 times)"
+        }
+      ]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "How does a neuron say \"a lot\"? Answer in one sentence.",
+        "model_answer": "It fires more spikes per second; every spike has the same size."
+      }
+    }
+  ],
+  "remember": "Spikes are all or none: a stronger push makes more of them, not bigger ones.",
+  "recap": [
+    "Every spike has the same size: all or none.",
+    "A stronger push means more spikes per second.",
+    "Doubling the rate does not need double the push."
+  ],
+  "labels": {
+    "neuron_a": {"text": "Neuron A"},
+    "neuron_b": {"text": "Neuron B"},
+    "neuron_a.i_e": {"text": "Push", "unit": "pA"},
+    "neuron_b.i_e": {"text": "Push", "unit": "pA"}
+  }
+}

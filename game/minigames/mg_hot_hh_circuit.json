@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "mg_hot_hh_circuit",
+  "kind": "hotspot_hunt",
+  "title": "Parts of the squid circuit",
+  "book": {
+    "pages": [
+      128,
+      129
+    ],
+    "figures": [
+      "4.5"
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_04_hh_circuit",
+  "diagram": "tutorial/u04_conductance_models/t04_04_hh_circuit/widgets/w_hh_circuit.json",
+  "prompts": [
+    {
+      "text": "Find the membrane capacitor.",
+      "hotspot": "c_m"
+    },
+    {
+      "text": "Find the sodium conductance.",
+      "hotspot": "g_na"
+    },
+    {
+      "text": "Find the potassium conductance.",
+      "hotspot": "g_k"
+    },
+    {
+      "text": "Find the leak.",
+      "hotspot": "g_l"
+    },
+    {
+      "text": "Find the sodium battery.",
+      "hotspot": "e_na"
+    }
+  ]
+}

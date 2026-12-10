@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "diagram",
+  "id": "w_diffusion",
+  "title": "Diffusion and drift",
+  "caption": "Sodium crosses the membrane until the charge it carries pulls it back.",
+  "svg": "assets/diffusion.svg",
+  "credit": "Original drawing for BioNet, after the idea of Maida Fig. 4.2 (p. 122)",
+  "hotspots": [
+    {
+      "svg_id": "membrane",
+      "label": "A membrane that passes sodium only"
+    },
+    {
+      "svg_id": "na_left",
+      "label": "Sodium ions (crowded on the left)"
+    },
+    {
+      "svg_id": "cl_left",
+      "label": "Chloride ions cannot cross"
+    },
+    {
+      "svg_id": "charge_layer",
+      "label": "Charge piles up along the membrane",
+      "glossary": "reversal potential"
+    }
+  ],
+  "animation": {
+    "duration_s": 6,
+    "scrub": true,
+    "keyframes": [
+      {
+        "t_s": 0,
+        "hide": [
+          "charge_layer",
+          "na_right"
+        ],
+        "caption": "Start: both sides are neutral."
+      },
+      {
+        "t_s": 3,
+        "show": [
+          "na_right"
+        ],
+        "caption": "Sodium diffuses to the right."
+      },
+      {
+        "t_s": 6,
+        "show": [
+          "charge_layer"
+        ],
+        "caption": "Charge builds up and the flows balance."
+      }
+    ]
+  }
+}

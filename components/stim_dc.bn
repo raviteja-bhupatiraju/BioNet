@@ -1,0 +1,35 @@
+// Electrode (idiom I2): a constant current. A generated synapse whose pre population is a silent
+// single_spike (t_spike = 1e7 ms); it never receives a spike, it only delivers w into i_syn of every
+// generated neuron it is connected to. n_pre is the placeholder state of the required on pre rule.
+// i_syn is rewritten once per step; the neuron reads it at the start of its next step.
+component stim_dc : synapse {
+  id "book.stim_dc"; version "0.1.0"; rung 1; differentiable none;
+
+  param w : pA = 100 [-10000 .. 10000] live "Amplitude: the constant current delivered (set by the link's weight; negative hyperpolarizes).";
+
+  state n_pre : 1 = 0 "Count of presynaptic spikes received (a placeholder; the electrode ignores spikes).";
+  state i_syn : pA = w "Current delivered to the postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { n_pre += 1; }
+  on when t >= 0 ms { i_syn = w; }
+
+  doc {
+    one "A constant current clamp: it pushes the same current w into a neuron from the first step to the last, like the bias current of a patch-clamp experiment.";
+    paragraph "Many experiments start with the simplest possible stimulus: inject a fixed current and watch what the neuron does. This component is that electrode. It is wired into a network like a synapse (from a silent single-spike source, which never fires), but it ignores spikes completely: every step it writes its amplitude w into the current input of the neuron it is connected to. The amplitude is the link's weight, so it can be changed while the simulation runs. A positive w depolarizes, a negative w hyperpolarizes. Use it when the neuron has no bias parameter of its own, or when several electrodes should be added together, because currents from different electrodes onto one neuron simply sum.";
+    derivation "Waveform: I(t) = w for all t >= 0. The neuron integrates it with its own solver, so the delivered current is exact at every step. For a leaky integrate-and-fire neuron with R = tau_m/c_m = 0.08 mV/pA (tau_m = 20 ms, c_m = 250 pF) a step to w = 300 pA moves the voltage towards v_rest + R w = v_rest + 24 mV as v(t) = v_rest + 24 mV (1 - exp(-t/20 ms)). The rheobase is the largest w that never fires: c_m (v_th - v_rest)/tau_m = 187.5 pA for the defaults. Wiring: a single-spike source with t_spike = 1e7 ms to the target, OneToOne or AllToAll, weight = w; the electrode is lumped per target neuron, so every target receives w once however many source neurons feed it.";
+    grounding "Established: current injection through a patch pipette or sharp electrode is the standard way to probe a neuron's input-output behaviour, and a long constant current is the usual way to measure firing rate against current. Abstraction: the current is ideal, with no electrode capacitance, no series resistance and no noise. Engineering choice: the electrode is built as a synapse so that existing generated neurons can receive it without any engine change.";
+    ref "Maida AS (2015) Brain Simulation, pp. 67-68 (Fig 2.13) and pp. 124-127 (Hodgkin-Huxley current stimuli).";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    simplifies "book.stim_step";
+    misconception "An injected current sets the membrane voltage. It sets the rate of charging; the voltage that results depends on the leak, v_inf = v_rest + R w for a passive membrane.";
+    misconception "A bigger current always makes a neuron fire faster in proportion. Below the rheobase it does not fire at all, and well above it the refractory period caps the rate.";
+    experiment "Connect the constant-current electrode with w = 300 pA to an integrate-and-fire neuron for current synapses and check that it fires at 39.4 Hz, then lower w to 180 pA and check that it stays silent.";
+    experiment "Connect two electrodes of 100 pA to the same neuron and compare the result with one electrode of 200 pA: they are identical.";
+    status "engineering trick";
+  }
+}

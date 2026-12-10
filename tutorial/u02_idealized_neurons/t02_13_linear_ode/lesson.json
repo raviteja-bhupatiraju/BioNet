@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_13_linear_ode",
+  "title": "The one equation behind it all",
+  "version": "0.1.0",
+  "summary": "The RC circuit, the battery circuit and the integrate-and-fire neuron share one equation, dv/dt = a v + b. Solve it once, find its fixed point and time constant, and check the formula against the simulation.",
+  "misconception": {
+    "statement": "Each new circuit needs a new solution.",
+    "why_plausible": "Each circuit in this unit was introduced with its own derivation and its own formula.",
+    "correct_view": "Every equation of the form dv/dt = a v + b has the same solution: exponential relaxation to -b/a with time constant -1/a when a is negative. Honest caveat: this holds only while a and b are constant; with changing input, numerical methods take over.",
+    "how_attacked": "predict_ab and formula_check compute the model cell's fixed point and curve from the general solution."
+  },
+  "learning_goals": [
+    "Recognise the linear form behind RC, IF and later gating equations.",
+    "Solve it with an initial condition.",
+    "Connect tau = -1/a."
+  ],
+  "components": [
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.6 (annotated bibliography) and appendix 2.7.1, pp. 73-74.",
+    "Koch C (1999) Biophysics of Computation. Oxford University Press.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press.",
+    "Gabbiani F, Cox SJ (2010) Mathematics for Neuroscientists. Academic Press."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell_a",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            20.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "cell_b",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 25.0,
+    "probes": [
+      {
+        "pop": "cell_a",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "simple_form",
+      "title": "One form, many circuits",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Look back at this unit. The RC discharge, the battery circuit and the integrate-and-fire neuron all have the same form: dv/dt = a x v + b. Learn to solve it once and you can solve them all."
+      }
+    },
+    {
+      "id": "solution",
+      "title": "The solution",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The solution is v(t) = -b/a + (v0 + b/a) x e^(a t). If a is negative, write tau = -1/a. Then v relaxes to -b/a with time constant tau."
+      }
+    },
+    {
+      "id": "explore_linear",
+      "title": "Shape the curve",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Move a, b and the start value v0. The curve always heads for -b/a when a is negative. The time constant -1/a sets how fast. Make a positive and the curve runs away."
+      }
+    },
+    {
+      "id": "predict_ab",
+      "title": "Find the fixed point",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "For the model cell, dv/dt = -(v - v_rest)/tau + I/C. What is the fixed point -b/a for v_rest = -65 mV, tau = 20 ms, C = 250 pF and I = 250 pA, in mV? Tip: the fixed point is where dv/dt = 0.",
+        "answer": {
+          "kind": "numeric",
+          "value": -45.0,
+          "tol": 0.5,
+          "unit": "mV"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell_a",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 20.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "Setting dv/dt = 0 gives the same answer. a = -1/tau and b = v_rest/tau + I/C. So -b/a = v_rest + I x tau/C = -65 + 20 = -45 mV."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula_check",
+      "title": "Does the formula match?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell_a",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.05
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -57.131,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "cell_a",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.05
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -52.358,
+              "tol": 0.02
+            }
+          }
+        ],
+        "on_fail": "v(t) = -45 - 20 e^(-t/20) predicts -57.13 mV at 10 ms and -52.36 mV at 20 ms.",
+        "explanation": "The simulation matches the formula to the last digit shown. BioNet's model cell uses exactly this solution for each step."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "cell_a",
+              "state": "v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further_reading",
+      "title": "Where to read more",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Good next books are Koch (1999), Dayan and Abbott (2001), Protopapas and colleagues (1998), and Gabbiani and Cox (2010). They cover these circuits and methods in more depth."
+      }
+    },
+    {
+      "id": "positive_a",
+      "title": "What if a > 0?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "What would happen if a were positive?",
+        "model_answer": "The exponential would grow. v would run away from -b/a instead of settling. The fixed point would be unstable; Unit 7 returns to this."
+      }
+    }
+  ],
+  "recap": [
+    "dv/dt = a v + b gives v = -b/a + (v0 + b/a) exp(a t).",
+    "tau = -1/a.",
+    "It settles if a < 0 and runs away if a > 0."
+  ],
+  "quiz": [
+    {
+      "question": "dv/dt = -v/5 + 2 has the fixed point...",
+      "options": [
+        "2",
+        "10",
+        "-10"
+      ],
+      "correct": 1,
+      "why": "-b/a = -2/(-1/5) = 10.",
+      "option_why": [
+        "2 is the input term alone. At the fixed point the decay -v/5 must cancel it.",
+        "",
+        "The sign flipped. The input pushes v up until the decay balances it, so the value is positive."
+      ]
+    },
+    {
+      "question": "Its time constant is...",
+      "options": [
+        "2",
+        "5",
+        "10"
+      ],
+      "correct": 1,
+      "why": "tau = -1/a = 5.",
+      "option_why": [
+        "2 is the input term, which sets the end value, not the speed. The time constant comes from the decay term alone.",
+        "",
+        "10 is the fixed point, where v settles. The time constant says how fast it gets there."
+      ]
+    }
+  ],
+  "layout": {
+    "cell_a": [
+      0.0,
+      0.0
+    ]
+  },
+  "book": {
+    "pages": [
+      73,
+      74
+    ]
+  }
+}

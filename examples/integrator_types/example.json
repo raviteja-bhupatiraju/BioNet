@@ -1,0 +1,37 @@
+{
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 2000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "leaky"
+      },
+      {
+        "count_max": 32,
+        "count_min": 30,
+        "pop": "perfect"
+      },
+      {
+        "count_max": 13,
+        "count_min": 6,
+        "pop": "quadratic"
+      }
+    ]
+  },
+  "one_line": "A weak current of 60 pA makes a perfect integrator fire, leaves a leaky one silent and gives a quadratic one a slow beat.",
+  "schema": 1,
+  "tags": [
+    "single_neuron",
+    "f_i_curve"
+  ],
+  "title": "Leak or no leak: three ways to add up input",
+  "try_this": [
+    "Lower the current to 10 pA in all three. Which one still fires?",
+    "Raise the current to 200 pA in all three. Which neuron is now the fastest?",
+    "Find the smallest current that makes the leaky neuron fire. Is it near 187.5 pA?"
+  ],
+  "what_to_watch": "All three neurons get the same weak current. The perfect integrator has no leak, so every bit of charge adds up and it fires 31 times in 2 seconds. The leaky neuron loses charge as fast as it gets it, settles below threshold and never fires. The quadratic neuron is in between: it fires 9 times, slowly, because 60 pA is just above its own threshold."
+}

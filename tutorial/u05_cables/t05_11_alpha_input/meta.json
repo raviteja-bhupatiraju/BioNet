@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_11_alpha_input",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_10_constant_input",
+    "t03_03_alpha_conductance"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "brief"
+    },
+    "predict_far": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "brief"
+    },
+    "fig514a": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "brief",
+      "figures": [
+        "5.14"
+      ]
+    },
+    "fig514b": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "spread",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "5.14"
+      ]
+    },
+    "outlasts": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "spread"
+    },
+    "predict_big_step": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "step"
+    },
+    "big_step": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "step",
+      "note": "Plan manipulation realised as a checkpoint: dt is set by the step (learners cannot change dt)."
+    },
+    "reach_far": {
+      "reader_anchor": "brief",
+      "note": "Bonus lab (user mandate)."
+    },
+    "dendrite_distance": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "spread"
+    }
+  },
+  "pins": [
+    {
+      "step": "fig514a",
+      "condition": "trace_max of cable[120].v in [0, 9.9) ms",
+      "value": 8.934379577636719,
+      "tol": 0.0017868759155273439
+    },
+    {
+      "step": "fig514a",
+      "condition": "(trace_max of cable[120].v in [0, 9.9) ms) - (trace_max of cable[160].v in [0, 9.9) ms)",
+      "value": 7.954039931297302,
+      "tol": 0.0015908079862594605
+    },
+    {
+      "step": "fig514a",
+      "condition": "(trace_max of cable[160].v in [0, 9.9) ms) - (trace_max of cable[200].v in [0, 9.9) ms)",
+      "value": 0.8122069984674454,
+      "tol": 0.0001624413996934891
+    },
+    {
+      "step": "fig514a",
+      "condition": "crossing_time of cable[160].v in [0, 9.9) ms",
+      "value": 1.6361045422978782,
+      "tol": 0.00032722090845957566
+    },
+    {
+      "step": "fig514a",
+      "condition": "crossing_time of cable[200].v in [0, 9.9) ms",
+      "value": 6.004273810410306,
+      "tol": 0.0012008547620820614
+    },
+    {
+      "step": "fig514a",
+      "condition": "(trace_at of cable[160].v at 7 ms) - (trace_at of cable[160].v at 4 ms)",
+      "value": 0.29927706718444824,
+      "tol": 5.985541343688965e-05
+    },
+    {
+      "step": "fig514a",
+      "condition": "(trace_at of cable[160].v at 7 ms) - (trace_at of cable[160].v at 9.9 ms)",
+      "value": 0.05899256467819214,
+      "tol": 1.1798512935638428e-05
+    },
+    {
+      "step": "fig514a",
+      "condition": "(trace_at of cable[200].v at 9.9 ms) - (trace_at of cable[200].v at 8 ms)",
+      "value": 0.05472901463508606,
+      "tol": 1.0945802927017213e-05
+    },
+    {
+      "step": "fig514b",
+      "condition": "trace_at of cable[120].v at 2.5 ms",
+      "value": 6.067015647888184,
+      "tol": 0.0012134031295776369
+    },
+    {
+      "step": "fig514b",
+      "condition": "trace_at of cable[120].v at 9.9 ms",
+      "value": 1.6242783069610596,
+      "tol": 0.0003248556613922119
+    },
+    {
+      "step": "fig514b",
+      "condition": "(trace_at of cable[160].v at 2.5 ms) / (trace_at of cable[120].v at 2.5 ms)",
+      "value": 0.04143410566816212,
+      "tol": 8.286821133632425e-06
+    },
+    {
+      "step": "fig514b",
+      "condition": "(trace_at of cable[160].v at 9.9 ms) / (trace_at of cable[120].v at 9.9 ms)",
+      "value": 0.5660955827168515,
+      "tol": 0.00011321911654337029
+    },
+    {
+      "step": "big_step",
+      "condition": "trace_max of cable[120].v in [0, 9.9) ms",
+      "value": 8.687450408935547,
+      "tol": 0.0017374900817871094
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_06_hh_numerics",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Simulating HH step by step",
+  "summary": "Follow a classic recipe for simulating Hodgkin-Huxley: rates, gates, conductances, voltage, each with an exponential Euler update and the gates staggered by half a step. Then compare it with BioNet's RK4.",
+  "misconception": {
+    "statement": "There is one correct way to simulate Hodgkin-Huxley.",
+    "why_plausible": "A program printed line by line invites the idea that this program is the model.",
+    "correct_view": "Different integrators (staggered exponential Euler, RK4) give nearly the same spikes; what matters is stability and accuracy at the chosen step. Honest caveat: at large steps the methods do differ, and some fail.",
+    "how_attacked": "predict_match and book_vs_rk4 run the staggered scheme and RK4 side by side on the same pulse; rheobase_book shows the staggered scheme reproducing the reference numbers."
+  },
+  "learning_goals": [
+    "Explain the update order: rates, gates, conductances, voltage.",
+    "Explain the staggered (leapfrog) scheme and why it is second order.",
+    "Handle the 0/0 points of the rate functions.",
+    "Compare the staggered scheme with RK4 on the same input."
+  ],
+  "components": [
+    "book.hh_book",
+    "bionet.hh",
+    "bionet.single_spike",
+    "book.stim_step"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 133-143.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "book",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "rk4",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "b230",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            230.0
+          ],
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "b630",
+        "size": 1,
+        "component": "book.hh_book",
+        "params": [
+          [
+            "i_e",
+            630.0
+          ],
+          [
+            "phi",
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "electrode",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "pulse_book",
+        "pre": "electrode",
+        "post": "book",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.02,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      },
+      {
+        "id": "pulse_rk4",
+        "pre": "electrode",
+        "post": "rk4",
+        "synapse": "book.stim_step",
+        "conn": "OneToOne",
+        "weight": 10000.0,
+        "delay_ms": 0.02,
+        "params": [
+          [
+            "t_on",
+            0.5
+          ],
+          [
+            "t_off",
+            0.6
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 100.0,
+    "probes": [
+      {
+        "pop": "book",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rk4",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "b230",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "b630",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "recipe",
+      "title": "The recipe",
+      "body": {
+        "type": "narrative",
+        "text": "Each time step does four things. First compute the six rates from V. Then move each gate toward its steady value with the exponential update.\n\nNext compute the conductances and the sums σ1 and σ2. Finally move V toward V∞ = (σ2 + I)/σ1 with time constant C/σ1."
+      }
+    },
+    {
+      "id": "zero_over_zero",
+      "title": "Dividing zero by zero",
+      "body": {
+        "type": "narrative",
+        "text": "At V' = 25 mV the formula for α_m reads 0/0. The curve has no gap there, so its true value is the limit: what α_m approaches as V' gets close to 25. That value is 1.0. Try V' = 24.999 on a calculator and you get almost exactly 1.\n\nA program must catch this point and use the limit. α_n has the same problem at V' = 10 mV, where the limit is 0.1."
+      }
+    },
+    {
+      "id": "stagger",
+      "title": "Leapfrog",
+      "body": {
+        "type": "narrative",
+        "text": "The recipe updates the gates at half steps and the voltage at whole steps. The two leapfrog over each other.\n\nStaggering costs nothing extra, but it makes the method second-order accurate: halve the step and the error drops four times. A first-order method only halves its error."
+      }
+    },
+    {
+      "id": "predict_match",
+      "title": "Two methods",
+      "run_ms": 25.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "RK4 is a standard, very accurate ODE solver. The staggered method and BioNet's RK4 get the same 0.1-ms pulse. Will their spike peaks differ by more than 1 mV?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, by a lot",
+            "No, they nearly coincide"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "book",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            }
+          },
+          {
+            "metric": "v_max",
+            "pop": "rk4",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            }
+          }
+        ],
+        "explanation": "Both methods are accurate at a step of 0.02 ms. Their peaks differ by about a hundredth of a millivolt."
+      }
+    },
+    {
+      "id": "book_vs_rk4",
+      "title": "Compare",
+      "run_ms": 25.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "book",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 25.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rk4",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 25.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "book",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 25.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 39.4357,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "Both patches should receive the same 10 nA pulse from 0.5 to 0.6 ms. Reload the lesson to restore them.",
+        "explanation": "The two peaks differ by about 0.01 mV and the upstrokes cross -40 mV within a few microseconds of each other. Two different integrators, the same spike."
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "book",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            }
+          },
+          "b": {
+            "metric": "trace_max",
+            "pop": "rk4",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": -1.0,
+            "hi": 1.0
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "crossing_time",
+            "pop": "book",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            },
+            "level": -40.0
+          },
+          "b": {
+            "metric": "crossing_time",
+            "pop": "rk4",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 25.0
+            },
+            "level": -40.0
+          },
+          "test": {
+            "op": "between",
+            "lo": -0.1,
+            "hi": 0.1
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Staggered scheme and RK4",
+          "traces": [
+            {
+              "pop": "book",
+              "state": "v"
+            },
+            {
+              "pop": "rk4",
+              "state": "v"
+            }
+          ]
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "pop": "book",
+            "state": "v",
+            "neuron": 0
+          },
+          "b": {
+            "pop": "rk4",
+            "state": "v",
+            "neuron": 0
+          },
+          "abs": true
+        }
+      ]
+    },
+    {
+      "id": "predict_rheobase_book",
+      "title": "Two classic currents",
+      "body": {
+        "type": "prediction",
+        "prompt": "The program gets a steady 2.3 µA/cm² (230 pA) and 6.3 µA/cm² (630 pA). How many spikes does each fire in 100 ms?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "1 and 6",
+            "0 and 3",
+            "1 and 1"
+          ],
+          "correct": 0
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "b230",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "b630",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 100.0
+            }
+          }
+        ],
+        "explanation": "One spike near rheobase, and six regular spikes at the lowest current that fires steadily: Figure 4.10."
+      }
+    },
+    {
+      "id": "rheobase_book",
+      "title": "The reference numbers",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "b230",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "b230",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 7.24,
+              "tol": 0.1
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "b630",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "b630",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.56,
+              "tol": 0.1
+            }
+          }
+        ],
+        "on_fail": "The two patches need input currents (i_e) of 230 and 630 pA. Reload the lesson to restore them.",
+        "explanation": "One spike at 7.24 ms, and six spikes starting at 2.56 ms: exactly the published reference program."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "title": "Fig 4.10 re-created",
+          "traces": [
+            {
+              "pop": "b230",
+              "state": "v"
+            },
+            {
+              "pop": "b630",
+              "state": "v"
+            }
+          ],
+          "overlays": [
+            {
+              "csv": "book/reference/out/fig4_11.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig 4.10a",
+              "figure": "4.10"
+            },
+            {
+              "csv": "book/reference/out/fig4_11_6p3.csv",
+              "x_col": "t_ms",
+              "y_col": "v",
+              "label": "published curve, Fig 4.10b",
+              "figure": "4.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book_vs_matlab",
+      "title": "Against the MATLAB reference",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "b230",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "on_fail": "Patch b230 needs i_e = 230 pA. Reload the lesson to restore it.",
+        "explanation": "The staggered scheme in BioNet follows the published MATLAB reference program to within rounding."
+      },
+      "extra_conditions": [
+        {
+          "kind": "reference",
+          "trace": {
+            "pop": "b230",
+            "state": "v",
+            "neuron": 0
+          },
+          "csv": "book/reference/out/fig4_11.csv",
+          "t_col": "t_ms",
+          "y_col": "v",
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 100.0
+          },
+          "stat": "max_abs",
+          "test": {
+            "op": "le",
+            "value": 0.0001
+          }
+        }
+      ]
+    },
+    {
+      "id": "shifted_zero",
+      "title": "Hodgkin and Huxley's zero",
+      "body": {
+        "type": "narrative",
+        "text": "In 1952 voltages were measured from rest, so rest was 0 mV. To get their version, add 65 mV to every voltage constant.\n\nBioNet uses the modern convention, with rest at -65 mV. The physics is the same."
+      }
+    },
+    {
+      "id": "verify",
+      "title": "Why a reference implementation?",
+      "body": {
+        "type": "reflection",
+        "prompt": "A published MATLAB program serves as a check for your own code. How would you use it?",
+        "model_answer": "Run both programs on the same input and compare the voltage traces step by step. Any difference beyond rounding points to a bug in one of them."
+      }
+    }
+  ],
+  "recap": [
+    "Rates, then gates (exponential Euler), then σ1 and σ2, then V.",
+    "Catch the 0/0 points of α_m and α_n with their limits.",
+    "Staggering gates and voltage by half a step gives second-order accuracy.",
+    "Check your code against a reference implementation."
+  ],
+  "quiz": [
+    {
+      "question": "V∞ in the staggered update is...",
+      "options": [
+        "σ1/σ2",
+        "(σ2 + I)/σ1"
+      ],
+      "correct": 1,
+      "why": "Setting dV/dt = 0 in the voltage equation gives V = (σ2 + I)/σ1."
+    },
+    {
+      "question": "Staggering improves accuracy from O(Δt) to...",
+      "options": [
+        "O(Δt²)",
+        "O(1)"
+      ],
+      "correct": 0,
+      "why": "Half-step staggering is a leapfrog scheme; its error falls with the square of the step."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.9",
+      "4.10",
+      "4.11"
+    ],
+    "figures": [
+      "4.8",
+      "4.9",
+      "4.10",
+      "4.11",
+      "4.12"
+    ],
+    "pages": [
+      133,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+    ]
+  }
+}

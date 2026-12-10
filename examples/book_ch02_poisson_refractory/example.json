@@ -1,0 +1,108 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.15"
+    ],
+    "items": [
+      "2.19"
+    ],
+    "pages": [
+      70,
+      71,
+      72,
+      73
+    ],
+    "runs": [
+      {
+        "dt_ms": 1.0,
+        "label": "dt = 1 ms (book)"
+      },
+      {
+        "dt_ms": 0.1,
+        "label": "dt = 0.1 ms"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 30.0,
+      "metric": "rate_hz",
+      "note": "dt = 1 ms: mean rate 30 Hz despite the 2 ms dead time",
+      "pop": "stats",
+      "run": 0,
+      "tol": 1.5
+    },
+    {
+      "approx": 30.0,
+      "metric": "rate_hz",
+      "note": "dt = 0.1 ms: still 30 Hz",
+      "pop": "stats",
+      "run": 1,
+      "tol": 1.5
+    },
+    {
+      "approx": 33.333333333333336,
+      "metric": "isi_mean",
+      "note": "mean ISI = 1/rate",
+      "pop": "stats",
+      "run": 1,
+      "tol": 1.7
+    },
+    {
+      "approx": 0.9249,
+      "metric": "isi_cv",
+      "note": "CV = sqrt(1-p) rate dt/p",
+      "pop": "stats",
+      "run": 0,
+      "tol": 0.03
+    },
+    {
+      "approx": 0.9385,
+      "metric": "isi_cv",
+      "note": "CV close to 1 - rate t_ref = 0.94",
+      "pop": "stats",
+      "run": 1,
+      "tol": 0.03
+    },
+    {
+      "approx": 30.0,
+      "metric": "rate_hz",
+      "note": "the six trials of Fig. 2.15",
+      "pop": "trials",
+      "run": 0,
+      "tol": 4.0
+    }
+  ],
+  "difficulty": 1,
+  "expected": {
+    "duration_ms": 10000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 30650,
+        "count_min": 29350,
+        "pop": "stats"
+      },
+      {
+        "count_max": 1960,
+        "count_min": 1640,
+        "pop": "trials"
+      }
+    ]
+  },
+  "one_line": "Six irregular 30 Hz spike trains that are never closer than 2 ms, like Fig. 2.15, plus 100 neurons that check the statistics.",
+  "schema": 1,
+  "tags": [
+    "noise",
+    "refractoriness",
+    "coding"
+  ],
+  "title": "Poisson spike trains with a refractory period",
+  "try_this": [
+    "Raise t_ref to 10 ms: the rate stays 30 Hz, but the trains look more regular.",
+    "Set t_ref to 0 and compare with the plain Poisson example book_ch02_poisson_trials.",
+    "Change dt to 0.1 ms: the shortest interval becomes 2.1 ms and the mean rate is still 30 Hz."
+  ],
+  "what_to_watch": "Look at the raster of the six trials: all fire about 30 times per second, but each train is different and irregular. Probe the last interval of trial 0. At dt = 1 ms it is never shorter than 3 ms, because after each spike the source is switched off for 2 ms. Beyond that dead time the intervals are as random as in a Poisson process."
+}

@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet:book_checks.v0",
+  "title": "BioNet book fields of example.json, schema v0",
+  "description": "Top-level keys `book` and `book_checks` of examples/book_*/example.json. Semantics: docs/plans/l-harness.md section 1 (owner: lane L-harness). Other example.json keys are governed by bionet-content.",
+  "type": "object",
+  "properties": {
+    "book": {
+      "$ref": "#/$defs/book"
+    },
+    "book_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    }
+  },
+  "$defs": {
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[1-7]\\.[0-9]+$"
+          },
+          "minItems": 1
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 292
+          }
+        },
+        "engine": {
+          "const": "julia"
+        },
+        "overlay": {
+          "type": "string",
+          "pattern": "^book/reference/out/.+\\.csv$"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "sweeps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sweep"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "dt_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "duration_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          }
+        }
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "name",
+        "value"
+      ],
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "sweep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "node": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "values"
+          ]
+        },
+        {
+          "required": [
+            "range"
+          ]
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric"
+      ],
+      "properties": {
+        "metric": {
+          "enum": [
+            "spike_count",
+            "rate_hz",
+            "spike_times",
+            "first_spike_ms",
+            "isi_mean",
+            "isi_cv",
+            "probe_at",
+            "probe_max",
+            "probe_min",
+            "probe_mean",
+            "crossing_count",
+            "crossing_time",
+            "crossing_velocity",
+            "trace_diff",
+            "reference_trace",
+            "ratio",
+            "difference",
+            "sweep",
+            "run_error",
+            "weight_mean"
+          ]
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "pop": {
+          "type": "string"
+        },
+        "neuron": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neurons": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "window_ms": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "probe": {
+          "type": "string",
+          "pattern": "^[^.\\[\\]]+\\.[^.\\[\\]]+(\\[[0-9]+\\])?$"
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "proj": {
+          "type": "string"
+        },
+        "t_ms": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number"
+        },
+        "level_mv": {
+          "type": "number"
+        },
+        "nth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "distance_mm": {
+          "type": "number"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        },
+        "time_column": {
+          "type": "string"
+        },
+        "t_offset_ms": {
+          "type": "number"
+        },
+        "a": {
+          "$ref": "#/$defs/check"
+        },
+        "b": {
+          "$ref": "#/$defs/check"
+        },
+        "of": {
+          "$ref": "#/$defs/check"
+        },
+        "sweep": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "approx": {
+          "type": "number"
+        },
+        "tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "ge": {
+          "type": "number"
+        },
+        "gt": {
+          "type": "number"
+        },
+        "le": {
+          "type": "number"
+        },
+        "lt": {
+          "type": "number"
+        },
+        "undefined": {
+          "type": "boolean"
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "tol_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_abs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "monotone": {
+          "enum": [
+            "increasing",
+            "nondecreasing",
+            "decreasing"
+          ]
+        },
+        "first_above": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "between"
+          ],
+          "properties": {
+            "level": {
+              "type": "number"
+            },
+            "between": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

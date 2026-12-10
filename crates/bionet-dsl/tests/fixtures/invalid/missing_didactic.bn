@@ -1,0 +1,44 @@
+// Leaky integrate-and-fire neuron. Test fixture for bionet-dsl only (NOT the builtin bionet.lif).
+component lif : neuron {
+  id "test.lif";
+  version "0.1.0";
+  rung 4;
+  differentiable none;
+
+  param tau_m   : ms = 20  [1 .. 200]   live "Membrane time constant (tau_m = R_m C_m).";
+  param c_m     : pF = 250 [10 .. 1000] live "Membrane capacitance.";
+  param v_rest  : mV = -65 [-90 .. -40] live "Resting potential (leak reversal).";
+  param v_reset : mV = -65 [-90 .. -40] live "Voltage the membrane is reset to after a spike.";
+  param v_th    : mV = -50 [-70 .. 0]   live "Spike threshold.";
+  param t_ref   : ms = 2   [0 .. 50]    recompile "Absolute refractory period.";
+
+  state v : mV = v_rest "Membrane potential.";
+
+  port in  i_syn  : Current;
+  port out spikes : Spikes;
+
+  solver exp_euler;
+  max_dt 0.5 ms;
+
+  dynamics {
+    d(v)/dt = (v_rest - v)/tau_m + i_syn/c_m;
+  }
+
+  on when v >= v_th {
+    v = v_reset;
+    emit spikes;
+    refractory t_ref;
+  }
+
+  doc {
+    one "A leaky capacitor that emits a spike and resets whenever its voltage crosses a threshold.";
+    paragraph "The membrane is modelled as a capacitor C_m in parallel with a leak resistance R_m. Input current charges the capacitor while the leak pulls the voltage back to rest. Spike generation is not modelled biophysically: crossing v_th is declared a spike, the voltage is reset and held for a refractory period.";
+    grounding "Captures subthreshold integration and leak of real neurons; omits spike shape, adaptation, dendrites and ion-channel dynamics. Threshold and reset are phenomenological.";
+    ref "Lapicque 1907";
+    ref "Gerstner, Kistler, Naud, Paninski 2014, Neuronal Dynamics, ch. 1";
+    simplifies "bionet.adex";
+    misconception "A spike is the same as an activation value in an artificial neural network.";
+    experiment "Inject a constant current step and find the smallest current that makes the neuron fire (rheobase).";
+    status "useful abstraction";
+  }
+}

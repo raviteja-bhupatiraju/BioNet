@@ -1,0 +1,367 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_alpha_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_alpha",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell alpha v"
+    },
+    "probe_cell_dc_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_dc",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell dc v"
+    },
+    "probe_cell_pulses_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_pulses",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell pulses v"
+    },
+    "probe_cell_ramp_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_ramp",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell ramp v"
+    },
+    "probe_cell_sine_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_sine",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell sine v"
+    },
+    "probe_cell_step_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_step",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell step v"
+    },
+    "raster_cell_alpha": {
+      "kind": {
+        "target": {
+          "node": "cell_alpha",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell alpha"
+    },
+    "raster_cell_dc": {
+      "kind": {
+        "target": {
+          "node": "cell_dc",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell dc"
+    },
+    "raster_cell_pulses": {
+      "kind": {
+        "target": {
+          "node": "cell_pulses",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell pulses"
+    },
+    "raster_cell_ramp": {
+      "kind": {
+        "target": {
+          "node": "cell_ramp",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell ramp"
+    },
+    "raster_cell_sine": {
+      "kind": {
+        "target": {
+          "node": "cell_sine",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell sine"
+    },
+    "raster_cell_step": {
+      "kind": {
+        "target": {
+          "node": "cell_step",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell step"
+    }
+  },
+  "meta": {
+    "description": "One silent source drives six electrodes that inject a constant, step, pulse, ramp, alpha or sine current into six identical cells.",
+    "title": "Six current electrodes on identical neurons"
+  },
+  "populations": {
+    "cell_alpha": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Alpha pulse, peak 500 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_dc": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Constant 150 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_pulses": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Four 600 pA pulses of 10 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_ramp": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Ramp 0.5 pA/ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_sine": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Sine 175 pA + 60 pA at 25 Hz",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_step": {
+      "component": "bionet.lif_curr",
+      "label": "Cell: Step 300 pA, 100 to 400 ms",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "trigger": {
+      "component": "bionet.single_spike",
+      "label": "Silent source (never fires)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "trigger_to_alpha": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Alpha pulse, peak 500 pA",
+      "params": {
+        "t0": 100.0,
+        "tau": 5.0
+      },
+      "post": {
+        "node": "cell_alpha",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_alpha",
+      "weight": 500.0
+    },
+    "trigger_to_dc": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Constant 150 pA",
+      "params": {},
+      "post": {
+        "node": "cell_dc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_dc",
+      "weight": 150.0
+    },
+    "trigger_to_pulses": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Four 600 pA pulses of 10 ms",
+      "params": {
+        "n_pulses": 4.0,
+        "period": 100.0,
+        "t_on": 50.0,
+        "width": 10.0
+      },
+      "post": {
+        "node": "cell_pulses",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_pulse_train",
+      "weight": 600.0
+    },
+    "trigger_to_ramp": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Ramp 0.5 pA/ms",
+      "params": {
+        "slope": 0.5,
+        "t_off": 500.0,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "cell_ramp",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_ramp",
+      "weight": 0.0
+    },
+    "trigger_to_sine": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Sine 175 pA + 60 pA at 25 Hz",
+      "params": {
+        "dc": 175.0,
+        "freq": 0.025,
+        "t_on": 0.0
+      },
+      "post": {
+        "node": "cell_sine",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_sine",
+      "weight": 60.0
+    },
+    "trigger_to_step": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Step 300 pA, 100 to 400 ms",
+      "params": {
+        "t_off": 400.0,
+        "t_on": 100.0
+      },
+      "post": {
+        "node": "cell_step",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 300.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 600.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

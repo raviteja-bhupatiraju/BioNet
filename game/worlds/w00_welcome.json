@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "w0",
+  "unit": 0,
+  "title": "Welcome Bench",
+  "tagline": "Find your bench and press Run.",
+  "story": "Every scientist starts at a bench. Here is yours. Press Run and listen to your first neuron.",
+  "color": "accent",
+  "icon": "flask",
+  "pages": [
+    7,
+    8
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t00_01_welcome",
+      "kind": "level",
+      "bonus": [
+        {
+          "id": "all_predictions",
+          "kind": "predict_all",
+          "medal": "bronze",
+          "text": "Get both predictions right"
+        }
+      ]
+    },
+    {
+      "id": "bionet.lesson.00_basics",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t00_01_welcome"
+    }
+  ]
+}

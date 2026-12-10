@@ -1,0 +1,44 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 2000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 8,
+        "count_min": 6,
+        "pop": "burst_reader"
+      },
+      {
+        "count_max": 28,
+        "count_min": 28,
+        "pop": "bursts"
+      },
+      {
+        "count_max": 32,
+        "count_min": 32,
+        "pop": "regular"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "regular_reader"
+      }
+    ]
+  },
+  "one_line": "The same number of input spikes per second drives a neuron when packed into bursts, but not when spread out.",
+  "schema": 1,
+  "tags": [
+    "bursting",
+    "coding",
+    "synapses",
+    "timing"
+  ],
+  "title": "Bursts get through",
+  "try_this": [
+    "Slow down the spikes inside each burst: set its Rate inside a burst to 0.02 per ms (20 Hz). Does the burst reader still fire?",
+    "Raise the weight of the regular projection until its reader fires. How much stronger must it be?",
+    "Use 2 spikes per burst instead of 4. Is that still enough?"
+  ],
+  "what_to_watch": "Both readers receive 16 spikes per second through identical synapses. The bursts arrive in groups of four, 5 ms apart, so their effects pile up and the burst reader fires once per burst. The regular spikes come every 62.5 ms, so each small bump fades before the next one, and the regular reader never fires. Timing, not number, makes the difference."
+}

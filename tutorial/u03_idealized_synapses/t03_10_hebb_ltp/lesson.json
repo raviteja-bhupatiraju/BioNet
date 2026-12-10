@@ -1,0 +1,717 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_10_hebb_ltp",
+  "title": "Hebb's idea and the discovery of LTP",
+  "version": "0.1.0",
+  "summary": "Learning lives in synapses. You will read Hebb's rule, follow the 1973 discovery of long-term potentiation, give a simulated pathway a tetanus, and watch a rule without weakening run away.",
+  "misconception": {
+    "statement": "Any activity strengthens a synapse.",
+    "why_plausible": "'Use it or lose it' suggests that simply using a synapse makes it stronger.",
+    "correct_view": "In LTP protocols the input must drive strong postsynaptic firing; long low-frequency stimulation weakens synapses (LTD). Honest caveat: BioNet's built-in spike-timing rule weakens synapses only around postsynaptic spikes, so the low-frequency LTD protocol is described, not simulated.",
+    "how_attacked": "predict_tetanus asks for a guess; tetanus shows LTP after a burst that made the cell fire; runaway shows that strengthening without weakening runs away."
+  },
+  "learning_goals": [
+    "State Hebb's postulate and its causal, local reading.",
+    "Describe the tetanus (LTP) and low-frequency (LTD) protocols.",
+    "Write the rate rule: change in w proportional to r_pre x r_post.",
+    "Show that strengthening without weakening runs away."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond_stdp"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Hebb DO (1949) The Organization of Behavior. Wiley.",
+    "Bliss TVP, Lomo T (1973) Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit. J Physiol 232:331-356."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "path",
+        "size": 50,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.005
+          ]
+        ]
+      },
+      {
+        "id": "post",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "drive",
+        "size": 100,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ]
+        ]
+      },
+      {
+        "id": "cell",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "syn",
+        "pre": "path",
+        "post": "post",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.5,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.01
+          ],
+          [
+            "a_minus",
+            0.005
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "hebb",
+        "pre": "drive",
+        "post": "cell",
+        "synapse": "bionet.exp_cond_stdp",
+        "conn": "AllToAll",
+        "weight": 0.5,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ],
+          [
+            "tau_plus",
+            20.0
+          ],
+          [
+            "tau_minus",
+            20.0
+          ],
+          [
+            "a_plus",
+            0.01
+          ],
+          [
+            "a_minus",
+            0.0105
+          ],
+          [
+            "w_min",
+            0.0
+          ],
+          [
+            "w_max",
+            3.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 5000.0,
+    "probes": [
+      {
+        "pop": "post",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ],
+    "proj_probes": [
+      {
+        "proj": "syn",
+        "state": "w",
+        "synapses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "pavlov",
+      "title": "Learning by association",
+      "body": {
+        "type": "narrative",
+        "text": "Pavlov's dogs learned that a bell meant food. Nothing about a bell predicts food until experience links the two. This is associative learning.\n\nMost neuroscientists think such links are stored in synapses. A neural network with fixed synapses cannot learn or store anything new. From here on, the synapses of our models can change."
+      }
+    },
+    {
+      "id": "hebb_quote",
+      "title": "'Takes part in firing it'",
+      "body": {
+        "type": "narrative",
+        "text": "In 1949 Donald Hebb proposed a rule. When cell A repeatedly 'takes part in firing' cell B, something changes so that A becomes better at firing B.\n\nTwo things made this idea powerful. The rule is causal: A must help cause B's spike. And it is local: everything the synapse needs is available right at the synapse, with no central teacher."
+      }
+    },
+    {
+      "id": "bliss_lomo",
+      "title": "The 1973 experiment",
+      "body": {
+        "type": "narrative",
+        "text": "In 1973 Bliss and Lomo stimulated a pathway in the hippocampus of anaesthetised rabbits. The hippocampus is a brain region needed for forming new memories. First they measured the normal response to test pulses. Then they gave a tetanus: pulses at 10 to 20 per second for 10 to 15 seconds, which made the receiving cells fire hard.\n\nAfterwards the same test pulses gave bigger responses, for 30 minutes to 10 hours. This was the discovery of long-term potentiation, LTP. Later, long, slow stimulation at about 1 per second was found to weaken synapses: long-term depression, LTD."
+      }
+    },
+    {
+      "id": "predict_tetanus",
+      "title": "Guess first: high versus low frequency",
+      "body": {
+        "type": "prediction",
+        "prompt": "Protocol 1: a strong burst at 100 per second for 1 second. Protocol 2: 1 pulse per second for several minutes. Which one strengthens the synapse?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both",
+            "The burst strengthens it; the slow protocol weakens it",
+            "Neither"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "The burst drives the receiving cell to fire, so presynaptic activity takes part in firing it: LTP. During slow stimulation the receiver hardly fires: LTD."
+      }
+    },
+    {
+      "id": "tetanus",
+      "title": "Watch: a tetanus in the simulator",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post",
+              "window": {
+                "t_start_ms": 2000.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 15.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "path",
+              "window": {
+                "t_start_ms": 2000.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 4500.0,
+              "hi": 5500.0
+            }
+          }
+        ],
+        "on_fail": "The cell should fire during the tetanus and respond more strongly afterwards. This depends on the random inputs, so small differences are normal.",
+        "explanation": "Fifty input fibres fire slowly, 5 times per second, as test input. From 2 s to 3 s they fire at 100 per second: the tetanus. The receiving cell fires hard. Its synapses learn by spike timing (lesson 3.12): inputs that fire just before the cell's spikes are strengthened. After the tetanus the same slow test input lifts the cell's average voltage about 5 mV higher than before. The pathway now works better: LTP."
+      },
+      "protocol": [
+        {
+          "at_ms": 2000.0,
+          "pop": "path",
+          "name": "rate",
+          "value": 0.1
+        },
+        {
+          "at_ms": 3000.0,
+          "pop": "path",
+          "name": "rate",
+          "value": 0.005
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_mean",
+            "pop": "post",
+            "window": {
+              "t_start_ms": 3000.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          "b": {
+            "metric": "trace_mean",
+            "pop": "post",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "path",
+            "post"
+          ]
+        },
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "post",
+              "state": "v"
+            }
+          ]
+        }
+      ],
+      "book": {
+        "items": [
+          "3.18",
+          "3.19"
+        ],
+        "pages": [
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "id": "tetanus_weights",
+      "title": "Watch: the weights themselves",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post",
+              "window": {
+                "t_start_ms": 2000.0,
+                "t_end_ms": 3000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 15.0
+            }
+          }
+        ],
+        "on_fail": "The mean weight should be clearly higher after the tetanus. Small differences are normal.",
+        "explanation": "This time we look at the 50 synaptic weights directly. Before the tetanus they all sit at 0.5 nS. During the burst they climb. Afterwards the mean is about 2.6 nS, and it stays there during the slow test input."
+      },
+      "protocol": [
+        {
+          "at_ms": 2000.0,
+          "pop": "path",
+          "name": "rate",
+          "value": 0.1
+        },
+        {
+          "at_ms": 3000.0,
+          "pop": "path",
+          "name": "rate",
+          "value": 0.005
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_mean",
+            "proj": "syn",
+            "window": {
+              "t_start_ms": 3500.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          "b": {
+            "metric": "trace_mean",
+            "proj": "syn",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 2000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 1.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "syn",
+              "state": "w",
+              "neurons": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate_rule",
+      "title": "A first rule",
+      "body": {
+        "type": "narrative",
+        "text": "How do we turn LTP into a rule a computer can use? A first try works with firing rates averaged over a few hundred milliseconds:\n\nChange in w is proportional to r_pre x r_post.\n\nHere w is the synaptic weight, r_pre the sender's firing rate and r_post the receiver's. Proportional means: double either rate and the change doubles. If either cell is silent, the product is zero and nothing changes.\n\nBoth cells active means the synapse grows. It is the simplest Hebbian rule. With non-negative rates it can only make synapses stronger."
+      }
+    },
+    {
+      "id": "predict_runaway",
+      "title": "Guess first: no weakening at all",
+      "body": {
+        "type": "prediction",
+        "prompt": "A hundred inputs drive a second cell through learning synapses. Now weakening is switched off: the synapses can only grow. What happens over 5 seconds?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "The weights settle at a middle value",
+            "The weights grow until the cell fires much faster",
+            "The cell stops firing"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "Stronger synapses make the cell fire more. More firing means more strengthening. Without a brake the loop runs away."
+      }
+    },
+    {
+      "id": "runaway",
+      "title": "Try it: switch LTD off",
+      "body": {
+        "type": "manipulation",
+        "instruction": "The learning synapses have a knob a_minus, the size of each weakening step (lesson 3.12 explains it). Set a_minus of the second cell's synapses (hebb) to 0, so they can only grow. Run.",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 4000.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 80.0
+            }
+          }
+        ],
+        "explanation": "The cell fires much faster at the end than at the start, and its synapses press against their upper bound. Pure strengthening runs away. Later rules add weakening (LTD), bounds or a sliding threshold."
+      },
+      "expect_proj": [
+        {
+          "proj": "hebb",
+          "name": "a_minus",
+          "value": 0.0,
+          "tol": 1e-09
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "hebb",
+          "name": "a_minus",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "hebb",
+            "name": "a_minus"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "hebb",
+            "name": "a_minus",
+            "min": 0.0,
+            "max": 0.05,
+            "step": 0.001
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "mean_rate",
+            "pop": "cell",
+            "window": {
+              "t_start_ms": 4000.0,
+              "t_end_ms": 5000.0
+            }
+          },
+          "den": {
+            "metric": "mean_rate",
+            "pop": "cell",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 1000.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 2.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "drive",
+            "cell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local_info",
+      "title": "Think about it: local information",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does it matter that Hebb's rule uses only information available at the synapse?",
+        "model_answer": "Each synapse can update itself without a central teacher. That is plausible for billions of synapses changing in parallel."
+      }
+    }
+  ],
+  "recap": [
+    "Hebb: when A helps fire B, the A-to-B synapse grows; the rule is causal and local.",
+    "LTP follows a high-frequency tetanus that makes the receiver fire; LTD follows long low-frequency stimulation.",
+    "Rate rule: change in w proportional to r_pre x r_post.",
+    "Strengthening without weakening runs away."
+  ],
+  "quiz": [
+    {
+      "question": "LTP was first shown in the...",
+      "options": [
+        "cortex",
+        "hippocampus",
+        "spinal cord"
+      ],
+      "correct": 1,
+      "why": "Bliss and Lomo worked on the rabbit hippocampus."
+    },
+    {
+      "question": "The pure rate rule's main problem is...",
+      "options": [
+        "it is too slow",
+        "runaway growth"
+      ],
+      "correct": 1,
+      "why": "It can only strengthen, so weights grow without limit."
+    },
+    {
+      "question": "Which phrase of Hebb's suggests causality?",
+      "options": [
+        "'near enough'",
+        "'takes part in firing it'",
+        "'metabolic change'"
+      ],
+      "correct": 1,
+      "why": "A must help cause B's spike."
+    }
+  ],
+  "layout": {
+    "path": [
+      40,
+      -80
+    ],
+    "post": [
+      300,
+      -80
+    ],
+    "drive": [
+      40,
+      80
+    ],
+    "cell": [
+      300,
+      80
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.18",
+      "3.19",
+      "3.20"
+    ],
+    "pages": [
+      95,
+      96,
+      97,
+      98,
+      99
+    ]
+  }
+}

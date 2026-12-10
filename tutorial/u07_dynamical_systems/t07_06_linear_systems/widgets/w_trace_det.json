@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "field2d",
+  "id": "w_trace_det",
+  "title": "The trace-determinant map",
+  "caption": "Change the matrix and watch its point move on the map and its portrait change.",
+  "plane": "trace_det",
+  "x": {
+    "name": "x1",
+    "label": "x1",
+    "min": -2,
+    "max": 2
+  },
+  "y": {
+    "name": "x2",
+    "label": "x2",
+    "min": -2,
+    "max": 2
+  },
+  "params": [
+    {
+      "name": "a",
+      "label": "m11",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 0
+    },
+    {
+      "name": "b",
+      "label": "m12",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 1
+    },
+    {
+      "name": "c",
+      "label": "m21",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": -2
+    },
+    {
+      "name": "d",
+      "label": "m22",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 0
+    }
+  ],
+  "dx": "a*x1 + b*x2",
+  "dy": "c*x1 + d*x2",
+  "vector_field": true,
+  "fixed_points": true,
+  "starts": [
+    {
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "draggable_starts": true,
+  "integrate": {
+    "dt": 0.01,
+    "t_max": 20
+  }
+}

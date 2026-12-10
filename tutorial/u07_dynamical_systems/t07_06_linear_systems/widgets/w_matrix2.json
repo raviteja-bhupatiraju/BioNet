@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_matrix2",
+  "title": "A 2 × 2 matrix",
+  "caption": "The determinant is the area of the square's image. Zero area means no inverse.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "a",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 0
+    },
+    {
+      "name": "b",
+      "label": "b",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 1
+    },
+    {
+      "name": "c",
+      "label": "c",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": -2
+    },
+    {
+      "name": "d",
+      "label": "d",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "value": 0
+    }
+  ],
+  "outputs": [
+    {
+      "name": "det",
+      "label": "determinant ad - bc (area)",
+      "expr": "a*d - b*c",
+      "digits": 3
+    },
+    {
+      "name": "tr",
+      "label": "trace a + d",
+      "expr": "a + d",
+      "digits": 3
+    },
+    {
+      "name": "disc",
+      "label": "discriminant τ² - 4Δ",
+      "expr": "tr*tr - 4*det",
+      "digits": 3
+    },
+    {
+      "name": "inv11",
+      "label": "inverse, top left",
+      "expr": "abs(det) > 1e-9 ? d/det : 0",
+      "digits": 3
+    },
+    {
+      "name": "inv12",
+      "label": "inverse, top right",
+      "expr": "abs(det) > 1e-9 ? -b/det : 0",
+      "digits": 3
+    },
+    {
+      "name": "inv21",
+      "label": "inverse, bottom left",
+      "expr": "abs(det) > 1e-9 ? -c/det : 0",
+      "digits": 3
+    },
+    {
+      "name": "inv22",
+      "label": "inverse, bottom right",
+      "expr": "abs(det) > 1e-9 ? a/det : 0",
+      "digits": 3
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "i_18_9": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "i_2_2": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "i_2_3": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    },
+    "i_6_2": {
+      "collapsed": false,
+      "pos": [
+        660.0,
+        100.0
+      ]
+    },
+    "i_6_3": {
+      "collapsed": false,
+      "pos": [
+        940.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

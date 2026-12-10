@@ -1,0 +1,23 @@
+[package]
+name = "bionet-tutorial-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Test-only crate: validates the tutorial data (tutorial/**) and plays every authored lesson on bionet-ref or the Julia engine"
+autotests = false
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+bionet-proto = { path = "../bionet-proto" }
+bionet-lesson = { path = "../bionet-lesson" }
+bionet-ref = { path = "../bionet-ref" }
+bionet-analysis = { path = "../bionet-analysis" }
+bionet-host = { path = "../bionet-host" }
+bionet-book-check = { path = "../bionet-book-check" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

@@ -1,0 +1,207 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_ch_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "ch",
+        "type": "state_probe"
+      },
+      "label": "Probe: Chattering (CH), 600 pA v_pad"
+    },
+    "probe_ib_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "ib",
+        "type": "state_probe"
+      },
+      "label": "Probe: Intrinsic burster (IB), 550 pA v_pad"
+    },
+    "probe_rs_v_pad": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v_pad",
+        "target": "rs",
+        "type": "state_probe"
+      },
+      "label": "Probe: Regular spiking (RS), 85 pA v_pad"
+    },
+    "raster_ch": {
+      "kind": {
+        "target": {
+          "node": "ch",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Chattering (CH), 600 pA"
+    },
+    "raster_ib": {
+      "kind": {
+        "target": {
+          "node": "ib",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Intrinsic burster (IB), 550 pA"
+    },
+    "raster_rs": {
+      "kind": {
+        "target": {
+          "node": "rs",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Regular spiking (RS), 85 pA"
+    }
+  },
+  "meta": {
+    "description": "The same two equations with different parameters fire as a regular spiker, an intrinsic burster and a chatterer.",
+    "title": "Izhikevich simple model: three cortical neuron types"
+  },
+  "populations": {
+    "ch": {
+      "component": "book.izhikevich2007",
+      "label": "Chattering (CH), 600 pA",
+      "params": {
+        "a": 0.03,
+        "b": 1.0,
+        "c": -40.0,
+        "c_m": 50.0,
+        "d": 150.0,
+        "i_e": 0.0,
+        "k": 1.5,
+        "v_peak": 25.0,
+        "v_rest": -60.0,
+        "v_thresh": -40.0
+      },
+      "size": 1
+    },
+    "ib": {
+      "component": "book.izhikevich2007",
+      "label": "Intrinsic burster (IB), 550 pA",
+      "params": {
+        "a": 0.01,
+        "b": 5.0,
+        "c": -56.0,
+        "c_m": 150.0,
+        "d": 130.0,
+        "i_e": 0.0,
+        "k": 1.2,
+        "v_peak": 50.0,
+        "v_rest": -75.0,
+        "v_thresh": -45.0
+      },
+      "size": 1
+    },
+    "rs": {
+      "component": "book.izhikevich2007",
+      "label": "Regular spiking (RS), 85 pA",
+      "params": {
+        "a": 0.03,
+        "b": -2.0,
+        "c": -50.0,
+        "c_m": 100.0,
+        "d": 100.0,
+        "i_e": 0.0,
+        "k": 0.7,
+        "v_peak": 35.0,
+        "v_rest": -60.0,
+        "v_thresh": -40.0
+      },
+      "size": 1
+    },
+    "trigger": {
+      "component": "bionet.single_spike",
+      "label": "Silent trigger for the electrodes (never fires)",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "stim_ch": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "600 pA from 30 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 30.0
+      },
+      "post": {
+        "node": "ch",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 600.0
+    },
+    "stim_ib": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "550 pA from 30 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 30.0
+      },
+      "post": {
+        "node": "ib",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 550.0
+    },
+    "stim_rs": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "85 pA from 30 ms",
+      "params": {
+        "t_off": 1000000.0,
+        "t_on": 30.0
+      },
+      "post": {
+        "node": "rs",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "trigger",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 85.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 300.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

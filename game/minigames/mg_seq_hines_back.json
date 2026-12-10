@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "mg_seq_hines_back",
+  "kind": "sequence",
+  "title": "Hines: coming back down",
+  "book": {
+    "pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "6.16",
+      "6.17",
+      "6.18"
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_09_hines_algorithm",
+  "prompt": "These steps find every value on the way back from the root. Put them in order.",
+  "cards": [
+    "Solve the root's row for the root's value.",
+    "Go down the numbering from the root.",
+    "For each compartment, look up its parent.",
+    "Use the parent's new value in the compartment's row.",
+    "Solve for the compartment's value.",
+    "Finish when every leaf has a value."
+  ],
+  "explain": "Each compartment needs only its parent. Using i + 1 instead works only on a chain."
+}

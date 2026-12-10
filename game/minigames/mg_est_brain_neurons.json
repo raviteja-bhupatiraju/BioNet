@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mg_est_brain_neurons",
+  "kind": "estimate",
+  "title": "Count the neurons",
+  "book": {
+    "pages": [
+      37
+    ]
+  },
+  "lesson": "bionet.tutorial.t01_06_population_code",
+  "question": "About how many neurons are in a human brain? Estimates run from tens of billions to about 100 billion. Aim for the low end.",
+  "answer": 27000000000.0,
+  "unit": "neurons",
+  "range": [
+    100000.0,
+    100000000000000.0
+  ],
+  "explain": "Estimates run from 27 billion to 100 billion neurons. That is more than three neurons for every person on Earth.",
+  "page": 37
+}

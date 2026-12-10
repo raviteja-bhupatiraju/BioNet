@@ -1,0 +1,192 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_both_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "both",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with both g_e_obs"
+    },
+    "probe_both_g_i_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_i_obs",
+        "target": "both",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with both g_i_obs"
+    },
+    "probe_both_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "both",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with both v"
+    },
+    "probe_exc_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "exc",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with excitation v"
+    },
+    "probe_inh_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "inh",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell with inhibition v"
+    }
+  },
+  "meta": {
+    "description": "Excitatory and inhibitory conductances converge on one cell; it settles at the conductance-weighted mean of their batteries.",
+    "title": "Converging synapses with their own batteries"
+  },
+  "populations": {
+    "both": {
+      "component": "book.lif_cond",
+      "label": "Cell with both",
+      "params": {},
+      "size": 1
+    },
+    "exc": {
+      "component": "book.lif_cond",
+      "label": "Cell with excitation",
+      "params": {},
+      "size": 1
+    },
+    "exc_src": {
+      "component": "bionet.regular_input",
+      "label": "Excitatory train, 200 Hz",
+      "params": {
+        "rate": 0.2
+      },
+      "size": 1
+    },
+    "inh": {
+      "component": "book.lif_cond",
+      "label": "Cell with inhibition",
+      "params": {},
+      "size": 1
+    },
+    "inh_src": {
+      "component": "bionet.regular_input",
+      "label": "Inhibitory train, 200 Hz",
+      "params": {
+        "phase0": 0.5,
+        "rate": 0.2
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "e_both": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory, E = 0 mV",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "both",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "exc_src",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 2.0
+    },
+    "e_exc": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Excitatory, E = 0 mV",
+      "params": {
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "exc_src",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 2.0
+    },
+    "i_both": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Inhibitory, E = -80 mV",
+      "params": {
+        "tau_alpha": 5.0
+      },
+      "post": {
+        "node": "both",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "inh_src",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 1.8393972058572117
+    },
+    "i_inh": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "Inhibitory, E = -80 mV",
+      "params": {
+        "tau_alpha": 5.0
+      },
+      "post": {
+        "node": "inh",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "inh_src",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 1.8393972058572117
+    }
+  },
+  "protocol": {
+    "duration_ms": 300.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

@@ -1,0 +1,43 @@
+// Poisson spike source with an absolute refractory period (dead time), book section 2.5.1 and Fig. 2.15.
+// One Bernoulli trial per neuron per step with the book's rule u < r_on*dt (p. 72); after a spike the
+// trial is switched off while t - t_last <= t_ref, i.e. for round(t_ref/dt) steps (p. 73). Inputs have
+// no refractory effect, so the dead time is a condition on the time of the last spike, t_last.
+// r_on = rate/(1 - rate*t_ref) compensates the dead time, so rate is the mean output rate for any dt
+// (mean ISI = t_ref + dt/p = 1/rate exactly when t_ref is a multiple of dt).
+// Random numbers: rand_uniform keyed by seed, instance, step (CONTRACT A1).
+component poisson_ref : input {
+  id "book.poisson_ref"; version "0.1.0"; rung 2; differentiable none;
+
+  param rate  : Hz = 30 [0 .. 400]   live "Mean output firing rate, dead time included.";
+  param t_ref : ms = 2  [0 .. 20]    live "Dead time after each spike during which the source cannot fire.";
+  param seed  : 1  = 1  [0 .. 1e9]   live "Random seed: the start number of this group's random numbers. Give every group its own value.";
+
+  state t_last : ms = -1e9 ms "Time of the most recent spike (-1e9 ms = none yet).";
+  state isi    : ms = 0 ms "Most recent interspike interval (0 until the second spike).";
+
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on when t - t_last > t_ref + 0.5*dt and rand_uniform(seed) < rate*dt/max(1 - rate*t_ref, 0.000001) {
+    isi = if t_last > -1e8 ms then t - t_last else 0 ms; t_last = t; emit spikes;
+  }
+
+  doc {
+    one "An irregular spike source like a Poisson process, except that after every spike it stays silent for a short dead time, as a real neuron does.";
+    paragraph "Real neurons cannot fire again for about 2 ms after a spike, because their sodium channels are inactivated. A pure Poisson source ignores this and sometimes produces two spikes only a fraction of a millisecond apart. This source follows the standard recipe: in every time step it draws a random number between 0 and 1 and fires if the number is below r_on times dt; after a spike it switches the trial off for t_ref. Because the source is silent part of the time, it must fire a little faster while it is on to reach the requested mean rate: r_on = rate/(1 - rate*t_ref). With rate = 30 Hz and t_ref = 2 ms, r_on is 31.9 Hz and the long-run rate is 30 Hz. The intervals between spikes are never shorter than the dead time, and beyond it they are exponentially distributed, exactly as for a Poisson process. Each group draws its own random numbers from its seed, so the same seed repeats the same spikes.";
+    derivation "Rule: spike in a step if u < r dt, u uniform on [0, 1). Dead time: after a spike at step k the rule is skipped while t - t_last <= t_ref + dt/2, that is for n = round(t_ref/dt) steps, then trials resume with p = r_on dt. The interval in steps is n + G with G geometric on 1, 2, 3, ... with mean 1/p, so the mean ISI is n dt + dt/p. Setting it to 1/rate gives p = rate dt/(1 - rate t_ref) when t_ref = n dt, which is r_on dt with r_on = rate/(1 - rate t_ref); the mean rate is then exact for every dt. The excess ISI - n dt is geometric with P(G > g) = (1 - p)^g, the exponential law exp(-lambda x) with lambda = -ln(1 - p)/dt at the grid points x = g dt. ISI CV = (1/r_on)/(1/rate) = 1 - rate t_ref as dt goes to 0 (0.94 for 30 Hz and 2 ms); the count Fano factor for long windows is (1 - rate t_ref)^2. Without compensation (p = rate dt) the rate would be rate/(1 + rate t_ref), 28.3 Hz for 30 Hz and 2 ms. p is capped by the rule at 1, and rate t_ref must stay below 1 (the guard max(1 - rate t_ref, 1e-6) makes the source fire whenever it may).";
+    grounding "Established: neurons have an absolute refractory period of about 1 to 2 ms (Hodgkin and Huxley 1952), and spike trains recorded in vivo are irregular with no very short intervals. Abstraction: a dead-time Poisson process has no relative refractory period, no bursting and no adaptation; real ISI histograms rise smoothly after the dead time instead of jumping. Engineering: one Bernoulli trial per step caps the rate at one spike per step, the dead time is rounded to whole steps, and the random numbers come from a stateless counter-based SplitMix64 stream keyed by seed, neuron index and step, so runs are reproducible.";
+    ref "Maida AS (2015) Brain Simulation, section 2.5.1, pp. 70-73 (Fig. 2.15: 30 Hz with a 2 ms refractory period).";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, section 1.4 (Poisson spike generator with refractoriness).";
+    ref "Ermentrout GB, Terman DH (2010) Mathematical Foundations of Neuroscience. Springer, p. 314.";
+    ref "Johnson DH (1996) Point process models of single-neuron discharges. J Comput Neurosci 3:275-299.";
+    elaborates "bionet.poisson";
+    misconception "A dead time lowers the firing rate. Here the source compensates by firing faster while it is allowed to, so the mean rate stays at the value you set; only the intervals become more regular.";
+    misconception "With a refractory period the intervals are no longer random. They are random beyond the dead time, and their distribution there is still exponential.";
+    experiment "Record 100 neurons at 30 Hz for 10 s and look at the ISI histogram: empty below 2 ms, an exponential tail beyond it.";
+    experiment "Raise t_ref to 10 ms at the same rate and watch the CV fall from 0.94 to 0.7 while the rate stays 30 Hz.";
+    experiment "Run once with dt = 1 ms and once with dt = 0.1 ms: the mean rate is 30 Hz in both runs.";
+    status "useful abstraction";
+  }
+}

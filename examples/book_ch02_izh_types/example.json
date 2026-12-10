@@ -1,0 +1,97 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "2.12"
+    ],
+    "items": [
+      "2.14"
+    ],
+    "pages": [
+      64,
+      67
+    ]
+  },
+  "book_checks": [
+    {
+      "expect": [
+        94.2,
+        194.1,
+        294.7
+      ],
+      "metric": "spike_times",
+      "neuron": 0,
+      "pop": "rs",
+      "tol_ms": 2.0,
+      "window_ms": [
+        0,
+        300
+      ]
+    },
+    {
+      "between": [
+        4,
+        6
+      ],
+      "metric": "spike_count",
+      "pop": "ib",
+      "window_ms": [
+        0,
+        300
+      ]
+    },
+    {
+      "between": [
+        26,
+        30
+      ],
+      "metric": "spike_count",
+      "pop": "ch",
+      "window_ms": [
+        0,
+        300
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 29,
+        "count_min": 27,
+        "pop": "ch"
+      },
+      {
+        "count_max": 6,
+        "count_min": 4,
+        "pop": "ib"
+      },
+      {
+        "count_max": 4,
+        "count_min": 2,
+        "pop": "rs"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "trigger"
+      }
+    ]
+  },
+  "one_line": "The same two equations with different parameters fire as a regular spiker, an intrinsic burster and a chatterer.",
+  "schema": 1,
+  "tags": [
+    "firing_patterns",
+    "single_neuron",
+    "bursting"
+  ],
+  "title": "Izhikevich simple model: three cortical neuron types",
+  "try_this": [
+    "Raise the current of the regular spiker from 85 pA to 170 pA and count how the spike rate changes.",
+    "Change d of the regular spiker from 100 pA to 20 pA. It adapts less and the interval between spikes drops from about 100 ms to about 31 ms.",
+    "Lower the current of the regular spiker to 50 pA. It stops firing, because its rheobase is about 51 pA."
+  ],
+  "what_to_watch": "A current switches on at 30 ms in each neuron. Open the three voltage probes. The regular spiker fires three evenly spaced spikes, 100 ms apart. The intrinsic burster fires a quick pair and then single spikes. The chatterer fires a first burst of five spikes and then bursts of three spikes about every 33 ms. Only four numbers and the current differ between them."
+}

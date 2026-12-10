@@ -1,0 +1,129 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_be_v": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "state": "v",
+        "target": "be",
+        "type": "state_probe"
+      },
+      "label": "Backward Euler (theta = 1) V(x)"
+    },
+    "probe_fe_v": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "state": "v",
+        "target": "fe",
+        "type": "state_probe"
+      },
+      "label": "Forward Euler (theta = 0) V(x)"
+    }
+  },
+  "meta": {
+    "description": "Backward Euler solves a linear system each step and in return stays stable at any step size, where forward Euler blows up.",
+    "title": "Backward Euler: stable at any step size"
+  },
+  "populations": {
+    "be": {
+      "component": "bionet.cable_passive",
+      "label": "Backward Euler (theta = 1)",
+      "params": {
+        "heat_mode": 1.0,
+        "nseg": 2.0,
+        "seg1_bc0": 1.0,
+        "seg1_len_um": 0.55,
+        "seg1_ncomp": 11.0,
+        "seg1_vi0": 0.0,
+        "seg1_vi1": 0.5,
+        "seg2_bc1": 1.0,
+        "seg2_len_um": 0.5,
+        "seg2_ncomp": 10.0,
+        "seg2_parent": 1.0,
+        "seg2_vi0": 0.45,
+        "seg2_vi1": 0.0,
+        "spike_thresh": 200.0,
+        "theta": 1.0,
+        "v_init": 0.0
+      },
+      "size": 21
+    },
+    "fe": {
+      "component": "bionet.cable_passive",
+      "label": "Forward Euler (theta = 0)",
+      "params": {
+        "heat_mode": 1.0,
+        "nseg": 2.0,
+        "seg1_bc0": 1.0,
+        "seg1_len_um": 0.55,
+        "seg1_ncomp": 11.0,
+        "seg1_vi0": 0.0,
+        "seg1_vi1": 0.5,
+        "seg2_bc1": 1.0,
+        "seg2_len_um": 0.5,
+        "seg2_ncomp": 10.0,
+        "seg2_parent": 1.0,
+        "seg2_vi0": 0.45,
+        "seg2_vi1": 0.0,
+        "spike_thresh": 200.0,
+        "theta": 0.0,
+        "v_init": 0.0
+      },
+      "size": 21
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 0.048,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.0012,
+    "seed": 1
+  }
+}

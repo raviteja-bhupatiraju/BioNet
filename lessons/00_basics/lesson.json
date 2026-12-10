@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.00_basics",
+  "title": "Meet BioNet: look, play, listen",
+  "version": "0.1.0",
+  "summary": "Extra practice with the controls: move, zoom, run, pause and step. Skip it if the Welcome lesson felt easy.",
+  "misconception": {
+    "statement": "A spike is a long, smooth signal, like a volume knob that turns up and down.",
+    "why_plausible": "Computers and many pictures of 'neural networks' pass smooth numbers from one neuron to the next, so it is natural to think real neurons do the same.",
+    "correct_view": "A spike is a short, all-or-none pulse, about 1 ms long. Every spike of a neuron looks the same. A neuron tells others how strongly it is pushed by how often it spikes, not by how big its spikes are.",
+    "how_attacked": "In first_run every blue cell reaches the same top voltage, close to the threshold, before each spike. In probe the voltage line climbs, hits the threshold and drops back again and again, always to the same height."
+  },
+  "learning_goals": [
+    "Move around the canvas and zoom in until you see single neurons.",
+    "Run, pause and step the simulation and change its speed.",
+    "Spot spikes in the raster plot and in a voltage line.",
+    "Listen to one neuron by clicking it."
+  ],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Adrian ED (1926) The impulses produced by sensory nerve-endings. Part 1. J Physiol 61:49-72.",
+    "Gerstner W, Kistler WM, Naud R, Paninski L (2014) Neuronal Dynamics. Cambridge University Press, chapter 1.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 1."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "drive", "size": 100, "component": "bionet.poisson", "params": [["rate", 0.01]]},
+      {"id": "cells", "size": 100, "component": "bionet.lif", "params": [["tau_m", 20.0], ["c_m", 250.0], ["v_rest", -65.0], ["v_reset", -70.0], ["v_th", -50.0], ["t_ref", 2.0], ["i_e", 300.0]]}
+    ],
+    "projs": [
+      {"id": "drive_to_cells", "pre": "drive", "post": "cells", "synapse": "bionet.exp_cond", "conn": {"FixedProb": 0.1}, "weight": 1.0, "delay_ms": 1.5, "params": [["tau_syn", 5.0], ["e_rev", 0.0]]}
+    ]
+  },
+  "record": {"duration_ms": 1000.0, "probes": [{"pop": "cells", "state": "v", "neurons": [0]}]},
+  "layout": {"drive": [40.0, 0.0], "cells": [280.0, 0.0]},
+  "steps": [
+    {
+      "id": "welcome",
+      "title": "Welcome to BioNet",
+      "body": {"type": "narrative", "text": "Welcome! In BioNet you build little brains out of neurons and watch them work.\n\nIn the middle you see two groups of neurons. The orange group on the left is called drive. Its neurons fire at random. Their spikes travel along the arrow to the blue group, called cells.\n\nPress Next when you are ready."}
+    },
+    {
+      "id": "look_around",
+      "title": "Look around",
+      "body": {"type": "narrative", "text": "The canvas is like a map. You can move it and zoom in.\n\nDrag the empty background with the right mouse button to move. Scroll the mouse wheel over the blue group to zoom in. When you are close enough, every little circle is one neuron!"},
+      "tasks": [{"kind": "pan"}, {"kind": "zoom_in", "min_zoom": 2.0}, {"kind": "select_pop", "pop": "cells"}],
+      "demo": [
+        {"at_ms": 0.0, "action": {"do": "say", "text": "Watch: I drag the background to move around."}},
+        {"at_ms": 800.0, "action": {"do": "pan", "dx": 120.0, "dy": 0.0}},
+        {"at_ms": 1600.0, "action": {"do": "pan", "dx": -120.0, "dy": 0.0}},
+        {"at_ms": 2400.0, "action": {"do": "say", "text": "Now I click the blue group and zoom in on it."}},
+        {"at_ms": 3000.0, "action": {"do": "select", "pop": "cells"}},
+        {"at_ms": 3400.0, "action": {"do": "fit"}},
+        {"at_ms": 4200.0, "action": {"do": "say", "text": "Close up, every little circle is one neuron."}}
+      ]
+    },
+    {
+      "id": "predict_run",
+      "title": "Guess first: what happens when time runs?",
+      "controls": {"visible": [{"pop": "cells", "name": "i_e"}, {"pop": "cells", "name": "v_th"}]},
+      "body": {
+        "type": "prediction",
+        "prompt": "The blue neurons get a steady push of 300 pA. When you run the simulation, what will they do?",
+        "answer": {"kind": "choice", "options": ["Nothing: they stay quiet", "They fire spikes again and again", "They light up once and stay lit"], "correct": 1},
+        "explanation": "A steady push charges each neuron up until its voltage reaches the threshold. Then it fires a spike, drops back down and charges up again. So it fires again and again, like a clock."
+      }
+    },
+    {
+      "id": "first_run",
+      "title": "Watch the neurons fire",
+      "controls": {"visible": [{"pop": "cells", "name": "i_e"}, {"pop": "cells", "name": "v_th"}]},
+      "run_ms": 1000.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {"query": {"metric": "mean_rate", "pop": "cells", "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}}, "test": {"op": "ge", "value": 30.0}},
+          {"query": {"metric": "first_spike_time", "pop": "cells", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}}, "test": {"op": "lt", "value": 25.0}},
+          {"query": {"metric": "spike_count", "pop": "drive", "window": {"t_start_ms": 0.0, "t_end_ms": 1000.0}}, "test": {"op": "gt", "value": 0.0}},
+          {"query": {"metric": "v_max", "pop": "cells", "neurons": [0], "window": {"t_start_ms": 200.0, "t_end_ms": 1000.0}}, "test": {"op": "between", "lo": -51.0, "hi": -49.5}}
+        ],
+        "on_fail": "Something went wrong with this run. Press Start over and try again.",
+        "explanation": "All 100 blue neurons fire again and again, about 40 times a second. Before every spike the voltage reaches the same top value, close to the threshold of -50 mV, and then drops back. The orange dots in the raster fire at random: they are the input."
+      }
+    },
+    {
+      "id": "transport",
+      "title": "Run, pause, step",
+      "body": {"type": "narrative", "text": "The bar at the top controls time.\n\n▶ Run starts time. ⏸ Pause stops it. Step moves time forward by one tiny step of 0.1 ms, so you can watch in slow motion. The speed slider makes time go faster or slower. The Space key also runs and pauses."},
+      "tasks": [{"kind": "run", "min_ms": 100.0}, {"kind": "pause"}, {"kind": "step"}, {"kind": "change_speed"}],
+      "demo": [
+        {"at_ms": 0.0, "action": {"do": "say", "text": "I press Run. Time starts moving."}},
+        {"at_ms": 500.0, "action": {"do": "run"}},
+        {"at_ms": 2500.0, "action": {"do": "say", "text": "Now I press Pause. Time stops."}},
+        {"at_ms": 2700.0, "action": {"do": "pause"}},
+        {"at_ms": 3500.0, "action": {"do": "say", "text": "Step moves time forward by one tiny step of 0.1 ms."}},
+        {"at_ms": 4000.0, "action": {"do": "step"}},
+        {"at_ms": 4600.0, "action": {"do": "step"}},
+        {"at_ms": 5200.0, "action": {"do": "say", "text": "The speed slider makes time go slower or faster."}},
+        {"at_ms": 5600.0, "action": {"do": "speed", "slider": 0.5}},
+        {"at_ms": 6000.0, "action": {"do": "run"}},
+        {"at_ms": 8000.0, "action": {"do": "pause"}}
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "Listen to one neuron",
+      "body": {"type": "narrative", "text": "In the raster plot at the bottom left, every dot is one spike. Each row is one neuron, and time goes to the right.\n\nYou can also listen to a single neuron. Zoom in on the blue group and click one neuron. Then run: the plot at the bottom right shows its voltage going up and down."},
+      "tasks": [{"kind": "probe", "pop": "cells"}, {"kind": "see_trace", "pop": "cells", "min_samples": 500}],
+      "demo": [
+        {"at_ms": 0.0, "action": {"do": "say", "text": "I zoom in on the blue group."}},
+        {"at_ms": 300.0, "action": {"do": "select", "pop": "cells"}},
+        {"at_ms": 600.0, "action": {"do": "fit"}},
+        {"at_ms": 1500.0, "action": {"do": "say", "text": "I click one neuron. Its voltage will show up in the plot below."}},
+        {"at_ms": 2000.0, "action": {"do": "probe", "pop": "cells", "neuron": 0}},
+        {"at_ms": 2500.0, "action": {"do": "run"}},
+        {"at_ms": 6000.0, "action": {"do": "pause"}},
+        {"at_ms": 6200.0, "action": {"do": "say", "text": "See the saw teeth? The voltage climbs, hits the threshold, spikes and drops back."}}
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Think about it",
+      "body": {"type": "reflection", "prompt": "In your own words: what is a spike, and how does a neuron show that it is pushed harder?", "model_answer": "A spike is a short, all-or-none electrical pulse. Every spike looks the same. A neuron that is pushed harder does not make bigger spikes; it makes them more often."}
+    }
+  ],
+  "recap": [
+    "The canvas shows groups of neurons. Zoom in and each little circle is one neuron.",
+    "Run, Pause and Step move time forward. The speed slider sets how fast.",
+    "A spike is a short, all-or-none pulse. In the raster plot each dot is one spike.",
+    "Click one neuron to see its voltage climb, spike and drop back."
+  ],
+  "quiz": [
+    {"question": "What does one little circle inside a group stand for?", "options": ["One neuron", "One spike", "One connection"], "correct": 0, "why": "Each circle is one neuron. A group (a population) holds many neurons of the same kind."},
+    {"question": "You press Step once. What happens?", "options": ["The simulation jumps to the end", "Time moves forward by one tiny step (0.1 ms)", "Every neuron fires once"], "correct": 1, "why": "Step moves time forward by exactly one time step, dt = 0.1 ms, so you can watch in slow motion."},
+    {"question": "A neuron gets a stronger push. What changes?", "options": ["Its spikes get taller", "It fires more often", "Nothing at all"], "correct": 1, "why": "Spikes are all-or-none: they always look the same. A stronger push makes them come more often."}
+  ]
+}

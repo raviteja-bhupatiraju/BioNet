@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t05_07_backward_euler",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t05_06_stability"
+  ],
+  "requires": [],
+  "labs": [
+    "14_book_ch5_cable"
+  ],
+  "steps": {
+    "implicit": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "implicit",
+      "widgets": [
+        "w_matrix"
+      ],
+      "figures": [
+        "5.9"
+      ]
+    },
+    "predict_be_large": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "implicit"
+    },
+    "be_stable": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "stable",
+      "requires": [
+        "instrument:profile"
+      ]
+    },
+    "agree": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "stable"
+    },
+    "predict_accuracy": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "accuracy"
+    },
+    "accurate_small": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "accuracy"
+    },
+    "accurate_big": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "accuracy",
+      "note": "Reference = semi-discrete exact solution of the 21-point rod (0.25382 at t = 0.048), computed by matrix exponential."
+    },
+    "solve_not_invert": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "solve"
+    },
+    "price": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "solve"
+    }
+  },
+  "pins": [
+    {
+      "step": "be_stable",
+      "condition": "trace_max of fe.v in [0, 0.05) ms",
+      "value": 376.5,
+      "tol": 0.0753
+    },
+    {
+      "step": "agree",
+      "condition": "(trace_at of fe[10].v at 0.018 ms) - (trace_at of be[10].v at 0.018 ms)",
+      "value": -0.0033143162727355957,
+      "tol": 1e-06
+    },
+    {
+      "step": "accurate_small",
+      "condition": "trace_at of be[10].v at 0.048 ms",
+      "value": 0.2546840310096741,
+      "tol": 5.0936806201934816e-05
+    },
+    {
+      "step": "accurate_big",
+      "condition": "trace_at of be[10].v at 0.048 ms",
+      "value": 0.2624736428260803,
+      "tol": 5.249472856521607e-05
+    }
+  ]
+}

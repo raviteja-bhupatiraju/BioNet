@@ -1,0 +1,147 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_left_a": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "a",
+        "target": "left",
+        "type": "state_probe"
+      },
+      "label": "Probe: Left half-center a"
+    },
+    "probe_left_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "left",
+        "type": "state_probe"
+      },
+      "label": "Probe: Left half-center v"
+    },
+    "probe_right_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "right",
+        "type": "state_probe"
+      },
+      "label": "Probe: Right half-center v"
+    },
+    "raster_left": {
+      "kind": {
+        "target": {
+          "node": "left",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Left half-center"
+    },
+    "raster_right": {
+      "kind": {
+        "target": {
+          "node": "right",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Right half-center"
+    }
+  },
+  "meta": {
+    "description": "Two tiring neurons that inhibit each other take turns firing, like the rhythm generators that drive walking.",
+    "title": "Half-center oscillator: left, right, left, right"
+  },
+  "populations": {
+    "left": {
+      "component": "bionet.adaptive_lif",
+      "label": "Left half-center",
+      "params": {
+        "b_a": 30.0,
+        "c_m": 250.0,
+        "i_e": 400.0,
+        "t_ref": 2.0,
+        "tau_a": 300.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "right": {
+      "component": "bionet.adaptive_lif",
+      "label": "Right half-center",
+      "params": {
+        "b_a": 30.0,
+        "c_m": 250.0,
+        "i_e": 360.0,
+        "t_ref": 2.0,
+        "tau_a": 300.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "left_inhibits_right": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Left inhibits right",
+      "params": {
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "right",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "left",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr_inh",
+      "weight": 600.0
+    },
+    "right_inhibits_left": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Right inhibits left",
+      "params": {
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "left",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "right",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_curr_inh",
+      "weight": 600.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

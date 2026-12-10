@@ -1,0 +1,169 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "6.3",
+      "6.11"
+    ],
+    "pages": [
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      238
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 11.66339865,
+      "metric": "probe_at",
+      "note": "oracle: last thick compartment (input site)",
+      "probe": "cable.v[399]",
+      "t_ms": 300.0,
+      "tol": 0.0001186339865
+    },
+    {
+      "approx": 11.52997351,
+      "metric": "probe_at",
+      "note": "oracle: first thin compartment",
+      "probe": "cable.v[400]",
+      "t_ms": 300.0,
+      "tol": 0.0001172997351
+    },
+    {
+      "approx": 11.75830552,
+      "metric": "probe_at",
+      "note": "two semi-infinite cables: V0 = I/(G1 + G2), G = pi a2/(rL lambda) (2 %)",
+      "probe": "cable.v[399]",
+      "t_ms": 300.0,
+      "tol": 0.2351661105
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "approx": 0.98856,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[399]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: continuity across the junction",
+      "tol": 0.0001
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[399]",
+        "t_ms": 300.0
+      },
+      "between": [
+        0.97,
+        1.0
+      ],
+      "metric": "ratio",
+      "note": "voltage is (almost) continuous at the junction"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[359]",
+        "t_ms": 300.0
+      },
+      "approx": 0.367889,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[399]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: 1 mm into the thick part",
+      "tol": 0.0001
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[359]",
+        "t_ms": 300.0
+      },
+      "approx": 0.367879,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[399]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "thick part decays with lambda = 1 mm",
+      "rel_tol": 0.02
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[470]",
+        "t_ms": 300.0
+      },
+      "approx": 0.371598,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "oracle: 0.7 mm into the thin part",
+      "tol": 0.0001
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "cable.v[470]",
+        "t_ms": 300.0
+      },
+      "approx": 0.371595,
+      "b": {
+        "metric": "probe_at",
+        "probe": "cable.v[400]",
+        "t_ms": 300.0
+      },
+      "metric": "ratio",
+      "note": "thin part decays with lambda = 0.707 mm",
+      "rel_tol": 0.02
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 300.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "cable"
+      }
+    ]
+  },
+  "one_line": "A thick dendrite meets a thin one: the voltage stays continuous at the junction and each part decays with its own lambda.",
+  "schema": 1,
+  "tags": [
+    "compartments",
+    "cable",
+    "biophysics"
+  ],
+  "title": "Compartments of different size and radius",
+  "try_this": [
+    "Predict the junction voltage from the two input conductances before reading it: the thin side takes only about a quarter of the current.",
+    "Swap the radii of the two segments. Where does the input current mostly flow now?",
+    "Check eq. 6.11: why is the coupling density from the thick to the thin compartment different from thin to thick?"
+  ],
+  "what_to_watch": "A 10 mm dendrite of radius 2 um (compartments of 25 um) is joined to a 10 mm dendrite of radius 1 um (compartments of 10 um). 100 pA enter at the junction. The steady voltage is the same on both sides of the junction, about 11.8 mV. It falls with lambda = 1 mm into the thick part and with lambda = 0.71 mm into the thin part. The coupling between the two unequal compartments uses book eq. 6.11."
+}

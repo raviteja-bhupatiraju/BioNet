@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "unit": "u06_isolated_neuron",
+  "glossary_add": [
+    {
+      "term": "node of Ranvier",
+      "aliases": [
+        "nodes of Ranvier"
+      ],
+      "short": "A short bare gap between myelin wraps, packed with sodium channels, where the spike is regenerated.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        205
+      ]
+    },
+    {
+      "term": "internode",
+      "short": "The myelin-wrapped stretch of axon between two nodes of Ranvier, about 2 mm in the book's model.",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        205,
+        220
+      ]
+    },
+    {
+      "term": "d-lambda rule",
+      "aliases": [
+        "lambda_100"
+      ],
+      "short": "Make compartments at most a tenth of the length constant at 100 Hz, about 0.04 mm for a 1 um axon.",
+      "lessons": [
+        "t06_02_compartment_length"
+      ],
+      "pages": [
+        207,
+        208
+      ]
+    },
+    {
+      "term": "coupling conductance",
+      "unit": "mS/cm2",
+      "short": "The conductance per membrane area joining neighbouring compartments; 31.25 mS per cm2 for 40 um pieces of a 1 um axon.",
+      "lessons": [
+        "t06_03_compartment_equation"
+      ],
+      "pages": [
+        210,
+        214
+      ]
+    },
+    {
+      "term": "isopotential",
+      "short": "Having one voltage throughout. A compartment is assumed isopotential.",
+      "lessons": [
+        "t06_05_compartment_accuracy"
+      ],
+      "pages": [
+        219
+      ]
+    },
+    {
+      "term": "Hines numbering",
+      "short": "Numbering a tree's compartments depth-first, children before parents, so each row of the matrix has one parent entry.",
+      "lessons": [
+        "t06_07_branching",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        226
+      ]
+    },
+    {
+      "term": "tetrodotoxin",
+      "aliases": [
+        "TTX"
+      ],
+      "short": "A puffer-fish poison that blocks voltage-gated sodium channels.",
+      "lessons": [
+        "t06_04_active_compartments"
+      ],
+      "pages": [
+        215
+      ]
+    },
+    {
+      "term": "glial cell",
+      "aliases": [
+        "glia"
+      ],
+      "short": "A support cell of the nervous system. Some glial cells wrap axons in myelin.",
+      "lessons": [
+        "t06_01_myelin"
+      ],
+      "pages": [
+        205
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "compartment",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_02_compartment_length",
+        "t06_03_compartment_equation",
+        "t06_05_compartment_accuracy"
+      ],
+      "pages": [
+        203,
+        208,
+        219
+      ]
+    },
+    {
+      "term": "myelin",
+      "lessons": [
+        "t06_01_myelin",
+        "t06_06_myelinated_axon"
+      ],
+      "pages": [
+        204,
+        205,
+        220
+      ]
+    },
+    {
+      "term": "saltatory conduction",
+      "lessons": [
+        "t06_01_myelin"
+      ],
+      "pages": [
+        205,
+        206
+      ]
+    },
+    {
+      "term": "Hines algorithm",
+      "lessons": [
+        "t06_07_branching",
+        "t06_09_hines_algorithm"
+      ],
+      "pages": [
+        233,
+        234,
+        235
+      ]
+    },
+    {
+      "term": "soma",
+      "lessons": [
+        "t06_10_whole_neuron"
+      ],
+      "pages": [
+        237
+      ]
+    },
+    {
+      "term": "dendrite",
+      "lessons": [
+        "t06_07_branching",
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        225
+      ]
+    },
+    {
+      "term": "Kirchhoff's laws",
+      "lessons": [
+        "t06_07_branching"
+      ],
+      "pages": [
+        227
+      ]
+    },
+    {
+      "term": "Hodgkin-Huxley model",
+      "lessons": [
+        "t06_04_active_compartments"
+      ],
+      "pages": [
+        214
+      ]
+    },
+    {
+      "term": "boundary condition",
+      "lessons": [
+        "t06_08_branched_example"
+      ],
+      "pages": [
+        232
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure": "6.8",
+      "example": "book_ch06_compartment_size"
+    },
+    {
+      "figure": "6.10",
+      "example": "book_ch06_myelinated_axon"
+    },
+    {
+      "figure": "6.15",
+      "example": "book_ch06_branched_passive",
+      "mode_note": "Re-created live with the book-equivalent alpha input; fig6_15_*.csv use a 1.84x smaller input (NEEDS CH56-6), so no overlay is drawn."
+    },
+    {
+      "figure": "6.19",
+      "example": "book_ch05_alpha_input"
+    },
+    {
+      "figure": "6.20",
+      "example": "book_ch05_colliding_aps"
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t06_01_myelin",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_02_compartment_length",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_03_compartment_equation",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_04_active_compartments",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_05_compartment_accuracy",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_06_myelinated_axon",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_07_branching",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_08_branched_example",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_09_hines_algorithm",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    },
+    {
+      "id": "t06_10_whole_neuron",
+      "tier_note": "Runs on the Julia engine today (L-cable, L-ch56 merged); widget and instrument steps are hidden until L-tutorial-ui.",
+      "tier": "R0j",
+      "needs": []
+    }
+  ],
+  "notes": "All 10 unit-6 lessons are authored and pass julia_lessons_pass on dn1. t06_09 is manifest-tier needs [L-tutorial-ui] but now also runs a two-numbering lab on bionet.cable_passive; consider needs [L-cable, L-tutorial-ui] or R0j. Tiers could move to R0j once paired with meta.json changes (see u05 notes)."
+}

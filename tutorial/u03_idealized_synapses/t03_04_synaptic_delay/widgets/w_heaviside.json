@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_heaviside",
+  "title": "Switch a curve on with H(t - s_d)",
+  "caption": "Slide the delay. The response moves right, but its shape and height stay the same.",
+  "vars": [
+    {
+      "name": "s_d",
+      "label": "delay s_d",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "value": 1,
+      "unit": "ms",
+      "glossary": "synaptic delay"
+    },
+    {
+      "name": "tau",
+      "label": "tau_alpha",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "value": 0.5,
+      "unit": "ms"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "t_peak",
+      "label": "peak time",
+      "expr": "s_d + tau",
+      "unit": "ms",
+      "digits": 2
+    },
+    {
+      "name": "g_peak",
+      "label": "peak height",
+      "expr": "1",
+      "unit": "nS",
+      "digits": 2
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "time",
+      "from": -1,
+      "to": 10,
+      "n": 441
+    },
+    "series": [
+      {
+        "label": "H(t - s_d)",
+        "expr": "heaviside(time - s_d)",
+        "style": "dashed"
+      },
+      {
+        "label": "delayed alpha, peak 1 nS",
+        "unit": "nS",
+        "expr": "heaviside(time - s_d)*exp(1)/tau*(time - s_d)*exp(-(time - s_d)/tau)"
+      }
+    ],
+    "x_label": "time (ms)",
+    "y_label": "value"
+  }
+}

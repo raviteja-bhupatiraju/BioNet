@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "lesson": "bionet.path.p1_4_leaky_bucket",
+  "tier": "R0",
+  "pins": [
+    {"step": "saturate", "condition": "v_max of neuron_a in [500, 1000)", "value": -53.0, "tol": 0.05},
+    {"step": "just_fires", "condition": "first_spike_time of neuron_a in [0, 1000)", "value": 65.2, "tol": 0.3}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig2_13",
+  "kind": "sequence",
+  "title": "The chattering program",
+  "book": {
+    "pages": [
+      67,
+      68
+    ],
+    "figures": [
+      "2.13"
+    ]
+  },
+  "lesson": "bionet.tutorial.t02_11_izh_program_stepsize",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Set the chattering cell's constants and a time step of 0.1 ms.",
+    "Start v at rest and u at zero.",
+    "From 30 ms on, switch on an input of 600 pA.",
+    "Each step: move v forward with its Euler update.",
+    "Each step: move u forward, using the new v.",
+    "If v passed the peak: draw the peak, then reset v to c.",
+    "After that spike, add d to u.",
+    "When the loop ends: plot v against time."
+  ],
+  "explain": "The new v is used at once to update u. That order is part of the program."
+}

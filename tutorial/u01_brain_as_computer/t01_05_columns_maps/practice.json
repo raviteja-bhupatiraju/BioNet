@@ -1,0 +1,1365 @@
+{
+  "about": "Practice version of t01_05 for the built-in engine (bionet-ref, builtin components only). The app plays it instead of lesson.json when the full (Julia) engine is not running. Same step ids as lesson.json, so the reader anchors and meta.json apply; big_column (3,560 cells) is told as a narrative, the centre-surround row runs. Pins measured on bionet-ref (app test tutorial::practice::tests::practice_variants_play_on_ref).",
+  "note": "What differs: the 3,560-cell column is described, not run, because the built-in engine would be too slow for it.",
+  "lesson": {
+    "schema": 1,
+    "id": "bionet.tutorial.t01_05_columns_maps",
+    "title": "Columns, minicolumns and maps",
+    "version": "0.1.0",
+    "summary": "Columns and minicolumns are the cortex's repeating units, and about one cell in five is inhibitory. Remove inhibition from a 500-cell network and watch activity run away; then meet maps and centre-surround fields.",
+    "misconception": {
+      "statement": "More excitation always means more useful activity.",
+      "why_plausible": "Excitation is what makes neurons fire, so more of it seems to mean more signal.",
+      "correct_view": "Without inhibition, recurrent excitation runs away and saturates, and saturated firing carries little information. Inhibition keeps firing irregular and informative. Honest caveat: the network here is a random balanced network, not a model of a real minicolumn's wiring.",
+      "how_attacked": "balanced and no_brakes compare the same network with and without its inhibitory cells."
+    },
+    "learning_goals": [
+      "Describe columns, hypercolumns and minicolumns.",
+      "Explain why inhibition (15-20 percent of neurons) is needed.",
+      "Describe topographic maps and centre-surround receptive fields."
+    ],
+    "components": [
+      "bionet.lif",
+      "bionet.poisson",
+      "bionet.exp_cond"
+    ],
+    "references": [
+      "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), sections 1.3-1.3.3, pp. 29-37.",
+      "Mountcastle VB (1997) The columnar organization of the neocortex. Brain 120:701-722.",
+      "Brunel N (2000) J Comput Neurosci 8:183-208.",
+      "Hubel DH, Wiesel TN (1962) J Physiol 160:106-154."
+    ],
+    "network": {
+      "dt_ms": 0.1,
+      "seed": 1,
+      "pops": [
+        {
+          "id": "external",
+          "size": 400,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.02
+            ]
+          ]
+        },
+        {
+          "id": "exc",
+          "size": 400,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "inh",
+          "size": 100,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x1",
+          "size": 20,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x2",
+          "size": 20,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x3",
+          "size": 20,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x4",
+          "size": 20,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x5",
+          "size": 20,
+          "component": "bionet.poisson",
+          "params": [
+            [
+              "rate",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              195.0
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              195.0
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "size": 1,
+          "component": "bionet.lif",
+          "params": [
+            [
+              "tau_m",
+              20.0
+            ],
+            [
+              "c_m",
+              250.0
+            ],
+            [
+              "v_rest",
+              -65.0
+            ],
+            [
+              "v_reset",
+              -70.0
+            ],
+            [
+              "v_th",
+              -50.0
+            ],
+            [
+              "t_ref",
+              2.0
+            ],
+            [
+              "i_e",
+              195.0
+            ]
+          ]
+        }
+      ],
+      "projs": [
+        {
+          "id": "exc_to_exc",
+          "pre": "exc",
+          "post": "exc",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 40
+          },
+          "weight": 0.5,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "exc_to_inh",
+          "pre": "exc",
+          "post": "inh",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 40
+          },
+          "weight": 0.5,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "external_to_exc",
+          "pre": "external",
+          "post": "exc",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 40
+          },
+          "weight": 1.0,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "external_to_inh",
+          "pre": "external",
+          "post": "inh",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 40
+          },
+          "weight": 1.0,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "inh_to_exc",
+          "pre": "inh",
+          "post": "exc",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 10
+          },
+          "weight": 4.0,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              10.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "inh_to_inh",
+          "pre": "inh",
+          "post": "inh",
+          "synapse": "bionet.exp_cond",
+          "conn": {
+            "FixedInDegree": 10
+          },
+          "weight": 4.0,
+          "delay_ms": 1.5,
+          "params": [
+            [
+              "tau_syn",
+              10.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x2_on_r2",
+          "pre": "x2",
+          "post": "r2",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x1_off_r2",
+          "pre": "x1",
+          "post": "r2",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x3_off_r2",
+          "pre": "x3",
+          "post": "r2",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x3_on_r3",
+          "pre": "x3",
+          "post": "r3",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x2_off_r3",
+          "pre": "x2",
+          "post": "r3",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x4_off_r3",
+          "pre": "x4",
+          "post": "r3",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x4_on_r4",
+          "pre": "x4",
+          "post": "r4",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              0.0
+            ]
+          ]
+        },
+        {
+          "id": "x3_off_r4",
+          "pre": "x3",
+          "post": "r4",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        },
+        {
+          "id": "x5_off_r4",
+          "pre": "x5",
+          "post": "r4",
+          "synapse": "bionet.exp_cond",
+          "conn": "AllToAll",
+          "weight": 1.0,
+          "delay_ms": 1.0,
+          "params": [
+            [
+              "tau_syn",
+              5.0
+            ],
+            [
+              "e_rev",
+              -80.0
+            ]
+          ]
+        }
+      ]
+    },
+    "record": {
+      "duration_ms": 1000.0,
+      "probes": [
+        {
+          "pop": "exc",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "columns",
+        "title": "A vertical unit",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Push an electrode straight down through V1. Every cell you meet prefers the same edge orientation. Move sideways and the preference turns slowly, about 10 degrees every 50 micrometres. A full half-turn of 180 degrees takes 0.5 to 1 mm. Such a vertical group is a column."
+        }
+      },
+      {
+        "id": "minicolumns",
+        "title": "Minicolumns",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Columns are built from minicolumns. A minicolumn is a thin cylinder 40 to 50 micrometres wide. It holds 80 to 100 neurons spanning layers II to VI. Vernon Mountcastle proposed it is the repeating unit of the cortex. About 15 to 20 percent of its neurons are inhibitory."
+        }
+      },
+      {
+        "id": "predict_no_brakes",
+        "title": "Remove inhibition",
+        "controls": {
+          "visible": [
+            {
+              "pop": "inh",
+              "name": "v_th"
+            }
+          ]
+        },
+        "setup": [
+          {
+            "pop": "inh",
+            "name": "v_th",
+            "value": 20.0
+          }
+        ],
+        "body": {
+          "type": "prediction",
+          "prompt": "This network has 400 excitatory and 100 inhibitory cells. They all get random outside input. We silence the inhibitory cells. The excitatory cells now fire...",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a little more",
+              "more than ten times faster",
+              "less"
+            ],
+            "correct": 1
+          },
+          "observe": [
+            {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            {
+              "metric": "isi_cv",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            }
+          ],
+          "explanation": "Firing explodes and becomes clock-like. When every cell fires flat out, the activity carries little information.",
+          "option_why": [
+            "Inhibition is not a small correction here. It holds back a loop in which excited cells excite each other.",
+            "",
+            "Silencing inhibitory cells removes a brake, not an engine. Without it, the excitatory cells drive each other harder."
+          ]
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "exc",
+              "inh"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "exc",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "balanced",
+        "title": "With brakes",
+        "controls": {
+          "visible": [
+            {
+              "pop": "inh",
+              "name": "v_th"
+            }
+          ]
+        },
+        "setup": [
+          {
+            "pop": "inh",
+            "name": "v_th",
+            "value": -50.0
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "exc",
+                "window": {
+                  "t_start_ms": 200.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "between",
+                "lo": 6.0,
+                "hi": 14.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "inh",
+                "window": {
+                  "t_start_ms": 200.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "between",
+                "lo": 6.0,
+                "hi": 14.0
+              }
+            },
+            {
+              "query": {
+                "metric": "isi_cv",
+                "pop": "exc",
+                "window": {
+                  "t_start_ms": 200.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "between",
+                "lo": 0.45,
+                "hi": 0.8
+              }
+            }
+          ],
+          "on_fail": "With inhibition on, both groups should fire about 6 to 14 times per second, irregularly.",
+          "explanation": "With inhibition the cells fire about 10 times per second, at irregular moments. Excitation and inhibition balance."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "exc",
+              "inh"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "exc",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "no_brakes",
+        "title": "Without brakes",
+        "controls": {
+          "visible": [
+            {
+              "pop": "inh",
+              "name": "v_th"
+            }
+          ]
+        },
+        "setup": [
+          {
+            "pop": "inh",
+            "name": "v_th",
+            "value": 20.0
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "spike_count",
+                "pop": "inh",
+                "window": {
+                  "t_start_ms": 0.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "exc",
+                "window": {
+                  "t_start_ms": 200.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "ge",
+                "value": 100.0
+              }
+            },
+            {
+              "query": {
+                "metric": "isi_cv",
+                "pop": "exc",
+                "window": {
+                  "t_start_ms": 200.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "le",
+                "value": 0.15
+              }
+            }
+          ],
+          "on_fail": "With the inhibitory cells silenced, the excitatory cells should run away to over 100 Hz and fire like clocks.",
+          "explanation": "Without inhibition the excitatory cells fire well over 100 times per second, like clocks. In a real brain such runaway activity is a seizure."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "exc",
+              "inh"
+            ]
+          },
+          {
+            "kind": "trace",
+            "traces": [
+              {
+                "pop": "exc",
+                "state": "v"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "big_column",
+        "title": "A column of 3,560 cells",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "With the full engine, this step runs a layered column of 3,560 cells, the size of Roger Traub's thalamocortical model: input enters layer IV, and the activity climbs to layers II/III and then V while inhibitory cells keep the rates moderate. The built-in engine is too slow for a network this big, so here it is told. Build a network of 10,000 cells in the sandbox to earn the Big Network badge."
+        }
+      },
+      {
+        "id": "maps",
+        "title": "Maps of the world",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Neighbouring cells in the retina see neighbouring points of the world. This order is kept in the thalamus and in V1. It is called a topographic map. The centre of gaze gets far more space, like a magnifying glass."
+        }
+      },
+      {
+        "id": "center_surround",
+        "title": "Centre and surround",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "A retinal ganglion cell likes a bright spot with a dark ring around it. This is an on-centre cell. An off-centre cell likes the opposite: a dark spot in a bright ring. Uniform light hardly excites either."
+        }
+      },
+      {
+        "id": "explore_rf",
+        "title": "Explore a receptive field",
+        "controls": {},
+        "body": {
+          "type": "narrative",
+          "text": "Use the explorer to grow a spot of light on an on-centre cell. Watch the response rise, peak and fall again. The best spot just fills the centre. A bigger spot also lights the surround, which cancels part of the response."
+        }
+      },
+      {
+        "id": "predict_rf",
+        "title": "Guess first: spot, ring or flood?",
+        "controls": {},
+        "body": {
+          "type": "prediction",
+          "prompt": "Cell r3 is excited by input x3 straight above it and inhibited by its neighbours x2 and x4. Which light makes r3 fire fastest?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A small spot on x3",
+              "A ring on x2 and x4",
+              "Light everywhere"
+            ],
+            "correct": 0
+          },
+          "observe": [],
+          "explanation": "The spot: it hits only the excitatory centre. A ring hits only the inhibitory surround, and light everywhere hits both, so they cancel.",
+          "option_why": [
+            "",
+            "The ring lights only the inhibitory neighbours. That pushes r3 down, not up.",
+            "More light is not always more excitation. Light everywhere also hits the inhibitory neighbours, and the two effects cancel."
+          ]
+        }
+      },
+      {
+        "id": "rf_spot",
+        "title": "A spot on the centre",
+        "controls": {},
+        "setup": [
+          {
+            "pop": "x1",
+            "name": "rate",
+            "value": 0.0
+          },
+          {
+            "pop": "x2",
+            "name": "rate",
+            "value": 0.0
+          },
+          {
+            "pop": "x3",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x4",
+            "name": "rate",
+            "value": 0.0
+          },
+          {
+            "pop": "x5",
+            "name": "rate",
+            "value": 0.0
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r3",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "gt",
+                "value": 40.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r2",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "lt",
+                "value": 5.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r4",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "lt",
+                "value": 5.0
+              }
+            }
+          ],
+          "on_fail": "With light only on x3, cell r3 should fire fast and its neighbours r2 and r4 should go quiet. If not, please report it.",
+          "explanation": "Each cell gets excitation from the input above it and inhibition from the two inputs beside it, a centre minus a surround. A spot on x3 drives r3 hard. The same spot is surround for r2 and r4, so they fall silent, below their resting rate of about 15 Hz."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "x1",
+              "x2",
+              "x3",
+              "x4",
+              "x5",
+              "r2",
+              "r3",
+              "r4"
+            ],
+            "title": "light on the row of inputs (x1 to x5) and the three cells (r2 to r4)"
+          }
+        ],
+        "book": {
+          "items": [
+            "1.7"
+          ],
+          "figures": [
+            "1.15"
+          ],
+          "pages": [
+            34,
+            36
+          ]
+        }
+      },
+      {
+        "id": "rf_ring",
+        "title": "A ring around the centre",
+        "controls": {},
+        "setup": [
+          {
+            "pop": "x1",
+            "name": "rate",
+            "value": 0.0
+          },
+          {
+            "pop": "x2",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x3",
+            "name": "rate",
+            "value": 0.0
+          },
+          {
+            "pop": "x4",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x5",
+            "name": "rate",
+            "value": 0.0
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r3",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "lt",
+                "value": 3.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r2",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "gt",
+                "value": 30.0
+              }
+            },
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r4",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "gt",
+                "value": 30.0
+              }
+            }
+          ],
+          "on_fail": "With light on x2 and x4, cell r3 should be silenced and r2 and r4 should fire. If not, please report it.",
+          "explanation": "Light on the ring falls on r3's surround only, so r3 is pushed below its resting rate. Its neighbours now see the light in their own centres and fire."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "x1",
+              "x2",
+              "x3",
+              "x4",
+              "x5",
+              "r2",
+              "r3",
+              "r4"
+            ],
+            "title": "light on the row of inputs (x1 to x5) and the three cells (r2 to r4)"
+          }
+        ],
+        "book": {
+          "items": [
+            "1.7"
+          ],
+          "figures": [
+            "1.15"
+          ],
+          "pages": [
+            36
+          ]
+        }
+      },
+      {
+        "id": "rf_flood",
+        "title": "Light everywhere",
+        "controls": {},
+        "setup": [
+          {
+            "pop": "x1",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x2",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x3",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x4",
+            "name": "rate",
+            "value": 0.05
+          },
+          {
+            "pop": "x5",
+            "name": "rate",
+            "value": 0.05
+          }
+        ],
+        "body": {
+          "type": "checkpoint",
+          "conditions": [
+            {
+              "query": {
+                "metric": "mean_rate",
+                "pop": "r3",
+                "window": {
+                  "t_start_ms": 100.0,
+                  "t_end_ms": 1000.0
+                }
+              },
+              "test": {
+                "op": "lt",
+                "value": 40.0
+              }
+            }
+          ],
+          "on_fail": "With light on all five inputs, r3 should fire much less than for the spot. If not, please report it.",
+          "explanation": "Uniform light excites the centre and inhibits the surround at the same time, so the response is far weaker than for a spot. Centre-surround cells report contrast, not brightness."
+        },
+        "instruments": [
+          {
+            "kind": "raster",
+            "pops": [
+              "x1",
+              "x2",
+              "x3",
+              "x4",
+              "x5",
+              "r2",
+              "r3",
+              "r4"
+            ],
+            "title": "light on the row of inputs (x1 to x5) and the three cells (r2 to r4)"
+          }
+        ],
+        "book": {
+          "items": [
+            "1.7"
+          ],
+          "figures": [
+            "1.15"
+          ],
+          "pages": [
+            36
+          ]
+        }
+      },
+      {
+        "id": "why_columns",
+        "title": "Why repeat a unit?",
+        "controls": {},
+        "body": {
+          "type": "reflection",
+          "prompt": "In ferrets, eye input was rewired to the auditory cortex. That cortex learned to process vision. What does this suggest about minicolumns?",
+          "model_answer": "They may be general-purpose circuits that adapt to whatever input they get. The cortex could grow by adding more of the same unit."
+        }
+      }
+    ],
+    "recap": [
+      "Cells in a column share response properties.",
+      "A minicolumn holds 80-100 neurons; about 15-20 percent of cortical neurons are inhibitory.",
+      "Without inhibition, excitation runs away.",
+      "Maps keep neighbours next to each other; retinal cells have centre-surround fields.",
+      "Centre minus surround: a spot excites a cell, a ring silences it, and uniform light hardly moves it.",
+      "A layered column of thousands of cells: input enters layer IV and climbs to II/III and V while inhibition keeps the rates moderate."
+    ],
+    "quiz": [
+      {
+        "question": "About what share of neocortical neurons are inhibitory?",
+        "options": [
+          "1-2 percent",
+          "15-20 percent",
+          "50 percent"
+        ],
+        "correct": 1,
+        "why": "About 15 to 20 percent of cortical neurons are inhibitory.",
+        "option_why": [
+          "Inhibitory cells are a minority, but far from rare. A share this small could not keep the network calm.",
+          "",
+          "Excitatory cells clearly outnumber inhibitory ones. A half-and-half split is far too many."
+        ]
+      },
+      {
+        "question": "An on-centre cell fires most for...",
+        "options": [
+          "a bright spot with a dark ring",
+          "uniform light",
+          "darkness"
+        ],
+        "correct": 0,
+        "why": "Light in the centre excites it; light in the ring inhibits it.",
+        "option_why": [
+          "",
+          "Light everywhere also lights the inhibitory ring. The centre and the ring cancel.",
+          "In the dark the centre gets nothing to excite it. An on-centre cell needs light in its centre."
+        ]
+      }
+    ],
+    "layout": {
+      "external": [
+        0.0,
+        60.0
+      ],
+      "exc": [
+        200.0,
+        0.0
+      ],
+      "inh": [
+        200.0,
+        160.0
+      ],
+      "x1": [
+        60.0,
+        320.0
+      ],
+      "x2": [
+        120.0,
+        320.0
+      ],
+      "x3": [
+        180.0,
+        320.0
+      ],
+      "x4": [
+        240.0,
+        320.0
+      ],
+      "x5": [
+        300.0,
+        320.0
+      ],
+      "r2": [
+        120.0,
+        420.0
+      ],
+      "r3": [
+        180.0,
+        420.0
+      ],
+      "r4": [
+        240.0,
+        420.0
+      ]
+    },
+    "book": {
+      "figures": [
+        "1.11",
+        "1.12",
+        "1.13",
+        "1.14",
+        "1.15"
+      ],
+      "pages": [
+        29,
+        37
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "balanced",
+      "condition": "mean_rate of exc in [200, 1000) ms in [6, 14]",
+      "value": 9.73125,
+      "tol": 0.001
+    },
+    {
+      "step": "balanced",
+      "condition": "mean_rate of inh in [200, 1000) ms in [6, 14]",
+      "value": 10.1125,
+      "tol": 0.001
+    },
+    {
+      "step": "balanced",
+      "condition": "isi_cv of exc in [200, 1000) ms in [0.45, 0.8]",
+      "value": 0.617808,
+      "tol": 0.001
+    },
+    {
+      "step": "no_brakes",
+      "condition": "spike_count of inh in [0, 1000) ms <= 0",
+      "value": 0.0,
+      "tol": 0.001
+    },
+    {
+      "step": "no_brakes",
+      "condition": "mean_rate of exc in [200, 1000) ms >= 100",
+      "value": 143.296875,
+      "tol": 0.001
+    },
+    {
+      "step": "no_brakes",
+      "condition": "isi_cv of exc in [200, 1000) ms <= 0.15",
+      "value": 0.055122,
+      "tol": 0.001
+    }
+  ]
+}

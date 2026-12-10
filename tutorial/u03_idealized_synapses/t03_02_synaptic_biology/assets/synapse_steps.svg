@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" font-family="sans-serif" font-size="13">
+<!-- Original drawing for BioNet (tutorial unit 3). -->
+<rect x="20" y="40" width="250" height="220" rx="40" fill="#f4efe6" stroke="#654"/>
+<text x="40" y="30">sender terminal</text>
+<rect x="330" y="40" width="250" height="220" rx="10" fill="#e8f3ea" stroke="#465"/>
+<text x="360" y="30">receiver membrane</text>
+<g id="spike"><path d="M30 150 l20 0 l8 -40 l8 80 l8 -40 l20 0" stroke="#c00" fill="none" stroke-width="3"/></g>
+<g id="ca"><rect x="250" y="70" width="20" height="30" fill="#69c"/><text x="150" y="90">Ca channel</text></g>
+<g id="vesicle"><circle cx="220" cy="160" r="16" fill="#fff" stroke="#654"/><circle cx="215" cy="155" r="2"/><circle cx="224" cy="163" r="2"/><circle cx="218" cy="167" r="2"/></g>
+<g id="cleft"><text x="276" y="280">cleft, 20 nm</text></g>
+<g id="transmitter"><circle cx="295" cy="150" r="3"/><circle cx="305" cy="160" r="3"/><circle cx="300" cy="140" r="3"/></g>
+<g id="receptor"><rect x="330" y="135" width="20" height="40" fill="#9c6"/><text x="360" y="160">ligand-gated channel</text></g>
+</svg>

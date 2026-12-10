@@ -1,0 +1,45 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 10,
+        "count_min": 10,
+        "pop": "cue"
+      },
+      {
+        "count_max": 190,
+        "count_min": 140,
+        "pop": "memory"
+      },
+      {
+        "count_max": 24,
+        "count_min": 10,
+        "pop": "no_loop"
+      }
+    ],
+    "relations": [
+      {
+        "factor": 5.0,
+        "less": "no_loop",
+        "more": "memory"
+      }
+    ]
+  },
+  "one_line": "Two pairs of rate units get the same short cue, and the pair that excite each other keep firing long after it.",
+  "schema": 1,
+  "tags": [
+    "rate_model",
+    "memory",
+    "network"
+  ],
+  "title": "A memory made of a loop",
+  "try_this": [
+    "Make the memory loop weaker (200 pA). Does the memory still last?",
+    "Shorten the cue by setting its Stop time to 130 ms. Is a shorter cue enough to switch the memory on?",
+    "How could you switch the memory off again? Try an inhibitory projection from a second cue that starts at 600 ms."
+  ],
+  "what_to_watch": "The cue fires 10 spikes between 100 and 200 ms, and both pairs of rate units switch on. The pair without a loop switches off again soon after the cue ends. In the pair with a loop, each unit sends current to its partner, so they keep each other firing at almost 100 spikes per second until the end. This is one idea of how the brain holds something in working memory."
+}

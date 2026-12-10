@@ -1,0 +1,42 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 5200,
+        "count_min": 3400,
+        "exact": 4290,
+        "pop": "exc"
+      },
+      {
+        "count_max": 8350,
+        "count_min": 7700,
+        "exact": 8029,
+        "pop": "external"
+      },
+      {
+        "count_max": 1300,
+        "count_min": 800,
+        "exact": 1054,
+        "pop": "inh"
+      }
+    ]
+  },
+  "one_line": "Four hundred excitatory and one hundred inhibitory neurons keep each other in a calm, irregular balance.",
+  "schema": 1,
+  "tags": [
+    "network",
+    "balance",
+    "inhibition",
+    "noise"
+  ],
+  "title": "Balanced excitation and inhibition",
+  "try_this": [
+    "Set the weights of I to E and I to I to 0 and watch the activity jump.",
+    "Double the external input rate to 0.04 per ms. Does the network fire twice as much?",
+    "Make inhibition twice as strong (8 nS). Does the network go silent?"
+  ],
+  "what_to_watch": "Each neuron gets excitation from outside and from 40 excitatory neighbours, and strong inhibition from 10 inhibitory ones. Excitation and inhibition nearly cancel, so the neurons fire irregularly at about 10 spikes per second instead of exploding or going silent. The raster looks like a starry sky, without big waves."
+}

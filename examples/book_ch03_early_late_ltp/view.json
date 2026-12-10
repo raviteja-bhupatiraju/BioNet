@@ -1,0 +1,38 @@
+{
+  "nodes": {
+    "strong_cell": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        320.0
+      ]
+    },
+    "strong_path": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        320.0
+      ]
+    },
+    "weak_cell": {
+      "collapsed": false,
+      "pos": [
+        380.0,
+        100.0
+      ]
+    },
+    "weak_path": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

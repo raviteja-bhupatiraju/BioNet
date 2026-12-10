@@ -1,0 +1,693 @@
+{
+ "schema": 1,
+ "id": "bionet.lesson.17_book_noise",
+ "engine": "julia",
+ "title": "Noise you can control",
+ "version": "0.1.0",
+ "summary": "Randomness in these models is a tool, not a nuisance. Build irregular spike trains with a dead time and count how often a synapse with ten release sites fails. Then see that inputs which fire together drive a neuron harder than independent ones. Every random run repeats exactly with the same seed.",
+ "misconception": {
+  "statement": "Random spiking is just noise: it cannot be reproduced and it only blurs what a neuron does.",
+  "why_plausible": "Random numbers change every time you draw them, and noise in a measurement usually hides the signal you are looking for.",
+  "correct_view": "In a simulation the random numbers come from a seeded generator, so every run repeats exactly. And randomness carries meaning: a dead time makes spike trains more regular, release failures set how reliable a synapse is, and shared random spikes (correlations) drive a neuron more strongly than independent ones at the same rate. Honest caveat: the model's randomness is simpler than real biology, where channels, vesicles and inputs have many more sources of variability.",
+  "how_attacked": "In step dead_time the rate stays at 30 Hz while the intervals become more regular; in step failures one spike in ten releases nothing, as the binomial formula predicts; in step correlation the coincidence detector fires much more for correlated inputs of the same rate."
+ },
+ "learning_goals": [
+  "Generate a Poisson spike train with the rule u < r dt and add a dead time without changing the mean rate.",
+  "Predict how a dead time changes the coefficient of variation of the intervals (CV = 1 - rate t_ref).",
+  "Use the binomial distribution to predict how often a synapse with N sites and release probability s fails (P(0) = (1 - s)^N).",
+  "Explain why correlated inputs drive a neuron more than independent inputs with the same rate."
+ ],
+ "components": [
+  "book.poisson_ref",
+  "book.poisson_corr",
+  "book.quantal_syn",
+  "bionet.regular_input",
+  "bionet.lif_curr",
+  "bionet.exp_curr"
+ ],
+ "references": [
+  "Maida AS (2025) Brain Simulation, section 2.5, pp. 70-73, and sections 3.6-3.7, pp. 111-116.",
+  "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926.",
+  "del Castillo J, Katz B (1954) Quantal components of the end-plate potential. J Physiol 124:560-573.",
+  "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 1."
+ ],
+ "book": {
+  "items": [
+   "2.19",
+   "3.27",
+   "3.32",
+   "3.33"
+  ],
+  "figures": [
+   "2.15",
+   "3.11"
+  ],
+  "pages": [
+   70,
+   71,
+   72,
+   73,
+   107,
+   111,
+   112,
+   113,
+   114
+  ]
+ },
+ "network": {
+  "dt_ms": 0.1,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "src",
+    "size": 100,
+    "component": "book.poisson_ref",
+    "params": [
+     [
+      "rate",
+      0.03
+     ],
+     [
+      "t_ref",
+      2.0
+     ],
+     [
+      "seed",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "pre_q",
+    "size": 100,
+    "component": "bionet.regular_input",
+    "params": [
+     [
+      "rate",
+      0.01
+     ],
+     [
+      "phase0",
+      0.5
+     ],
+     [
+      "t_start",
+      0.0
+     ],
+     [
+      "t_stop",
+      10000000.0
+     ]
+    ]
+   },
+   {
+    "id": "detect",
+    "size": 100,
+    "component": "bionet.lif_curr",
+    "params": [
+     [
+      "tau_m",
+      5.0
+     ],
+     [
+      "c_m",
+      250.0
+     ],
+     [
+      "v_rest",
+      -65.0
+     ],
+     [
+      "v_reset",
+      -65.0
+     ],
+     [
+      "v_th",
+      -64.5
+     ],
+     [
+      "t_ref",
+      20.0
+     ],
+     [
+      "i_e",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "corr_in",
+    "size": 20,
+    "component": "book.poisson_corr",
+    "params": [
+     [
+      "rate",
+      0.01
+     ],
+     [
+      "c",
+      0.0
+     ],
+     [
+      "seed",
+      2.0
+     ],
+     [
+      "seed_mother",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "coinc",
+    "size": 1,
+    "component": "bionet.lif_curr",
+    "params": [
+     [
+      "tau_m",
+      20.0
+     ],
+     [
+      "c_m",
+      250.0
+     ],
+     [
+      "v_rest",
+      -65.0
+     ],
+     [
+      "v_reset",
+      -65.0
+     ],
+     [
+      "v_th",
+      -50.0
+     ],
+     [
+      "t_ref",
+      2.0
+     ],
+     [
+      "i_e",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "projs": [
+   {
+    "id": "rel",
+    "pre": "pre_q",
+    "post": "detect",
+    "synapse": "book.quantal_syn",
+    "conn": "OneToOne",
+    "weight": 200.0,
+    "delay_ms": 1.0,
+    "params": [
+     [
+      "n_sites",
+      10.0
+     ],
+     [
+      "p_rel",
+      0.2
+     ],
+     [
+      "tau_syn",
+      2.0
+     ],
+     [
+      "seed",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "drive",
+    "pre": "corr_in",
+    "post": "coinc",
+    "synapse": "bionet.exp_curr",
+    "conn": "AllToAll",
+    "weight": 100.0,
+    "delay_ms": 1.0,
+    "params": [
+     [
+      "tau_syn",
+      5.0
+     ]
+    ]
+   }
+  ]
+ },
+ "record": {
+  "duration_ms": 10000.0,
+  "probes": [
+   {
+    "pop": "coinc",
+    "state": "v",
+    "neurons": [
+     0
+    ]
+   },
+   {
+    "pop": "detect",
+    "state": "v",
+    "neurons": [
+     0
+    ]
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "Spike trains from a coin toss",
+   "controls": {
+    "visible": [
+     {
+      "pop": "src",
+      "name": "rate"
+     },
+     {
+      "pop": "src",
+      "name": "t_ref"
+     }
+    ]
+   },
+   "body": {
+    "type": "narrative",
+    "text": "Real neurons fire irregularly. To give a model neuron realistic input, we generate spikes at random: in every time step dt, draw a random number u between 0 and 1 and fire if u is smaller than r times dt. With r = 30 Hz and dt = 0.1 ms that is a 0.3 percent chance per step.\n\nReal neurons also have a refractory period: for about 2 ms after a spike they cannot fire again. The model copies this by switching the coin toss off for t_ref after each spike. Here the source fires a little faster while it is allowed to, so the mean rate stays at 30 Hz.\n\nThe group src holds 100 such sources. Each has its own random numbers, taken from a seed, so the same seed repeats exactly the same spikes."
+   }
+  },
+  {
+   "id": "predict_cv",
+   "title": "Guess first: how irregular?",
+   "controls": {
+    "visible": [
+     {
+      "pop": "src",
+      "name": "rate"
+     },
+     {
+      "pop": "src",
+      "name": "t_ref"
+     }
+    ]
+   },
+   "body": {
+    "type": "prediction",
+    "prompt": "For a pure Poisson train the coefficient of variation (CV) of the intervals is 1. The intervals of src average 33 ms, and none can be shorter than 2 ms. What is their CV?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Exactly 1, a dead time changes nothing",
+      "A bit below 1, about 0.94",
+      "About 0.5",
+      "Above 1"
+     ],
+     "correct": 1
+    },
+    "observe": [
+     {
+      "metric": "isi_cv",
+      "pop": "src",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10000.0
+      }
+     }
+    ],
+    "explanation": "Beyond the dead time the intervals are exponential with mean 1/rate - t_ref = 31.3 ms, so their standard deviation is 31.3 ms. Divided by the mean interval, 33.3 ms, that gives CV = 1 - rate t_ref = 0.94. The dead time removes a little randomness."
+   }
+  },
+  {
+   "id": "dead_time",
+   "title": "Check: 30 Hz with a 2 ms dead time",
+   "controls": {
+    "visible": [
+     {
+      "pop": "src",
+      "name": "rate"
+     },
+     {
+      "pop": "src",
+      "name": "t_ref"
+     }
+    ]
+   },
+   "body": {
+    "type": "checkpoint",
+    "conditions": [
+     {
+      "query": {
+       "metric": "mean_rate",
+       "pop": "src",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 30.0,
+       "tol": 1.5
+      }
+     },
+     {
+      "query": {
+       "metric": "isi_cv",
+       "pop": "src",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 0.94,
+       "tol": 0.03
+      }
+     }
+    ],
+    "on_fail": "The rate or the CV is off. Check that rate is 0.03 per ms (30 Hz) and t_ref is 2 ms.",
+    "explanation": "The mean rate is 30 Hz and the CV is 0.94, as predicted. Run again with the same seed and you get exactly the same spikes."
+   }
+  },
+  {
+   "id": "longer_dead_time",
+   "title": "Make the dead time longer",
+   "controls": {
+    "visible": [
+     {
+      "pop": "src",
+      "name": "rate"
+     },
+     {
+      "pop": "src",
+      "name": "t_ref"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "src",
+      "name": "t_ref",
+      "min": 0.0,
+      "max": 20.0,
+      "step": 0.5
+     }
+    ]
+   },
+   "body": {
+    "type": "manipulation",
+    "instruction": "Set the refractory time to 10 ms and run again. Watch the rate and the CV.",
+    "expect_params": [
+     {
+      "pop": "src",
+      "name": "t_ref",
+      "value": 10.0,
+      "tol": 0.01
+     }
+    ],
+    "conditions": [
+     {
+      "query": {
+       "metric": "mean_rate",
+       "pop": "src",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 30.0,
+       "tol": 1.5
+      }
+     },
+     {
+      "query": {
+       "metric": "isi_cv",
+       "pop": "src",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 0.7,
+       "tol": 0.04
+      }
+     }
+    ],
+    "explanation": "The rate stays at 30 Hz, but the CV falls to 1 - 0.03 x 10 = 0.7: a long dead time makes the train more regular, closer to a clock. The randomness that is left lives only in the interval beyond the dead time."
+   },
+   "solution": [
+    {
+     "pop": "src",
+     "name": "t_ref",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "id": "quanta",
+   "title": "An unreliable synapse",
+   "controls": {
+    "visible": [
+     {
+      "pop": "detect",
+      "name": "v_th"
+     }
+    ]
+   },
+   "body": {
+    "type": "narrative",
+    "text": "A synapse releases transmitter in packets called quanta. Each active zone of the presynaptic terminal releases at most one quantum per spike, and only with probability s. With N zones the number of quanta k per spike follows the binomial distribution, like the number of heads when tossing N coins.\n\nHere 100 presynaptic neurons fire 10 times per second, each onto its own synapse with N = 10 zones and s = 0.2. Each synapse drives a release detector: a cell whose threshold is so close to rest that a single quantum makes it fire once. So the detector fires for every spike that releases at least one quantum, and stays silent when the synapse fails."
+   }
+  },
+  {
+   "id": "predict_fail",
+   "title": "Guess first: how often does the synapse fail?",
+   "controls": {
+    "visible": [
+     {
+      "pop": "detect",
+      "name": "v_th"
+     }
+    ]
+   },
+   "body": {
+    "type": "prediction",
+    "prompt": "Each of the 10 zones releases with probability 0.2, independently. What fraction of the spikes releases nothing at all?",
+    "answer": {
+     "kind": "numeric",
+     "value": 0.107,
+     "tol": 0.01,
+     "unit": "fraction"
+    },
+    "observe": [
+     {
+      "metric": "spike_count",
+      "pop": "detect",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10000.0
+      }
+     },
+     {
+      "metric": "spike_count",
+      "pop": "pre_q",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 10000.0
+      }
+     }
+    ],
+    "explanation": "Every zone must fail, each with probability 0.8, so P(0) = 0.8 to the power 10 = 0.107. About one spike in ten has no effect. The detectors therefore fire for about 89 percent of the 10000 presynaptic spikes."
+   }
+  },
+  {
+   "id": "failures",
+   "title": "Check: one spike in ten fails",
+   "controls": {
+    "visible": [
+     {
+      "pop": "detect",
+      "name": "v_th"
+     }
+    ]
+   },
+   "body": {
+    "type": "checkpoint",
+    "conditions": [
+     {
+      "query": {
+       "metric": "spike_count",
+       "pop": "pre_q",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 10000.0,
+       "tol": 0.0
+      }
+     },
+     {
+      "query": {
+       "metric": "spike_count",
+       "pop": "detect",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 8926.0,
+       "tol": 150.0
+      }
+     }
+    ],
+    "on_fail": "The detectors did not fire for about 89 percent of the spikes. Check that the detector threshold is -64.5 mV.",
+    "explanation": "Out of 10000 spikes the detectors fired about 8930 times, so about 1070 spikes, 10.7 percent, released nothing. The mean number of quanta per spike is N s = 2, so the efficacy of the synapse is E = N s K even though many single spikes do nothing."
+   }
+  },
+  {
+   "id": "correlation",
+   "title": "Challenge: same rate, more effect",
+   "controls": {
+    "visible": [
+     {
+      "pop": "corr_in",
+      "name": "rate"
+     },
+     {
+      "pop": "corr_in",
+      "name": "c"
+     }
+    ],
+    "changeable": [
+     {
+      "pop": "corr_in",
+      "name": "c",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+     }
+    ]
+   },
+   "body": {
+    "type": "challenge",
+    "goal": "The cell coinc receives 20 inputs that each fire at 10 Hz. With independent inputs it fires less than once per second. Make it fire at least 5 times per second without changing the input rate.",
+    "conditions": [
+     {
+      "query": {
+       "metric": "mean_rate",
+       "pop": "coinc",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "ge",
+       "value": 5.0
+      }
+     },
+     {
+      "query": {
+       "metric": "mean_rate",
+       "pop": "corr_in",
+       "window": {
+        "t_start_ms": 0.0,
+        "t_end_ms": 10000.0
+       }
+      },
+      "test": {
+       "op": "approx",
+       "value": 10.0,
+       "tol": 1.5
+      }
+     }
+    ],
+    "hints": [
+     "The inputs come from a partly synchronised random spike source: c is the chance that two inputs share a spike.",
+     "With c = 0 the inputs are independent and their small currents average out. Raise c so that several inputs arrive together."
+    ],
+    "explanation": "With correlated inputs several spikes arrive in the same step, and their currents add up to a large jump that crosses the threshold, although each input still fires at 10 Hz. This is why Song et al. (2000) found that spike-timing-dependent plasticity strengthens correlated input groups: their spikes are the ones that make the neuron fire."
+   },
+   "solution": [
+    {
+     "pop": "corr_in",
+     "name": "c",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "reflect",
+   "title": "Reflect",
+   "body": {
+    "type": "reflection",
+    "prompt": "A friend says: 'Randomness in a simulation is just noise you would remove if you could.' Using what you saw, answer in two or three sentences.",
+    "model_answer": "The random numbers come from a seeded generator, so every run repeats exactly. And randomness shapes what happens: a dead time makes spike trains more regular at the same rate, release failures make a synapse unreliable while its mean efficacy stays N s K, and shared random spikes drive a neuron far more than independent spikes at the same rate."
+   }
+  }
+ ],
+ "recap": [
+  "Rule: fire if u < r dt; a dead time with compensation keeps the rate and lowers the CV to 1 - rate t_ref.",
+  "Binomial release: P(0) = (1 - s)^N; mean quanta N s; efficacy E = N s K.",
+  "Correlated inputs at the same rate drive a neuron more than independent ones.",
+  "The same seed repeats the same random run exactly."
+ ],
+ "quiz": [
+  {
+   "question": "A synapse has N = 2 sites with s = 0.5. How often does a spike release nothing?",
+   "options": [
+    "Never",
+    "25 percent of the time",
+    "50 percent of the time",
+    "10 percent of the time"
+   ],
+   "correct": 1,
+   "why": "Both sites must fail: 0.5 x 0.5 = 0.25."
+  },
+  {
+   "question": "A Poisson source with a 5 ms dead time fires at 40 Hz. What is the CV of its intervals?",
+   "options": [
+    "1",
+    "0.8",
+    "0.2",
+    "0.96"
+   ],
+   "correct": 1,
+   "why": "CV = 1 - rate t_ref = 1 - 0.04 x 5 = 0.8."
+  }
+ ],
+ "layout": {
+  "src": [
+   100.0,
+   80.0
+  ],
+  "pre_q": [
+   100.0,
+   220.0
+  ],
+  "detect": [
+   340.0,
+   220.0
+  ],
+  "corr_in": [
+   100.0,
+   380.0
+  ],
+  "coinc": [
+   340.0,
+   380.0
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+// Voltage-clamped Hodgkin-Huxley patch (Maida, Brain Simulation, ch. 4, pp. 126 and 134-136, Fig 4.6).
+// The voltage is held at the command v_cmd, so only the gates move: from their resting values at V_r
+// they relax towards the steady state of the command voltage. Same gate equations, exponential-Euler
+// update and units as book.hh_book (100 pF patch, nS, pA). Because the voltage is fixed, the exponential
+// Euler step is exact. The steady states m_inf, h_inf, n_inf and the time constants tau_m, tau_h, tau_n
+// are states too, so a sweep of v_cmd draws the curves of Fig 4.6. i_na and i_k are the membrane currents
+// the clamp amplifier would have to cancel (positive = outward, as in the book's circuit).
+component hh_vclamp : neuron {
+  id "book.hh_vclamp"; version "0.1.0"; rung 5; differentiable none;
+
+  param v_cmd  : mV = -15 [-120 .. 60]  live "Command voltage that the clamp holds the membrane at (V' = v_cmd - v_rest).";
+  param v_rest : mV = -65 [-100 .. -40] live "Resting potential V_r; the gates start at their steady state for this voltage.";
+  param g_na   : nS = 12000 [0 .. 100000] live "Maximal sodium conductance (120 mS/cm2).";
+  param g_k    : nS = 3600  [0 .. 100000] live "Maximal potassium conductance (36 mS/cm2).";
+  param g_l    : nS = 30    [0.1 .. 1000] live "Leak conductance (0.3 mS/cm2).";
+  param e_na   : mV = 50    [0 .. 100]    live "Sodium reversal potential.";
+  param e_k    : mV = -77   [-120 .. -40] live "Potassium reversal potential.";
+  param e_l    : mV = -54.387 [-100 .. 0] live "Leak reversal potential.";
+  param phi    : 1  = 1     [0.1 .. 20]   live "Temperature factor for all rates: 3^((T - 6.3)/10). 1 at 6.3 C, 3.82 at 18.5 C.";
+
+  state v       : mV = v_cmd "Membrane potential: always equal to v_cmd (held by the clamp).";
+  state m       : 1  = (2.5/(exp(2.5) - 1))/((2.5/(exp(2.5) - 1)) + 4) "Sodium activation gate m; starts at the resting steady state, 0.0529.";
+  state h       : 1  = 0.07/(0.07 + 1/(exp(3) + 1)) "Sodium inactivation gate h; starts at the resting steady state, 0.596.";
+  state n       : 1  = (1/(10*(exp(1) - 1)))/((1/(10*(exp(1) - 1))) + 0.125) "Potassium activation gate n; starts at the resting steady state, 0.318.";
+  state g_na_t  : nS = g_na*((2.5/(exp(2.5) - 1))/((2.5/(exp(2.5) - 1)) + 4))^3*(0.07/(0.07 + 1/(exp(3) + 1))) "Sodium conductance now: g_na m^3 h.";
+  state g_k_t   : nS = g_k*((1/(10*(exp(1) - 1)))/((1/(10*(exp(1) - 1))) + 0.125))^4 "Potassium conductance now: g_k n^4.";
+  state i_na    : pA = 0 pA "Sodium current g_na_t (v - e_na) (negative = inward).";
+  state i_k     : pA = 0 pA "Potassium current g_k_t (v - e_k) (positive = outward).";
+  state i_l     : pA = 0 pA "Leak current g_l (v - e_l).";
+  state m_inf   : 1  = 0 "Steady state of the m gates at v_cmd.";
+  state h_inf   : 1  = 0 "Steady state of the h gates at v_cmd.";
+  state n_inf   : 1  = 0 "Steady state of the n gates at v_cmd.";
+  state tau_m   : ms = 0 ms "Time constant of the m gates at v_cmd.";
+  state tau_h   : ms = 0 ms "Time constant of the h gates at v_cmd.";
+  state tau_n   : ms = 0 ms "Time constant of the n gates at v_cmd.";
+  state alpha_m : 1/ms = 0/(1 ms) "Rate at which m gates open (scratch value).";
+  state beta_m  : 1/ms = 0/(1 ms) "Rate at which m gates close (scratch value).";
+  state alpha_h : 1/ms = 0/(1 ms) "Rate at which h gates open (scratch value).";
+  state beta_h  : 1/ms = 0/(1 ms) "Rate at which h gates close (scratch value).";
+  state alpha_n : 1/ms = 0/(1 ms) "Rate at which n gates open (scratch value).";
+  state beta_n  : 1/ms = 0/(1 ms) "Rate at which n gates close (scratch value).";
+
+  port out spikes : Spikes;
+
+  solver euler; max_dt 0.1 ms;
+
+  on when t >= 0 ms {
+    v = v_cmd;
+    alpha_m = phi*(if abs(25 mV - (v - v_rest)) < 0.00001 mV then 1 else ((25 mV - (v - v_rest))/(10 mV))/(exp((25 mV - (v - v_rest))/(10 mV)) - 1))/(1 ms);
+    alpha_n = phi*(if abs(10 mV - (v - v_rest)) < 0.00001 mV then 0.1 else ((10 mV - (v - v_rest))/(10 mV))/(10*(exp((10 mV - (v - v_rest))/(10 mV)) - 1)))/(1 ms);
+    alpha_h = phi*0.07*exp(-(v - v_rest)/(20 mV))/(1 ms);
+    beta_m  = phi*4*exp(-(v - v_rest)/(18 mV))/(1 ms);
+    beta_h  = phi/((exp((30 mV - (v - v_rest))/(10 mV)) + 1)*(1 ms));
+    beta_n  = phi*0.125*exp(-(v - v_rest)/(80 mV))/(1 ms);
+    m_inf = alpha_m/(alpha_m + beta_m);
+    h_inf = alpha_h/(alpha_h + beta_h);
+    n_inf = alpha_n/(alpha_n + beta_n);
+    tau_m = 1/(alpha_m + beta_m);
+    tau_h = 1/(alpha_h + beta_h);
+    tau_n = 1/(alpha_n + beta_n);
+    m = m_inf + (m - m_inf)*exp(-dt/tau_m);
+    h = h_inf + (h - h_inf)*exp(-dt/tau_h);
+    n = n_inf + (n - n_inf)*exp(-dt/tau_n);
+    g_na_t = g_na*m*m*m*h;
+    g_k_t = g_k*n*n*n*n;
+    i_na = g_na_t*(v - e_na);
+    i_k = g_k_t*(v - e_k);
+    i_l = g_l*(v - e_l);
+  }
+
+  doc {
+    one "A Hodgkin-Huxley membrane whose voltage is held fixed by a clamp, so that you can watch the sodium and potassium gates open and close and read off their steady states and time constants.";
+    paragraph "Hodgkin and Huxley found their equations with a voltage clamp: a device that injects whatever current is needed to keep the membrane at a chosen voltage. With the voltage held still, the feedback loop between voltage and channels is cut, and the gates simply drift towards a steady state that depends on the voltage. This component is that experiment in software. Set the command voltage v_cmd; the gates start at their values for rest and relax towards the values for v_cmd, the m gates in a fraction of a millisecond, the h and n gates over a few milliseconds. The states m_inf, h_inf, n_inf and tau_m, tau_h, tau_n give the two curves (steady state and time constant) for the command voltage you chose; repeat for several v_cmd (several groups, or a sweep) to draw the whole curves. The currents i_na and i_k show why a depolarising step first gives an inward sodium current and then an outward potassium current.";
+    derivation "For a fixed voltage the gate equation dx/dt = alpha_x (1 - x) - beta_x x is linear with constant coefficients, with solution x(t) = x_inf + (x(0) - x_inf) exp(-t/tau_x), where x_inf = alpha_x/(alpha_x + beta_x) and tau_x = 1/(alpha_x + beta_x) The component applies this solution every step (exponential Euler), so it is exact for any dt. The rates are the usual Hodgkin-Huxley rates with V' = v_cmd - v_rest and are multiplied by the temperature factor phi. Currents: i_na = G_Na (V - E_Na) with G_Na = gmax_Na m^3 h, and i_k = G_K (V - E_K) with G_K = gmax_K n^4. At the resting voltage V' = 0: m_inf = 0.0529, h_inf = 0.596, n_inf = 0.318. Example values at V' = 40 mV (v_cmd = -25): m_inf = 0.82 with tau_m = 0.42 ms (fast), h_inf = 0.013 with tau_h = 1.35 ms, n_inf = 0.81 with tau_n = 2.55 ms. The convention here is the circuit's: positive current flows outward (equal to V - E times a conductance).";
+    grounding "Established: this is the experiment from which the model was derived; the gating curves were fitted to voltage-clamp currents of the squid giant axon at 6.3 degrees C. Limitations: an ideal clamp has no series resistance and no capacitive transient (the real current also contains c_m dV/dt at the moment of a step, absent here because V is clamped), and the fit assumes independent gating particles.";
+    ref "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 126 and 131-136 (Fig 4.6, eq. 4.11-4.25).";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    ref "Hodgkin AL, Huxley AF, Katz B (1952) Measurement of current-voltage relations in the membrane of the giant axon of Loligo. J Physiol 116:424-448.";
+    elaborates "bionet.hh";
+    misconception "The sodium channels stay open for as long as the voltage stays high. Even with the voltage clamped, the h gates close within a few milliseconds and the sodium current fades: inactivation is a property of the channel, not of the voltage trace.";
+    misconception "Potassium channels close as soon as the voltage returns to rest. The n gates are slow, so they stay open for a while after the spike, which is the after-hyperpolarization.";
+    experiment "Put v_cmd = -25 mV (V' = 40 mV) and record m, h and n for 10 ms: m rises within about a millisecond, h falls to nearly zero within about 5 ms, n rises over about 10 ms.";
+    experiment "Plot g_na_t and g_k_t for the same clamp and compare their shapes with the opening and closing of the gates.";
+    experiment "Run groups at v_cmd = -65, -45, -25, -5 and +15 mV and plot the final m, h, n against v_cmd to see the steady-state curves.";
+    status "established biology";
+  }
+}

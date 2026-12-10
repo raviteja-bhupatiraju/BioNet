@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "mg_seq_fig4_11",
+  "kind": "sequence",
+  "title": "The reference program",
+  "book": {
+    "pages": [
+      141,
+      142,
+      143
+    ],
+    "figures": [
+      "4.11",
+      "4.12"
+    ]
+  },
+  "lesson": "bionet.tutorial.t04_06_hh_numerics",
+  "prompt": "These are the steps of a simulation program from the course. Put them in order.",
+  "cards": [
+    "Set the constants: capacitance, conductances, batteries.",
+    "Set the time step, run length and input current.",
+    "Start V at rest and the gates at their resting values.",
+    "Each step: compute the opening and closing rates from V.",
+    "Update the gates m, h and n.",
+    "Compute the sodium, potassium and leak currents.",
+    "Update V from the sum of the currents.",
+    "Store V, and plot it at the end."
+  ],
+  "explain": "Changing the input from 2.3 to 6.3 turns one spike into steady firing."
+}

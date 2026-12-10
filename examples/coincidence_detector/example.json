@@ -1,0 +1,59 @@
+{
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "exact": 0,
+        "pop": "det_apart"
+      },
+      {
+        "count_max": 29,
+        "count_min": 29,
+        "exact": 29,
+        "pop": "det_offset"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "exact": 0,
+        "pop": "det_one_input"
+      },
+      {
+        "count_max": 29,
+        "count_min": 29,
+        "exact": 29,
+        "pop": "det_together"
+      },
+      {
+        "count_max": 29,
+        "count_min": 29,
+        "exact": 29,
+        "pop": "sender_a"
+      },
+      {
+        "count_max": 29,
+        "count_min": 29,
+        "exact": 29,
+        "pop": "sender_b"
+      }
+    ]
+  },
+  "one_line": "A detector neuron fires only when two input spikes arrive at almost the same moment.",
+  "schema": 1,
+  "tags": [
+    "timing",
+    "synapses",
+    "coding"
+  ],
+  "title": "Coincidence detector: timing decides",
+  "try_this": [
+    "Change the delay of the B to offset projection from 2 ms to 3 ms. Does that detector still fire?",
+    "Give the far apart detector a slower membrane: Leak time 20 ms and Membrane size 250 pF. Does it now fire for inputs 5 ms apart?",
+    "Your ears use neurons like these to tell where a sound comes from. Why do those neurons need very fast membranes?"
+  ],
+  "what_to_watch": "Senders A and B fire at exactly the same moments, 29 times in one second. Each detector gets their spikes through synapses with different delays. One input alone is too weak to reach threshold. When both arrive together or 1 ms apart, the detector fires every time. When they arrive 5 ms apart, the first bump has faded before the second one comes, and the detector stays silent."
+}

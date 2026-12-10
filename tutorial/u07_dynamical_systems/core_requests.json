@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "unit": "u07_dynamical_systems",
+  "glossary_add": [
+    {
+      "term": "state variable",
+      "aliases": [
+        "state"
+      ],
+      "short": "One of the numbers that together describe a system completely at one moment.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        253
+      ]
+    },
+    {
+      "term": "direction field",
+      "aliases": [
+        "vector field"
+      ],
+      "short": "Arrows drawn over the phase plane showing where the state moves next from each point.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "term": "trajectory",
+      "aliases": [
+        "orbit"
+      ],
+      "short": "The path a state traces through the phase plane as time runs.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "term": "autonomous system",
+      "short": "A dynamical system whose rules do not depend explicitly on time.",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        254
+      ]
+    },
+    {
+      "term": "centre",
+      "aliases": [
+        "center"
+      ],
+      "short": "An equilibrium surrounded by nested closed orbits; neutrally stable.",
+      "lessons": [
+        "t07_02_linear_oscillator",
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        257
+      ]
+    },
+    {
+      "term": "relaxation oscillation",
+      "short": "An oscillation with slow drifts and fast jumps, like the van der Pol cycle for large c.",
+      "lessons": [
+        "t07_03_van_der_pol"
+      ],
+      "pages": [
+        258
+      ]
+    },
+    {
+      "term": "excitability",
+      "aliases": [
+        "neuronal excitability"
+      ],
+      "short": "The ability to switch from rest to firing in response to input.",
+      "lessons": [
+        "t07_04_fhn_excitability"
+      ],
+      "pages": [
+        260
+      ]
+    },
+    {
+      "term": "chaos",
+      "aliases": [
+        "chaotic"
+      ],
+      "short": "Bounded, deterministic motion that is so sensitive to the start that its details cannot be predicted.",
+      "lessons": [
+        "t07_05_other_systems"
+      ],
+      "pages": [
+        263
+      ]
+    },
+    {
+      "term": "Lotka-Volterra equations",
+      "aliases": [
+        "predator-prey equations"
+      ],
+      "short": "Two equations for predators and prey whose populations cycle with a lag.",
+      "lessons": [
+        "t07_05_other_systems"
+      ],
+      "pages": [
+        262
+      ]
+    },
+    {
+      "term": "trace",
+      "short": "The sum of the diagonal entries of a matrix; for 2 × 2 systems it is written τ.",
+      "symbol": "\\tau",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "determinant",
+      "short": "For a 2 × 2 matrix, ad - bc: the area of the unit square's image; written Δ.",
+      "symbol": "\\Delta",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        279
+      ]
+    },
+    {
+      "term": "saddle",
+      "aliases": [
+        "saddle point"
+      ],
+      "short": "An equilibrium with one attracting and one repelling direction; always unstable.",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        269
+      ]
+    },
+    {
+      "term": "node",
+      "short": "An equilibrium that trajectories enter (stable) or leave (unstable) without circling.",
+      "lessons": [
+        "t07_06_linear_systems",
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        269
+      ]
+    },
+    {
+      "term": "spiral",
+      "aliases": [
+        "focus"
+      ],
+      "short": "An equilibrium that trajectories circle into (stable) or out of (unstable).",
+      "lessons": [
+        "t07_06_linear_systems",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        268
+      ]
+    },
+    {
+      "term": "Hartman-Grobman theorem",
+      "short": "Near an equilibrium whose eigenvalues all have non-zero real parts, the linearised system has the same type.",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        272
+      ]
+    },
+    {
+      "term": "Poincaré-Bendixson theorem",
+      "short": "In the plane, a region without equilibria that traps all trajectories contains a limit cycle.",
+      "lessons": [
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        276
+      ]
+    },
+    {
+      "term": "saddle-node bifurcation",
+      "short": "A bifurcation in which two equilibria, one stable and one saddle, merge and disappear.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "hybrid system",
+      "short": "A model that combines smooth dynamics with discrete jumps, such as a reset at a spike.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "eigenvector",
+      "short": "A direction that a matrix only stretches or shrinks, without turning it.",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "partial derivative",
+      "short": "The slope of a function of several variables when only one of them changes.",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        272
+      ]
+    },
+    {
+      "term": "discriminant",
+      "short": "For Ax² + Bx + C = 0, the number B² - 4AC. Real solutions exist only when it is not negative.",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "stable equilibrium",
+      "aliases": [
+        "stable fixed point",
+        "asymptotically stable"
+      ],
+      "short": "A resting state the system returns to after a small push; nearby trajectories flow into it.",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        268
+      ]
+    }
+  ],
+  "glossary_link": [
+    {
+      "term": "phase plane",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "term": "limit cycle",
+      "lessons": [
+        "t07_03_van_der_pol"
+      ],
+      "pages": [
+        259
+      ]
+    },
+    {
+      "term": "van der Pol oscillator",
+      "lessons": [
+        "t07_03_van_der_pol",
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        258
+      ]
+    },
+    {
+      "term": "FitzHugh-Nagumo model",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        260
+      ]
+    },
+    {
+      "term": "bifurcation",
+      "lessons": [
+        "t07_04_fhn_excitability",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        261,
+        276
+      ]
+    },
+    {
+      "term": "equilibrium",
+      "lessons": [
+        "t07_02_linear_oscillator",
+        "t07_04_fhn_excitability"
+      ],
+      "pages": [
+        257,
+        261
+      ]
+    },
+    {
+      "term": "eigenvalue",
+      "lessons": [
+        "t07_06_linear_systems"
+      ],
+      "pages": [
+        266
+      ]
+    },
+    {
+      "term": "nullcline",
+      "lessons": [
+        "t07_07_nullclines_vdp"
+      ],
+      "pages": [
+        270
+      ]
+    },
+    {
+      "term": "Jacobian",
+      "lessons": [
+        "t07_07_nullclines_vdp",
+        "t07_08_fhn_hopf"
+      ],
+      "pages": [
+        272
+      ]
+    },
+    {
+      "term": "Izhikevich model",
+      "lessons": [
+        "t07_09_izhikevich_hybrid"
+      ],
+      "pages": [
+        277
+      ]
+    },
+    {
+      "term": "differential equation",
+      "lessons": [
+        "t07_01_state_space"
+      ],
+      "pages": [
+        254
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "id": "t07_01_state_space",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane: L-instruments (display)"
+    },
+    {
+      "id": "t07_02_linear_oscillator",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane: L-instruments (display)"
+    },
+    {
+      "id": "t07_03_van_der_pol",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane: L-instruments (display)"
+    },
+    {
+      "id": "t07_04_fhn_excitability",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane: L-instruments (display)"
+    },
+    {
+      "id": "t07_05_other_systems",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane: L-instruments (display)"
+    },
+    {
+      "id": "t07_06_linear_systems",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "W-trace-det and W-matrix2 widgets need L-tutorial-ui (display only)"
+    },
+    {
+      "id": "t07_07_nullclines_vdp",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "nullclines and fixed-point readout: L-instruments (display)"
+    },
+    {
+      "id": "t07_08_fhn_hopf",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "no protocol needed (ramp is a component parameter); bifurcation panel: L-instruments"
+    },
+    {
+      "id": "t07_09_izhikevich_hybrid",
+      "tier": "R0j",
+      "needs": [],
+      "tier_note": "phase plane with reset lines: follow-up instruments lane (display)"
+    }
+  ],
+  "notes": "Manifest: All components exist in components/ (L-ch4, L-stim, L-ch7, L-ch2 merged); every graded step passes on the Julia engine. meta.json keeps the current manifest tier/needs so that manifest_consistent passes; after this request is merged, the u47 lane (or the core lane, same merge) sets meta.json tier/needs to the new values. Coverage rows need no change: meta.json maps steps to plan labels. Errata boxes added beyond plan §12.1: p. 261 negative I drives firing although I is called an inward current; p. 269 'only one eigenvalue' should be 'only one eigenvector' and 'If != 0' should be 'If tau != 0'; p. 271-272 the van der Pol flow signs are swapped and the cycle runs clockwise (verified by simulation in t07_07 direction)."
+}

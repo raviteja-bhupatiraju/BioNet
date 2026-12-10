@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": 1,
+  "title": "The Brain as Computer",
+  "chapter_title": "Chapter 1: The Brain as Computer",
+  "pages": [
+    11,
+    40
+  ],
+  "summary": "See the brain as a computer made of slow, all-or-none parts. You will measure a spike, a synapse and a speed limit. Then you will see how crowds of neurons answer fast and how synapses learn.",
+  "lessons": [
+    "t01_01_computing_element",
+    "t01_02_synapse_dale",
+    "t01_03_speed_limits",
+    "t01_04_cortex_map",
+    "t01_05_columns_maps",
+    "t01_06_population_code",
+    "t01_07_learning_memory"
+  ],
+  "recap": [
+    "A neuron collects input in its dendrites and sends same-sized spikes down its axon.",
+    "Synapses excite or inhibit; Dale's law keeps their sign fixed.",
+    "The refractory period caps the firing rate; populations read rates quickly.",
+    "The cortex is a folded sheet of areas, layers and columns, held in balance by inhibition.",
+    "Learning lives in synapses and depends on timing, not use alone."
+  ],
+  "goals": [
+    "Describe neurons, spikes and synapses in plain words.",
+    "Explain why slow neurons must compute in parallel.",
+    "Name the main parts of the cortex and why inhibition matters.",
+    "State Hebb's idea and see a timing rule at work."
+  ]
+}

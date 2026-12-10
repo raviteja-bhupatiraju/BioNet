@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p3_1_knee_jerk",
+  "title": "The knee-jerk",
+  "version": "0.1.0",
+  "summary": "Tap the knee: the front muscle fires and, once you add a braking neuron, the back muscle goes quiet.",
+  "misconception": {
+    "statement": "To relax a muscle, a sensor sends it a 'stop' signal directly.",
+    "why_plausible": "Stop and go sound like two kinds of message one wire could carry.",
+    "correct_view": "Each neuron makes one kind of synapse. Sensory neurons excite; relaxing the opposite muscle needs an inhibitory interneuron in between.",
+    "how_attacked": "tap shows the muscles fighting; predict_relax asks how an exciting sensor can relax a muscle; build_brake adds the inhibitory interneuron."
+  },
+  "learning_goals": ["Build a reflex circuit with an inhibitory middle neuron.", "Explain why the brake needs a middle neuron."],
+  "components": ["bionet.lif", "bionet.poisson", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 32 (spinal reflexes). McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {"id": "sensors", "size": 20, "component": "bionet.poisson", "params": [["rate", 0.0]]},
+      {
+        "id": "front",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "back",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 300.0]
+        ]
+      },
+      {
+        "id": "middle",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sensors_to_front",
+        "pre": "sensors",
+        "post": "front",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "sensors_to_middle",
+        "pre": "sensors",
+        "post": "middle",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.5,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "middle_to_back",
+        "pre": "middle",
+        "post": "back",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 25.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 10.0], ["e_rev", -80.0]]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [{"pop": "front", "state": "v", "neurons": [0]}, {"pop": "back", "state": "v", "neurons": [0]}]
+  },
+  "layout": {"sensors": [0.0, 0.0], "front": [364.0, -140.0], "middle": [252.0, 140.0], "back": [504.0, 140.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Muscle neurons' voltage",
+      "traces": [{"pop": "front", "state": "v", "neurons": [0]}, {"pop": "back", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["sensors", "front", "middle", "back"]}
+  ],
+  "steps": [
+    {
+      "id": "tap",
+      "title": "Tap the knee",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "front", "window": {"t_start_ms": 100.0, "t_end_ms": 150.0}},
+            "test": {"op": "between", "lo": 100.0, "hi": 115.0},
+            "say": "The front muscle fires within 15 ms of the tap"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "back", "window": {"t_start_ms": 110.0, "t_end_ms": 140.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "The back muscle keeps firing"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Press Run. At 100 ms the knee is tapped and the stretch sensors fire a quick volley. The front muscle's neuron fires within a few milliseconds: the leg kicks. But the back muscle keeps firing too, pulling the other way.",
+        "watch": "How can one tap tighten one muscle and relax its partner? Run and watch both."
+      },
+      "proj_setup": [
+        {"proj": "sensors_to_middle", "name": "weight", "value": 0.0},
+        {"proj": "middle_to_back", "name": "weight", "value": 0.0}
+      ],
+      "protocol": [
+        {"at_ms": 100.0, "pop": "sensors", "name": "rate", "value": 0.3},
+        {"at_ms": 110.0, "pop": "sensors", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "build_brake",
+      "title": "Add the brake",
+      "body": {
+        "type": "narrative",
+        "text": "Sensor neurons only make Excite links. To make the back muscle relax, add a middle neuron.\n\nDrop a Neuron on the outline. Link the sensors to it, then link it to the back muscle. Which kind of link makes a muscle relax? Pick it on the shelf, or click the link and switch it."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "sensors", "name": "rate", "value": 0.3},
+        {"at_ms": 110.0, "pop": "sensors", "name": "rate", "value": 0.0}
+      ],
+      "build": [{"pop": "middle"}, {"proj": "sensors_to_middle"}, {"proj": "middle_to_back"}]
+    },
+    {
+      "id": "predict_relax",
+      "title": "Guess, then run",
+      "body": {
+        "type": "prediction",
+        "prompt": "The tap excites the middle neuron, and the middle neuron inhibits the back muscle. What will the back muscle do during the kick?",
+        "answer": {
+          "kind": "choice",
+          "options": ["Fire even more", "Pause while the leg kicks", "Nothing changes"],
+          "correct": 1
+        },
+        "observe": [
+          {"metric": "spike_count", "pop": "middle", "window": {"t_start_ms": 100.0, "t_end_ms": 115.0}},
+          {"metric": "spike_count", "pop": "back", "window": {"t_start_ms": 110.0, "t_end_ms": 140.0}}
+        ],
+        "explanation": "The back muscle pauses while the leg kicks. The middle neuron turns the sensors' excitement into a brake.",
+        "option_why": [
+          "The middle neuron's link to it is an Inhibit link: a brake.",
+          "",
+          "The middle neuron fires after the tap. Watch its row, then the back muscle's."
+        ]
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "sensors", "name": "rate", "value": 0.3},
+        {"at_ms": 110.0, "pop": "sensors", "name": "rate", "value": 0.0}
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "A reflex circuit",
+      "body": {
+        "type": "narrative",
+        "text": "A reflex is a short circuit from a sensor to a muscle. It needs no thinking, so it's fast.\n\nThe middle neuron turns excitement into a brake on the opposite muscle. Your spinal cord is full of circuits like this one."
+      },
+      "under_the_hood": "The real knee-jerk has exactly this shape: stretch sensors excite the front (quadriceps) motor neurons directly, and excite small inhibitory neurons that quiet the back (hamstring) motor neurons. Each hop costs about a millisecond.\n\n**Go deeper:** Textbook lessons 1.4 and 3.7."
+    },
+    {
+      "id": "faster",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Make the kick quicker: the front muscle must fire within 5 ms of the tap.",
+        "conditions": [
+          {
+            "query": {"metric": "first_spike_time", "pop": "front", "window": {"t_start_ms": 100.0, "t_end_ms": 150.0}},
+            "test": {"op": "between", "lo": 100.0, "hi": 105.0},
+            "say": "The front muscle fires within 5 ms of the tap"
+          }
+        ],
+        "hints": [
+          "A stronger link from the sensors fills the front neuron faster.",
+          "Try a strength of more than twice the start value.",
+          "Try 4."
+        ],
+        "explanation": "Stronger links make the front neuron reach its firing line sooner. Real reflex links are strong for the same reason: speed."
+      },
+      "protocol": [
+        {"at_ms": 100.0, "pop": "sensors", "name": "rate", "value": 0.3},
+        {"at_ms": 110.0, "pop": "sensors", "name": "rate", "value": 0.0}
+      ],
+      "controls": {
+        "proj_visible": [{"proj": "sensors_to_front", "name": "weight"}],
+        "proj_changeable": [{"proj": "sensors_to_front", "name": "weight", "min": 0.5, "max": 5.0, "step": 0.25}]
+      },
+      "proj_solution": [{"proj": "sensors_to_front", "name": "weight", "value": 4.0}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does the knee-jerk need a middle neuron to relax the back muscle?",
+        "model_answer": "The sensors can only excite. A middle neuron that they excite can inhibit the back muscle, so the tap acts as a brake there."
+      }
+    }
+  ],
+  "remember": "A neuron makes only one kind of link. To turn excitement into a brake, put a braking neuron in between.",
+  "recap": [
+    "A reflex is a short, fast circuit from sensor to muscle.",
+    "An inhibitory middle neuron relaxes the opposite muscle.",
+    "Stronger links make a faster reflex."
+  ],
+  "labels": {
+    "sensors": {"text": "Stretch sensors"},
+    "front": {"text": "Front muscle"},
+    "back": {"text": "Back muscle"},
+    "middle": {"text": "Middle neuron"},
+    "back.i_e": {"text": "Push", "unit": "pA"},
+    "sensors_to_front.weight": {"text": "Strength", "unit": "nS"}
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_09_hines_algorithm",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_07_branching",
+    "t05_13_tridiagonal"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "definition": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "hines-matrix"
+    },
+    "eliminate": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "eliminate",
+      "requires": [
+        "widget:stepper"
+      ],
+      "widgets": [
+        "w_hines"
+      ],
+      "figures": [
+        "6.16",
+        "6.17",
+        "6.18"
+      ],
+      "note": "Plan manipulation graded by the widget; narrative plus widget predictions in this format."
+    },
+    "predict_bug": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "eliminate"
+    },
+    "cost": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "cost"
+    },
+    "dense_equal": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "cost",
+      "note": "Realised as two Hines numberings of the same tree (no engine hook exposes a dense solve to lessons)."
+    },
+    "numbering_matters": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "cost"
+    }
+  },
+  "pins": [
+    {
+      "step": "dense_equal",
+      "condition": "trace_at of tree_a[60].v at 2.5 ms",
+      "value": 5.735751628875732,
+      "tol": 0.0011471503257751464
+    }
+  ]
+}

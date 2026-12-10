@@ -1,0 +1,146 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_g_k_t": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_k_t",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: potassium conductance"
+    },
+    "probe_cell_g_na_t": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_na_t",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: sodium conductance"
+    },
+    "probe_cell_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: cell h"
+    },
+    "probe_cell_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: cell m"
+    },
+    "probe_cell_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: cell n"
+    },
+    "probe_cell_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: cell v"
+    },
+    "raster_cell": {
+      "kind": {
+        "target": {
+          "node": "cell",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Squid axon patch"
+    }
+  },
+  "meta": {
+    "description": "A 0.1 ms pulse of 10 nA starts one action potential; sodium conductance opens first, potassium follows.",
+    "title": "One action potential and its conductances"
+  },
+  "populations": {
+    "cell": {
+      "component": "book.hh_book",
+      "label": "Squid axon patch",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 0.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "electrode": {
+      "component": "bionet.single_spike",
+      "label": "Electrode source",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "pulse": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Pulse: 10 nA for 0.1 ms at 0.5 ms",
+      "params": {
+        "t_off": 0.6,
+        "t_on": 0.5
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 10000.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 10.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.02,
+    "seed": 1
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_slow_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_slow",
+        "type": "state_probe"
+      },
+      "label": "Probe: RC circuit, double R, tau 7.2 ms v"
+    },
+    "probe_cell_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: RC circuit, tau 3.6 ms v"
+    }
+  },
+  "meta": {
+    "description": "A charged capacitor drains through a resistor and its voltage falls to 37 percent of its start after one time constant.",
+    "title": "RC circuit: discharge through a resistor"
+  },
+  "populations": {
+    "cell": {
+      "component": "book.rc_circuit",
+      "label": "RC circuit, tau 3.6 ms",
+      "params": {
+        "C": 3000.0,
+        "E": 0.0,
+        "R": 0.0012,
+        "V0": 10.0,
+        "t_switch": 10000000.0
+      },
+      "size": 1
+    },
+    "cell_slow": {
+      "component": "book.rc_circuit",
+      "label": "RC circuit, double R, tau 7.2 ms",
+      "params": {
+        "C": 3000.0,
+        "E": 0.0,
+        "R": 0.0024,
+        "V0": 10.0,
+        "t_switch": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

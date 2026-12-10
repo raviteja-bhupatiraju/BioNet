@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p234",
+  "kind": "spot_the_slip",
+  "title": "Back-substitution on a tree",
+  "book": {
+    "pages": [
+      234
+    ]
+  },
+  "lesson": "bionet.tutorial.t06_09_hines_algorithm",
+  "page": 234,
+  "claim": "The textbook's back-substitution uses the value of compartment i + 1 to find compartment i.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "On a branching tree, which value should you use?",
+    "options": [
+      "The next number, i + 1",
+      "The parent of i",
+      "The root only"
+    ],
+    "correct": 1
+  },
+  "correction": "On a chain the parent is i + 1, so the shortcut works. On a tree you must use the parent p[i]."
+}

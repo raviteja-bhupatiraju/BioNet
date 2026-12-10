@@ -1,0 +1,532 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_12_poisson_trains",
+  "title": "Irregular spikes from a Poisson process",
+  "version": "0.1.0",
+  "summary": "Make random spike trains with one coin flip per time step and measure their rate and irregularity across 20 trials. Then add a 2 ms dead time and let the rate swing in time. Such trains stand in for the irregular input of a living brain.",
+  "misconception": {
+    "statement": "Random spikes at 25 Hz arrive roughly every 40 ms.",
+    "why_plausible": "An average of 40 ms between spikes suggests intervals clustered around 40 ms.",
+    "correct_view": "Poisson intervals are exponential: many short gaps and a few long ones, with CV near 1; only the mean is 40 ms. Honest caveat: real neurons have refractory periods and bursts, so their CV is not exactly 1.",
+    "how_attacked": "predict_cv and poisson_stats measure a CV of 1 at 25 Hz; refractory_poisson shows that a 2 ms dead time lowers it only to about 0.94."
+  },
+  "learning_goals": [
+    "Generate Poisson spikes with one random draw per step.",
+    "Measure the rate and an ISI CV near 1.",
+    "See trial-to-trial variability.",
+    "Add a dead time and a changing rate, and measure what they do."
+  ],
+  "components": [
+    "bionet.poisson",
+    "book.poisson_ref",
+    "book.poisson_inhom"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), sections 2.5, 2.5.1 and 2.5.2, pp. 70-73.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, ch. 1."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "trials",
+        "size": 20,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.025
+          ]
+        ]
+      },
+      {
+        "id": "ref_trials",
+        "size": 20,
+        "component": "book.poisson_ref",
+        "params": [
+          [
+            "rate",
+            0.03
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "seed",
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "swing",
+        "size": 100,
+        "component": "book.poisson_inhom",
+        "params": [
+          [
+            "r0",
+            0.025
+          ],
+          [
+            "r1",
+            0.02
+          ],
+          [
+            "freq",
+            0.002
+          ],
+          [
+            "seed",
+            7.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 10000.0,
+    "probes": []
+  },
+  "steps": [
+    {
+      "id": "point_process",
+      "title": "Spikes as points in time",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Every spike looks the same, so a spike train is just a list of times. Or, cut time into steps of dt and write a row of 0s and 1s: 1 where a spike happened."
+      }
+    },
+    {
+      "id": "algorithm",
+      "title": "One coin per step",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Each step, draw a random number between 0 and 1. If it is smaller than r x dt, emit a spike. At 25 Hz and dt = 1 ms, that is a 2.5 percent chance per step. BioNet uses 1 - e^(-r dt), which is almost the same for small steps and never exceeds 1."
+      }
+    },
+    {
+      "id": "explore_coin",
+      "title": "Flip the coins",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Watch the coin flips build a spike train, one time bin at a time. Change the rate and the bin width. Count how many bins hold a spike. On average it is r x dt of them."
+      }
+    },
+    {
+      "id": "predict_cv",
+      "title": "How regular?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Our 20 trains fire 25 times per second on average. How regular are their intervals? Give the coefficient of variation: 0 is a clock, 1 is fully random.",
+        "answer": {
+          "kind": "numeric",
+          "value": 1.0,
+          "tol": 0.15,
+          "unit": "CV"
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "trials",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          {
+            "metric": "isi_cv",
+            "pop": "trials",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10000.0
+            }
+          }
+        ],
+        "explanation": "About 1. Poisson intervals are exponential: many short gaps and a few long ones."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "trials"
+          ],
+          "title": "20 trials of a 25 Hz Poisson train"
+        },
+        {
+          "kind": "histogram",
+          "source": "isi",
+          "pop": "trials",
+          "bins": 50,
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 10000.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "poisson_stats",
+      "title": "Rate and irregularity",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "trials",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 23.6,
+              "hi": 26.2
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "trials",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.94,
+              "hi": 1.04
+            }
+          }
+        ],
+        "on_fail": "The trains should fire about 25 times per second with a CV near 1.",
+        "explanation": "Every trial has the same average rate, but each train looks different, as in published Fig. 2.15."
+      },
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "trials"
+          ],
+          "title": "20 trials of a 25 Hz Poisson train"
+        },
+        {
+          "kind": "histogram",
+          "source": "isi",
+          "pop": "trials",
+          "bins": 50,
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 10000.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_vivo",
+      "title": "Noisier in life",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Neurons in a dish fire fairly regularly. In an awake brain they are much more irregular. Poisson trains are a simple stand-in for that background input."
+      }
+    },
+    {
+      "id": "refractory_poisson",
+      "title": "Add a dead time",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "ref_trials",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 28.5,
+              "hi": 31.5
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "ref_trials",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.9,
+              "hi": 0.98
+            }
+          }
+        ],
+        "on_fail": "The trains with a dead time should still fire about 30 times per second, with a CV a little below 1.",
+        "explanation": "Real neurons cannot fire twice within about 2 ms. So the coin rule gets one more step: after a spike, skip the coin for 2 ms. The histogram is now empty below 2 ms. The rate stays at 30 Hz, but the CV drops from 1 to about 0.94, as in published Fig. 2.15."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "isi_mean",
+            "pop": "ref_trials",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10000.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 31.0,
+            "hi": 35.5
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "raster",
+          "pops": [
+            "ref_trials"
+          ],
+          "title": "20 trials at 30 Hz with a 2 ms dead time"
+        },
+        {
+          "kind": "histogram",
+          "source": "isi",
+          "pop": "ref_trials",
+          "bins": 100,
+          "window": {
+            "t_start_ms": 0.0,
+            "t_end_ms": 10000.0
+          }
+        }
+      ],
+      "book": {
+        "items": [
+          "2.19"
+        ],
+        "figures": [
+          "2.15"
+        ],
+        "pages": [
+          72,
+          73
+        ]
+      }
+    },
+    {
+      "id": "inhomogeneous",
+      "title": "A changing rate",
+      "controls": {},
+      "run_ms": 2000.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "swing",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 22.0,
+              "hi": 28.0
+            }
+          }
+        ],
+        "on_fail": "The 100 trains should average about 25 spikes per second, with many more spikes at the peaks of the rate than at its troughs.",
+        "explanation": "Here the rate r(t) swings between 5 and 45 Hz twice a second, and the chance in each step is r(t) x dt. The rate plot of all 100 trains follows the swing, so spikes bunch up at the peaks like a slow brain rhythm. On average the rate is still 25 Hz."
+      },
+      "extra_conditions": [
+        {
+          "kind": "ratio",
+          "num": {
+            "metric": "mean_rate",
+            "pop": "swing",
+            "window": {
+              "t_start_ms": 1075.0,
+              "t_end_ms": 1175.0
+            }
+          },
+          "den": {
+            "metric": "mean_rate",
+            "pop": "swing",
+            "window": {
+              "t_start_ms": 1325.0,
+              "t_end_ms": 1425.0
+            }
+          },
+          "test": {
+            "op": "gt",
+            "value": 3.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "mean_rate",
+            "pop": "swing",
+            "window": {
+              "t_start_ms": 1075.0,
+              "t_end_ms": 1175.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 35.0,
+            "hi": 52.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "mean_rate",
+            "pop": "swing",
+            "window": {
+              "t_start_ms": 1325.0,
+              "t_end_ms": 1425.0
+            }
+          },
+          "test": {
+            "op": "between",
+            "lo": 2.0,
+            "hi": 12.0
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "rate",
+          "pops": [
+            "swing"
+          ],
+          "bin_ms": 25.0,
+          "title": "Rate of 100 trains, 25 ms bins"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "swing"
+          ],
+          "title": "100 trains with a rate that swings from 5 to 45 Hz"
+        }
+      ],
+      "book": {
+        "items": [
+          "2.20"
+        ],
+        "pages": [
+          73
+        ]
+      }
+    },
+    {
+      "id": "why_poisson",
+      "title": "Why model without a mechanism?",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Why might a modeller generate random spikes instead of simulating the neurons that make them?",
+        "model_answer": "Because the source is too complex or unknown. Matching the statistics, the rate and the irregularity, is enough to give a model neuron realistic input."
+      }
+    }
+  ],
+  "recap": [
+    "A Poisson train: an independent coin per step with p close to r dt.",
+    "The ISI CV is about 1.",
+    "Each trial differs, but the statistics are the same.",
+    "A dead time removes short intervals (CV about 0.94); a changing rate r(t) bunches the spikes."
+  ],
+  "quiz": [
+    {
+      "question": "At 25 Hz and dt = 1 ms the spike chance per step is...",
+      "options": [
+        "25 percent",
+        "2.5 percent",
+        "0.025 percent"
+      ],
+      "correct": 1,
+      "why": "0.025 per ms x 1 ms = 0.025.",
+      "option_why": [
+        "This forgets to turn 25 per second into a chance per millisecond. One second has a thousand milliseconds.",
+        "",
+        "0.025 is already the chance itself. Writing it as a percent multiplies it by a hundred."
+      ]
+    },
+    {
+      "question": "A Poisson train's ISI CV is about...",
+      "options": [
+        "0",
+        "1",
+        "10"
+      ],
+      "correct": 1,
+      "why": "Exponential intervals have CV = 1.",
+      "option_why": [
+        "A CV of 0 means a perfect clock. Random spikes have very uneven gaps, from tiny to long.",
+        "",
+        "A CV this large needs huge, rare gaps. Random spikes are uneven, but not that extreme."
+      ]
+    },
+    {
+      "question": "A 30 Hz train with a 2 ms dead time has an ISI CV of about...",
+      "options": [
+        "0.5",
+        "0.94",
+        "1.5"
+      ],
+      "correct": 1,
+      "why": "The dead time removes only the shortest intervals: CV = 1 - 30 Hz x 2 ms = 0.94.",
+      "option_why": [
+        "A 2 ms dead time is short next to the average gap. It trims only the shortest gaps, so the CV drops a little.",
+        "",
+        "A dead time makes firing more regular, not less. It can only push the CV below that of random spikes."
+      ]
+    }
+  ],
+  "layout": {
+    "trials": [
+      0.0,
+      0.0
+    ],
+    "ref_trials": [
+      0.0,
+      1.0
+    ],
+    "swing": [
+      0.0,
+      2.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.15"
+    ],
+    "pages": [
+      70,
+      73
+    ]
+  },
+  "engine": "julia"
+}

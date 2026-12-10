@@ -1,0 +1,198 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_a_dep_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "a_dep",
+        "type": "state_probe"
+      },
+      "label": "Probe: GABA-A, depolarised v"
+    },
+    "probe_a_rest_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "a_rest",
+        "type": "state_probe"
+      },
+      "label": "Probe: GABA-A, at rest v"
+    },
+    "probe_b_dep_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "b_dep",
+        "type": "state_probe"
+      },
+      "label": "Probe: GABA-B, depolarised v"
+    },
+    "probe_b_rest_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "b_rest",
+        "type": "state_probe"
+      },
+      "label": "Probe: GABA-B, at rest v"
+    },
+    "raster_spk": {
+      "kind": {
+        "target": {
+          "node": "spk",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Inhibitory spike at 150 ms"
+    }
+  },
+  "meta": {
+    "description": "Fast GABA-A inhibition near rest barely moves a resting cell; slow GABA-B inhibition hyperpolarises it for hundreds of ms.",
+    "title": "GABA-A versus GABA-B inhibition"
+  },
+  "populations": {
+    "a_dep": {
+      "component": "book.lif_cond",
+      "label": "GABA-A, depolarised",
+      "params": {
+        "e_i": -70.0,
+        "i_e": 150.0
+      },
+      "size": 1
+    },
+    "a_rest": {
+      "component": "book.lif_cond",
+      "label": "GABA-A, at rest",
+      "params": {
+        "e_i": -70.0
+      },
+      "size": 1
+    },
+    "b_dep": {
+      "component": "book.lif_cond",
+      "label": "GABA-B, depolarised",
+      "params": {
+        "e_i": -90.0,
+        "i_e": 150.0
+      },
+      "size": 1
+    },
+    "b_rest": {
+      "component": "book.lif_cond",
+      "label": "GABA-B, at rest",
+      "params": {
+        "e_i": -90.0
+      },
+      "size": 1
+    },
+    "spk": {
+      "component": "bionet.single_spike",
+      "label": "Inhibitory spike at 150 ms",
+      "params": {
+        "t_spike": 150.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "a1": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "GABA-A alpha, 3 ms",
+      "params": {
+        "tau_alpha": 3.0
+      },
+      "post": {
+        "node": "a_rest",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 5.0
+    },
+    "a2": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "GABA-A alpha, 3 ms",
+      "params": {
+        "tau_alpha": 3.0
+      },
+      "post": {
+        "node": "a_dep",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 5.0
+    },
+    "b1": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "GABA-B alpha, 80 ms",
+      "params": {
+        "tau_alpha": 80.0
+      },
+      "post": {
+        "node": "b_rest",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 2.0
+    },
+    "b2": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.1,
+      "label": "GABA-B alpha, 80 ms",
+      "params": {
+        "tau_alpha": 80.0
+      },
+      "post": {
+        "node": "b_dep",
+        "port": "g_i"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond_inh",
+      "weight": 2.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 700.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

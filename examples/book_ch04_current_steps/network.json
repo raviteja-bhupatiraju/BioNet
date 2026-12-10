@@ -1,0 +1,207 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_i_inj": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "i_inj",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: injected current"
+    },
+    "probe_cell_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell",
+        "type": "state_probe"
+      },
+      "label": "Probe: cell v"
+    },
+    "raster_cell": {
+      "kind": {
+        "target": {
+          "node": "cell",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Squid axon patch"
+    }
+  },
+  "meta": {
+    "description": "Six current steps of growing size charge the membrane like a capacitor until the fifth one reaches threshold.",
+    "title": "Increasing current steps: the threshold"
+  },
+  "populations": {
+    "cell": {
+      "component": "book.hh_book",
+      "label": "Squid axon patch",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 0.0,
+        "phi": 1.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "electrode": {
+      "component": "bionet.single_spike",
+      "label": "Electrode source",
+      "params": {
+        "t_spike": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "step_1": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 1: 50 pA for 20 ms",
+      "params": {
+        "t_off": 30.0,
+        "t_on": 10.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 50.0
+    },
+    "step_2": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 2: 100 pA for 20 ms",
+      "params": {
+        "t_off": 70.0,
+        "t_on": 50.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 100.0
+    },
+    "step_3": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 3: 150 pA for 20 ms",
+      "params": {
+        "t_off": 110.0,
+        "t_on": 90.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 150.0
+    },
+    "step_4": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 4: 200 pA for 20 ms",
+      "params": {
+        "t_off": 150.0,
+        "t_on": 130.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 200.0
+    },
+    "step_5": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 5: 250 pA for 20 ms",
+      "params": {
+        "t_off": 190.0,
+        "t_on": 170.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 250.0
+    },
+    "step_6": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 0.02,
+      "label": "Step 6: 300 pA for 20 ms",
+      "params": {
+        "t_off": 230.0,
+        "t_on": 210.0
+      },
+      "post": {
+        "node": "cell",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "electrode",
+        "port": "spikes"
+      },
+      "synapse": "book.stim_step",
+      "weight": 300.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 250.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.02,
+    "seed": 1
+  }
+}

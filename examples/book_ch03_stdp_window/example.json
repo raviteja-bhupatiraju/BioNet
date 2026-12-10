@@ -1,0 +1,240 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "3.8"
+    ],
+    "items": [
+      "3.22",
+      "3.28"
+    ],
+    "pages": [
+      99,
+      100,
+      101,
+      102,
+      108
+    ],
+    "sweeps": [
+      {
+        "id": "pairing",
+        "name": "t_spike",
+        "node": "drive",
+        "values": [
+          99.0,
+          104.0,
+          109.0,
+          114.0,
+          119.0,
+          124.0,
+          129.0,
+          134.0,
+          139.0,
+          144.0,
+          149.0,
+          154.0,
+          159.0,
+          164.0,
+          169.0,
+          174.0,
+          179.0,
+          184.0,
+          189.0,
+          194.0,
+          199.0,
+          204.0,
+          209.0,
+          214.0,
+          219.0,
+          224.0,
+          229.0,
+          234.0,
+          239.0,
+          244.0,
+          249.0,
+          254.0,
+          259.0,
+          264.0,
+          269.0,
+          274.0,
+          279.0,
+          284.0,
+          289.0,
+          294.0,
+          299.0
+        ]
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        1,
+        1
+      ],
+      "metric": "spike_count",
+      "note": "the teacher fires the cell exactly once, at 210 ms",
+      "pop": "post",
+      "window_ms": [
+        0,
+        400
+      ]
+    },
+    {
+      "approx": 1.5042,
+      "metric": "weight_mean",
+      "note": "pre 10 ms before post: K grows by 103 exp(-10/14) = 50.4 percent (eq. 3.27)",
+      "proj": "hebb",
+      "tol": 0.001
+    },
+    {
+      "approx": 0.62,
+      "metric": "weight_mean",
+      "note": "the inverted window weakens the same pair by 51 exp(-10/34) = 38.0 percent",
+      "proj": "anti",
+      "tol": 0.001
+    },
+    {
+      "expect": [
+        0.9731,
+        0.9688,
+        0.9639,
+        0.9581,
+        0.9515,
+        0.9438,
+        0.9349,
+        0.9246,
+        0.9127,
+        0.8988,
+        0.8828,
+        0.8642,
+        0.8427,
+        0.8178,
+        0.789,
+        0.7555,
+        0.7168,
+        0.6719,
+        0.62,
+        0.5597,
+        1.0,
+        1.7207,
+        1.5042,
+        1.3528,
+        1.2468,
+        1.1727,
+        1.1208,
+        1.0845,
+        1.0592,
+        1.0414,
+        1.029,
+        1.0203,
+        1.0142,
+        1.0099,
+        1.0069,
+        1.0049,
+        1.0034,
+        1.0024,
+        1.0017,
+        1.0012,
+        1.0008
+      ],
+      "metric": "sweep",
+      "note": "Fig. 3.8: K_end/K_0 = 1 + Delta w(Delta t) for Delta t = -100..100 ms in 5 ms steps, within 2 percentage points (0 at Delta t = 0)",
+      "of": {
+        "metric": "weight_mean",
+        "proj": "hebb"
+      },
+      "sweep": "pairing",
+      "tol": 0.02
+    },
+    {
+      "expect": [
+        1.0008,
+        1.0012,
+        1.0017,
+        1.0024,
+        1.0034,
+        1.0049,
+        1.0069,
+        1.0099,
+        1.0142,
+        1.0203,
+        1.029,
+        1.0414,
+        1.0592,
+        1.0845,
+        1.1208,
+        1.1727,
+        1.2468,
+        1.3528,
+        1.5042,
+        1.7207,
+        1.0,
+        0.5597,
+        0.62,
+        0.6719,
+        0.7168,
+        0.7555,
+        0.789,
+        0.8178,
+        0.8427,
+        0.8642,
+        0.8828,
+        0.8988,
+        0.9127,
+        0.9246,
+        0.9349,
+        0.9438,
+        0.9515,
+        0.9581,
+        0.9639,
+        0.9688,
+        0.9731
+      ],
+      "metric": "sweep",
+      "note": "anti-Hebbian window: the mirror image, Delta w_inverted(Delta t) = Delta w(-Delta t)",
+      "of": {
+        "metric": "weight_mean",
+        "proj": "anti"
+      },
+      "sweep": "pairing",
+      "tol": 0.02
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 400.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "drive"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "post"
+      },
+      {
+        "count_max": 1,
+        "count_min": 1,
+        "pop": "pre"
+      }
+    ]
+  },
+  "one_line": "One input spike and one output spike: the timing between them sets how much the synapse grows or shrinks (Fig. 3.8).",
+  "schema": 1,
+  "tags": [
+    "plasticity",
+    "timing",
+    "learning"
+  ],
+  "title": "The STDP window, one spike pair at a time",
+  "try_this": [
+    "Set drive.t_spike to 189 so that the cell fires 10 ms before the input. Which rule now strengthens the synapse?",
+    "Set a_ltp to 51 and tau_ltp to 34 on hebb. Is the window still asymmetric?",
+    "Move the teacher spike to 213, 227 and 241 ms and check K against 103 exp(-dt/14)."
+  ],
+  "what_to_watch": "One presynaptic spike at 200 ms and one postsynaptic spike at 210 ms. The probes hebb.w and anti.w show K: the book's rule raises it from 1 to 1.504 at the postsynaptic spike, the inverted rule lowers it to 0.620. The book sweep moves the postsynaptic spike from 100 to 300 ms and traces the whole window of Fig. 3.8."
+}

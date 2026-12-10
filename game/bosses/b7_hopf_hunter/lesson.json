@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b7_hopf_hunter",
+  "title": "Hopf Hunter",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "Boss of Phase-Plane Peaks. A FitzHugh-Nagumo cell rests or fires depending on one knob, its input I. Hunt down the point where rest turns into rhythm.",
+  "misconception": {
+    "statement": "When a resting cell starts to oscillate, the oscillation starts tiny and slow and grows smoothly.",
+    "why_plausible": "Many everyday changes are gradual: turn a tap a little and a little water flows. So it seems natural that a little more input gives a little rhythm.",
+    "correct_view": "For the course's FitzHugh-Nagumo cell the rest point turns from a stable into an unstable spiral near I = -0.3465. The cell then jumps onto a large limit cycle at a definite period. A slow ramp even delays the start. Honest caveat: some other systems do start with small oscillations; this boss only shows this one case.",
+    "how_attacked": "predict_onset asks whether the oscillation starts small; m1_hopf makes the learner find the edge to 0.01 and see a full-size cycle; m3_ramp shows that a slow ramp starts the rhythm later than the static point."
+  },
+  "learning_goals": [
+    "Read a rest point as a stable or unstable spiral.",
+    "Find the input where rest turns into rhythm (a Hopf bifurcation).",
+    "Measure a limit-cycle period and see a slow ramp delay the onset."
+  ],
+  "components": [
+    "book.fhn"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 7, pp. 259-262 and 273-277; Figs 7.3, 7.4, 7.6, 7.7a."
+  ],
+  "network": {
+    "dt_ms": 0.02,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell",
+        "size": 1,
+        "component": "book.fhn",
+        "params": [
+          [
+            "a",
+            0.7
+          ],
+          [
+            "b",
+            0.8
+          ],
+          [
+            "c",
+            3.0
+          ],
+          [
+            "I",
+            0.0
+          ],
+          [
+            "ramp_rate",
+            0.0
+          ],
+          [
+            "t_ramp",
+            0.0
+          ],
+          [
+            "i_scale",
+            100.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ],
+          [
+            "x_detect",
+            1.5
+          ],
+          [
+            "x_rearm",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 200.0,
+    "probes": [
+      {
+        "pop": "cell",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "cell",
+        "state": "i_in",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "cell": [
+      200.0,
+      0.0
+    ]
+  },
+  "book": {
+    "items": [
+      "7.5",
+      "7.11",
+      "7.12"
+    ],
+    "figures": [
+      "7.4",
+      "7.6",
+      "7.7"
+    ],
+    "pages": [
+      260,
+      261,
+      273,
+      274,
+      275,
+      276,
+      277
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "x1 over time",
+      "traces": [
+        {
+          "pop": "cell",
+          "state": "x1",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phase",
+      "title": "Phase plane",
+      "x": {
+        "pop": "cell",
+        "state": "x1",
+        "neuron": 0
+      },
+      "y": {
+        "pop": "cell",
+        "state": "x2",
+        "neuron": 0
+      },
+      "nullclines": true,
+      "fixed_points": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the last boss of Phase-Plane Peaks!\n\nThis cell has a fast variable x1 and a slow one x2. Its input I is the knob. At I = 0 it rests. At I = -0.4 it fires for ever.\n\nSomewhere in between, rest turns into rhythm. Your mission: hunt down that point."
+      }
+    },
+    {
+      "id": "predict_rest",
+      "title": "Predict: what kind of rest?",
+      "run_ms": 60.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "I"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "At I = 0 the rest point has trace -1.58 and determinant 1.35. What kind of rest point is it?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A stable node",
+            "A stable spiral",
+            "An unstable spiral",
+            "A saddle"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "cell",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 30.0,
+              "t_end_ms": 60.0
+            }
+          }
+        ],
+        "explanation": "A negative trace means stable. Trace squared, 2.5, is less than four times the determinant, 5.4, so the eigenvalues are complex: a stable spiral. The trajectory circles in to rest."
+      }
+    },
+    {
+      "id": "predict_onset",
+      "title": "Predict: how does rhythm start?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "I"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "Make I a little more negative than the critical point. What will the oscillation look like?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Tiny at first, growing slowly with I",
+            "Full size at once, with a definite period"
+          ],
+          "correct": 1
+        },
+        "explanation": "Full size at once. The rest point turns unstable and the trajectory jumps onto a big loop, the limit cycle."
+      }
+    },
+    {
+      "id": "m1_hopf",
+      "title": "Mission 1: find the edge",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": 0.0
+        }
+      ],
+      "run_ms": 200.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "I"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell",
+            "name": "I",
+            "min": -1.5,
+            "max": 0.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": -0.34
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "cell",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 12.8
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "b": {
+            "metric": "trace_min",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 3.0
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Find the value of I closest to zero, to 0.01, at which the cell still oscillates. Near the edge each loop takes longer than 12.8 time units.",
+        "conditions": [],
+        "hints": [
+          "At I = -0.4 it oscillates and at I = 0 it rests. Halve the gap each time.",
+          "The edge lies between -0.35 and -0.30."
+        ],
+        "explanation": "The edge sits between -0.34 and -0.33, and even there the loop is full size. The rest point itself turns unstable at -0.3465. Just beyond that, the big loop survives if the cell starts on it."
+      }
+    },
+    {
+      "id": "predict_period",
+      "title": "Predict: the period",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": -0.4
+        }
+      ],
+      "run_ms": 200.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "I"
+          }
+        ]
+      },
+      "extra_observe": [
+        {
+          "metric": "crossing_period",
+          "pop": "cell",
+          "state": "x1",
+          "neurons": [
+            0
+          ],
+          "level": 0.0,
+          "window": {
+            "t_start_ms": 100.0,
+            "t_end_ms": 200.0
+          }
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "At I = -0.4, how long does one loop take, in time units?",
+        "answer": {
+          "kind": "numeric",
+          "value": 11.23,
+          "tol": 0.3,
+          "unit": "time units"
+        },
+        "explanation": "About 11.2 time units per loop. In this model one time unit is one millisecond, so the cell fires about 89 times per second."
+      }
+    },
+    {
+      "id": "m2_period",
+      "title": "Mission 2: tune the rhythm",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": 0.0
+        }
+      ],
+      "run_ms": 200.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "I"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell",
+            "name": "I",
+            "min": -1.5,
+            "max": 0.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": -0.4
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_period",
+            "pop": "cell",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 100.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 11.23,
+            "tol": 0.3
+          }
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Set I so that one loop takes 11.23 time units, give or take 0.3.",
+        "conditions": [],
+        "hints": [
+          "You just measured this period.",
+          "Try I = -0.4, the classic rhythmic case."
+        ],
+        "explanation": "I = -0.4 gives the period of the classic rhythmic case. A type II rhythm: its period stays in a narrow range."
+      }
+    },
+    {
+      "id": "m3_ramp",
+      "title": "Mission 3: the slow ramp",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": 0.0
+        },
+        {
+          "pop": "cell",
+          "name": "ramp_rate",
+          "value": -0.002
+        },
+        {
+          "pop": "cell",
+          "name": "t_ramp",
+          "value": 5.0
+        },
+        {
+          "pop": "cell",
+          "name": "x1_0",
+          "value": 1.2
+        },
+        {
+          "pop": "cell",
+          "name": "x2_0",
+          "value": -0.62
+        }
+      ],
+      "run_ms": 300.0,
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "ramp_rate"
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 150.0,
+              "t_end_ms": 178.0
+            }
+          },
+          "b": {
+            "metric": "trace_min",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 150.0,
+              "t_end_ms": 178.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "crossing_time",
+            "pop": "cell",
+            "state": "x1",
+            "neurons": [
+              0
+            ],
+            "level": 0.0,
+            "window": {
+              "t_start_ms": 150.0,
+              "t_end_ms": 300.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 200.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "The slow ramp should pass the Hopf point at 178 time units before the cell starts to fire. Reload the boss.",
+        "explanation": "The input passes the Hopf point at time 178, yet the cell keeps resting for a while. A slow ramp delays the start, as lesson 7.8 shows."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: an unstable spiral",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "I",
+          "value": -0.4
+        },
+        {
+          "pop": "cell",
+          "name": "x1_0",
+          "value": 0.917
+        },
+        {
+          "pop": "cell",
+          "name": "x2_0",
+          "value": -0.258
+        }
+      ],
+      "run_ms": 200.0,
+      "extra_conditions": [
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            }
+          },
+          "b": {
+            "metric": "trace_min",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 10.0
+            }
+          },
+          "test": {
+            "op": "le",
+            "value": 0.5
+          }
+        },
+        {
+          "kind": "difference",
+          "a": {
+            "metric": "trace_max",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 150.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "b": {
+            "metric": "trace_min",
+            "pop": "cell",
+            "state": "x1",
+            "window": {
+              "t_start_ms": 150.0,
+              "t_end_ms": 200.0
+            }
+          },
+          "test": {
+            "op": "ge",
+            "value": 3.0
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Started next to the rest point at I = -0.4, the trajectory should spiral out onto the big loop. Reload the boss.",
+        "explanation": "Started a hair away from the rest point, the trajectory spirals outward until it reaches the limit cycle. The rest point is an unstable spiral."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "Describe in your own words what happens to the rest point at the Hopf bifurcation.",
+        "model_answer": "Its trace changes sign, so it turns from a stable spiral into an unstable one. Trajectories no longer spiral in, they spiral out onto a limit cycle."
+      }
+    }
+  ],
+  "recap": [
+    "The sign of the trace and the size of the determinant classify a rest point.",
+    "At I = 0 the rest point is a stable spiral; near I = -0.3465 it turns unstable.",
+    "The rhythm starts at full size, with a period of about 11 time units at I = -0.4.",
+    "A slow ramp of the input delays the start of the rhythm."
+  ],
+  "quiz": [
+    {
+      "question": "Trace -1.58 and determinant 1.35. What kind of rest point is it?",
+      "options": [
+        "Stable spiral",
+        "Saddle",
+        "Unstable node"
+      ],
+      "correct": 0,
+      "why": "Negative trace means stable, and trace squared is less than four times the determinant, so it spirals."
+    },
+    {
+      "question": "What changes at a Hopf bifurcation?",
+      "options": [
+        "The rest point turns from a stable into an unstable spiral",
+        "The cell stops firing for ever",
+        "The determinant becomes negative"
+      ],
+      "correct": 0,
+      "why": "The trace crosses zero while the determinant stays positive."
+    },
+    {
+      "question": "Why does a slow ramp start the rhythm late?",
+      "options": [
+        "The cell lingers near the old rest point for a while",
+        "The ramp switches the input off",
+        "The solver is too slow"
+      ],
+      "correct": 0,
+      "why": "The trajectory stays close to the rest point and needs time to spiral away from it."
+    }
+  ]
+}

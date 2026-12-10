@@ -1,0 +1,187 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_cell_200pa_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_200pa",
+        "type": "state_probe"
+      },
+      "label": "Probe: LIF 200 pA v"
+    },
+    "probe_cell_300pa_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "cell_300pa",
+        "type": "state_probe"
+      },
+      "label": "Probe: LIF 300 pA v"
+    },
+    "raster_cell_1000pa": {
+      "kind": {
+        "target": {
+          "node": "cell_1000pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 1000 pA"
+    },
+    "raster_cell_150pa": {
+      "kind": {
+        "target": {
+          "node": "cell_150pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 150 pA"
+    },
+    "raster_cell_200pa": {
+      "kind": {
+        "target": {
+          "node": "cell_200pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 200 pA"
+    },
+    "raster_cell_250pa": {
+      "kind": {
+        "target": {
+          "node": "cell_250pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 250 pA"
+    },
+    "raster_cell_300pa": {
+      "kind": {
+        "target": {
+          "node": "cell_300pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 300 pA"
+    },
+    "raster_cell_500pa": {
+      "kind": {
+        "target": {
+          "node": "cell_500pa",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: LIF 500 pA"
+    }
+  },
+  "meta": {
+    "description": "Six identical neurons get six different steady currents, and the stronger the current, the faster they fire.",
+    "title": "f-I curve of the leaky integrate-and-fire neuron"
+  },
+  "populations": {
+    "cell_1000pa": {
+      "component": "bionet.lif",
+      "label": "LIF 1000 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 1000.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_150pa": {
+      "component": "bionet.lif",
+      "label": "LIF 150 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 150.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_200pa": {
+      "component": "bionet.lif",
+      "label": "LIF 200 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 200.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_250pa": {
+      "component": "bionet.lif",
+      "label": "LIF 250 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 250.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_300pa": {
+      "component": "bionet.lif",
+      "label": "LIF 300 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 300.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "cell_500pa": {
+      "component": "bionet.lif",
+      "label": "LIF 500 pA",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 500.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

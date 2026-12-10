@@ -1,0 +1,168 @@
+{
+  "book": {
+    "engine": "julia",
+    "items": [
+      "3.20"
+    ],
+    "pages": [
+      99,
+      108,
+      109
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 1.0,
+      "metric": "probe_at",
+      "note": "the first spike releases U = 0.5 of the resources: 0.5 x 2 nS",
+      "probe": "dep.amp",
+      "t_ms": 30.0,
+      "tol": 1e-6
+    },
+    {
+      "approx": 1.0,
+      "metric": "probe_at",
+      "note": "the first spike releases U = 0.1: 0.1 x 10 nS",
+      "probe": "fac.amp",
+      "t_ms": 30.0,
+      "tol": 1e-6
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 50.0
+      },
+      "approx": 0.5123,
+      "b": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 30.0
+      },
+      "metric": "ratio",
+      "note": "paired-pulse depression, 20 ms interval: r2/r1 = 0.512",
+      "tol": 0.003
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "fac.amp",
+        "t_ms": 50.0
+      },
+      "approx": 1.728,
+      "b": {
+        "metric": "probe_at",
+        "probe": "fac.amp",
+        "t_ms": 30.0
+      },
+      "metric": "ratio",
+      "note": "paired-pulse facilitation, 20 ms interval: r2/r1 = 1.728",
+      "tol": 0.01
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 110.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 30.0
+      },
+      "lt": 0.25,
+      "metric": "ratio",
+      "note": "by the fifth spike the depressing synapse is down to a fraction"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "fac.amp",
+        "t_ms": 110.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "fac.amp",
+        "t_ms": 30.0
+      },
+      "gt": 2.0,
+      "metric": "ratio",
+      "note": "the facilitating synapse keeps growing through the burst"
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 1030.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "dep.amp",
+        "t_ms": 30.0
+      },
+      "between": [
+        0.65,
+        0.75
+      ],
+      "metric": "ratio",
+      "note": "after 920 ms of silence the resources are back to 1 - 0.9 exp(-920/800) = 0.71"
+    },
+    {
+      "a": {
+        "metric": "probe_max",
+        "probe": "fac_cell.v",
+        "window_ms": [
+          100,
+          120
+        ]
+      },
+      "b": {
+        "metric": "probe_max",
+        "probe": "fac_cell.v",
+        "window_ms": [
+          20,
+          40
+        ]
+      },
+      "gt": 1.0,
+      "metric": "difference",
+      "note": "the facilitating target's voltage climbs over the burst"
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 1200.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 10,
+        "count_min": 10,
+        "pop": "burst"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "dep_cell"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "fac_cell"
+      }
+    ]
+  },
+  "one_line": "The same burst of five spikes fades at a depressing synapse and grows at a facilitating one, and both recover within a second.",
+  "schema": 1,
+  "tags": [
+    "synapses",
+    "plasticity",
+    "timing"
+  ],
+  "title": "Short-term depression and facilitation",
+  "try_this": [
+    "Lengthen the interval inside the burst by setting intra_rate to 10 Hz and compare the paired-pulse ratios.",
+    "Give the depressing synapse a smaller U, such as 0.1, and see whether it still depresses.",
+    "Shorten tau_rec of the depressing synapse to 100 ms and watch it recover between bursts."
+  ],
+  "what_to_watch": "Probe amp of the two projections: it is the conductance jump of the latest spike. The depressing synapse gives about half as much at the second spike, the facilitating one about 1.7 times as much. One second later the next burst starts almost fresh."
+}

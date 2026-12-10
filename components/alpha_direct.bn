@@ -1,0 +1,57 @@
+// Direct method for temporal summation (book eq. 3.11, Figs. 3.4-3.5): remembers the arrival times of
+// the last 8 presynaptic spikes in a ring and sums one kernel copy per spike every step. kernel = 0 is
+// the alpha function (peak w at tau), kernel = 1 the decaying exponential (jump w). Out port g_e.
+// The ring shift runs on pre; the sum runs in an always-true event rule (idiom I3) at the step end
+// (t = t_n + dt). The on-pre jump kernel*w makes the arrival step match the trace method. Lumped per
+// post neuron: the ring holds the last 8 spikes of all inputs of the projection onto that neuron.
+component alpha_direct : synapse {
+  id "book.alpha_direct"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau    : ms = 2 [0.05 .. 200]  live "Time constant of the kernel (alpha: time to peak; exponential: decay time).";
+  param w      : nS = 1 [0 .. 10000]   live "Weight: peak conductance of one event (set by the link's weight).";
+  param kernel : 1  = 0 [0 .. 1]       live "Kernel shape: 0 = alpha function, 1 = decaying exponential (values in between mix the two).";
+
+  state tsp1 : ms = -1e9 ms "Arrival time of the most recent spike (-1e9 ms = none yet).";
+  state tsp2 : ms = -1e9 ms "Arrival time of the 2nd most recent spike (-1e9 ms = none yet).";
+  state tsp3 : ms = -1e9 ms "Arrival time of the 3rd most recent spike (-1e9 ms = none yet).";
+  state tsp4 : ms = -1e9 ms "Arrival time of the 4th most recent spike (-1e9 ms = none yet).";
+  state tsp5 : ms = -1e9 ms "Arrival time of the 5th most recent spike (-1e9 ms = none yet).";
+  state tsp6 : ms = -1e9 ms "Arrival time of the 6th most recent spike (-1e9 ms = none yet).";
+  state tsp7 : ms = -1e9 ms "Arrival time of the 7th most recent spike (-1e9 ms = none yet).";
+  state tsp8 : ms = -1e9 ms "Arrival time of the 8th most recent spike (-1e9 ms = none yet).";
+  state g_e  : nS = 0 nS   "Summed conductance onto one postsynaptic neuron (the direct sum over recent spikes).";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { tsp8 = tsp7; tsp7 = tsp6; tsp6 = tsp5; tsp5 = tsp4; tsp4 = tsp3; tsp3 = tsp2; tsp2 = tsp1; tsp1 = t; g_e += kernel*w; }
+
+  on when t >= 0 ms {
+    g_e = w*(exp(-(t - tsp1)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp1)/tau)
+      + exp(-(t - tsp2)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp2)/tau)
+      + exp(-(t - tsp3)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp3)/tau)
+      + exp(-(t - tsp4)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp4)/tau)
+      + exp(-(t - tsp5)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp5)/tau)
+      + exp(-(t - tsp6)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp6)/tau)
+      + exp(-(t - tsp7)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp7)/tau)
+      + exp(-(t - tsp8)/tau)*(kernel + (1 - kernel)*2.718281828459045*(t - tsp8)/tau));
+  }
+
+  doc {
+    one "The direct way to add up overlapping inputs (temporal summation): the synapse remembers when the last 8 spikes arrived and adds up one copy of the conductance waveform for each of them.";
+    paragraph "When spikes arrive faster than the conductance of the previous one has faded, their effects add (temporal summation). The most literal way to compute this is to keep a list of recent arrival times and, at every time step, sum the waveform G(t - t_i) over that list. This component does exactly that with a list of 8 entries, enough because a waveform has decayed to 1 percent after 7.64 tau (alpha) or 4.6 tau (exponential) and inputs rarely come 8 times within that window. The kernel parameter chooses the waveform: 0 for the alpha function, 1 for the decaying exponential. The trace methods (the alpha conductance synapse and the exponential synapse written out in equations) give the same numbers with one or two state variables instead of a list, which is why large simulations use traces.";
+    derivation "Direct sum: G_tot(t) = sum_{i=1..N_rec} G(t - t_i). Kernels with peak w: alpha G(s) = w (s/tau) e^{1 - s/tau} (= K s e^{-s/tau} with K = e w/tau); exponential G(s) = w e^{-s/tau}. Here G(s) = w e^{-s/tau}(kernel + (1 - kernel) e s/tau) covers both. Ring: at an arrival (on pre, time t_m = step start) the entries shift by one, tsp1 = t_m, and g_e jumps by kernel*w. At the end of every step the sum is evaluated at t = t_n + dt with s_i = t - tsp_i > 0, so the value the neuron uses in step n is G_tot(t_n); for the exponential kernel the on-pre jump supplies the s = 0 term of the arrival step. Consequently the direct exponential sum equals the exponential-Euler trace of the exponential synapse written out in equations to rounding, and the direct alpha sum equals the alpha conductance synapse. Truncation: a 9th older spike is dropped; its contribution is below 1 percent if it arrived more than 7.64 tau (alpha) earlier. Empty slots hold -1e9 ms and contribute exactly 0. Cost: 8 kernel evaluations per postsynaptic neuron and step, against 1 or 2 multiplications for a trace.";
+    grounding "Engineering tool: a numerical method, with the biological assumptions of linear summation: conductance proportional to open channels, open channels proportional to transmitter, identical release at every spike, and no receptor saturation. Engineering choice: the ring has a fixed length of 8 because the component language has no arrays.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 86-90 (eqs. 3.11-3.12, Figs. 3.4-3.5).";
+    ref "Koch C (1999) Biophysics of Computation. Oxford University Press, chapter 1.";
+    ref "Brette R, Rudolph M, Carnevale T, et al. (2007) Simulation of networks of spiking neurons: a review of tools and strategies. J Comput Neurosci 23:349-398.";
+    elaborates "book.alpha_cond";
+    elaborates "book.exp_cond_gen";
+    misconception "The direct method is more exact than a trace. For alpha and exponential kernels both give the same values; the direct method only costs more and forgets spikes beyond its list.";
+    misconception "Temporal summation means the peaks add. The waveforms add point by point, so the summed peak is lower than the sum of the peaks unless the spikes coincide.";
+    experiment "Feed a 30 Hz Poisson train through this synapse (kernel 0, tau 2 ms) and through the alpha conductance synapse with the same weight onto two integrate-and-fire neurons with conductance inputs; record g_e_obs of both.";
+    experiment "Switch kernel to 1 and compare with the exponential synapse written out in equations and the forward-Euler exponential synapse at dt = 1 ms.";
+    status "engineering trick";
+  }
+}

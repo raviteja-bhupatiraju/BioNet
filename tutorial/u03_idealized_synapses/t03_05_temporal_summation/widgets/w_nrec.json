@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_nrec",
+  "title": "How many past spikes still matter?",
+  "caption": "A response lasts about 7.64 tau (alpha) or 5 tau (exponential). Only spikes inside that window still count.",
+  "vars": [
+    {
+      "name": "rate",
+      "label": "input rate",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "value": 30,
+      "unit": "Hz",
+      "glossary": "firing rate"
+    },
+    {
+      "name": "tau",
+      "label": "tau",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "value": 2,
+      "unit": "ms"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "win_a",
+      "label": "memory window, alpha",
+      "expr": "7.64*tau",
+      "unit": "ms",
+      "digits": 1
+    },
+    {
+      "name": "n_a",
+      "label": "spikes in the window, alpha",
+      "expr": "rate/1000*win_a",
+      "digits": 2
+    },
+    {
+      "name": "n_e",
+      "label": "spikes in the window, exponential",
+      "expr": "rate/1000*5*tau",
+      "digits": 2
+    },
+    {
+      "name": "g_mean",
+      "label": "mean alpha conductance for K = 1",
+      "expr": "rate/1000*tau*tau",
+      "unit": "nS",
+      "digits": 3
+    }
+  ]
+}

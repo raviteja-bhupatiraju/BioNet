@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "lesson": "bionet.path.p1_2_louder_means_faster",
+  "tier": "R0",
+  "pins": [
+    {"step": "run_both", "condition": "mean_rate of neuron_a in [200, 1200)", "value": 29.0, "tol": 1.0},
+    {"step": "run_both", "condition": "mean_rate of neuron_b in [200, 1200)", "value": 48.0, "tol": 1.0}
+  ]
+}

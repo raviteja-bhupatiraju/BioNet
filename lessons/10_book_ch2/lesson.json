@@ -1,0 +1,748 @@
+{
+  "schema": 1,
+  "id": "bionet.lesson.10_book_ch2",
+  "engine": "julia",
+  "title": "Three neuron models: RC circuit, integrate-and-fire and Izhikevich",
+  "version": "0.1.0",
+  "summary": "Meet three neuron models in a row: a capacitor draining through a resistor, the same circuit with a battery, an integrate-and-fire neuron and the Izhikevich simple model. Predict each number from a formula, then let the simulation check it.",
+  "misconception": {
+    "statement": "A battery in the circuit makes the voltage settle faster.",
+    "why_plausible": "A battery supplies energy and pushes charge, so it seems natural that the capacitor fills up more quickly.",
+    "correct_view": "The battery only moves the voltage the circuit settles to. The speed of the approach is fixed by the time constant tau = R times C. Honest caveat: in a real membrane the conductances also change with voltage, so the neat picture holds only for the passive part.",
+    "how_attacked": "In step battery the learner adds a 10 mV battery and finds that the voltage after one time constant is still 63 percent of the way to its target."
+  },
+  "learning_goals": [
+    "Write the discharge V = V0 exp(-t/tau) and find tau = R C, and read the 37 percent point off a voltage trace.",
+    "Explain that a battery moves the resting voltage but not the time constant.",
+    "Predict the interspike interval T = tau ln(R I/(R I - V_th)) of the integrate-and-fire neuron and the effect of the threshold.",
+    "Describe the Izhikevich neuron as two coupled equations plus a reset and find its rheobase and firing rate."
+  ],
+  "components": [
+    "book.rc_circuit",
+    "book.lif_norm_exact",
+    "book.izhikevich2007"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation, chapter 2, pp. 41-74.",
+    "Eccles JC (1973) The Understanding of the Brain. McGraw-Hill, p. 18.",
+    "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.",
+    "Izhikevich EM (2007) Dynamical Systems in Neuroscience. MIT Press, chapter 8."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "rc",
+        "size": 1,
+        "component": "book.rc_circuit",
+        "params": [
+          [
+            "V0",
+            10.0
+          ],
+          [
+            "E",
+            0.0
+          ],
+          [
+            "R",
+            0.0012
+          ],
+          [
+            "C",
+            3000.0
+          ],
+          [
+            "t_switch",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "ifn",
+        "size": 1,
+        "component": "book.lif_norm_exact",
+        "params": [
+          [
+            "tau_m",
+            1000.0
+          ],
+          [
+            "c_m",
+            1000.0
+          ],
+          [
+            "e_r",
+            0.0
+          ],
+          [
+            "v_th",
+            632.0
+          ],
+          [
+            "t_ref",
+            0.0
+          ],
+          [
+            "i_e",
+            1000.0
+          ]
+        ]
+      },
+      {
+        "id": "izh",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 300.0,
+    "probes": [
+      {
+        "pop": "rc",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "ifn",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "izh",
+        "state": "v_pad",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "title": "The membrane as a resistor and a capacitor",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "A neuron's membrane stores charge like a capacitor (C) and lets charge leak out through ion channels like a resistor (R). Put the two side by side and charge a capacitor to V0 = 10 mV: it then drains through the resistor and the voltage decays smoothly towards zero.\n\nThe speed is set by one number, the time constant tau = R times C. In this lesson R = 1.2 megohm and C = 3 nanofarad, the values of a cat motor neuron, so tau = 3.6 ms. After one time constant the voltage has fallen to 1/e = 37 percent of its start.\n\nHonesty check: a real cell is not one point with one fixed resistor. This is the simplest possible picture of a membrane, and it is only the starting point."
+      }
+    },
+    {
+      "id": "predict_tau",
+      "title": "Predict: the voltage after one time constant",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "rc",
+          "name": "V0",
+          "value": 10.0
+        }
+      ],
+      "run_ms": 20.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "The capacitor starts at 10 mV and drains through the resistor with tau = 3.6 ms. What is the voltage, in mV, 3.6 ms after the start?",
+        "answer": {
+          "kind": "numeric",
+          "value": 3.68,
+          "tol": 0.2,
+          "unit": "mV"
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "rc",
+            "window": {
+              "t_start_ms": 3.55,
+              "t_end_ms": 3.65
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "The solution is V(t) = V0 exp(-t/tau). At t = tau this is V0/e = 10 mV times 0.3679 = 3.68 mV. Every further time constant removes the same fraction, 63 percent, of what is left."
+      }
+    },
+    {
+      "id": "rc_check",
+      "title": "Check: the exponential decay",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "rc",
+          "name": "V0",
+          "value": 10.0
+        }
+      ],
+      "run_ms": 20.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "rc",
+              "window": {
+                "t_start_ms": 3.55,
+                "t_end_ms": 3.65
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.679,
+              "tol": 0.02
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "rc",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.0
+            }
+          }
+        ],
+        "on_fail": "The voltage at 3.6 ms should be 3.68 mV. Check that V0 = 10 mV, R = 1.2 megohm, C = 3 nF and that no battery is connected (E = 0).",
+        "explanation": "At 3.6 ms the voltage is 3.679 mV, 36.8 percent of V0. The simulation uses the exact exponential update, so it matches the formula to rounding error."
+      }
+    },
+    {
+      "id": "battery",
+      "title": "Add a battery",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          },
+          {
+            "pop": "rc",
+            "name": "t_switch"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "rc",
+            "name": "V0",
+            "min": -20.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "pop": "rc",
+            "name": "E",
+            "min": -20.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "pop": "rc",
+            "name": "t_switch",
+            "min": 0.0,
+            "max": 20.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "rc",
+          "name": "V0",
+          "value": 10.0
+        }
+      ],
+      "run_ms": 20.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Now connect a 10 mV battery from the start: set E to 10 mV and t_switch to 0 ms, and set V0 to 0 mV (an empty capacitor). Run it and look at the voltage after one time constant.",
+        "expect_params": [
+          {
+            "pop": "rc",
+            "name": "E",
+            "value": 10.0,
+            "tol": 0.1
+          },
+          {
+            "pop": "rc",
+            "name": "t_switch",
+            "value": 0.0,
+            "tol": 0.05
+          },
+          {
+            "pop": "rc",
+            "name": "V0",
+            "value": 0.0,
+            "tol": 0.1
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "rc",
+              "window": {
+                "t_start_ms": 3.55,
+                "t_end_ms": 3.65
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": 6.321,
+              "tol": 0.05
+            }
+          }
+        ],
+        "explanation": "The capacitor charges as V = E (1 - exp(-t/tau)), and after one time constant it has covered 63 percent of the way to the battery: 6.32 mV. The battery moved where the voltage ends up, from 0 to 10 mV, but not how fast it gets there. The time constant is still R times C."
+      }
+    },
+    {
+      "id": "threshold",
+      "title": "Add a threshold: the integrate-and-fire neuron",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "An integrate-and-fire neuron is this circuit plus a rule: when the voltage reaches a threshold, the neuron emits a spike and the voltage is reset. Here everything is normalized: tau = 1 s, a steady-state voltage of 1 V and a reset to 0.\n\nFor a constant current the time between spikes is T = tau times ln(R I / (R I - V_th)). With the threshold V_th = 1 - 1/e = 0.632 V this is exactly one time constant. With V_th = 1 - 1/e^2 = 0.864 V it is two time constants.\n\nThe simulation uses the exact exponential update, so the voltage between spikes has no numerical error."
+      }
+    },
+    {
+      "id": "predict_period",
+      "title": "Predict: the first spike",
+      "controls": {
+        "visible": [
+          {
+            "pop": "ifn",
+            "name": "v_th"
+          },
+          {
+            "pop": "ifn",
+            "name": "i_e"
+          },
+          {
+            "pop": "ifn",
+            "name": "tau_m"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "ifn",
+          "name": "v_th",
+          "value": 632.0
+        },
+        {
+          "pop": "ifn",
+          "name": "i_e",
+          "value": 1000.0
+        }
+      ],
+      "run_ms": 5000.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "The normalized neuron has tau = 1000 ms, a steady-state voltage of 1 V and threshold 0.632 V = 1 - 1/e. At what time, in ms, does it fire its first spike?",
+        "answer": {
+          "kind": "numeric",
+          "value": 1000.0,
+          "tol": 25.0,
+          "unit": "ms"
+        },
+        "observe": [
+          {
+            "metric": "first_spike_time",
+            "pop": "ifn",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 5000.0
+            }
+          }
+        ],
+        "explanation": "T = tau ln(1/(1 - 0.632)) = tau ln(e) = tau = 1000 ms. The neuron then fires every second."
+      }
+    },
+    {
+      "id": "two_tau",
+      "title": "Double the interval",
+      "controls": {
+        "visible": [
+          {
+            "pop": "ifn",
+            "name": "v_th"
+          },
+          {
+            "pop": "ifn",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "ifn",
+            "name": "v_th",
+            "min": 100.0,
+            "max": 990.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "ifn",
+          "name": "v_th",
+          "value": 632.0
+        },
+        {
+          "pop": "ifn",
+          "name": "i_e",
+          "value": 1000.0
+        }
+      ],
+      "run_ms": 5000.0,
+      "body": {
+        "type": "manipulation",
+        "instruction": "Raise the threshold v_th to 864 mV (0.864 V = 1 - 1/e^2) and run. When is the first spike now?",
+        "expect_params": [
+          {
+            "pop": "ifn",
+            "name": "v_th",
+            "value": 864.0,
+            "tol": 2.0
+          }
+        ],
+        "conditions": [
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "ifn",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2000.0,
+              "tol": 10.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "ifn",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 5000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 2.0,
+              "tol": 0.1
+            }
+          }
+        ],
+        "explanation": "T = tau ln(1/(1 - 0.864)) = 2 tau = 2000 ms, so two spikes fit into 5 s. A higher threshold needs more charge, so it takes longer."
+      },
+      "solution": [
+        {
+          "pop": "ifn",
+          "name": "v_th",
+          "value": 864.0
+        }
+      ]
+    },
+    {
+      "id": "izh_intro",
+      "title": "A second variable: the Izhikevich neuron",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "The integrate-and-fire neuron fires evenly and cannot burst. Izhikevich's simple model adds a recovery variable U that slowly follows the voltage and is pushed up at every spike. Two equations and a reset rule are enough for regular spiking, bursting and chattering cells.\n\nIn this lesson the neuron has the classic regular-spiking parameters: C = 100 pF, V_rest = -60 mV, V_thresh = -40 mV, k = 0.7, a = 0.03, b = -2, c = -50 mV, d = 100 pA. The current is on from the start of the run. Published runs switch it on at 30 ms, so every spike here comes 30 ms earlier.\n\nThe simulation steps V and U together with forward Euler at 0.1 ms."
+      }
+    },
+    {
+      "id": "predict_rs",
+      "title": "Predict: how many spikes",
+      "controls": {
+        "visible": [
+          {
+            "pop": "izh",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "izh",
+          "name": "i_e",
+          "value": 85.0
+        }
+      ],
+      "run_ms": 300.0,
+      "body": {
+        "type": "prediction",
+        "prompt": "The regular-spiking neuron receives a constant 85 pA. It fires about every 100 ms. How many spikes will you see in 300 ms?",
+        "answer": {
+          "kind": "numeric",
+          "value": 3.0,
+          "tol": 0.4,
+          "unit": "spikes"
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "izh",
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 300.0
+            }
+          }
+        ],
+        "explanation": "The published run shows three spikes at 94, 194 and 295 ms, with the current switched on at 30 ms. Here the current is on from 0, so they come at about 64, 164 and 265 ms. The first spike takes longer than the later ones because the neuron starts at rest."
+      }
+    },
+    {
+      "id": "rs_check",
+      "title": "Check: regular spiking at 85 pA",
+      "controls": {
+        "visible": [
+          {
+            "pop": "izh",
+            "name": "i_e"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "izh",
+          "name": "i_e",
+          "value": 85.0
+        }
+      ],
+      "run_ms": 300.0,
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "izh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.0,
+              "tol": 0.1
+            }
+          },
+          {
+            "query": {
+              "metric": "first_spike_time",
+              "pop": "izh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 300.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 64.2,
+              "tol": 1.0
+            }
+          }
+        ],
+        "on_fail": "Expected three spikes with the first at 64.2 ms. Check that i_e is 85 pA and the parameters are those of the regular-spiking neuron.",
+        "explanation": "The first spike is at 64.2 ms: the published 94.2 ms minus the 30 ms before the current starts. The published times are 94.2, 194.1 and 294.7 ms; the simulation reproduces them exactly."
+      }
+    },
+    {
+      "id": "hit_10hz",
+      "title": "Challenge: ten spikes per second",
+      "controls": {
+        "visible": [
+          {
+            "pop": "izh",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "izh",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 300.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "izh",
+          "name": "i_e",
+          "value": 85.0
+        }
+      ],
+      "run_ms": 2000.0,
+      "body": {
+        "type": "challenge",
+        "goal": "Choose the current i_e so that the neuron fires at an average rate between 9 and 11 spikes per second over 2 seconds.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "izh",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 9.0,
+              "hi": 11.0
+            }
+          }
+        ],
+        "hints": [
+          "The rheobase is about 51 pA: below that the neuron is silent.",
+          "At 70 pA the neuron fires about 7 times per second, at 85 pA about 10 times.",
+          "The rate rises smoothly with the current, so try values between 80 and 90 pA."
+        ],
+        "explanation": "Anything from about 80 to 90 pA works. The rate rises smoothly from zero at the rheobase of 51 pA, a so-called type I behaviour."
+      },
+      "solution": [
+        {
+          "pop": "izh",
+          "name": "i_e",
+          "value": 85.0
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "title": "Reflect",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "A friend says: 'Connecting a battery to the RC circuit makes the voltage reach its final value faster.' Using what you saw in this lesson, how would you answer?",
+        "model_answer": "The battery changes the final voltage, the resting potential, but not the speed. In both cases the voltage covers the same fraction of the remaining distance in each time constant, and the time constant is R times C. To change the speed you must change R or C."
+      }
+    }
+  ],
+  "recap": [
+    "The time constant tau = R C sets the speed of the RC circuit; a battery only moves its resting voltage.",
+    "An integrate-and-fire neuron fires with period T = tau ln(R I/(R I - V_th)).",
+    "The Izhikevich neuron adds a recovery variable and reproduces the regular-spiking cell with a rheobase near 51 pA."
+  ],
+  "quiz": [
+    {
+      "question": "A capacitor with tau = 3.6 ms starts at 10 mV and drains with no battery. About what is the voltage after 3.6 ms?",
+      "options": [
+        "0 mV",
+        "3.7 mV",
+        "5 mV",
+        "10 mV"
+      ],
+      "correct": 1,
+      "why": "After one time constant the voltage is V0/e = 3.68 mV."
+    }
+  ]
+}

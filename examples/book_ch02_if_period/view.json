@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "if_2tau": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "if_silent": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        240.0
+      ]
+    },
+    "if_tau": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

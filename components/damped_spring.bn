@@ -1,0 +1,38 @@
+// Book chapter 7, eq. 7.3-7.5 (pp. 255-256): the mass-spring oscillator m x'' + k x' + a x = 0 written as
+// two first-order equations (x1 = position, x2 = velocity). Book time units are milliseconds.
+component damped_spring : neuron {
+  id "book.damped_spring"; version "0.1.0"; rung 1; differentiable none;
+
+  param m    : 1 = 1    [0.1 .. 10] live "Mass attached to the spring.";
+  param k    : 1 = 0.6  [0 .. 10]   live "Damping (friction) coefficient: force per unit velocity; 0 means no friction.";
+  param a    : 1 = 2    [0.1 .. 20] live "Spring constant (stiffness): force per unit displacement.";
+  param x1_0 : 1 = 1    [-10 .. 10] live "Start position (used when the simulation starts or restarts).";
+  param x2_0 : 1 = 0    [-10 .. 10] live "Start velocity (used when the simulation starts or restarts).";
+
+  state x1 : 1 = x1_0 "Position: displacement of the mass from its resting place.";
+  state x2 : 1 = x2_0 "Velocity of the mass (rate of change of the position).";
+
+  solver rk4; max_dt 0.05 ms;
+
+  dynamics {
+    d(x1)/dt = x2/(1 ms);
+    d(x2)/dt = -(a*x1 + k*x2)/(m*(1 ms));
+  }
+
+  doc {
+    one "A weight on a spring with friction, the textbook example of an oscillator whose swings die away.";
+    paragraph "Pull a weight hanging on a spring and let go: it swings up and down. The spring pulls it back with a force proportional to the displacement (spring constant a) and friction pushes against its motion in proportion to its speed (damping k). The original description is one equation with a second derivative, m x'' + k x' + a x = 0. To simulate it, we turn it into two first-order equations by calling the position x1 and the velocity x2: x1 changes at the speed x2, and x2 changes because of the spring and the friction. With k = 0 the swings never fade (the oscillator of the previous component). With a little friction the swings shrink steadily (underdamped). With a lot of friction the weight just creeps back to rest without crossing it (overdamped); the borderline case is critical damping, k = 2 sqrt(m a). Here one time unit of the equations is one millisecond.";
+    derivation "Newton: m x'' = -a x - k x'. Substitution x1 = x, x2 = x' gives dx1/dt = x2 and dx2/dt = -(a x1 + k x2)/m. The characteristic equation m s^2 + k s + a = 0 has roots s = (-k +- sqrt(k^2 - 4 m a))/(2 m). For k^2 < 4 m a the roots are complex, the motion is a decaying oscillation exp(-k t/(2 m)) cos(w t) with w = sqrt(a/m - k^2/(4 m^2)): the default (m = 1, a = 2, k = 0.6) shrinks by a factor exp(-0.3) per time unit and has period 2 pi/w = 4.55. For k^2 = 4 m a (k = 2.828 here) the roots coincide (critical damping); for larger k both roots are real and negative and nothing oscillates. The origin is the only equilibrium and it is stable whenever k > 0. Numerics: fourth-order Runge-Kutta at dt <= 0.05 ms.";
+    grounding "Established physics of a damped harmonic oscillator, used here as the linear starting point for neuron models: the membrane voltage of a neuron with a resonant current behaves like a damped oscillator near rest, which is why some neurons respond best to inputs at a preferred frequency. It is not a neuron model by itself: no spike is possible and the variables have no voltage meaning.";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.3-7.5, pp. 255-256.";
+    ref "Izhikevich EM (2007) Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting. MIT Press, chapter 1.";
+    ref "Strogatz SH (2015) Nonlinear Dynamics and Chaos, 2nd edition. Westview Press, chapter 5.";
+    elaborates "book.linear_osc";
+    misconception "Friction always slows an oscillation until it stops after some swings. With enough damping the weight never swings at all: it returns to rest without a single overshoot.";
+    misconception "A bigger mass swings faster. A bigger mass makes the swing slower: the angular frequency is sqrt(a/m).";
+    experiment "Start with k = 0 and note that the amplitude stays 1; then raise k to 0.6 and measure how many swings it takes to fall below 0.1.";
+    experiment "Find the smallest k at which x1 no longer crosses zero from (x1_0, x2_0) = (1, 0); compare with 2 sqrt(m a) = 2.83.";
+    experiment "Double the mass m and compare the periods of the undamped swings.";
+    status "useful abstraction";
+  }
+}

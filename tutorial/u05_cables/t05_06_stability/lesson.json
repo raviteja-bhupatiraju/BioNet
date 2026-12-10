@@ -1,0 +1,597 @@
+{
+ "schema": 1,
+ "id": "bionet.tutorial.t05_06_stability",
+ "title": "When simulations explode: conditional stability",
+ "version": "0.1.0",
+ "summary": "Push forward Euler's step past its limit and watch the simulation explode. You find the edge with a scan and learn what a finer grid costs.",
+ "misconception": {
+  "statement": "A slightly bigger time step gives a slightly worse answer.",
+  "why_plausible": "For accuracy that is usually true: errors grow smoothly with the step.",
+  "correct_view": "Past the stability limit the answer is not slightly worse but meaningless: a zig-zag grows without bound.",
+  "how_attacked": "predict_0013 asks what an 8% larger step does; unstable shows the runaway zig-zag."
+ },
+ "learning_goals": [
+  "Find forward Euler's stability limit eta <= 1/2 by experiment.",
+  "Explain the growing zig-zag.",
+  "Compute the cost of refining the grid (8 times for half the spacing)."
+ ],
+ "components": [
+  "bionet.cable_passive"
+ ],
+ "references": [
+  "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 5, p. 165."
+ ],
+ "network": {
+  "dt_ms": 0.0012,
+  "seed": 1,
+  "pops": [
+   {
+    "id": "rod",
+    "size": 21,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      0.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      11.0
+     ],
+     [
+      "seg1_len_um",
+      0.55
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      10.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.45
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "fine",
+    "size": 41,
+    "component": "bionet.cable_passive",
+    "params": [
+     [
+      "heat_mode",
+      1.0
+     ],
+     [
+      "nseg",
+      2.0
+     ],
+     [
+      "theta",
+      1.0
+     ],
+     [
+      "v_init",
+      0.0
+     ],
+     [
+      "spike_thresh",
+      200.0
+     ],
+     [
+      "seg1_ncomp",
+      21.0
+     ],
+     [
+      "seg1_len_um",
+      0.525
+     ],
+     [
+      "seg1_vi0",
+      0.0
+     ],
+     [
+      "seg1_vi1",
+      0.5
+     ],
+     [
+      "seg1_bc0",
+      1.0
+     ],
+     [
+      "seg2_parent",
+      1.0
+     ],
+     [
+      "seg2_ncomp",
+      20.0
+     ],
+     [
+      "seg2_len_um",
+      0.5
+     ],
+     [
+      "seg2_vi0",
+      0.475
+     ],
+     [
+      "seg2_vi1",
+      0.0
+     ],
+     [
+      "seg2_bc1",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "projs": []
+ },
+ "record": {
+  "duration_ms": 0.104,
+  "probes": [
+   {
+    "pop": "rod",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "pop": "fine",
+    "state": "v",
+    "neurons": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "rod": [
+   300.0,
+   0.0
+  ],
+  "fine": [
+   300.0,
+   140.0
+  ]
+ },
+ "engine": "julia",
+ "book": {
+  "items": [
+   "5.5",
+   "5.6"
+  ],
+  "figures": [
+   "5.5",
+   "5.8"
+  ],
+  "pages": [
+   165
+  ]
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "A cliff in step size",
+   "body": {
+    "type": "narrative",
+    "text": "Forward Euler worked at dt = 0.0012. A bigger step would be faster. How far can you push it?\n\nThe rod on the canvas is last lesson's triangle problem. fine is the same rod with twice as many points."
+   }
+  },
+  {
+   "id": "predict_0013",
+   "title": "Guess: a tiny change",
+   "body": {
+    "type": "prediction",
+    "prompt": "dt = 0.0012 worked. Now try 0.0013, only 8% larger. What happens over 80 steps?",
+    "answer": {
+     "kind": "choice",
+     "options": [
+      "Almost the same picture",
+      "A zig-zag that grows until it tops the starting peak"
+     ],
+     "correct": 1
+    },
+    "explanation": "Past the limit the shortest wiggle on the grid is amplified at every step."
+   },
+   "extra_observe": [
+    {
+     "metric": "trace_max",
+     "pop": "rod",
+     "neurons": [
+      10
+     ],
+     "window": {
+      "t_start_ms": 0.0,
+      "t_end_ms": 0.104
+     }
+    }
+   ],
+   "run_ms": 0.104,
+   "dt_ms": 0.0013
+  },
+  {
+   "id": "unstable",
+   "title": "The zig-zag",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run with dt = 0.0013 for 80 steps (the step sets this for you).",
+    "explanation": "The middle climbs to 0.55, above the starting peak of 0.5. Its neighbour dives below 0. The true solution never does either. Nothing warned you: the numbers are simply wrong."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "rod",
+      "neurons": [
+       10
+      ],
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.104
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 0.5
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_min",
+      "pop": "rod",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.104
+      }
+     },
+     "test": {
+      "op": "lt",
+      "value": -0.1
+     }
+    }
+   ],
+   "run_ms": 0.104,
+   "dt_ms": 0.0013,
+   "instruments": [
+    {
+     "kind": "profile",
+     "pop": "rod",
+     "state": "v",
+     "t_ms": [
+      0.0,
+      0.052,
+      0.104
+     ],
+     "title": "Profiles at dt = 0.0013"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Overshooting",
+   "body": {
+    "type": "narrative",
+    "text": "With eta above 1/2, a peak is pushed down so hard that it overshoots below its neighbours. The shortest up-down wiggle gets multiplied by about 1 - 4 eta each step. At eta = 0.52 that is -1.08. Next step it overshoots back up, a bit further. The error flips sign and grows every step."
+   }
+  },
+  {
+   "id": "predict_limit",
+   "title": "Guess: where is the edge?",
+   "body": {
+    "type": "prediction",
+    "prompt": "Stability needs eta = dt / dx squared <= 1/2. With dx = 0.05, what is the largest stable dt?",
+    "answer": {
+     "kind": "numeric",
+     "value": 0.00125,
+     "tol": 2e-05,
+     "unit": "dimensionless"
+    },
+    "explanation": "dt <= dx squared / 2 = 0.0025 / 2 = 0.00125."
+   }
+  },
+  {
+   "id": "find_limit",
+   "title": "Scan for the edge",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "The scan runs seven step sizes for you. Run it again if it did not finish.",
+    "explanation": "Up to 0.00125 the rod decays calmly. At 0.0013 the highest value shoots past 0.6. The edge sits exactly where eta reaches 1/2."
+   },
+   "run_ms": 0.3,
+   "instruments": [
+    {
+     "kind": "sweep_curve",
+     "title": "Highest value against dt"
+    }
+   ],
+   "sweep": {
+    "name": "dt_ms",
+    "values": [
+     0.0011,
+     0.00115,
+     0.0012,
+     0.00125,
+     0.0013,
+     0.00135,
+     0.0014
+    ],
+    "y": {
+     "metric": "trace_max",
+     "pop": "rod",
+     "window": {
+      "t_start_ms": 0.0,
+      "t_end_ms": 0.3
+     }
+    },
+    "label": "highest value vs step size",
+    "conditions": [
+     {
+      "kind": "first_above",
+      "level": 0.6,
+      "test": {
+       "op": "approx",
+       "value": 0.0013,
+       "tol": 1e-09
+      }
+     },
+     {
+      "kind": "y_at",
+      "x": 0.00125,
+      "test": {
+       "op": "le",
+       "value": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "predict_cost",
+   "title": "Guess: a finer grid",
+   "body": {
+    "type": "prediction",
+    "prompt": "We halve dx for more accuracy. To stay stable, dt must shrink by 4. How many times more work is that in total?",
+    "answer": {
+     "kind": "numeric",
+     "value": 8.0,
+     "tol": 0.5,
+     "unit": "times"
+    },
+    "explanation": "Twice as many points, four times as many steps: 8 times the work. Forward Euler gets expensive on fine grids."
+   }
+  },
+  {
+   "id": "fine_unstable",
+   "title": "The fine grid at the old step",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the fine rod with forward Euler at dt = 0.0012 for 20 steps.",
+    "explanation": "On the fine grid eta is 1.92, far past 1/2. Within 20 steps the values explode."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "fine",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.024
+      }
+     },
+     "test": {
+      "op": "gt",
+      "value": 1.0
+     }
+    }
+   ],
+   "run_ms": 0.024,
+   "dt_ms": 0.0012,
+   "setup": [
+    {
+     "pop": "fine",
+     "name": "theta",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "fine_stable",
+   "title": "The fine grid at a quarter step",
+   "body": {
+    "type": "checkpoint",
+    "conditions": [],
+    "on_fail": "Run the fine rod with forward Euler at dt = 0.0003.",
+    "explanation": "At dt = 0.0003 the fine rod is calm again and agrees with the exact answer, 0.254 at t = 0.048. But it took 160 steps instead of 40."
+   },
+   "extra_conditions": [
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_at",
+      "pop": "fine",
+      "neurons": [
+       20
+      ],
+      "t_ms": 0.048
+     },
+     "test": {
+      "op": "approx",
+      "value": 0.2538220971264156,
+      "tol": 0.003
+     }
+    },
+    {
+     "kind": "metric",
+     "query": {
+      "metric": "trace_max",
+      "pop": "fine",
+      "window": {
+       "t_start_ms": 0.0,
+       "t_end_ms": 0.048
+      }
+     },
+     "test": {
+      "op": "le",
+      "value": 0.5
+     }
+    }
+   ],
+   "run_ms": 0.0483,
+   "dt_ms": 0.0003,
+   "setup": [
+    {
+     "pop": "fine",
+     "name": "theta",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "title": "Trusting a simulator",
+   "body": {
+    "type": "reflection",
+    "prompt": "How can you tell that a simulation went unstable rather than discovered something new?",
+    "model_answer": "Instability shows as grid-scale zig-zags that grow and depend on dt. Halving the step changes the answer completely, while real dynamics converge as dt shrinks."
+   }
+  }
+ ],
+ "recap": [
+  "Forward Euler on the grid is stable only if eta = dt / dx squared <= 1/2.",
+  "Instability shows as a zig-zag that flips sign and grows each step.",
+  "Halving dx forces dt down by 4: 8 times the work."
+ ],
+ "quiz": [
+  {
+   "question": "dx = 0.025: the largest stable forward-Euler dt is...",
+   "options": [
+    "0.00125",
+    "0.0003125",
+    "0.005"
+   ],
+   "correct": 1,
+   "why": "dx squared / 2 = 0.000625 / 2."
+  },
+  {
+   "question": "An unstable run's error...",
+   "options": [
+    "Shrinks",
+    "Grows every step",
+    "Stays constant"
+   ],
+   "correct": 1,
+   "why": "The highest grid mode is amplified at each step."
+  }
+ ]
+}

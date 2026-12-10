@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": 5,
+  "title": "Dendritic and Axonal Cables",
+  "chapter_title": "Chapter 5: Modeling Dendritic and Axonal Cables",
+  "pages": [
+    145,
+    202
+  ],
+  "summary": "A neuron is not a point. In this unit you treat dendrites and axons as leaky cables. You measure how far voltage spreads, build three solvers, break one on purpose, and send a spike down an axon.",
+  "lessons": [
+    "t05_01_why_cables",
+    "t05_02_cable_equation",
+    "t05_03_length_constant",
+    "t05_04_superposition",
+    "t05_05_fe_heat",
+    "t05_06_stability",
+    "t05_07_backward_euler",
+    "t05_08_cn_boundaries",
+    "t05_09_full_cable_solver",
+    "t05_10_constant_input",
+    "t05_11_alpha_input",
+    "t05_12_ap_propagation",
+    "t05_13_tridiagonal"
+  ],
+  "recap": [
+    "A passive cable spreads a steady input as exp(-|x| / lambda); lambda is about 1 mm for a thin dendrite.",
+    "Forward Euler is stable only for eta <= 1/2; backward Euler and Crank-Nicolson are stable at any step.",
+    "Crank-Nicolson is second order: halve the step, quarter the error.",
+    "Each implicit step solves a tridiagonal system in O(n) with the Thomas algorithm.",
+    "Hodgkin-Huxley channels on a cable make a spike that travels at constant speed and annihilates on collision."
+  ],
+  "goals": [
+    "Compute and measure tau and lambda, and use superposition.",
+    "Run forward Euler, backward Euler and Crank-Nicolson on a grid, and find the stability limit.",
+    "Reproduce the published cable figures and measure a spike's speed."
+  ]
+}

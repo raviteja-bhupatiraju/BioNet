@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t02_03_rc_discharge",
+  "engine": "julia",
+  "title": "Letting go: the RC discharge",
+  "version": "0.1.0",
+  "summary": "A charged capacitor drains through a resistor. Use Kirchhoff's rule to get the equation, predict the voltage after one time constant, and fit the time constant of a real cell.",
+  "misconception": {
+    "statement": "A discharging capacitor loses the same amount of voltage every millisecond.",
+    "why_plausible": "Draining a bathtub at a steady rate or spending a fixed sum each day are linear processes, and the start of the curve looks almost straight.",
+    "correct_view": "It loses the same fraction per unit time: 63 percent per time constant tau = R C, because the current through the resistor shrinks with the voltage. Honest caveat: a real membrane is not one uniform RC circuit, so measured decays can have several time constants.",
+    "how_attacked": "decay shows 36.8 percent left after one tau and 0.7 percent after five; double_r doubles tau."
+  },
+  "learning_goals": [
+    "Apply the junction rule to get C dV/dt = -V/R.",
+    "Solve it as V = V0 exp(-t/tau) with tau = R C.",
+    "Read tau off a decay curve."
+  ],
+  "components": [
+    "book.rc_circuit"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 2 (Idealized Spiking Neurons), section 2.2.1 (Kirchhoff's laws; the RC discharge), pp. 49-51.",
+    "Eccles JC (1973) The Understanding of the Brain. McGraw-Hill."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "rc",
+        "size": 1,
+        "component": "book.rc_circuit",
+        "params": [
+          [
+            "V0",
+            10.0
+          ],
+          [
+            "E",
+            0.0
+          ],
+          [
+            "R",
+            0.0012
+          ],
+          [
+            "C",
+            3000.0
+          ],
+          [
+            "t_switch",
+            10000000.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 20.0,
+    "probes": [
+      {
+        "pop": "rc",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "kirchhoff",
+      "title": "Currents must balance",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Kirchhoff's junction rule says the currents meeting at a point add up to zero. Charge cannot pile up in a wire. In an RC circuit the capacitor's current must flow out through the resistor. That gives C dV/dt = -V/R. Its solution is V(t) = V0 x e^(-t/tau), with tau = R x C. The number e is about 2.718. After one time constant, t = tau, the factor is e^-1, about 0.368: just over a third of the start is left."
+      }
+    },
+    {
+      "id": "predict_one_tau",
+      "title": "After one time constant",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The capacitor starts at 10 mV. Its time constant is tau = R x C = 1.2 megaohms x 3 nF = 3.6 ms. What is the voltage after 3.6 ms, in mV?",
+        "answer": {
+          "kind": "numeric",
+          "value": 3.68,
+          "tol": 0.2,
+          "unit": "mV"
+        },
+        "observe": [],
+        "explanation": "After one time constant, e^-1 = 0.368 of the start is left. V = V0 x e^-1 = 10 x 0.368 = 3.68 mV."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "rc",
+          "t_ms": 3.6
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rc",
+              "state": "v"
+            }
+          ],
+          "title": "Capacitor voltage"
+        }
+      ]
+    },
+    {
+      "id": "decay",
+      "title": "The curve",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "rc",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 20.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "between",
+              "lo": 9.9,
+              "hi": 10.0
+            }
+          }
+        ],
+        "on_fail": "At 3.6 ms the voltage should be 3.68 mV, and at 18 ms about 0.07 mV.",
+        "explanation": "Every 3.6 ms the voltage keeps 36.8 percent of what it had. After five time constants, less than 1 percent is left."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rc",
+              "state": "v"
+            }
+          ],
+          "title": "Capacitor voltage"
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 3.6
+          },
+          "test": {
+            "op": "approx",
+            "value": 3.679,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 18.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.067,
+            "tol": 0.005
+          }
+        }
+      ]
+    },
+    {
+      "id": "double_r",
+      "title": "Twice the resistance",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "rc",
+            "name": "R",
+            "min": 0.0003,
+            "max": 0.005,
+            "step": 0.0001
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Double R to 2.4 megaohms and run. Where is the voltage at 3.6 ms now?",
+        "expect_params": [
+          {
+            "pop": "rc",
+            "name": "R",
+            "value": 0.0024,
+            "tol": 5e-05
+          }
+        ],
+        "conditions": [],
+        "explanation": "Now tau = 7.2 ms, so at 3.6 ms only half a time constant has passed. V = 10 x e^-0.5 = 6.07 mV."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rc",
+              "state": "v"
+            }
+          ],
+          "title": "Capacitor voltage"
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 3.6
+          },
+          "test": {
+            "op": "approx",
+            "value": 6.065,
+            "tol": 0.01
+          }
+        }
+      ],
+      "solution": [
+        {
+          "pop": "rc",
+          "name": "R",
+          "value": 0.0024
+        }
+      ]
+    },
+    {
+      "id": "match_tau",
+      "title": "Fit a cell",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "rc",
+            "name": "C",
+            "min": 10.0,
+            "max": 1000.0,
+            "step": 10.0
+          }
+        ]
+      },
+      "setup": [
+        {
+          "pop": "rc",
+          "name": "R",
+          "value": 0.08
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "A real neuron's voltage falls to 37 percent in 20 ms. Its resistance is 80 megaohms. Choose C to match it.",
+        "conditions": [],
+        "hints": [
+          "tau = R x C, and you need tau = 20 ms. Solve for C = tau / R.",
+          "20 ms / 80 megaohms = 0.25 nF, which is 250 pF."
+        ],
+        "explanation": "C = 250 pF, which is 0.25 nF. That is exactly BioNet's standard model cell: 80 megaohms x 250 pF = 20 ms."
+      },
+      "solution": [
+        {
+          "pop": "rc",
+          "name": "C",
+          "value": 250.0
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rc",
+              "state": "v"
+            }
+          ],
+          "title": "Capacitor voltage"
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 20.0
+          },
+          "test": {
+            "op": "between",
+            "lo": 3.6,
+            "hi": 3.76
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative_start",
+      "title": "Starting below zero",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rc",
+            "name": "V0"
+          },
+          {
+            "pop": "rc",
+            "name": "R"
+          },
+          {
+            "pop": "rc",
+            "name": "C"
+          },
+          {
+            "pop": "rc",
+            "name": "E"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "rc",
+            "name": "V0",
+            "min": -20.0,
+            "max": 20.0,
+            "step": 1.0
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Set the starting voltage V0 to -10 mV and run. Which way does the curve go now?",
+        "expect_params": [
+          {
+            "pop": "rc",
+            "name": "V0",
+            "value": -10.0,
+            "tol": 0.1
+          }
+        ],
+        "conditions": [],
+        "explanation": "The curve flips. It rises from -10 mV toward 0. The circuit always relaxes to its resting value, here 0 mV."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "rc",
+              "state": "v"
+            }
+          ],
+          "title": "Capacitor voltage"
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "rc",
+            "t_ms": 3.6
+          },
+          "test": {
+            "op": "approx",
+            "value": -3.679,
+            "tol": 0.01
+          }
+        }
+      ],
+      "solution": [
+        {
+          "pop": "rc",
+          "name": "V0",
+          "value": -10.0
+        }
+      ]
+    },
+    {
+      "id": "erratum",
+      "title": "Check the units",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Check the units of the cat motor neuron. Its capacitance is 3 x 10^-9 F, or 3 nF. Only that value gives tau = 3.6 ms with R = 1.2 megaohms."
+      }
+    },
+    {
+      "id": "fraction",
+      "title": "Fractions, not amounts",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Why does an exponential decay never quite reach zero?",
+        "model_answer": "Each moment removes a fixed fraction of what is left. The remainder keeps shrinking but never vanishes."
+      }
+    }
+  ],
+  "recap": [
+    "Kirchhoff's junction rule gives C dV/dt = -V/R.",
+    "V = V0 exp(-t/tau) with tau = R C.",
+    "37 percent is left after one tau; less than 1 percent after five."
+  ],
+  "quiz": [
+    {
+      "question": "R = 1.2 megaohms and C = 3 nF give tau = ...",
+      "options": [
+        "0.36 ms",
+        "3.6 ms",
+        "36 ms"
+      ],
+      "correct": 1,
+      "why": "1.2 x 3 = 3.6 ms.",
+      "option_why": [
+        "A decimal point slipped. Megaohms times nanofarads gives milliseconds directly.",
+        "",
+        "A factor of ten crept in. Multiply 1.2 by 3 and keep the result in ms."
+      ]
+    },
+    {
+      "question": "After two time constants the voltage is...",
+      "options": [
+        "0",
+        "e^-2, about 13.5 percent",
+        "50 percent"
+      ],
+      "correct": 1,
+      "why": "Each tau multiplies by 1/e.",
+      "option_why": [
+        "An exponential decay never reaches zero. Each time constant only keeps a fixed fraction of what was left.",
+        "",
+        "Half is left long before two time constants have passed. Each time constant keeps only about 37 percent."
+      ]
+    }
+  ],
+  "layout": {
+    "rc": [
+      0.0,
+      0.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "2.4"
+    ],
+    "pages": [
+      49,
+      51
+    ]
+  }
+}

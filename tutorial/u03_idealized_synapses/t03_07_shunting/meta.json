@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t03_07_shunting",
+  "tier": "R0",
+  "needs": [],
+  "prerequisites": [
+    "t03_02_synaptic_biology"
+  ],
+  "requires": [],
+  "labs": [
+    "11_book_ch3_synapses"
+  ],
+  "steps": {
+    "parallel_synapses": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "parallel",
+      "figures": [
+        "3.6"
+      ],
+      "note": "features_note: gaba_a_b uses a protocol (senders switched off at 30 ms) and extra_conditions"
+    },
+    "predict_shunt_alone": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "shunt_alone": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "shunting"
+    },
+    "predict_block": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "shunt_blocks": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "shunting"
+    },
+    "no_shunt": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "gaba_a_b": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "gaba"
+    },
+    "shunting_rest_dependence": {
+      "plan": [
+        "S8"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "gaba_a_b",
+      "condition": "trace_at of l_a.v at 100 ms",
+      "value": -65.064621
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "trace_min of l_b.v in [28.75, 200) ms",
+      "value": -69.623886
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "trace_at of l_b.v at 100 ms",
+      "value": -68.006645
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "spike_count of gaba_a in [0, 200) ms",
+      "value": 1.0
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "spike_count of gaba_b in [0, 200) ms",
+      "value": 1.0
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "v_max of l_a in [0, 28.75) ms",
+      "value": -65.0
+    },
+    {
+      "step": "gaba_a_b",
+      "condition": "trace_min of l_a.v in [28.75, 200) ms",
+      "value": -66.094589
+    },
+    {
+      "step": "no_shunt",
+      "condition": "first_spike_time of l_fire in [0, 60) ms",
+      "value": 33.3
+    },
+    {
+      "step": "no_shunt",
+      "condition": "v_max of l_epsp in [28.75, 60) ms",
+      "value": -57.339241
+    },
+    {
+      "step": "shunt_alone",
+      "condition": "spike_count of shunt in [0, 60) ms",
+      "value": 10.0
+    },
+    {
+      "step": "shunt_alone",
+      "condition": "v_max of l_alone in [0, 60) ms",
+      "value": -65.0
+    },
+    {
+      "step": "shunt_alone",
+      "condition": "trace_min of l_alone.v in [0, 60) ms",
+      "value": -65.0
+    },
+    {
+      "step": "shunt_blocks",
+      "condition": "spike_count of l_fire in [0, 60) ms",
+      "value": 0.0
+    },
+    {
+      "step": "shunt_blocks",
+      "condition": "v_max of l_fire in [28.75, 60) ms",
+      "value": -52.592915
+    },
+    {
+      "step": "shunt_blocks",
+      "condition": "v_max of l_epsp in [28.75, 60) ms",
+      "value": -59.564816
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t07_05_other_systems",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t07_03_van_der_pol"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "rabbits_foxes": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "rabbits"
+    },
+    "predict_lag": {
+      "reader_anchor": "rabbits"
+    },
+    "lv_cycle": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "rabbits"
+    },
+    "predict_lorenz": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "lorenz"
+    },
+    "chaos": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "lorenz"
+    },
+    "why_3d": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "why-3d"
+    },
+    "weather": {
+      "plan": [
+        "S6"
+      ],
+      "reader_anchor": "lorenz"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_lag",
+      "condition": "crossing_time of lv.x1 in [0, 10) ms",
+      "value": 0.876253
+    },
+    {
+      "step": "predict_lag",
+      "condition": "crossing_time of lv.x2 in [0, 10) ms",
+      "value": 2.202
+    },
+    {
+      "step": "lv_cycle",
+      "condition": "v_max of lv in [0, 40) ms = 3.51286 +/- 0.01",
+      "value": 3.512862
+    },
+    {
+      "step": "lv_cycle",
+      "condition": "(trace_max of lv.inv in [0, 40) ms) - (trace_min of lv.inv in [0, 40) ms) <= 0.0001",
+      "value": 0.0
+    },
+    {
+      "step": "lv_cycle",
+      "condition": "(crossing_time of lv.x2 in [0, 10) ms) - (crossing_time of lv.x1 in [0, 10) ms) in [1.3, 1.35]",
+      "value": 1.325747
+    },
+    {
+      "step": "predict_lorenz",
+      "condition": "trace_at of lz1.x1 at 40 ms",
+      "value": -8.855145
+    },
+    {
+      "step": "predict_lorenz",
+      "condition": "trace_at of lz2.x1 at 40 ms",
+      "value": -2.671709
+    },
+    {
+      "step": "chaos",
+      "condition": "v_max of lz1 in [0, 40) ms < 30",
+      "value": 19.55504
+    },
+    {
+      "step": "chaos",
+      "condition": "trace_min of lz1.x1 in [0, 40) ms > -30",
+      "value": -17.391333
+    },
+    {
+      "step": "chaos",
+      "condition": "(trace_at of lz1.x1 at 10 ms) - (trace_at of lz2.x1 at 10 ms) in [-0.00001, 0.00001]",
+      "value": 0.0
+    },
+    {
+      "step": "chaos",
+      "condition": "(trace_at of lz1.x1 at 40 ms) - (trace_at of lz2.x1 at 40 ms) < -1",
+      "value": -6.183436
+    }
+  ]
+}

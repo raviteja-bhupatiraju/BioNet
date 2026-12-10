@@ -1,0 +1,63 @@
+// Anti-Hebbian STDP (book pp. 107-108): the Fig. 3.8 window mirrored in time. A presynaptic spike shortly
+// after a postsynaptic one strengthens the synapse; one shortly before it weakens it. Same machinery as
+// book.stdp_mult_alpha (traces, multiplicative updates, alpha conductance, hard bounds), so
+// Delta w_inverted(d) = Delta w_book(-d) for every lag d = t_post - t_pre. Kind plasticity (CONTRACT A4).
+component stdp_inverted : plasticity {
+  id "book.stdp_inverted"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0        : nS/ms = 2    [0 .. 1000] live "Initial K_syn of every synapse (set by the link's weight).";
+  param tau_alpha : ms    = 2    [0.05 .. 200] live "Time to peak of the alpha conductance.";
+  param a_ltp     : 1     = 103  [0 .. 1000] live "Maximum strengthening, in percent of K, for post-before-pre pairs.";
+  param tau_ltp   : ms    = 14   [0.5 .. 500] live "Time constant of the strengthening side (post before pre).";
+  param a_ltd     : 1     = 51   [0 .. 100]  live "Maximum weakening, in percent of K, for pre-before-post pairs; at most 100.";
+  param tau_ltd   : ms    = 34   [0.5 .. 500] live "Time constant of the weakening side (pre before post).";
+  param k_min     : nS/ms = 0    [0 .. 1000] live "Lower hard bound K_min.";
+  param k_max     : nS/ms = 1000 [0 .. 1000] live "Upper hard bound K_max.";
+
+  state w    : nS/ms = w0      "Synaptic strength K_syn.";
+  state dep  : 1     = 0       "Depression trace: jumps by A_ltd/100 at each presynaptic spike, read at postsynaptic spikes.";
+  state pot  : 1     = 0       "Potentiation trace: jumps by A_ltp/100 at each postsynaptic spike, read at presynaptic spikes.";
+  state y    : 1     = 0       "Alpha helper: jumps by 1 at each presynaptic spike and decays with tau_alpha.";
+  state kern : ms    = 0 ms    "Alpha kernel sum, sum of (t - t_i) exp(-(t - t_i)/tau_alpha) over past presynaptic spikes.";
+  state g_e  : nS    = 0 nS    "Conductance of this synapse, G = K kern.";
+  state tp   : ms    = -1e9 ms "Time of the last postsynaptic spike (-1e9 ms = none yet).";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(dep)/dt = -dep/tau_ltd;
+    d(pot)/dt = -pot/tau_ltp;
+    d(y)/dt = -y/tau_alpha;
+  }
+
+  on when t >= 0 ms { kern = kern*exp(-dt/tau_alpha) + dt*y; g_e = w*kern; }
+
+  on pre {
+    w = clamp(w + w*(pot - (if tp > t - 0.5*dt then a_ltp/100 else 0)), k_min, k_max);
+    dep += a_ltd/100; y += 1; g_e = w*kern;
+  }
+
+  on post {
+    w = clamp(w - w*dep, k_min, k_max);
+    pot += a_ltp/100; tp = t; g_e = w*kern;
+  }
+
+  doc {
+    one "STDP turned around: an input that fires just before the cell gets weaker and one that fires just after gets stronger (anti-Hebbian learning).";
+    paragraph "The usual STDP window is not universal: in some circuits it is inverted, and the synapse implements anti-Hebbian learning. In the electrosensory lobe of electric fish, for example, inputs that reliably predict the cell's firing are weakened, so the cell stores a negative image of what it expects and responds mainly to surprises (Feldman 2012). This component is the STDP synapse with decaying traces with the window mirrored in time. Pre before post now weakens the synapse (up to 51 percent, time constant 34 ms) and post before pre strengthens it (up to 103 percent, 14 ms). Changes are still proportions of K, effects of many pairs still add, and hard bounds still apply. Put it next to the normal rule on the same inputs and watch the two learn opposite things.";
+    derivation "One pair with lag d = t_post - t_pre changes K by the factor 1 + Delta w with Delta w = -(A_ltd/100) e^{-d/tau_ltd} for d > 0 and +(A_ltp/100) e^{d/tau_ltp} for d < 0, which is the normal STDP window with d replaced by -d (d = +10 ms: -38.0 percent; d = -10 ms: +50.4 percent). Traces: dep jumps by A_ltd/100 at each pre spike and decays with tau_ltd; pot jumps by A_ltp/100 at each post spike and decays with tau_ltp; both are integrated exactly. Updates: at a post spike K -> K - K dep; at a pre spike K -> K + K pot, with the same-step post increment removed (no d = 0 pairs); then K is clipped to [K_min, K_max]. Because each depression step removes at most A_ltd percent and summed traces are clipped at K_min, K never turns negative. The alpha conductance G = K kern is computed exactly as in the STDP synapse with decaying traces.";
+    grounding "Established: anti-Hebbian spike-timing plasticity has been measured at parallel-fibre synapses of the cerebellum-like electrosensory lobe of mormyrid fish, where pre-before-post pairing depresses (Bell et al. 1997), and inverted or symmetric windows occur at other synapses (Abbott and Nelson 2000; Feldman 2012). Abstraction: the window here is an exact mirror of the idealised window; measured anti-Hebbian windows have their own shapes and time constants. Same simplifications as the STDP synapse with decaying traces (pair rule, instant changes).";
+    ref "Maida AS (2015) Brain Simulation, Chapter 3, section 3.4.7, pp. 107-108.";
+    ref "Bell CC, Han VZ, Sugawara Y, Grant K (1997) Synaptic plasticity in a cerebellum-like structure depends on temporal order. Nature 387:278-281.";
+    ref "Feldman DE (2012) The spike-timing dependence of plasticity. Neuron 75:556-571.";
+    ref "Abbott LF, Nelson SB (2000) Synaptic plasticity: taming the beast. Nat Neurosci 3:1178-1183.";
+    elaborates "book.stdp_mult_alpha";
+    misconception "Anti-Hebbian learning is just forgetting. It is selective: it weakens exactly the inputs that predict the cell's firing and strengthens the ones that follow it.";
+    misconception "Every excitatory synapse follows the same STDP window. The sign and shape of the window differ between synapse types and brain areas.";
+    experiment "Pair one pre spike at 200 ms with one post spike at 210 ms (w0 = 1): K drops to 0.62 instead of rising to 1.50.";
+    experiment "Give one cell early and late inputs relative to a teacher and compare this rule with the STDP synapse with decaying traces (see the example Hebbian and anti-Hebbian STDP side by side).";
+    status "useful abstraction";
+  }
+}

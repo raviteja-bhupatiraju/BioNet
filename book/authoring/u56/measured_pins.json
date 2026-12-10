@@ -1,0 +1,851 @@
+{
+ "t04_01_patch_model": [
+  {
+   "step": "predict_rest",
+   "condition": "v_max of patch in [0, 50) ms",
+   "value": -64.994141
+  },
+  {
+   "step": "rest",
+   "condition": "v_max of patch in [0, 50) ms = -64.9941 +/- 0.05",
+   "value": -64.994141
+  },
+  {
+   "step": "rest",
+   "condition": "spike_count of patch in [0, 50) ms = 0 +/- 0",
+   "value": 0.0
+  }
+ ],
+ "t04_02_resting_nernst": [
+  {
+   "step": "nernst_component",
+   "condition": "v_max of na in [0, 300) ms = 55.158 +/- 0.05",
+   "value": 55.157822
+  },
+  {
+   "step": "nernst_component",
+   "condition": "v_max of k in [0, 300) ms = -75.98 +/- 0.05",
+   "value": -75.980194
+  },
+  {
+   "step": "predict_rest_shift",
+   "condition": "v_max of p_90 in [200, 300) ms",
+   "value": -67.853256
+  },
+  {
+   "step": "rest_vs_ek",
+   "condition": "v_max of p_77 in [200, 300) ms = -64.9964 +/- 0.05",
+   "value": -64.996376
+  },
+  {
+   "step": "rest_vs_ek",
+   "condition": "v_max of p_90 in [200, 300) ms = -67.8533 +/- 0.05",
+   "value": -67.853256
+  },
+  {
+   "step": "rest_vs_ek",
+   "condition": "spike_count of p_60 in [0, 300) ms in [21, 21]",
+   "value": 21.0
+  }
+ ],
+ "t04_03_ap_story": [
+  {
+   "step": "predict_steps",
+   "condition": "spike_count of p200 in [0, 100) ms",
+   "value": 0.0
+  },
+  {
+   "step": "predict_steps",
+   "condition": "spike_count of p230 in [0, 100) ms",
+   "value": 1.0
+  },
+  {
+   "step": "predict_steps",
+   "condition": "spike_count of p700 in [0, 100) ms",
+   "value": 6.0
+  },
+  {
+   "step": "threshold_like",
+   "condition": "spike_count of p200 in [0, 100) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "threshold_like",
+   "condition": "v_max of p200 in [30, 100) ms = -63.437 +/- 0.05",
+   "value": -63.436695
+  },
+  {
+   "step": "threshold_like",
+   "condition": "spike_count of p230 in [0, 100) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "threshold_like",
+   "condition": "first_spike_time of p230 in [0, 100) ms = 7.25 +/- 0.3",
+   "value": 7.25
+  },
+  {
+   "step": "threshold_like",
+   "condition": "spike_count of p700 in [0, 100) ms = 6 +/- 0",
+   "value": 6.0
+  },
+  {
+   "step": "gate_order",
+   "condition": "v_max of p700 in [0, 6) ms = 0.99 +/- 0.01",
+   "value": 0.993918
+  },
+  {
+   "step": "gate_order",
+   "condition": "(crossing_time of p700.n in [0, 8) ms) - (crossing_time of p700.m in [0, 8) ms) in [0.2, 0.26]",
+   "value": 0.227754
+  },
+  {
+   "step": "gate_order",
+   "condition": "trace_at of p700.h at 3 ms = 0.2303 +/- 0.005",
+   "value": 0.230295
+  },
+  {
+   "step": "single_pulse",
+   "condition": "spike_count of patch in [0, 25) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "single_pulse",
+   "condition": "v_max of patch in [0, 25) ms = 39.39 +/- 0.1",
+   "value": 39.39465
+  },
+  {
+   "step": "single_pulse",
+   "condition": "trace_min of patch.v in [3, 25) ms = -76.17 +/- 0.1",
+   "value": -76.174706
+  }
+ ],
+ "t04_04_hh_circuit": [
+  {
+   "step": "predict_no_na",
+   "condition": "spike_count of no_na in [0, 300) ms",
+   "value": 0.0
+  },
+  {
+   "step": "no_na",
+   "condition": "spike_count of no_na in [0, 300) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "no_na",
+   "condition": "v_max of no_na in [0, 300) ms = -56.93 +/- 0.1",
+   "value": -56.92572
+  },
+  {
+   "step": "predict_k_change",
+   "condition": "spike_count of half_k in [0, 300) ms",
+   "value": 24.0
+  },
+  {
+   "step": "predict_k_change",
+   "condition": "spike_count of double_k in [0, 300) ms",
+   "value": 0.0
+  },
+  {
+   "step": "k_effects",
+   "condition": "spike_count of normal in [0, 300) ms = 18 +/- 0",
+   "value": 18.0
+  },
+  {
+   "step": "k_effects",
+   "condition": "spike_count of half_k in [0, 300) ms = 24 +/- 0",
+   "value": 24.0
+  },
+  {
+   "step": "k_effects",
+   "condition": "v_max of half_k in [0, 300) ms = 44.51 +/- 0.1",
+   "value": 44.509491
+  },
+  {
+   "step": "k_effects",
+   "condition": "spike_count of double_k in [0, 300) ms = 0 +/- 0",
+   "value": 0.0
+  }
+ ],
+ "t04_05_gating_curves": [
+  {
+   "step": "predict_minf_rest",
+   "condition": "v_max of vp_0 in [0, 60) ms",
+   "value": 0.052932
+  },
+  {
+   "step": "predict_fast_slow",
+   "condition": "v_max of vp_20 in [0, 60) ms",
+   "value": 0.479038
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_m15 in [0, 60) ms = 0.00804 +/- 0.001",
+   "value": 0.008043
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_0 in [0, 60) ms = 0.05293 +/- 0.001",
+   "value": 0.052932
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_20 in [0, 60) ms = 0.36922 +/- 0.001",
+   "value": 0.369217
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_40 in [0, 60) ms = 0.81666 +/- 0.001",
+   "value": 0.816659
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_65 in [0, 60) ms = 0.97416 +/- 0.001",
+   "value": 0.974159
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_0 in [0, 60) ms = 0.59612 +/- 0.001",
+   "value": 0.596121
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_0 in [0, 60) ms = 0.31768 +/- 0.001",
+   "value": 0.317677
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "v_max of vp_65 in [0, 60) ms = 0.00279 +/- 0.001",
+   "value": 0.002788
+  },
+  {
+   "step": "vclamp_points",
+   "condition": "trace_at of vp_20.m at 50 ms = 0.36922 +/- 0.001",
+   "value": 0.369217
+  },
+  {
+   "step": "vclamp_sweep",
+   "condition": "violations of increasing order <= 0",
+   "value": 0.0
+  },
+  {
+   "step": "vclamp_sweep",
+   "condition": "max absolute deviation from the expected points <= 0.001",
+   "value": 3e-06
+  }
+ ],
+ "t04_06_hh_numerics": [
+  {
+   "step": "predict_match",
+   "condition": "v_max of book in [0, 25) ms",
+   "value": 39.43568
+  },
+  {
+   "step": "predict_match",
+   "condition": "v_max of rk4 in [0, 25) ms",
+   "value": 39.425922
+  },
+  {
+   "step": "book_vs_rk4",
+   "condition": "spike_count of book in [0, 25) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "book_vs_rk4",
+   "condition": "spike_count of rk4 in [0, 25) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "book_vs_rk4",
+   "condition": "v_max of book in [0, 25) ms = 39.4357 +/- 0.05",
+   "value": 39.43568
+  },
+  {
+   "step": "book_vs_rk4",
+   "condition": "(trace_max of book.v in [0, 25) ms) - (trace_max of rk4.v in [0, 25) ms) in [-1, 1]",
+   "value": 0.009758
+  },
+  {
+   "step": "book_vs_rk4",
+   "condition": "(crossing_time of book.v in [0, 25) ms) - (crossing_time of rk4.v in [0, 25) ms) in [-0.1, 0.1]",
+   "value": -6.2e-05
+  },
+  {
+   "step": "predict_rheobase_book",
+   "condition": "spike_count of b230 in [0, 100) ms",
+   "value": 1.0
+  },
+  {
+   "step": "predict_rheobase_book",
+   "condition": "spike_count of b630 in [0, 100) ms",
+   "value": 6.0
+  },
+  {
+   "step": "rheobase_book",
+   "condition": "spike_count of b230 in [0, 100) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "rheobase_book",
+   "condition": "first_spike_time of b230 in [0, 100) ms = 7.24 +/- 0.1",
+   "value": 7.24
+  },
+  {
+   "step": "rheobase_book",
+   "condition": "spike_count of b630 in [0, 100) ms = 6 +/- 0",
+   "value": 6.0
+  },
+  {
+   "step": "rheobase_book",
+   "condition": "first_spike_time of b630 in [0, 100) ms = 2.56 +/- 0.1",
+   "value": 2.56
+  },
+  {
+   "step": "book_vs_matlab",
+   "condition": "spike_count of b230 in [0, 100) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "book_vs_matlab",
+   "condition": "max abs difference of b230.v[0] vs book/reference/out/fig4_11.csv:v <= 0.0001",
+   "value": 4e-06
+  }
+ ],
+ "t04_07_fi_type2": [
+  {
+   "step": "predict_onset",
+   "condition": "mean_rate of h630 in [200, 1000) ms",
+   "value": 52.5
+  },
+  {
+   "step": "onset_jump",
+   "condition": "spike_count of h620 in [200, 1000) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "onset_jump",
+   "condition": "spike_count of h620 in [0, 100) ms = 3 +/- 0",
+   "value": 3.0
+  },
+  {
+   "step": "onset_jump",
+   "condition": "mean_rate of h630 in [200, 1000) ms = 52.5 +/- 2.5",
+   "value": 52.5
+  },
+  {
+   "step": "triple",
+   "condition": "mean_rate of h1890 in [200, 1000) ms = 85 +/- 3",
+   "value": 85.0
+  },
+  {
+   "step": "predict_lif_slow",
+   "condition": "mean_rate of lif_190 in [200, 1000) ms",
+   "value": 10.0
+  },
+  {
+   "step": "lif_slow",
+   "condition": "mean_rate of lif_190 in [200, 1000) ms = 10 +/- 0.5",
+   "value": 10.0
+  },
+  {
+   "step": "fi_sweep",
+   "condition": "curve at x = 600 = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "fi_sweep",
+   "condition": "first x where the curve exceeds 0.5 = 650 +/- 0.1",
+   "value": 650.0
+  },
+  {
+   "step": "fi_sweep",
+   "condition": "curve at x = 650 >= 45",
+   "value": 55.0
+  },
+  {
+   "step": "fi_sweep",
+   "condition": "slope over x in [700, 2000] > 0",
+   "value": 0.020421
+  }
+ ],
+ "t04_08_hh_review": [
+  {
+   "step": "predict_rank",
+   "condition": "v_max of lif in [100, 500) ms",
+   "value": -50.000641
+  },
+  {
+   "step": "predict_rank",
+   "condition": "v_max of izh in [100, 500) ms",
+   "value": 23.112825
+  },
+  {
+   "step": "predict_rank",
+   "condition": "v_max of hh in [100, 500) ms",
+   "value": 30.676744
+  },
+  {
+   "step": "three_models",
+   "condition": "v_max of lif in [100, 500) ms in [-50.05, -49.95]",
+   "value": -50.000641
+  },
+  {
+   "step": "three_models",
+   "condition": "v_max of izh in [100, 500) ms in [22.6, 23.6]",
+   "value": 23.112825
+  },
+  {
+   "step": "three_models",
+   "condition": "v_max of hh in [100, 500) ms in [30, 31.3]",
+   "value": 30.676744
+  },
+  {
+   "step": "three_models",
+   "condition": "spike_count of lif in [0, 500) ms > 5",
+   "value": 19.0
+  },
+  {
+   "step": "three_models",
+   "condition": "spike_count of izh in [0, 500) ms > 5",
+   "value": 12.0
+  },
+  {
+   "step": "three_models",
+   "condition": "spike_count of hh in [0, 500) ms > 5",
+   "value": 30.0
+  }
+ ],
+ "t07_01_state_space": [
+  {
+   "step": "predict_path",
+   "condition": "trace_at of osc.x2 at 0.1 ms",
+   "value": -0.199334
+  },
+  {
+   "step": "trajectory",
+   "condition": "v_max of osc in [0, 10) ms = 1 +/- 0.0001",
+   "value": 0.999992
+  },
+  {
+   "step": "trajectory",
+   "condition": "trace_at of osc.x2 at 0.1 ms < 0",
+   "value": -0.199334
+  },
+  {
+   "step": "trajectory",
+   "condition": "trace_at of osc.x1 at 4.443 ms = 1 +/- 0.001",
+   "value": 0.999979
+  },
+  {
+   "step": "trajectory",
+   "condition": "trace_at of osc.x2 at 4.443 ms = 0 +/- 0.001",
+   "value": -0.000234
+  }
+ ],
+ "t07_02_linear_oscillator": [
+  {
+   "step": "predict_period",
+   "condition": "crossing_period of osc_a.x1 in [0, 20) ms",
+   "value": 4.442883
+  },
+  {
+   "step": "fig71",
+   "condition": "v_max of osc_b in [0, 20) ms = 1.22474 +/- 0.001",
+   "value": 1.224744
+  },
+  {
+   "step": "fig71",
+   "condition": "crossing_period of osc_a.x1 in [0, 20) ms = 4.44288 +/- 0.01",
+   "value": 4.442883
+  },
+  {
+   "step": "fig71",
+   "condition": "trace_at of osc_a.x1 at 2.5 ms = -0.923403 +/- 0.0001",
+   "value": -0.923403
+  },
+  {
+   "step": "fig71",
+   "condition": "trace_at of osc_a.x1 at 10 ms = -0.0049687 +/- 0.0001",
+   "value": -0.004969
+  },
+  {
+   "step": "fig71_overlay",
+   "condition": "v_max of osc_a in [0, 20) ms = 1 +/- 0.0001",
+   "value": 0.999998
+  },
+  {
+   "step": "fig71_overlay",
+   "condition": "max abs difference of osc_a.x1[0] vs book/reference/out/fig7_1.csv:x1_ic0 <= 0.00001",
+   "value": 0.0
+  },
+  {
+   "step": "damping",
+   "condition": "v_max of spring in [15, 20) ms < 0.12",
+   "value": 0.068504
+  },
+  {
+   "step": "damping",
+   "condition": "trace_min of spring.x1 in [15, 20) ms > -0.12",
+   "value": -0.095775
+  }
+ ],
+ "t07_03_van_der_pol": [
+  {
+   "step": "predict_converge",
+   "condition": "trace_max of vdp_in.x1 in [15, 40) ms",
+   "value": 2.023301
+  },
+  {
+   "step": "predict_converge",
+   "condition": "trace_max of vdp_out.x1 in [15, 40) ms",
+   "value": 2.023299
+  },
+  {
+   "step": "limit_cycle",
+   "condition": "v_max of vdp_in in [15, 40) ms = 2.0233 +/- 0.01",
+   "value": 2.023301
+  },
+  {
+   "step": "limit_cycle",
+   "condition": "crossing_period of vdp_in.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+   "value": 8.859094
+  },
+  {
+   "step": "limit_cycle",
+   "condition": "crossing_period of vdp_out.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+   "value": 8.859089
+  },
+  {
+   "step": "limit_cycle",
+   "condition": "trace_max of vdp_out.x1 in [15, 40) ms = 2.0233 +/- 0.01",
+   "value": 2.023299
+  },
+  {
+   "step": "limit_cycle",
+   "condition": "(trace_max of vdp_in.x1 in [15, 40) ms) - (trace_max of vdp_out.x1 in [15, 40) ms) in [-0.01, 0.01]",
+   "value": 2e-06
+  },
+  {
+   "step": "kick",
+   "condition": "v_max of vdp_far in [20, 40) ms = 2.0233 +/- 0.02",
+   "value": 2.023304
+  },
+  {
+   "step": "kick",
+   "condition": "crossing_period of vdp_far.x1 in [15, 40) ms = 8.8591 +/- 0.05",
+   "value": 8.859099
+  }
+ ],
+ "t07_04_fhn_excitability": [
+  {
+   "step": "kick",
+   "condition": "spike_count of fhn_rest in [2, 60) ms",
+   "value": 0.0
+  },
+  {
+   "step": "kick",
+   "condition": "spike_count of fhn_fire in [2, 60) ms",
+   "value": 5.0
+  },
+  {
+   "step": "rest",
+   "condition": "spike_count of fhn_rest in [2, 60) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "rest",
+   "condition": "trace_at of fhn_rest.x1 at 60 ms = 1.199408 +/- 0.005",
+   "value": 1.199408
+  },
+  {
+   "step": "rest",
+   "condition": "trace_at of fhn_rest.x2 at 60 ms = -0.62426 +/- 0.005",
+   "value": -0.62426
+  },
+  {
+   "step": "fire",
+   "condition": "spike_count of fhn_fire in [0, 60) ms = 5 +/- 0",
+   "value": 5.0
+  },
+  {
+   "step": "fire",
+   "condition": "crossing_period of fhn_fire.x1 in [15, 60) ms = 11.2279 +/- 0.05",
+   "value": 11.227885
+  },
+  {
+   "step": "fire",
+   "condition": "crossing_period of fhn_b.x1 in [15, 60) ms = 11.2279 +/- 0.05",
+   "value": 11.227881
+  },
+  {
+   "step": "fire",
+   "condition": "(trace_max of fhn_fire.x1 in [15, 60) ms) - (trace_max of fhn_b.x1 in [15, 60) ms) in [-0.01, 0.01]",
+   "value": 0.0
+  },
+  {
+   "step": "find_edge",
+   "condition": "spike_count of fhn_edge in [100, 200) ms >= 5",
+   "value": 8.0
+  }
+ ],
+ "t07_05_other_systems": [
+  {
+   "step": "lv_cycle",
+   "condition": "v_max of lv in [0, 40) ms = 3.51286 +/- 0.01",
+   "value": 3.512862
+  },
+  {
+   "step": "lv_cycle",
+   "condition": "(trace_max of lv.inv in [0, 40) ms) - (trace_min of lv.inv in [0, 40) ms) <= 0.0001",
+   "value": 0.0
+  },
+  {
+   "step": "lv_cycle",
+   "condition": "(crossing_time of lv.x2 in [0, 10) ms) - (crossing_time of lv.x1 in [0, 10) ms) in [1.3, 1.35]",
+   "value": 1.325747
+  },
+  {
+   "step": "predict_lorenz",
+   "condition": "trace_at of lz1.x1 at 40 ms",
+   "value": -8.855145
+  },
+  {
+   "step": "predict_lorenz",
+   "condition": "trace_at of lz2.x1 at 40 ms",
+   "value": -2.671709
+  },
+  {
+   "step": "chaos",
+   "condition": "v_max of lz1 in [0, 40) ms < 30",
+   "value": 19.55504
+  },
+  {
+   "step": "chaos",
+   "condition": "trace_min of lz1.x1 in [0, 40) ms > -30",
+   "value": -17.391333
+  },
+  {
+   "step": "chaos",
+   "condition": "(trace_at of lz1.x1 at 10 ms) - (trace_at of lz2.x1 at 10 ms) in [-0.00001, 0.00001]",
+   "value": 0.0
+  },
+  {
+   "step": "chaos",
+   "condition": "(trace_at of lz1.x1 at 40 ms) - (trace_at of lz2.x1 at 40 ms) < -1",
+   "value": -6.183436
+  }
+ ],
+ "t07_06_linear_systems": [
+  {
+   "step": "predict_spring_eig",
+   "condition": "crossing_period of lin.x1 in [0, 20) ms",
+   "value": 4.442883
+  },
+  {
+   "step": "make_spiral",
+   "condition": "v_max of lin in [15, 20) ms < 0.2",
+   "value": 0.010955
+  },
+  {
+   "step": "make_spiral",
+   "condition": "trace_min of lin.x1 in [15, 20) ms > -0.2",
+   "value": -0.01926
+  },
+  {
+   "step": "make_spiral",
+   "condition": "crossing_count of lin.x1 in [0, 20) ms >= 2",
+   "value": 4.0
+  },
+  {
+   "step": "saddle",
+   "condition": "v_max of saddle in [0, 5) ms = 1.46936 +/- 0.002",
+   "value": 1.469364
+  },
+  {
+   "step": "saddle",
+   "condition": "trace_at of saddle.x1 at 5 ms = 1.48413 +/- 0.002",
+   "value": 1.484132
+  },
+  {
+   "step": "saddle",
+   "condition": "trace_at of saddle.x2 at 5 ms = 0.006738 +/- 0.0001",
+   "value": 0.006738
+  }
+ ],
+ "t07_07_nullclines_vdp": [
+  {
+   "step": "equilibrium",
+   "condition": "v_max of vdp_eq in [0, 40) ms = 0 +/- 0.000000001",
+   "value": 0.0
+  },
+  {
+   "step": "equilibrium",
+   "condition": "trace_min of vdp_eq.x1 in [0, 40) ms = 0 +/- 0.000000001",
+   "value": 0.0
+  },
+  {
+   "step": "equilibrium",
+   "condition": "trace_max of vdp_eq.x2 in [0, 40) ms = 0 +/- 0.000000001",
+   "value": 0.0
+  },
+  {
+   "step": "predict_direction",
+   "condition": "trace_at of vdp_top.x1 at 0.1 ms",
+   "value": 0.17451
+  },
+  {
+   "step": "direction",
+   "condition": "spike_count of vdp_top in [0, 40) ms >= 3",
+   "value": 5.0
+  },
+  {
+   "step": "direction",
+   "condition": "trace_at of vdp_top.x1 at 0.1 ms > 0",
+   "value": 0.17451
+  },
+  {
+   "step": "direction",
+   "condition": "trace_at of vdp_top.x2 at 2 ms < 0",
+   "value": -0.442461
+  },
+  {
+   "step": "classify",
+   "condition": "v_max of vdp in [20, 40) ms = 2.0233 +/- 0.01",
+   "value": 2.023303
+  },
+  {
+   "step": "classify",
+   "condition": "(trace_at of vdp_tiny.x1 at 4 ms) / (trace_at of vdp_tiny.x1 at 3 ms) = 13.706 +/- 0.3",
+   "value": 13.706248
+  },
+  {
+   "step": "classify",
+   "condition": "crossing_period of vdp.x1 in [20, 40) ms = 8.8591 +/- 0.05",
+   "value": 8.859106
+  }
+ ],
+ "t07_08_fhn_hopf": [
+  {
+   "step": "predict_stable",
+   "condition": "trace_min of fhn0.x1 in [0, 40) ms",
+   "value": 1.187581
+  },
+  {
+   "step": "stable_at_0",
+   "condition": "spike_count of fhn0 in [0, 80) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "stable_at_0",
+   "condition": "trace_at of fhn0.x1 at 80 ms = 1.199408 +/- 0.002",
+   "value": 1.199408
+  },
+  {
+   "step": "stable_at_0",
+   "condition": "trace_at of fhn0.x2 at 80 ms = -0.62426 +/- 0.002",
+   "value": -0.62426
+  },
+  {
+   "step": "stable_at_0",
+   "condition": "crossing_count of fhn0.x1 in [0, 40) ms = 1 +/- 0",
+   "value": 1.0
+  },
+  {
+   "step": "stable_at_0",
+   "condition": "trace_min of fhn0.x1 in [0, 40) ms = 1.18758 +/- 0.002",
+   "value": 1.187581
+  },
+  {
+   "step": "predict_minus04",
+   "condition": "spike_count of fhnm in [0, 100) ms",
+   "value": 7.0
+  },
+  {
+   "step": "unstable_at_m04",
+   "condition": "v_max of fhnm in [0, 10) ms < 1",
+   "value": 0.939864
+  },
+  {
+   "step": "unstable_at_m04",
+   "condition": "spike_count of fhnm in [0, 100) ms >= 5",
+   "value": 7.0
+  },
+  {
+   "step": "unstable_at_m04",
+   "condition": "crossing_period of fhnm.x1 in [50, 100) ms = 11.2279 +/- 0.05",
+   "value": 11.22789
+  },
+  {
+   "step": "predict_onset_shape",
+   "condition": "first_spike_time of ramp in [0, 1200) ms",
+   "value": 915.31
+  },
+  {
+   "step": "ramp",
+   "condition": "spike_count of ramp in [0, 700) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "ramp",
+   "condition": "first_spike_time of ramp in [0, 1200) ms = 915.31 +/- 0.5",
+   "value": 915.31
+  },
+  {
+   "step": "ramp",
+   "condition": "crossing_count of ramp.x1 in [0, 900) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "ramp",
+   "condition": "trace_min of ramp.x1 in [1000, 1200) ms < -1.5",
+   "value": -1.829212
+  },
+  {
+   "step": "ramp",
+   "condition": "trace_at of ramp.i_in at 915.31 ms = -0.457655 +/- 0.003",
+   "value": -0.457655
+  },
+  {
+   "step": "scan",
+   "condition": "first x where the curve exceeds 0.5 = -0.34 +/- 0.005",
+   "value": -0.34
+  },
+  {
+   "step": "scan",
+   "condition": "curve at x = -0.32 = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "scan",
+   "condition": "curve at x = -0.34 >= 3",
+   "value": 3.0
+  }
+ ],
+ "t07_09_izhikevich_hybrid": [
+  {
+   "step": "onset",
+   "condition": "spike_count of rs51 in [0, 3000) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "onset",
+   "condition": "mean_rate of rs52 in [1000, 3000) ms = 1 +/- 0.5",
+   "value": 1.0
+  },
+  {
+   "step": "onset",
+   "condition": "mean_rate of rs55 in [1000, 3000) ms = 3 +/- 0.5",
+   "value": 3.0
+  },
+  {
+   "step": "resonator",
+   "condition": "spike_count of rs55 in [0, 3000) ms = 0 +/- 0",
+   "value": 0.0
+  },
+  {
+   "step": "resonator",
+   "condition": "trace_last of rs55.v in [2900, 3000) ms = -55 +/- 0.05",
+   "value": -55.0
+  }
+ ]
+}

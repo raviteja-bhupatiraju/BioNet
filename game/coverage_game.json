@@ -1,0 +1,1072 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "item": "1.1",
+      "nodes": [
+        "bionet.tutorial.t01_01_computing_element"
+      ],
+      "badges": [
+        "first_action_potential"
+      ],
+      "note": "plan: L t01_01; Bd first_action_potential"
+    },
+    {
+      "item": "1.2",
+      "nodes": [
+        "bionet.tutorial.t01_03_speed_limits",
+        "mg_est_rate_ceiling"
+      ],
+      "badges": [
+        "refractory_ceiling"
+      ],
+      "note": "plan: L t01_03; Bd refractory_ceiling; MG estimate rate ceiling"
+    },
+    {
+      "item": "1.3",
+      "nodes": [
+        "bionet.tutorial.t01_06_population_code",
+        "bionet.game.boss.b1_calm_cortex",
+        "mg_est_100_step"
+      ],
+      "steps": [
+        "bionet.game.boss.b1_calm_cortex#m3"
+      ],
+      "note": "plan: L t01_06; B1 M3; MG estimate 100-step"
+    },
+    {
+      "item": "1.4",
+      "nodes": [
+        "bionet.tutorial.t01_06_population_code",
+        "bionet.tutorial.t02_07_isi_fi"
+      ],
+      "note": "plan: L t01_06 (Fig 1.17), t02_07"
+    },
+    {
+      "item": "1.5",
+      "nodes": [
+        "bionet.tutorial.t01_02_synapse_dale",
+        "bionet.tutorial.t01_07_learning_memory"
+      ],
+      "note": "optional item; plan: L t01_02, t01_07 (prediction + review card); sim step `requires` L-ch3plast"
+    },
+    {
+      "item": "1.6",
+      "nodes": [
+        "bionet.tutorial.t01_05_columns_maps",
+        "bionet.game.boss.b1_calm_cortex",
+        "bionet.lesson.04_balance"
+      ],
+      "badges": [
+        "ei_balance"
+      ],
+      "note": "plan: L t01_05; B1; Bd ei_balance; Lab 04_balance"
+    },
+    {
+      "item": "1.7",
+      "nodes": [
+        "bionet.tutorial.t01_05_columns_maps"
+      ],
+      "note": "optional item; plan: L t01_05 S6 (W-receptive-field)"
+    },
+    {
+      "item": "1.8",
+      "nodes": [
+        "bionet.tutorial.t01_05_columns_maps",
+        "mg_cortex_explorer"
+      ],
+      "note": "optional item; plan: L t01_05 S7 (W-orientation); MG S6 Cortex Explorer"
+    },
+    {
+      "item": "1.9",
+      "nodes": [
+        "bionet.tutorial.t01_05_columns_maps"
+      ],
+      "badges": [
+        "big_network"
+      ],
+      "note": "optional item; plan: L t01_05 reader; Bd big_network"
+    },
+    {
+      "item": "1.10",
+      "nodes": [
+        "bionet.tutorial.t01_07_learning_memory"
+      ],
+      "note": "optional item; plan: L t01_07 (stepper outer_product_memory)"
+    },
+    {
+      "item": "2.1",
+      "nodes": [
+        "bionet.tutorial.t02_01_charge_ohm"
+      ],
+      "note": "plan: L t02_01"
+    },
+    {
+      "item": "2.2",
+      "nodes": [
+        "bionet.tutorial.t02_02_membrane_capacitor"
+      ],
+      "note": "plan: L t02_02"
+    },
+    {
+      "item": "2.3",
+      "nodes": [
+        "bionet.tutorial.t02_03_rc_discharge",
+        "mg_est_tau_motoneuron",
+        "mg_slip_p51"
+      ],
+      "note": "plan: L t02_03; MG slip p. 51; MG estimate τ"
+    },
+    {
+      "item": "2.4",
+      "nodes": [
+        "bionet.tutorial.t02_04_rc_battery"
+      ],
+      "note": "plan: L t02_04"
+    },
+    {
+      "item": "2.5",
+      "nodes": [
+        "bionet.tutorial.t02_05_if_neuron",
+        "bionet.lesson.01_lif"
+      ],
+      "note": "plan: L t02_05; Lab 01_lif"
+    },
+    {
+      "item": "2.6",
+      "nodes": [
+        "bionet.tutorial.t02_06_reset_refractory"
+      ],
+      "note": "plan: L t02_06"
+    },
+    {
+      "item": "2.7",
+      "nodes": [
+        "bionet.tutorial.t02_07_isi_fi",
+        "bionet.game.boss.b2_spike_sculptor"
+      ],
+      "steps": [
+        "bionet.game.boss.b2_spike_sculptor#predict"
+      ],
+      "note": "plan: L t02_07; B2 predict"
+    },
+    {
+      "item": "2.8",
+      "nodes": [
+        "bionet.tutorial.t02_07_isi_fi"
+      ],
+      "note": "plan: L t02_07 (f-I)"
+    },
+    {
+      "item": "2.9",
+      "nodes": [
+        "bionet.tutorial.t02_07_isi_fi"
+      ],
+      "note": "plan: L t02_07 S6–S7"
+    },
+    {
+      "item": "2.10",
+      "nodes": [
+        "bionet.tutorial.t02_08_euler_methods",
+        "mg_seq_fig2_10"
+      ],
+      "note": "plan: L t02_08; MG seq Fig 2.10"
+    },
+    {
+      "item": "2.11",
+      "nodes": [
+        "bionet.tutorial.t02_08_euler_methods"
+      ],
+      "note": "plan: L t02_08"
+    },
+    {
+      "item": "2.12",
+      "nodes": [
+        "bionet.tutorial.t02_08_euler_methods"
+      ],
+      "note": "plan: L t02_08"
+    },
+    {
+      "item": "2.13",
+      "nodes": [
+        "bionet.tutorial.t02_09_units_limits"
+      ],
+      "note": "plan: L t02_09"
+    },
+    {
+      "item": "2.14",
+      "nodes": [
+        "bionet.tutorial.t02_10_izhikevich_model"
+      ],
+      "badges": [
+        "burster"
+      ],
+      "note": "plan: L t02_10; Bd burster"
+    },
+    {
+      "item": "2.15",
+      "nodes": [
+        "bionet.tutorial.t02_11_izh_program_stepsize",
+        "mg_seq_fig2_13"
+      ],
+      "note": "plan: L t02_11; MG seq Fig 2.13"
+    },
+    {
+      "item": "2.16",
+      "nodes": [
+        "bionet.tutorial.t02_11_izh_program_stepsize",
+        "bionet.game.boss.b2_spike_sculptor"
+      ],
+      "steps": [
+        "bionet.game.boss.b2_spike_sculptor#m2"
+      ],
+      "note": "plan: L t02_11; B2 M2"
+    },
+    {
+      "item": "2.17",
+      "nodes": [
+        "bionet.tutorial.t04_08_hh_review",
+        "mg_est_flops_if",
+        "mg_est_flops_izh",
+        "mg_est_flops_hh"
+      ],
+      "note": "optional item; plan: L t04_08; MG estimate flops ×3"
+    },
+    {
+      "item": "2.18",
+      "nodes": [
+        "bionet.tutorial.t02_12_poisson_trains",
+        "bionet.lesson.03_noise"
+      ],
+      "note": "plan: L t02_12; Lab 03_noise"
+    },
+    {
+      "item": "2.19",
+      "nodes": [
+        "bionet.tutorial.t02_12_poisson_trains",
+        "bionet.lesson.17_book_noise"
+      ],
+      "note": "plan: L t02_12 S6; Lab 17_book_noise"
+    },
+    {
+      "item": "2.20",
+      "nodes": [
+        "bionet.tutorial.t02_12_poisson_trains"
+      ],
+      "note": "plan: L t02_12 S7"
+    },
+    {
+      "item": "2.21",
+      "nodes": [
+        "bionet.tutorial.t02_13_linear_ode"
+      ],
+      "note": "optional item; plan: L t02_13"
+    },
+    {
+      "item": "2.22",
+      "nodes": [
+        "bionet.tutorial.t02_12_poisson_trains",
+        "bionet.game.boss.b2_spike_sculptor"
+      ],
+      "steps": [
+        "bionet.game.boss.b2_spike_sculptor#m3"
+      ],
+      "note": "plan: L t02_12; B2 M3"
+    },
+    {
+      "item": "3.1",
+      "nodes": [
+        "bionet.tutorial.t03_01_networks_graphs"
+      ],
+      "note": "plan: L t03_01"
+    },
+    {
+      "item": "3.2",
+      "nodes": [
+        "bionet.tutorial.t03_01_networks_graphs",
+        "bionet.tutorial.t01_02_synapse_dale",
+        "bionet.game.boss.b1_calm_cortex"
+      ],
+      "steps": [
+        "bionet.game.boss.b1_calm_cortex#predict"
+      ],
+      "note": "plan: L t03_01, t01_02; B1 predict"
+    },
+    {
+      "item": "3.3",
+      "nodes": [
+        "bionet.game.boss.b6_build_neuron"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#m3"
+      ],
+      "note": "optional item; plan: B6 M3 (veto, `requires`)"
+    },
+    {
+      "item": "3.4",
+      "nodes": [
+        "bionet.tutorial.t03_03_alpha_conductance"
+      ],
+      "note": "plan: L t03_03"
+    },
+    {
+      "item": "3.5",
+      "nodes": [
+        "bionet.tutorial.t03_03_alpha_conductance"
+      ],
+      "note": "plan: L t03_03"
+    },
+    {
+      "item": "3.6",
+      "nodes": [
+        "bionet.tutorial.t03_03_alpha_conductance"
+      ],
+      "note": "plan: L t03_03"
+    },
+    {
+      "item": "3.7",
+      "nodes": [
+        "bionet.tutorial.t03_03_alpha_conductance"
+      ],
+      "note": "plan: L t03_03"
+    },
+    {
+      "item": "3.8",
+      "nodes": [
+        "bionet.tutorial.t03_04_synaptic_delay"
+      ],
+      "note": "plan: L t03_04"
+    },
+    {
+      "item": "3.9",
+      "nodes": [
+        "bionet.tutorial.t03_05_temporal_summation"
+      ],
+      "note": "plan: L t03_05"
+    },
+    {
+      "item": "3.10",
+      "nodes": [
+        "bionet.tutorial.t03_05_temporal_summation",
+        "mg_seq_eq3_11"
+      ],
+      "note": "plan: L t03_05; MG seq eq 3.11"
+    },
+    {
+      "item": "3.11",
+      "nodes": [
+        "bionet.tutorial.t03_06_conductance_traces"
+      ],
+      "note": "plan: L t03_06"
+    },
+    {
+      "item": "3.12",
+      "nodes": [
+        "bionet.tutorial.t03_07_shunting"
+      ],
+      "note": "plan: L t03_07"
+    },
+    {
+      "item": "3.13",
+      "nodes": [
+        "bionet.tutorial.t03_07_shunting",
+        "bionet.game.boss.b3_learning_synapse"
+      ],
+      "steps": [
+        "bionet.game.boss.b3_learning_synapse#m1"
+      ],
+      "note": "plan: L t03_07; B3 M1"
+    },
+    {
+      "item": "3.14",
+      "nodes": [
+        "bionet.tutorial.t03_07_shunting"
+      ],
+      "note": "plan: L t03_07"
+    },
+    {
+      "item": "3.15",
+      "nodes": [
+        "bionet.tutorial.t03_08_rs_with_synapses"
+      ],
+      "note": "plan: L t03_08"
+    },
+    {
+      "item": "3.16",
+      "nodes": [
+        "bionet.tutorial.t03_09_stable_integration",
+        "mg_seq_eq3_23"
+      ],
+      "note": "plan: L t03_09; MG seq eq 3.23"
+    },
+    {
+      "item": "3.17",
+      "nodes": [
+        "bionet.tutorial.t03_09_stable_integration",
+        "mg_slip_p95"
+      ],
+      "note": "plan: L t03_09; MG slip p. 95"
+    },
+    {
+      "item": "3.18",
+      "nodes": [
+        "bionet.tutorial.t03_10_hebb_ltp"
+      ],
+      "note": "plan: L t03_10"
+    },
+    {
+      "item": "3.19",
+      "nodes": [
+        "bionet.tutorial.t03_10_hebb_ltp"
+      ],
+      "note": "plan: L t03_10"
+    },
+    {
+      "item": "3.20",
+      "nodes": [
+        "bionet.tutorial.t03_11_plasticity_types"
+      ],
+      "note": "optional item; plan: L t03_11 (W-stp)"
+    },
+    {
+      "item": "3.21",
+      "nodes": [
+        "bionet.tutorial.t03_11_plasticity_types"
+      ],
+      "note": "optional item; plan: L t03_11"
+    },
+    {
+      "item": "3.22",
+      "nodes": [
+        "bionet.tutorial.t03_12_stdp_rule",
+        "mg_slip_p101"
+      ],
+      "note": "plan: L t03_12; MG slip p. 101"
+    },
+    {
+      "item": "3.23",
+      "nodes": [
+        "bionet.tutorial.t03_13_stdp_implementation",
+        "mg_seq_stdp_direct",
+        "mg_seq_stdp_trace"
+      ],
+      "note": "plan: L t03_13; MG seq STDP ×2"
+    },
+    {
+      "item": "3.24",
+      "nodes": [
+        "bionet.tutorial.t03_12_stdp_rule",
+        "bionet.tutorial.t03_13_stdp_implementation",
+        "bionet.game.boss.b3_learning_synapse"
+      ],
+      "steps": [
+        "bionet.game.boss.b3_learning_synapse#m3"
+      ],
+      "note": "plan: L t03_12, t03_13; B3 M3"
+    },
+    {
+      "item": "3.25",
+      "nodes": [
+        "bionet.tutorial.t03_14_stdp_many_inputs",
+        "bionet.game.boss.b3_learning_synapse"
+      ],
+      "steps": [
+        "bionet.game.boss.b3_learning_synapse#m2"
+      ],
+      "note": "plan: L t03_14; B3 M2"
+    },
+    {
+      "item": "3.26",
+      "nodes": [
+        "bionet.tutorial.t03_14_stdp_many_inputs"
+      ],
+      "note": "plan: L t03_14 S7"
+    },
+    {
+      "item": "3.27",
+      "nodes": [
+        "bionet.tutorial.t03_14_stdp_many_inputs",
+        "bionet.game.boss.b3_learning_synapse"
+      ],
+      "steps": [
+        "bionet.game.boss.b3_learning_synapse#m2"
+      ],
+      "note": "plan: L t03_14 S6; B3 M2"
+    },
+    {
+      "item": "3.28",
+      "nodes": [
+        "bionet.tutorial.t03_14_stdp_many_inputs",
+        "bionet.tutorial.t03_12_stdp_rule"
+      ],
+      "note": "plan: L t03_14, t03_12 S7"
+    },
+    {
+      "item": "3.29",
+      "nodes": [
+        "bionet.tutorial.t03_15_nmda_plasticity"
+      ],
+      "note": "optional item; plan: L t03_15"
+    },
+    {
+      "item": "3.30",
+      "nodes": [
+        "bionet.tutorial.t03_15_nmda_plasticity",
+        "bionet.game.boss.b6_build_neuron",
+        "bionet.lesson.15_book_ch6_compartments"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#m3"
+      ],
+      "note": "optional item; plan: L t03_15 reader + B6 M3 note; Lab 15 cable (when planned lab exists)"
+    },
+    {
+      "item": "3.31",
+      "nodes": [
+        "bionet.tutorial.t03_11_plasticity_types",
+        "bionet.tutorial.t03_15_nmda_plasticity"
+      ],
+      "note": "optional item; plan: L t03_11, t03_15; review card"
+    },
+    {
+      "item": "3.32",
+      "nodes": [
+        "bionet.tutorial.t03_16_quantal_release"
+      ],
+      "note": "plan: L t03_16"
+    },
+    {
+      "item": "3.33",
+      "nodes": [
+        "bionet.tutorial.t03_17_efficacy_sites",
+        "bionet.game.lab_circuit_detective"
+      ],
+      "note": "plan: L t03_17; Lab S2"
+    },
+    {
+      "item": "3.34",
+      "nodes": [
+        "bionet.tutorial.t03_16_quantal_release"
+      ],
+      "note": "optional item; plan: L t03_16 noise step"
+    },
+    {
+      "item": "4.1",
+      "nodes": [
+        "bionet.tutorial.t04_02_resting_nernst"
+      ],
+      "note": "optional item; plan: L t04_02"
+    },
+    {
+      "item": "4.2",
+      "nodes": [
+        "bionet.tutorial.t04_02_resting_nernst",
+        "bionet.game.boss.b4_squid_axon",
+        "mg_slip_p123",
+        "mg_slip_p124"
+      ],
+      "steps": [
+        "bionet.game.boss.b4_squid_axon#predict"
+      ],
+      "note": "plan: L t04_02; B4 predict; MG slips pp. 123, 124"
+    },
+    {
+      "item": "4.3",
+      "nodes": [
+        "bionet.tutorial.t04_03_ap_story"
+      ],
+      "note": "plan: L t04_03"
+    },
+    {
+      "item": "4.4",
+      "nodes": [
+        "bionet.tutorial.t04_03_ap_story",
+        "bionet.tutorial.t04_06_hh_numerics"
+      ],
+      "badges": [
+        "first_action_potential"
+      ],
+      "note": "plan: L t04_03, t04_06; Bd first_action_potential"
+    },
+    {
+      "item": "4.5",
+      "nodes": [
+        "bionet.tutorial.t04_04_hh_circuit",
+        "mg_hot_hh_circuit"
+      ],
+      "note": "plan: L t04_04; MG hotspot HH circuit"
+    },
+    {
+      "item": "4.6",
+      "nodes": [
+        "bionet.tutorial.t04_04_hh_circuit"
+      ],
+      "note": "plan: L t04_04"
+    },
+    {
+      "item": "4.7",
+      "nodes": [
+        "bionet.tutorial.t04_05_gating_curves"
+      ],
+      "note": "plan: L t04_05"
+    },
+    {
+      "item": "4.8",
+      "nodes": [
+        "bionet.tutorial.t04_05_gating_curves"
+      ],
+      "note": "optional item; plan: L t04_05 (W-flow)"
+    },
+    {
+      "item": "4.9",
+      "nodes": [
+        "bionet.tutorial.t04_06_hh_numerics",
+        "mg_seq_fig4_8"
+      ],
+      "note": "plan: L t04_06; MG seq Figs 4.8–4.9"
+    },
+    {
+      "item": "4.10",
+      "nodes": [
+        "bionet.tutorial.t04_06_hh_numerics",
+        "mg_seq_fig4_11"
+      ],
+      "note": "plan: L t04_06; MG seq Figs 4.11–4.12"
+    },
+    {
+      "item": "4.11",
+      "nodes": [
+        "bionet.tutorial.t04_07_fi_type2",
+        "bionet.game.boss.b4_squid_axon"
+      ],
+      "steps": [
+        "bionet.game.boss.b4_squid_axon#m2"
+      ],
+      "note": "plan: L t04_07; B4 M2"
+    },
+    {
+      "item": "4.12",
+      "nodes": [
+        "bionet.tutorial.t04_07_fi_type2",
+        "bionet.game.boss.b4_squid_axon",
+        "bionet.lesson.12_book_ch4_hh"
+      ],
+      "steps": [
+        "bionet.game.boss.b4_squid_axon#m3"
+      ],
+      "note": "plan: L t04_07; B4 M3; Lab 12_book_ch4_hh"
+    },
+    {
+      "item": "4.13",
+      "nodes": [
+        "bionet.tutorial.t04_03_ap_story"
+      ],
+      "note": "plan: L t04_03"
+    },
+    {
+      "item": "4.14",
+      "nodes": [
+        "bionet.tutorial.t04_03_ap_story"
+      ],
+      "note": "plan: L t04_03"
+    },
+    {
+      "item": "5.1",
+      "nodes": [
+        "bionet.tutorial.t05_02_cable_equation",
+        "bionet.tutorial.t05_03_length_constant"
+      ],
+      "note": "plan: L t05_02, t05_03"
+    },
+    {
+      "item": "5.2",
+      "nodes": [
+        "bionet.tutorial.t05_03_length_constant",
+        "bionet.game.boss.b5_cable_crossing"
+      ],
+      "steps": [
+        "bionet.game.boss.b5_cable_crossing#predict"
+      ],
+      "note": "plan: L t05_03; B5 predict"
+    },
+    {
+      "item": "5.3",
+      "nodes": [
+        "bionet.tutorial.t05_04_superposition"
+      ],
+      "note": "plan: L t05_04"
+    },
+    {
+      "item": "5.4",
+      "nodes": [
+        "bionet.tutorial.t05_04_superposition"
+      ],
+      "note": "plan: L t05_04"
+    },
+    {
+      "item": "5.5",
+      "nodes": [
+        "bionet.tutorial.t05_05_fe_heat",
+        "bionet.tutorial.t05_06_stability",
+        "mg_slip_p164"
+      ],
+      "note": "plan: L t05_05, t05_06; MG slip p. 164"
+    },
+    {
+      "item": "5.6",
+      "nodes": [
+        "bionet.tutorial.t05_05_fe_heat",
+        "mg_seq_fig5_7"
+      ],
+      "note": "plan: L t05_05; MG seq Fig 5.7"
+    },
+    {
+      "item": "5.7",
+      "nodes": [
+        "bionet.tutorial.t05_06_stability"
+      ],
+      "badges": [
+        "kaboom"
+      ],
+      "note": "plan: L t05_06; Bd kaboom"
+    },
+    {
+      "item": "5.8",
+      "nodes": [
+        "bionet.tutorial.t05_07_backward_euler",
+        "mg_seq_fig5_9"
+      ],
+      "note": "plan: L t05_07; MG seq Fig 5.9"
+    },
+    {
+      "item": "5.9",
+      "nodes": [
+        "bionet.tutorial.t05_08_cn_boundaries"
+      ],
+      "note": "plan: L t05_08"
+    },
+    {
+      "item": "5.10",
+      "nodes": [
+        "bionet.tutorial.t05_08_cn_boundaries",
+        "mg_seq_fig5_11"
+      ],
+      "badges": [
+        "stable_cn"
+      ],
+      "note": "plan: L t05_08; Bd stable_cn; MG seq Fig 5.11"
+    },
+    {
+      "item": "5.11",
+      "nodes": [
+        "bionet.tutorial.t05_09_full_cable_solver"
+      ],
+      "note": "plan: L t05_09"
+    },
+    {
+      "item": "5.12",
+      "nodes": [
+        "bionet.tutorial.t05_10_constant_input",
+        "bionet.game.boss.b5_cable_crossing"
+      ],
+      "steps": [
+        "bionet.game.boss.b5_cable_crossing#m1"
+      ],
+      "note": "plan: L t05_10; B5 M1"
+    },
+    {
+      "item": "5.13",
+      "nodes": [
+        "bionet.tutorial.t05_11_alpha_input"
+      ],
+      "note": "plan: L t05_11"
+    },
+    {
+      "item": "5.14",
+      "nodes": [
+        "bionet.tutorial.t05_12_ap_propagation",
+        "mg_seq_fig5_22"
+      ],
+      "note": "plan: L t05_12; MG seq Figs 5.22–5.24"
+    },
+    {
+      "item": "5.15",
+      "nodes": [
+        "bionet.tutorial.t05_12_ap_propagation",
+        "bionet.game.boss.b5_cable_crossing"
+      ],
+      "badges": [
+        "collision"
+      ],
+      "steps": [
+        "bionet.game.boss.b5_cable_crossing#m2",
+        "bionet.game.boss.b5_cable_crossing#m3"
+      ],
+      "note": "plan: L t05_12; B5 M2–M3; Bd collision"
+    },
+    {
+      "item": "5.16",
+      "nodes": [
+        "bionet.tutorial.t05_13_tridiagonal",
+        "mg_seq_thomas"
+      ],
+      "note": "plan: L t05_13; MG seq Thomas"
+    },
+    {
+      "item": "5.17",
+      "nodes": [
+        "bionet.game.lab_shrink_cable"
+      ],
+      "steps": [
+        "bionet.game.lab_shrink_cable#scaled",
+        "bionet.game.lab_shrink_cable#fit_curve"
+      ],
+      "note": "optional item; plan: Lab S3 Shrink the Cable"
+    },
+    {
+      "item": "6.1",
+      "nodes": [
+        "bionet.tutorial.t06_01_myelin"
+      ],
+      "note": "plan: L t06_01"
+    },
+    {
+      "item": "6.2",
+      "nodes": [
+        "bionet.tutorial.t06_02_compartment_length",
+        "bionet.game.boss.b6_build_neuron"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#m1"
+      ],
+      "note": "plan: L t06_02; B6 M1"
+    },
+    {
+      "item": "6.3",
+      "nodes": [
+        "bionet.tutorial.t06_03_compartment_equation"
+      ],
+      "note": "plan: L t06_03"
+    },
+    {
+      "item": "6.4",
+      "nodes": [
+        "bionet.tutorial.t06_03_compartment_equation",
+        "mg_seq_fig6_19"
+      ],
+      "note": "plan: L t06_03; MG seq Fig 6.19"
+    },
+    {
+      "item": "6.5",
+      "nodes": [
+        "bionet.tutorial.t06_04_active_compartments",
+        "mg_seq_fig6_20"
+      ],
+      "note": "plan: L t06_04; MG seq Fig 6.20"
+    },
+    {
+      "item": "6.6",
+      "nodes": [
+        "bionet.tutorial.t06_05_compartment_accuracy",
+        "bionet.game.boss.b6_build_neuron"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#predict"
+      ],
+      "note": "plan: L t06_05; B6 predict"
+    },
+    {
+      "item": "6.7",
+      "nodes": [
+        "bionet.tutorial.t06_06_myelinated_axon",
+        "bionet.game.boss.b6_build_neuron",
+        "bionet.game.lab_myelin_wrap"
+      ],
+      "badges": [
+        "saltatory"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#m2"
+      ],
+      "note": "plan: L t06_06; B6 M2; Bd saltatory; Lab S4"
+    },
+    {
+      "item": "6.8",
+      "nodes": [
+        "bionet.tutorial.t06_07_branching"
+      ],
+      "note": "plan: L t06_07"
+    },
+    {
+      "item": "6.9",
+      "nodes": [
+        "bionet.tutorial.t06_08_branched_example",
+        "bionet.game.boss.b6_build_neuron"
+      ],
+      "steps": [
+        "bionet.game.boss.b6_build_neuron#m3"
+      ],
+      "note": "plan: L t06_08; B6 M3"
+    },
+    {
+      "item": "6.10",
+      "nodes": [
+        "bionet.tutorial.t06_09_hines_algorithm",
+        "mg_seq_hines_elim",
+        "mg_seq_hines_back"
+      ],
+      "note": "plan: L t06_09; MG seq Hines ×2"
+    },
+    {
+      "item": "6.11",
+      "nodes": [
+        "bionet.tutorial.t06_09_hines_algorithm"
+      ],
+      "note": "plan: L t06_09"
+    },
+    {
+      "item": "6.12",
+      "nodes": [
+        "bionet.tutorial.t06_10_whole_neuron",
+        "bionet.game.boss.b6_build_neuron"
+      ],
+      "note": "plan: L t06_10; B6"
+    },
+    {
+      "item": "6.13",
+      "nodes": [
+        "bionet.tutorial.t06_10_whole_neuron",
+        "mg_seq_fig6_19",
+        "mg_seq_fig6_20",
+        "mg_seq_fig6_21",
+        "mg_seq_twin_a",
+        "mg_seq_twin_b"
+      ],
+      "note": "optional item; plan: L t06_10 S5; Lab S5; MG seq Figs 6.19–6.24"
+    },
+    {
+      "item": "7.1",
+      "nodes": [
+        "bionet.tutorial.t07_01_state_space"
+      ],
+      "note": "plan: L t07_01"
+    },
+    {
+      "item": "7.2",
+      "nodes": [
+        "bionet.tutorial.t07_02_linear_oscillator"
+      ],
+      "note": "plan: L t07_02"
+    },
+    {
+      "item": "7.3",
+      "nodes": [
+        "bionet.tutorial.t07_02_linear_oscillator"
+      ],
+      "note": "plan: L t07_02"
+    },
+    {
+      "item": "7.4",
+      "nodes": [
+        "bionet.tutorial.t07_03_van_der_pol"
+      ],
+      "badges": [
+        "limit_cycle"
+      ],
+      "note": "plan: L t07_03; Bd limit_cycle"
+    },
+    {
+      "item": "7.5",
+      "nodes": [
+        "bionet.tutorial.t07_04_fhn_excitability",
+        "bionet.lesson.13_book_ch7_dynamics"
+      ],
+      "note": "plan: L t07_04; Lab 13_book_ch7_dynamics"
+    },
+    {
+      "item": "7.6",
+      "nodes": [
+        "bionet.tutorial.t07_05_other_systems"
+      ],
+      "note": "plan: L t07_05"
+    },
+    {
+      "item": "7.7",
+      "nodes": [
+        "bionet.tutorial.t07_05_other_systems"
+      ],
+      "badges": [
+        "butterfly"
+      ],
+      "note": "plan: L t07_05; Bd butterfly"
+    },
+    {
+      "item": "7.8",
+      "nodes": [
+        "bionet.tutorial.t07_06_linear_systems"
+      ],
+      "note": "plan: L t07_06"
+    },
+    {
+      "item": "7.9",
+      "nodes": [
+        "bionet.tutorial.t07_07_nullclines_vdp"
+      ],
+      "note": "plan: L t07_07"
+    },
+    {
+      "item": "7.10",
+      "nodes": [
+        "bionet.tutorial.t07_07_nullclines_vdp"
+      ],
+      "note": "plan: L t07_07"
+    },
+    {
+      "item": "7.11",
+      "nodes": [
+        "bionet.tutorial.t07_08_fhn_hopf",
+        "bionet.game.boss.b7_hopf_hunter"
+      ],
+      "steps": [
+        "bionet.game.boss.b7_hopf_hunter#predict"
+      ],
+      "note": "plan: L t07_08; B7 predict"
+    },
+    {
+      "item": "7.12",
+      "nodes": [
+        "bionet.tutorial.t07_08_fhn_hopf",
+        "bionet.game.boss.b7_hopf_hunter"
+      ],
+      "badges": [
+        "hopf_found"
+      ],
+      "steps": [
+        "bionet.game.boss.b7_hopf_hunter#m1",
+        "bionet.game.boss.b7_hopf_hunter#m3"
+      ],
+      "note": "plan: L t07_08; B7 M1, M3; Bd hopf_found"
+    },
+    {
+      "item": "7.13",
+      "nodes": [
+        "bionet.tutorial.t07_08_fhn_hopf"
+      ],
+      "note": "optional item; plan: L t07_08 (W-trap)"
+    },
+    {
+      "item": "7.14",
+      "nodes": [
+        "bionet.tutorial.t07_09_izhikevich_hybrid"
+      ],
+      "note": "plan: L t07_09"
+    },
+    {
+      "item": "7.15",
+      "nodes": [
+        "bionet.tutorial.t07_06_linear_systems"
+      ],
+      "note": "optional item; plan: L t07_06 (S1, S7)"
+    }
+  ]
+}

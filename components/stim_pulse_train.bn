@@ -1,0 +1,41 @@
+// Electrode (idiom I2): a train of n_pulses rectangular pulses of amplitude w and duration width,
+// starting at t_on, one every period. The whitelist has no floor or modulo, so the pulse index n is
+// a state advanced by a discrete-map When rule (idiom I3); a second rule sets the output from n.
+// Edges follow the same half-step convention as stim_step. width must not exceed period.
+component stim_pulse_train : synapse {
+  id "book.stim_pulse_train"; version "0.1.0"; rung 1; differentiable none;
+
+  param w        : pA = 300 [-10000 .. 10000] live "Amplitude of every pulse (set by the link's weight).";
+  param t_on     : ms = 100 [0 .. 1e6]        live "Start of the first pulse.";
+  param period   : ms = 50  [0.1 .. 1e6]      live "Time between the starts of consecutive pulses (at least width).";
+  param width    : ms = 5   [0 .. 1e6]        live "Duration of one pulse.";
+  param n_pulses : 1  = 5   [0 .. 1e6]        live "Number of pulses in the train.";
+
+  state n     : 1  = 0 "Number of pulses started so far; the active pulse, if any, is pulse number n.";
+  state n_pre : 1  = 0 "Count of presynaptic spikes received (a placeholder; the electrode ignores spikes).";
+  state i_syn : pA = if t_on <= 0 ms and width > 0 ms and n_pulses > 0.5 then w else 0 pA "Current delivered to the postsynaptic neuron.";
+
+  port out i_syn : Current;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { n_pre += 1; }
+  on when t + 0.5*dt >= t_on + n*period and n < n_pulses { n += 1; }
+  on when t >= 0 ms { i_syn = if n > 0.5 and t + 0.5*dt < t_on + (n - 1)*period + width then w else 0 pA; }
+
+  doc {
+    one "A train of identical rectangular current pulses: n_pulses pulses of amplitude w and duration width, one every period, the first at t_on.";
+    paragraph "Pulse trains are a standard way to explore excitability: a single pulse tests the threshold, two pulses close together test the refractory periods, and a long train tests how a neuron follows a rhythm. This electrode is wired like a synapse from a silent single-spike source and ignores spikes. Between pulses it delivers nothing. Its parameters are all live, so the width, the period and the number of pulses can be changed while the simulation runs; a pulse in progress follows the new values from the next step. The number of the current pulse is kept in a counter that the electrode advances once per period, which is why width must not be larger than period (use width equal to period for a continuous current).";
+    derivation "Waveform: pulse k (k = 1 .. n_pulses) is I = w on [t_on + (k-1) P, t_on + (k-1) P + W) with P = period and W = width, zero elsewhere. Implementation with half a step of slack: rule 1 increments n when te + dt/2 >= t_on + n P and n < n_pulses (te = t + dt is the start of the neuron's next step); rule 2 sets I = w if n > 0 and te + dt/2 < t_on + (n-1) P + W. With dt = 0.1 ms, t_on = 100 ms, P = 50 ms and W = 5 ms the current is w on the 50 steps starting at 100.0, 150.0, 200.0, ... ms and zero on all others. Charge per pulse: w W, for example 300 pA times 5 ms = 1500 pA ms, which raises a leaky membrane by about w W / c_m = 6 mV when W is much shorter than tau_m.";
+    grounding "Established: paired and repeated current pulses are the standard way to measure thresholds, absolute and relative refractory periods and following frequency of a neuron. Abstraction: ideal rectangular pulses on the simulation grid, identical amplitude, no electrode artefacts. Engineering choice: the pulse counter replaces a modulo operation, which the function whitelist of BioNet does not offer.";
+    ref "Maida AS (2015) Brain Simulation, pp. 124-127 (threshold and absolute and relative refractory periods with current pulses).";
+    ref "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 5.";
+    elaborates "book.stim_step";
+    misconception "Pulses of the same charge have the same effect. Short strong pulses and long weak pulses of equal charge differ because the membrane leaks during a long pulse.";
+    misconception "The second pulse of a pair behaves like the first. After a spike the neuron is refractory and needs more current, or a longer wait, before it can fire again.";
+    experiment "Send two pulses of w = 400 pA and width 1 ms into an integrate-and-fire neuron for current synapses (n_pulses = 2) and shrink period from 50 ms towards 2 ms: find when the second pulse stops producing a spike.";
+    experiment "Set width equal to period and compare the result with the constant-current electrode of the same amplitude.";
+    status "engineering trick";
+  }
+}

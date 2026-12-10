@@ -1,0 +1,38 @@
+// Inhibitory alpha-function conductance synapse: identical to book.alpha_cond but on the g_i port, so
+// the neuron's e_i sets its reversal potential (GABA_A near rest: shunting; GABA_B about -90 mV).
+// Exact two-state map in an always-true event rule (idiom I3). Lumped per post neuron.
+component alpha_cond_inh : synapse {
+  id "book.alpha_cond_inh"; version "0.1.0"; rung 3; differentiable none;
+
+  param tau_alpha : ms = 5 [0.05 .. 500]  live "Time to peak of the conductance, also its decay time constant (GABA_A: a few ms; GABA_B: about 50 to 150 ms).";
+  param w         : nS = 1 [0 .. 10000]   live "Weight: peak conductance per presynaptic spike, G_peak (set by the link's weight).";
+
+  state x   : nS/ms = (0 nS)/(1 ms) "Hidden drive: jumps by K = e*w/tau_alpha at a spike and decays with tau_alpha.";
+  state g_i : nS    = 0 nS    "Summed inhibitory alpha conductance onto one postsynaptic neuron.";
+
+  port out g_i : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on pre { x += 2.718281828459045*w/tau_alpha; }
+
+  on when t >= 0 ms { g_i = (g_i + dt*x)*exp(-dt/tau_alpha); x = x*exp(-dt/tau_alpha); }
+
+  doc {
+    one "An inhibitory synapse: each presynaptic spike opens an alpha-shaped conductance on the neuron's inhibitory input (g_i), which pulls the voltage towards the inhibitory reversal potential (e_i).";
+    paragraph "GABA, the main inhibitory transmitter of the neocortex, opens two kinds of channel. GABA_A channels pass chloride, whose reversal potential is close to the resting potential, so they act mostly as shunts: they barely move the voltage at rest but make the membrane leaky and cancel excitation. GABA_B receptors open potassium channels slowly, and potassium reverses well below rest, so they hyperpolarise for a long time. This synapse provides the conductance time course, the same alpha function as the alpha conductance synapse, with peak w at tau_alpha; whether it shunts or hyperpolarises is decided by the target neuron's e_i, because the neuron computes g_i (e_i - v). A fast tau_alpha of a few ms with e_i near rest is GABA_A-like; tau_alpha of about 80 ms with e_i = -90 mV is GABA_B-like.";
+    derivation "Same kernel and map as the alpha conductance synapse: G(t) = K t e^{-t/tau} with K = e w/tau, peak w at t = tau, charge per spike integral G dt = K tau^2 = e w tau (for w = 1 nS, tau = 5 ms: 13.6 nS*ms). Exact one-step map: G <- (G + dt x) e^{-dt/tau}, x <- x e^{-dt/tau}; x -> x + K at a spike. Current into the neuron: I = g_i (e_i - v), outward (inhibitory) when v > e_i, zero when v = e_i. Shunting: the input conductance rises from g_L to g_L + g_i, so a simultaneous excitatory current produces a voltage change smaller by about the factor g_L/(g_L + g_i).";
+    grounding "Established: GABA_A IPSCs rise in about 0.5 to 1 ms and decay in about 5 to 10 ms with a chloride reversal near -70 mV in mature cortical neurons; GABA_B IPSCs peak after about 50 to 100 ms, last a few hundred ms and reverse near E_K, about -90 to -100 mV (verify per preparation). Abstraction: a single alpha time constant for rise and decay (GABA_B kinetics are more complex, involving G proteins), reliable release, no receptor desensitisation, and the reversal potential of chloride is treated as fixed although it depends on the chloride gradient.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 91-92 (sections 3.3.7, GABA_A and GABA_B).";
+    ref "Destexhe A, Mainen ZF, Sejnowski TJ (1994) Synthesis of models for excitable membranes, synaptic transmission and neuromodulation using a common kinetic formalism. J Comput Neurosci 1:195-230.";
+    ref "Koch C, Poggio T, Torre V (1983) Nonlinear interactions in a dendritic tree: localization, timing, and role in information processing. Proc Natl Acad Sci USA 80:2799-2802.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    elaborates "book.alpha_cond";
+    misconception "Inhibitory synapses have negative weights. The weight is a conductance and never negative; inhibition comes from the reversal potential e_i of the target neuron.";
+    misconception "An inhibitory synapse that does not move the voltage does nothing. With e_i at rest it still divides the effect of excitation by making the membrane leakier (shunting inhibition).";
+    misconception "GABA_A and GABA_B differ only in speed. They open different channels (chloride versus potassium) with different reversal potentials, so one mainly shunts and the other hyperpolarises.";
+    experiment "Connect it to the integrate-and-fire neuron with conductance inputs, set that neuron's e_i to its v_rest and give one spike: no voltage change. Then add an excitatory alpha input at the same time and watch the EPSP shrink.";
+    experiment "Use tau_alpha = 3 ms with e_i = -70 mV and tau_alpha = 80 ms with e_i = -90 mV on two depolarised cells and compare the IPSPs (GABA_A versus GABA_B).";
+    status "useful abstraction";
+  }
+}

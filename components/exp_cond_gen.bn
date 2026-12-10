@@ -1,0 +1,39 @@
+// Exponential conductance synapse, generated (book eq. 3.7 and the trace method eqs. 3.13-3.15):
+// a spike adds w to g_e, which decays with tau_syn. Out port g_e onto a conductance neuron. Unlike the
+// builtin bionet.exp_cond (which only targets bionet.lif) it runs as generated code and targets
+// generated neurons. exact_linear = the book's exponential-Euler trace (eq. 3.14), exact for this kernel.
+component exp_cond_gen : synapse {
+  id "book.exp_cond_gen"; version "0.1.0"; rung 2; differentiable none;
+
+  param tau_syn : ms = 2 [0.05 .. 500]  live "Decay time constant of the conductance.";
+  param w       : nS = 1 [0 .. 10000]   live "Weight: conductance jump (= peak) per presynaptic spike, K_syn (set by the link's weight).";
+
+  state g_e : nS = 0 nS "Summed conductance onto one postsynaptic neuron (the conductance trace).";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(g_e)/dt = -g_e/tau_syn;
+  }
+
+  on pre { g_e += w; }
+
+  doc {
+    one "Each presynaptic spike makes the conductance jump by w, after which it decays exponentially with time constant tau_syn: the simplest conductance synapse.";
+    paragraph "The second common waveform replaces the smooth rise of the alpha function by an instantaneous jump followed by exponential decay. It is less faithful to real channels but much cheaper and easier to analyse. It also shows the idea of a conductance trace: instead of remembering every past spike time and summing a waveform for each, the synapse keeps one number, the current conductance, which already summarises the whole input history. Between spikes it decays; at a spike it jumps by w. The conductance leaves on the g_e port and the neuron turns it into a current with its own driving force (e_e - v).";
+    derivation "Kernel: G(t) = K e^{-t/tau}, peak K = w at the spike. Trace ODE: tau dG/dt = -G, G -> G + K at each arrival. Exponential Euler: G(t + dt) = G(t) e^{-dt/tau}, exact between spikes, so the trace equals the direct sum G(t) = sum_i K e^{-(t - t_i)/tau} over all past spikes to rounding. Two spikes 1 ms apart with tau = 0.5 ms and K = 1 give a second peak of 1 + e^{-2} = 1.135. Charge per spike: integral G dt = w tau. Forward Euler on the same ODE (the forward-Euler exponential synapse) multiplies by 1 - dt/tau instead of e^{-dt/tau}: 0.5 instead of 0.607 at dt = 1 ms, tau = 2 ms.";
+    grounding "Established: synaptic conductances decay roughly exponentially, with time constants of about 2 to 5 ms for AMPA and 5 to 10 ms for GABA_A. Abstraction: the rise is instantaneous (real rise times are 0.2 to 1 ms), release is reliable, and there is no saturation or short-term plasticity. Engineering choice: a single decay so that the trace is exact and the synapse costs one multiplication per step.";
+    ref "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3, pp. 85 and 89-90 (eqs. 3.7, 3.13-3.15; Figs. 3.3c-d, 3.4, 3.5).";
+    ref "Rotter S, Diesmann M (1999) Exact digital simulation of time-invariant linear systems with applications to neuronal modeling. Biol Cybern 81:381-402.";
+    ref "Roth A, van Rossum MCW (2009) Modeling synapses. In: De Schutter E (ed) Computational Modeling Methods for Neuroscientists. MIT Press.";
+    simplifies "book.alpha_cond";
+    elaborates "bionet.exp_cond";
+    misconception "Simulating synapses needs a memory of all recent spike times. For exponential (and alpha) kernels one decaying trace per synapse carries exactly the same information.";
+    misconception "Any numerical method is fine for a simple decay. Forward Euler with dt = 1 ms and tau = 2 ms underestimates the conductance one step after each spike by 18 percent; the exponential update is exact.";
+    experiment "Give two spikes 1 ms apart with w = 1 nS and tau_syn = 0.5 ms and check the second peak, 1 + e^-2 = 1.135 nS.";
+    experiment "Drive this synapse, the forward-Euler exponential synapse and the alpha synapse that sums each recent spike directly (kernel 1) with the same Poisson train at dt = 1 ms and compare the three conductances.";
+    status "useful abstraction";
+  }
+}

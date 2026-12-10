@@ -1,0 +1,95 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_inner_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "inner",
+        "type": "state_probe"
+      },
+      "label": "Probe: Inner orbit, start (1, 0) x1"
+    },
+    "probe_inner_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "inner",
+        "type": "state_probe"
+      },
+      "label": "Probe: Inner orbit, start (1, 0) x2"
+    },
+    "probe_outer_x1": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x1",
+        "target": "outer",
+        "type": "state_probe"
+      },
+      "label": "Probe: Outer orbit, start (1, 1) x1"
+    },
+    "probe_outer_x2": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "x2",
+        "target": "outer",
+        "type": "state_probe"
+      },
+      "label": "Probe: Outer orbit, start (1, 1) x2"
+    }
+  },
+  "meta": {
+    "description": "Two starting points give two separate closed orbits: sinusoidal swings that never grow and never fade.",
+    "title": "The undamped linear oscillator"
+  },
+  "populations": {
+    "inner": {
+      "component": "book.linear_osc",
+      "label": "Inner orbit, start (1, 0)",
+      "params": {
+        "b1": 0.0,
+        "b2": 0.0,
+        "m11": 0.0,
+        "m12": 1.0,
+        "m21": -2.0,
+        "m22": 0.0,
+        "x1_0": 1.0,
+        "x2_0": 0.0
+      },
+      "size": 1
+    },
+    "outer": {
+      "component": "book.linear_osc",
+      "label": "Outer orbit, start (1, 1)",
+      "params": {
+        "b1": 0.0,
+        "b2": 0.0,
+        "m11": 0.0,
+        "m12": 1.0,
+        "m21": -2.0,
+        "m22": 0.0,
+        "x1_0": 1.0,
+        "x2_0": 1.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 20.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}

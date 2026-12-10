@@ -1,0 +1,152 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_direct_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "direct",
+        "type": "state_probe"
+      },
+      "label": "Probe: Direct sum g_e_obs"
+    },
+    "probe_exp_euler_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "exp_euler",
+        "type": "state_probe"
+      },
+      "label": "Probe: Exponential Euler trace g_e_obs"
+    },
+    "probe_fwd_euler_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "fwd_euler",
+        "type": "state_probe"
+      },
+      "label": "Probe: Forward Euler trace g_e_obs"
+    },
+    "raster_train": {
+      "kind": {
+        "target": {
+          "node": "train",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Poisson train, 30 Hz"
+    }
+  },
+  "meta": {
+    "description": "The same 30 Hz train through an exponential synapse computed by the direct sum, by forward Euler and by exponential Euler at a 1 ms step.",
+    "title": "Three ways to compute one conductance"
+  },
+  "populations": {
+    "direct": {
+      "component": "book.lif_cond",
+      "label": "Direct sum",
+      "params": {},
+      "size": 1
+    },
+    "exp_euler": {
+      "component": "book.lif_cond",
+      "label": "Exponential Euler trace",
+      "params": {},
+      "size": 1
+    },
+    "fwd_euler": {
+      "component": "book.lif_cond",
+      "label": "Forward Euler trace",
+      "params": {},
+      "size": 1
+    },
+    "train": {
+      "component": "bionet.poisson",
+      "label": "Poisson train, 30 Hz",
+      "params": {
+        "rate": 0.03
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "train_direct": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Direct exponential sum",
+      "params": {
+        "kernel": 1.0,
+        "tau": 2.0
+      },
+      "post": {
+        "node": "direct",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_direct",
+      "weight": 1.0
+    },
+    "train_ee": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Exponential Euler trace",
+      "params": {
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "exp_euler",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 1.0
+    },
+    "train_fe": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Forward Euler trace",
+      "params": {
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "fwd_euler",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "train",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_trace_euler",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 200.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

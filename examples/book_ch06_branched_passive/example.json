@@ -1,0 +1,500 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "6.11",
+      "6.12",
+      "6.13",
+      "6.14",
+      "6.15",
+      "6.21",
+      "6.22",
+      "6.23",
+      "6.24"
+    ],
+    "items": [
+      "6.8",
+      "6.9"
+    ],
+    "pages": [
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      242,
+      243,
+      244
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.05,
+        "duration_ms": 10.0,
+        "label": "Dirichlet (killed) ends"
+      },
+      {
+        "dt_ms": 0.05,
+        "duration_ms": 10.0,
+        "label": "sealed ends",
+        "params": [
+          {
+            "name": "seg1_bc0",
+            "node": "tree",
+            "value": 2.0
+          },
+          {
+            "name": "seg2_bc1",
+            "node": "tree",
+            "value": 2.0
+          },
+          {
+            "name": "seg4_bc1",
+            "node": "tree",
+            "value": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 1 at 2.5 ms",
+      "probe": "tree.v[0]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.1711399978,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 21 at 2.5 ms",
+      "probe": "tree.v[20]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 1.353872638,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 40 at 2.5 ms",
+      "probe": "tree.v[39]",
+      "t_ms": 2.5,
+      "tol": 0.00001553872638
+    },
+    {
+      "approx": 0.355355605,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 42 at 2.5 ms",
+      "probe": "tree.v[41]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 5.735751435,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 61 at 2.5 ms",
+      "probe": "tree.v[60]",
+      "t_ms": 2.5,
+      "tol": 0.00005935751435
+    },
+    {
+      "approx": 1.706549363,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 80 at 2.5 ms",
+      "probe": "tree.v[79]",
+      "t_ms": 2.5,
+      "tol": 0.00001906549363
+    },
+    {
+      "approx": 1.469644341,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 81 at 2.5 ms",
+      "probe": "tree.v[80]",
+      "t_ms": 2.5,
+      "tol": 0.00001669644341
+    },
+    {
+      "approx": 0.1712643592,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 101 at 2.5 ms",
+      "probe": "tree.v[100]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.007366320317,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 121 at 2.5 ms",
+      "probe": "tree.v[120]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 160 at 2.5 ms",
+      "probe": "tree.v[159]",
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 1 at 10.0 ms",
+      "probe": "tree.v[0]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.3937963498,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 21 at 10.0 ms",
+      "probe": "tree.v[20]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.6116469306,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 40 at 10.0 ms",
+      "probe": "tree.v[39]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.02875346006,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 42 at 10.0 ms",
+      "probe": "tree.v[41]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.4921333266,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 61 at 10.0 ms",
+      "probe": "tree.v[60]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.6193622437,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 80 at 10.0 ms",
+      "probe": "tree.v[79]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.6159510405,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 81 at 10.0 ms",
+      "probe": "tree.v[80]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.4947319804,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 101 at 10.0 ms",
+      "probe": "tree.v[100]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.2699990534,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 121 at 10.0 ms",
+      "probe": "tree.v[120]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0,
+      "metric": "probe_at",
+      "note": "oracle (Dirichlet): book compartment 160 at 10.0 ms",
+      "probe": "tree.v[159]",
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "le": 0.0,
+      "metric": "probe_max",
+      "note": "Dirichlet end (book compartment 1) stays 0",
+      "probe": "tree.v[0]",
+      "run": 0
+    },
+    {
+      "le": 0.0,
+      "metric": "probe_max",
+      "note": "Dirichlet end (book compartment 41) stays 0",
+      "probe": "tree.v[40]",
+      "run": 0
+    },
+    {
+      "le": 0.0,
+      "metric": "probe_max",
+      "note": "Dirichlet end (book compartment 160) stays 0",
+      "probe": "tree.v[159]",
+      "run": 0
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "tree.v[39]",
+        "t_ms": 10.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "tree.v[80]",
+        "t_ms": 10.0
+      },
+      "between": [
+        0.95,
+        1.05
+      ],
+      "metric": "ratio",
+      "note": "continuous across the branch point (book compartments 40 and 81)",
+      "run": 0
+    },
+    {
+      "approx": 0.01473607794,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 1 at 2.5 ms",
+      "probe": "tree.v[0]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.171637461,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 21 at 2.5 ms",
+      "probe": "tree.v[20]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 1.366153828,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 40 at 2.5 ms",
+      "probe": "tree.v[39]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.00001566153828
+    },
+    {
+      "approx": 4.372745729,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 42 at 2.5 ms",
+      "probe": "tree.v[41]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.00004572745729
+    },
+    {
+      "approx": 6.238293505,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 61 at 2.5 ms",
+      "probe": "tree.v[60]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.00006438293505
+    },
+    {
+      "approx": 1.726642532,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 80 at 2.5 ms",
+      "probe": "tree.v[79]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.00001926642532
+    },
+    {
+      "approx": 1.484379381,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 81 at 2.5 ms",
+      "probe": "tree.v[80]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.00001684379381
+    },
+    {
+      "approx": 0.1715130945,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 101 at 2.5 ms",
+      "probe": "tree.v[100]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.007368038979,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 121 at 2.5 ms",
+      "probe": "tree.v[120]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 2.249712818e-6,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 160 at 2.5 ms",
+      "probe": "tree.v[159]",
+      "run": 1,
+      "t_ms": 2.5,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.6763835086,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 1 at 10.0 ms",
+      "probe": "tree.v[0]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.8472290982,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 21 at 10.0 ms",
+      "probe": "tree.v[20]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 1.228544909,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 40 at 10.0 ms",
+      "probe": "tree.v[39]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.00001428544909
+    },
+    {
+      "approx": 2.461310308,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 42 at 10.0 ms",
+      "probe": "tree.v[41]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.00002661310308
+    },
+    {
+      "approx": 2.110638821,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 61 at 10.0 ms",
+      "probe": "tree.v[60]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.00002310638821
+    },
+    {
+      "approx": 1.298725927,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 80 at 10.0 ms",
+      "probe": "tree.v[79]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.00001498725927
+    },
+    {
+      "approx": 1.250359446,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 81 at 10.0 ms",
+      "probe": "tree.v[80]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.00001450359446
+    },
+    {
+      "approx": 0.7319423131,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 101 at 10.0 ms",
+      "probe": "tree.v[100]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.3410498426,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 121 at 10.0 ms",
+      "probe": "tree.v[120]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "approx": 0.0746219492,
+      "metric": "probe_at",
+      "note": "oracle (sealed): book compartment 160 at 10.0 ms",
+      "probe": "tree.v[159]",
+      "run": 1,
+      "t_ms": 10.0,
+      "tol": 0.000012
+    },
+    {
+      "gt": 0.0,
+      "metric": "probe_min",
+      "note": "sealed end holds charge",
+      "probe": "tree.v[159]",
+      "run": 1,
+      "window_ms": [
+        5.0,
+        10.0
+      ]
+    },
+    {
+      "a": {
+        "metric": "probe_at",
+        "probe": "tree.v[39]",
+        "t_ms": 10.0
+      },
+      "b": {
+        "metric": "probe_at",
+        "probe": "tree.v[80]",
+        "t_ms": 10.0
+      },
+      "between": [
+        0.95,
+        1.05
+      ],
+      "metric": "ratio",
+      "note": "continuous across the branch point (book compartments 40 and 81)",
+      "run": 1
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 10.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "tree"
+      }
+    ]
+  },
+  "one_line": "Current injected into one branch of a Y-shaped dendrite spreads through the branch point into the other branches.",
+  "schema": 1,
+  "tags": [
+    "compartments",
+    "cable"
+  ],
+  "title": "A branched passive dendrite",
+  "try_this": [
+    "Probe compartments 40 and 81 (indices 39 and 80): the voltage is continuous across the branch point.",
+    "Move the injection to compartment 140 on segment 4 and compare how much reaches segments 1 and 2.",
+    "Halve the radius of segment 1 only. Does more or less current flow into it?"
+  ],
+  "what_to_watch": "Four 1 mm segments of 40 compartments, numbered as in book Fig 6.13: segments 1 and 2 meet segment 3 at its left end, segment 4 continues it. An alpha current enters book compartment 61, in the middle of segment 2. Snapshots at 2.5 and 10 ms reproduce book Fig 6.15. Run 0 clamps the three free ends at 0, run 1 seals them and the voltage stays in the tree."
+}

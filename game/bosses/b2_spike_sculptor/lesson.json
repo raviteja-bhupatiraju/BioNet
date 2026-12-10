@@ -1,0 +1,783 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b2_spike_sculptor",
+  "title": "Spike Sculptor",
+  "version": "0.1.0",
+  "engine": "julia",
+  "summary": "Boss of Spike Springs. Shape spike trains with formulas: hit an exact rate with one try, trust a big time step, and tell a random train from a clock.",
+  "misconception": {
+    "statement": "To get a neuron to fire at a chosen rate you have to guess and try many times; formulas are only for textbooks.",
+    "why_plausible": "Real experiments are messy, and most simulations are tuned by trial and error. The ISI formula looks abstract next to a live voltage trace.",
+    "correct_view": "For the integrate-and-fire cell the interval formula T = tau ln((RI - V_reset)/(RI - V_th)) + t_ref predicts the rate to within a fraction of a hertz, so one calculation replaces many tries. Honest caveat: the simulation steps in 0.1 ms, so spike times are rounded to the step; the simple form of the formula assumes the reset equals rest.",
+    "how_attacked": "predict_isi asks for the interval at 300 pA before the run; m1_forty_hz rewards solving the 40 Hz target in at most two runs (Master star), which is only realistic with the formula."
+  },
+  "learning_goals": [
+    "Compute the rheobase and the interspike interval of an integrate-and-fire cell.",
+    "Show that the Izhikevich model keeps its spike times at a large time step.",
+    "Tell a Poisson train from a regular one by its ISI CV."
+  ],
+  "components": [
+    "book.lif_cond",
+    "book.izhikevich2007",
+    "bionet.single_spike",
+    "book.stim_step",
+    "bionet.poisson",
+    "bionet.regular_input"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 2, pp. 56-59, 65-73; Table 2.2, Fig 2.14."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "cell",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "rs",
+        "size": 1,
+        "component": "book.izhikevich2007",
+        "params": [
+          [
+            "a",
+            0.03
+          ],
+          [
+            "b",
+            -2.0
+          ],
+          [
+            "c",
+            -50.0
+          ],
+          [
+            "c_m",
+            100.0
+          ],
+          [
+            "d",
+            100.0
+          ],
+          [
+            "i_e",
+            0.0
+          ],
+          [
+            "k",
+            0.7
+          ],
+          [
+            "v_peak",
+            35.0
+          ],
+          [
+            "v_rest",
+            -60.0
+          ],
+          [
+            "v_thresh",
+            -40.0
+          ]
+        ]
+      },
+      {
+        "id": "trigger",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            10000000.0
+          ]
+        ]
+      },
+      {
+        "id": "noisy",
+        "size": 50,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "clock",
+        "size": 1,
+        "component": "bionet.regular_input",
+        "params": [
+          [
+            "rate",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "stim_rs",
+        "pre": "trigger",
+        "post": "rs",
+        "synapse": "book.stim_step",
+        "conn": "AllToAll",
+        "weight": 70.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "t_on",
+            100.0
+          ],
+          [
+            "t_off",
+            1000000.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "cell",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "rs",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "cell": [
+      200.0,
+      -120.0
+    ],
+    "rs": [
+      200.0,
+      0.0
+    ],
+    "trigger": [
+      40.0,
+      0.0
+    ],
+    "noisy": [
+      200.0,
+      120.0
+    ],
+    "clock": [
+      200.0,
+      220.0
+    ]
+  },
+  "book": {
+    "items": [
+      "2.7",
+      "2.16",
+      "2.22"
+    ],
+    "figures": [
+      "2.14"
+    ],
+    "pages": [
+      57,
+      58,
+      69,
+      70,
+      71,
+      72,
+      73
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Voltages",
+      "traces": [
+        {
+          "pop": "cell",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        },
+        {
+          "pop": "rs",
+          "state": "v",
+          "neurons": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "raster",
+      "title": "Spike trains",
+      "pops": [
+        "noisy",
+        "clock"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the boss of Spike Springs!\n\nA sculptor plans before cutting. You will plan with formulas before you run.\n\nYour missions: make a cell fire at exactly 40 per second, trust a big time step, and sculpt a random train and a clock."
+      }
+    },
+    {
+      "id": "predict_rheobase",
+      "title": "Predict: the rheobase",
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The cell has R = 80 megaohm, and its threshold is 15 mV above rest. What is the smallest steady current, in pA, that makes it fire?",
+        "answer": {
+          "kind": "numeric",
+          "value": 187.5,
+          "tol": 2.0,
+          "unit": "pA"
+        },
+        "explanation": "15 mV divided by 80 megaohm is 187.5 pA. Below that the voltage settles before it reaches the threshold."
+      }
+    },
+    {
+      "id": "predict_isi",
+      "title": "Predict: the interval",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "i_e",
+          "value": 300.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "i_e"
+          }
+        ]
+      },
+      "extra_observe": [
+        {
+          "metric": "isi_mean",
+          "pop": "cell",
+          "window": {
+            "t_start_ms": 200.0,
+            "t_end_ms": 2000.0
+          }
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "At 300 pA, RI is 24 mV above rest. The cell resets to 5 mV below rest and rests 2 ms after each spike. How long is one interval, in ms?",
+        "answer": {
+          "kind": "numeric",
+          "value": 25.4,
+          "tol": 0.6,
+          "unit": "ms"
+        },
+        "explanation": "T = 20 ms times ln(29/9) + 2 ms = 25.4 ms. The run measures a bit more because spikes land on 0.1 ms steps."
+      }
+    },
+    {
+      "id": "m1_forty_hz",
+      "title": "Mission 1: exactly 40",
+      "setup": [
+        {
+          "pop": "cell",
+          "name": "i_e",
+          "value": 300.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "cell",
+            "name": "i_e"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "cell",
+            "name": "i_e",
+            "min": 0.0,
+            "max": 600.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "cell",
+          "name": "i_e",
+          "value": 303.5
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Set the current so that the cell fires 38 to 42 spikes per second. Use the formula first: the Master star allows only 2 runs.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "cell",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 38.0,
+              "hi": 42.0
+            }
+          }
+        ],
+        "hints": [
+          "40 per second means one interval of 25 ms. Solve the formula for I.",
+          "Subtract 2 ms of rest, then 23 ms = 20 ms times ln((RI + 5)/(RI - 15))."
+        ],
+        "explanation": "About 303 pA gives 40 per second. A formula beats guessing."
+      }
+    },
+    {
+      "id": "predict_big_step",
+      "title": "Predict: a giant step",
+      "controls": {
+        "visible": [
+          {
+            "pop": "rs",
+            "name": "i_e"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The Izhikevich cell gets 70 pA from 100 ms. We step it in 1 ms jumps instead of 0.01 ms. How far do the first four spikes move?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "A few ms each, never more than 6 ms",
+            "About 30 ms each",
+            "More than 100 ms each"
+          ],
+          "correct": 0
+        },
+        "explanation": "Only a few ms. A hundred times fewer steps give almost the same spike times."
+      }
+    },
+    {
+      "id": "m2_big_step",
+      "title": "Mission 2: trust the big step",
+      "dt_ms": 1.0,
+      "run_ms": 700.0,
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 200.05,
+            "tol": 6.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 1,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 347.85,
+            "tol": 6.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 2,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 495.7,
+            "tol": 6.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 3,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 643.55,
+            "tol": 6.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 0,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 203.0,
+            "tol": 1.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 1,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 350.0,
+            "tol": 1.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 2,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 499.0,
+            "tol": 1.5
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "spike_time",
+            "pop": "rs",
+            "index": 3,
+            "window": {
+              "t_start_ms": 0.0,
+              "t_end_ms": 700.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 649.0,
+            "tol": 1.5
+          }
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "At dt = 1 ms the first four spikes should land near 203, 350, 499 and 649 ms, within 6 ms of the fine-step times. Reload the boss.",
+        "explanation": "The spikes land at 203, 350, 499 and 649 ms. The fine step gives 200.05 to 643.55 ms. The gap grows to 5.45 ms, just over 5 ms."
+      }
+    },
+    {
+      "id": "m3_irregular",
+      "title": "Mission 3: random or clock?",
+      "controls": {
+        "visible": [
+          {
+            "pop": "noisy",
+            "name": "rate"
+          },
+          {
+            "pop": "clock",
+            "name": "rate"
+          }
+        ],
+        "changeable": [
+          {
+            "pop": "noisy",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.1,
+            "step": 0.005
+          },
+          {
+            "pop": "clock",
+            "name": "rate",
+            "min": 0.0,
+            "max": 0.1,
+            "step": 0.001
+          }
+        ]
+      },
+      "solution": [
+        {
+          "pop": "noisy",
+          "name": "rate",
+          "value": 0.02
+        },
+        {
+          "pop": "clock",
+          "name": "rate",
+          "value": 0.02
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Switch on both sources at 10 or more spikes per second. The random group must reach an ISI CV of 0.85 to 1.15, the clock 0.1 or less.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "noisy",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "clock",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 10.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "noisy",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.85,
+              "hi": 1.15
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "clock",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.1
+            }
+          }
+        ],
+        "hints": [
+          "Both rates are in spikes per ms: 0.02 means 20 per second.",
+          "Any rate above 10 per second works. The CV comes from the kind of source, not its speed."
+        ],
+        "explanation": "The Poisson group has a CV near 1, the clock near 0. The CV tells randomness, not speed."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: two kinds of train",
+      "setup": [
+        {
+          "pop": "noisy",
+          "name": "rate",
+          "value": 0.02
+        },
+        {
+          "pop": "clock",
+          "name": "rate",
+          "value": 0.02
+        }
+      ],
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "noisy",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 0.85,
+              "hi": 1.15
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "clock",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 0.1
+            }
+          }
+        ],
+        "on_fail": "The random group should have a CV near 1 and the clock near 0. Reload the boss.",
+        "explanation": "Same average rate, completely different trains. Real cortex looks like the random one."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief",
+      "body": {
+        "type": "reflection",
+        "prompt": "Which mission showed that a model can save computer time without losing accuracy? Why?",
+        "model_answer": "Mission 2: the Izhikevich cell kept its spike times at a 1 ms step, so a hundred times fewer steps gave nearly the same answer."
+      }
+    }
+  ],
+  "recap": [
+    "The rheobase of the integrate-and-fire cell is V_th / R = 187.5 pA.",
+    "The interval formula predicts the firing rate, so one calculation hits a target rate.",
+    "The Izhikevich model keeps its spike times within a few ms at a 1 ms step.",
+    "A Poisson train has an ISI CV near 1; a clock has a CV near 0."
+  ],
+  "quiz": [
+    {
+      "question": "What does the rheobase tell you?",
+      "options": [
+        "The smallest steady current that makes the cell fire",
+        "The fastest rate the cell can reach",
+        "The reset voltage"
+      ],
+      "correct": 0,
+      "why": "Below the rheobase the voltage settles under the threshold."
+    },
+    {
+      "question": "Why can the Izhikevich model use a big time step?",
+      "options": [
+        "Its spike times barely change with the step size",
+        "It has no voltage",
+        "It ignores the input"
+      ],
+      "correct": 0,
+      "why": "At dt = 1 ms the spikes land within about 5 ms of a run with a 100 times smaller step."
+    },
+    {
+      "question": "A train has an ISI CV of 0.02. What kind of train is it?",
+      "options": [
+        "Very regular, like a clock",
+        "Random, like Poisson",
+        "Bursting"
+      ],
+      "correct": 0,
+      "why": "A CV near 0 means every interval is almost the same."
+    }
+  ]
+}

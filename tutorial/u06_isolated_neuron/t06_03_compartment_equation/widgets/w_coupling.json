@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_coupling",
+ "title": "Coupling between two compartments",
+ "caption": "Two cylinders side by side. Change their radii and lengths. G is the same both ways; the per-area couplings are not.",
+ "vars": [
+  {
+   "name": "a1",
+   "label": "radius 1",
+   "unit": "um",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "name": "L1",
+   "label": "length 1",
+   "unit": "um",
+   "min": 5,
+   "max": 200,
+   "step": 5,
+   "value": 40
+  },
+  {
+   "name": "a2",
+   "label": "radius 2",
+   "unit": "um",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "name": "L2",
+   "label": "length 2",
+   "unit": "um",
+   "min": 5,
+   "max": 200,
+   "step": 5,
+   "value": 40
+  },
+  {
+   "name": "rL",
+   "label": "r_L",
+   "unit": "ohm cm",
+   "min": 30,
+   "max": 400,
+   "step": 1,
+   "value": 100
+  }
+ ],
+ "outputs": [
+  {
+   "name": "g12",
+   "label": "coupling per area of 1",
+   "unit": "mS/cm2",
+   "expr": "1e3 * (a1 * 1e-4) * (a2 * 1e-4)^2 / (rL * (L1 * 1e-4) * ((a2 * 1e-4)^2 * (L1 * 1e-4) + (a1 * 1e-4)^2 * (L2 * 1e-4)))",
+   "digits": 3
+  },
+  {
+   "name": "g21",
+   "label": "coupling per area of 2",
+   "unit": "mS/cm2",
+   "expr": "1e3 * (a2 * 1e-4) * (a1 * 1e-4)^2 / (rL * (L2 * 1e-4) * ((a1 * 1e-4)^2 * (L2 * 1e-4) + (a2 * 1e-4)^2 * (L1 * 1e-4)))",
+   "digits": 3
+  },
+  {
+   "name": "G",
+   "label": "conductance G between them",
+   "unit": "nS",
+   "expr": "g12 * 2 * pi * (a1 * 1e-4) * (L1 * 1e-4) * 1e6",
+   "digits": 3
+  }
+ ],
+ "questions": [
+  {
+   "id": "book",
+   "prompt": "With equal compartments of a = 1 um and L = 40 um, what is the coupling per area?",
+   "answer": {
+    "value": 31.25,
+    "tol": 0.1,
+    "unit": "mS/cm2"
+   }
+  }
+ ]
+}

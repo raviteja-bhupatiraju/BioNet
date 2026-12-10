@@ -1,0 +1,125 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_leaky_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "leaky",
+        "type": "state_probe"
+      },
+      "label": "Probe: Leaky integrator (LIF) v"
+    },
+    "probe_perfect_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "perfect",
+        "type": "state_probe"
+      },
+      "label": "Probe: Perfect integrator v"
+    },
+    "probe_quadratic_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "quadratic",
+        "type": "state_probe"
+      },
+      "label": "Probe: Quadratic integrate-and-fire v"
+    },
+    "raster_leaky": {
+      "kind": {
+        "target": {
+          "node": "leaky",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Leaky integrator (LIF)"
+    },
+    "raster_perfect": {
+      "kind": {
+        "target": {
+          "node": "perfect",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Perfect integrator"
+    },
+    "raster_quadratic": {
+      "kind": {
+        "target": {
+          "node": "quadratic",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Quadratic integrate-and-fire"
+    }
+  },
+  "meta": {
+    "description": "A weak current of 60 pA makes a perfect integrator fire, leaves a leaky one silent and gives a quadratic one a slow beat.",
+    "title": "Leak or no leak: three ways to add up input"
+  },
+  "populations": {
+    "leaky": {
+      "component": "bionet.lif_curr",
+      "label": "Leaky integrator (LIF)",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 60.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "perfect": {
+      "component": "bionet.perfect_if",
+      "label": "Perfect integrator",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 60.0,
+        "t_ref": 2.0,
+        "v_floor": -90.0,
+        "v_reset": -65.0,
+        "v_th": -50.0
+      },
+      "size": 1
+    },
+    "quadratic": {
+      "component": "bionet.qif",
+      "label": "Quadratic integrate-and-fire",
+      "params": {
+        "c_m": 250.0,
+        "delta_v": 15.0,
+        "i_e": 60.0,
+        "tau_m": 20.0,
+        "v_peak": 0.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 2000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

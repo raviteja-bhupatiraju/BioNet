@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioNet student guide · BioNet</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#23232b;--muted:#63636f;--line:#e4e1d8;--accent:#3b5bdb;--accent-soft:#e8edff;--code:#f3f1ea;--note:#fff8e1;--note-line:#f2c94c;--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#17171d;--panel:#1f1f27;--ink:#e8e8ee;--muted:#a2a2b0;--line:#33333e;--accent:#8ea2ff;--accent-soft:#272a44;--code:#262630;--note:#2d2a1b;--note-line:#a3801f;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:14px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
+.doc{color:var(--muted);font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:flex;gap:40px;width:100%;margin:0;padding:28px 32px 80px;align-items:flex-start}
+.toc{position:sticky;top:76px;flex:0 0 250px;max-height:calc(100vh - 100px);overflow:auto;font-size:.88em;padding-right:6px}
+.toc-h{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:.78em;letter-spacing:.08em;margin-bottom:8px}
+.toc ul{list-style:none;margin:0;padding-left:12px;border-left:1px solid var(--line)}
+.toc>ul{padding-left:0;border:0}
+.toc a{display:block;padding:3px 8px;color:var(--muted);text-decoration:none;border-radius:6px;line-height:1.35}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+main{flex:1 1 auto;min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 44px;box-shadow:var(--shadow)}
+h1,h2,h3,h4{line-height:1.25;margin:1.7em 0 .5em;font-weight:650}
+h1{font-size:2.05em;margin-top:0;letter-spacing:-.01em}
+h2{font-size:1.45em;padding-top:.5em;border-top:1px solid var(--line)}
+h1+h2,h1+p+h2{border-top:0}
+h3{font-size:1.15em}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:2px}
+img{max-width:min(100%,1400px);height:auto;display:block;margin:1em auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+code{background:var(--code);padding:.12em .38em;border-radius:5px;font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto;border:1px solid var(--line);line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1.2em 0;padding:.6em 1.1em;background:var(--note);border-left:4px solid var(--note-line);border-radius:0 10px 10px 0}
+blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:1.2em 0}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;font:.85em ui-monospace,Consolas,monospace}
+footer{color:var(--muted);font-size:.82em;text-align:center;margin-top:22px}
+@media (max-width:900px){.toc{display:none}.wrap{padding:16px 12px 60px}article{padding:22px 18px;border-radius:10px}}
+@media print{.top,.toc,footer{display:none}body{background:#fff;color:#000}article{border:0;box-shadow:none;padding:0}.wrap{display:block;padding:0}}
+hr+h2{border-top:0;padding-top:0}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">BioNet</a><span class="doc">BioNet
+student guide</span></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><div class="toc-h">On this page</div>
+<ul>
+<li><a href="#bionet-student-guide" id="toc-bionet-student-guide">BioNet
+student guide</a>
+<ul>
+<li><a href="#1-your-first-five-minutes" id="toc-1-your-first-five-minutes">1. Your first five minutes</a></li>
+<li><a href="#2-home" id="toc-2-home">2. Home</a></li>
+<li><a href="#3-the-bench" id="toc-3-the-bench">3. The bench</a></li>
+<li><a href="#4-how-a-lesson-works" id="toc-4-how-a-lesson-works">4. How
+a lesson works</a></li>
+<li><a href="#5-the-path" id="toc-5-the-path">5. The path</a></li>
+<li><a href="#6-challenges-and-your-own-project" id="toc-6-challenges-and-your-own-project">6. Challenges and your own
+project</a></li>
+<li><a href="#7-building-on-your-own" id="toc-7-building-on-your-own">7.
+Building on your own</a></li>
+<li><a href="#8-lab-tools" id="toc-8-lab-tools">8. Lab tools</a></li>
+<li><a href="#9-the-textbook-track" id="toc-9-the-textbook-track">9. The
+Textbook track</a></li>
+<li><a href="#10-words-you-will-meet" id="toc-10-words-you-will-meet">10. Words you will meet</a></li>
+<li><a href="#11-keyboard-and-mouse" id="toc-11-keyboard-and-mouse">11.
+Keyboard and mouse</a></li>
+<li><a href="#12-your-data-stays-on-this-computer" id="toc-12-your-data-stays-on-this-computer">12. Your data stays on this
+computer</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<article>
+<h1 id="bionet-student-guide">BioNet student guide</h1>
+<p>BioNet lets you build small brains out of model neurons and watch
+them work. You don&#39;t need any biology, any maths or the textbook. You
+learn by doing: you guess what will happen, you build or change
+something, you run it, and you see.</p>
+<p>By the end of the path you will design your own circuits: a reflex, a
+rhythm, a decision, a memory, a circuit that learns, or something nobody
+has built before.</p>
+<p><strong>Contents</strong></p>
+<ol type="1">
+<li><a href="#1-your-first-five-minutes">Your first five
+minutes</a></li>
+<li><a href="#2-home">Home</a></li>
+<li><a href="#3-the-bench">The bench</a></li>
+<li><a href="#4-how-a-lesson-works">How a lesson works</a></li>
+<li><a href="#5-the-path">The path</a></li>
+<li><a href="#6-challenges-and-your-own-project">Challenges and your own
+project</a></li>
+<li><a href="#7-building-on-your-own">Building on your own</a></li>
+<li><a href="#8-lab-tools">Lab tools</a></li>
+<li><a href="#9-the-textbook-track">The Textbook track</a></li>
+<li><a href="#10-words-you-will-meet">Words you will meet</a></li>
+<li><a href="#11-keyboard-and-mouse">Keyboard and mouse</a></li>
+<li><a href="#12-your-data-stays-on-this-computer">Your data stays on
+this computer</a></li>
+</ol>
+<hr />
+<h2 id="1-your-first-five-minutes">1. Your first five minutes</h2>
+<ol type="1">
+<li>Start BioNet. It opens on <strong>Home</strong>.</li>
+<li>Press <strong>Start</strong> on the big card, &quot;Make your first
+neuron fire&quot;.</li>
+<li>The bench opens with one neuron in the middle and a card on the
+left. Turn the <strong>Push</strong> dial up slowly until the neuron
+lights up. Each time it lights up, that is a <strong>spike</strong>.
+Fire it slowly and you see each one; a neuron that fires fast glows
+steadily instead.</li>
+</ol>
+<p>That&#39;s it: you have made a neuron fire. The card then walks you
+through the rest of the lesson, one step at a time.</p>
+<p>After the first lesson BioNet asks whether you want to keep your
+progress under a name. You can type a nickname (it doesn&#39;t have to be
+your real name) and, if your teacher gave you one, a class code. You can
+also skip it.</p>
+<h2 id="2-home">2. Home</h2>
+<p>Home is where you choose what to do. It always shows one big button:
+<strong>Start</strong> the first time, then <strong>Continue</strong>
+with your next lesson.</p>
+<p>Below it are five tabs:</p>
+<ul>
+<li><strong>Path</strong>: the learning path, five stages and an open
+project (section 5). Each lesson is a row: ✓ done, ● next, ○ not yet.
+Nothing is locked; you may open any lesson.</li>
+<li><strong>Challenges</strong>: build puzzles with a clear goal, such
+as &quot;Build a bell that rings only when both buttons are pressed
+together&quot;. Each shows its goal and level, and <strong>Solved</strong>
+once you&#39;ve done it.</li>
+<li><strong>My networks</strong>: everything you build outside a lesson,
+saved automatically. Start a new one from <strong>Empty</strong> or from
+a template. Right-click a network to rename or delete it.</li>
+<li><strong>Explore</strong>: example networks to look at and remix.
+Search by plain words.</li>
+<li><strong>Textbook track</strong>: the full course that follows the
+textbook <em>Brain Simulation</em>. Optional (section 9).</li>
+</ul>
+<p>The round avatar button opens your <strong>Profile</strong>, the
+<strong>Student guide</strong> (this page) and, for teachers, the
+teacher pages.</p>
+<h2 id="3-the-bench">3. The bench</h2>
+<p>Everything happens on the bench.</p>
+<ul>
+<li><strong>Bench bar</strong> (top): <strong>⌂ Home</strong>, where you
+are (&quot;Spark › 1.1 Make it fire&quot;, or &quot;My network: Rhythm maker ✎&quot; to
+rename), the step dots of a lesson, Undo and Redo, <strong>Run /
+Pause</strong>, <strong>Step</strong>, the speed, the time, the
+<strong>Lab tools</strong> switch and <strong>⋯</strong> (more: restart
+or leave the lesson, show the answer, Go deeper, help, settings).</li>
+<li><strong>Left column</strong>: during a lesson, the <strong>guide
+card</strong>. It is the only place with instructions. Outside a lesson
+it shows the <strong>shelf</strong> of parts.</li>
+<li><strong>Canvas</strong> (middle): your network. A single neuron is
+drawn as a cell: its body fills up as its voltage climbs and lights up
+when it fires (a cell that fires fast glows steadily). Big groups are
+drawn as dots.</li>
+<li><strong>Scope</strong> (under the canvas): the spike rows (one row
+per neuron, a tick for every spike) and the voltage line of the neuron
+you are listening to. Click any group to listen to one of its
+neurons.</li>
+<li><strong>Details</strong> (right): appears when you select a part or
+a link. The few settings that matter come first, in plain words (Push,
+Size, Rate, Strength). Everything else is under <strong>More
+settings</strong>.</li>
+<li><strong>Coach line</strong> (bottom edge of the canvas): if
+something in your network can&#39;t work, for example a link with no
+synapses or a neuron that nothing drives, one line says so, with a
+button that fixes it.</li>
+</ul>
+<p><strong>Run</strong> is one button. The bench bar&#39;s Run and the
+card&#39;s Run are the same. Space also runs and pauses.</p>
+<h2 id="4-how-a-lesson-works">4. How a lesson works</h2>
+<p>Every lesson takes 5 to 10 minutes and has the same rhythm:</p>
+<ol type="1">
+<li><strong>Hook</strong>: something is already on the bench, ready to
+move.</li>
+<li><strong>Build or change</strong>: one action. Turn a dial, drop a
+part on a dashed outline, or draw a link.</li>
+<li><strong>Guess</strong>: a question with two or three answers about
+what your circuit will do. Guesses never cost anything. Lock in your
+guess, then press <strong>Run to see</strong>: the card shows what we
+measured, in words, and a wrong guess just tells you what to look
+at.</li>
+<li><strong>See</strong>: the card tells you where to look on the
+Scope.</li>
+<li><strong>Explain</strong>: what happened, in plain words, and why.
+Open <strong>Under the hood</strong> for the numbers, code and maths, if
+you want them.</li>
+<li><strong>Make it yours</strong>: a small change with a clear goal,
+such as &quot;make it fire 20 to 30 times a second&quot;.</li>
+</ol>
+<p>The card lists each goal as a line, for example &quot;The neuron fires 20
+to 30 times a second&quot;. Press <strong>Run</strong> to test; each line
+ticks when it holds, and after the run it says what we measured (&quot;we
+measured 24 times a second&quot;). The names on the card are the names on the
+canvas. Stuck? The <strong>hints</strong> come one at a time, and the
+last one gives the answer. Using hints or <strong>Show the
+answer</strong> is fine.</p>
+<p>On every step where you build, <strong>Complete the circuit</strong>
+(or Ctrl+Shift+Enter) adds whatever is still missing so you can run it
+at once; your own parts stay, Undo takes it back, and in a challenge or
+the project your work says the app completed it and the end card offers
+<strong>Now try it yourself</strong>.</p>
+<p><strong>Building inside lessons.</strong> Some steps show a dashed
+outline or a dashed arrow on the canvas. Drag the matching part from the
+shelf onto the outline, or drag from one part to another to draw the
+link. The new part gets the right settings by itself.</p>
+<p><strong>Go deeper</strong> (in ⋯ or on the card) opens a reading in
+the right column, with links to the Textbook track.</p>
+<p>When you finish a lesson, the card says what you can now do and
+offers <strong>Next lesson ▶</strong> and <strong>Remix this ✎</strong>,
+which copies the lesson&#39;s network into My networks for you to play
+with.</p>
+<h2 id="5-the-path">5. The path</h2>
+<p>Each stage takes about one class period.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>You learn</th>
+<th>Lessons</th>
+<th>Challenges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Spark</strong>: one neuron</td>
+<td>A neuron fills up, fires at a firing line and resets. More push
+means more spikes, not bigger ones. It leaks, so a weak push never fires
+it. It has a speed limit. Random input makes it fire irregularly.</td>
+<td>Make it fire · Louder means faster · Random rain · The leaky bucket
+· The speed limit</td>
+<td>Metronome · Exactly five · Late bloomer</td>
+</tr>
+<tr>
+<td><strong>2 Connect</strong>: neurons talk</td>
+<td>A spike crosses a synapse and gives the next neuron a small bump.
+Many bumps must arrive together. Links excite or inhibit. Timing
+matters. A volley can hop from group to group.</td>
+<td>A message across the gap · Strength in numbers · Excite or inhibit ·
+Timing is everything · Dominoes</td>
+<td>Domino 4 · Doorbell · Count to two · Fast drummer · Louder goes
+first</td>
+</tr>
+<tr>
+<td><strong>3 Circuits with a job</strong></td>
+<td>A reflex is a short circuit with a brake on the opposite muscle.
+Excitation feeding itself runs away; inhibition keeps it calm. Two
+tiring neurons that inhibit each other take turns.</td>
+<td>The knee-jerk · Runaway! · Brakes keep it calm · A beat from a
+pair</td>
+<td>Calm the crowd · Walker · Veto · Attention gate · Knee-jerk ·
+Heartbeat · Under pressure</td>
+</tr>
+<tr>
+<td><strong>4 Decide and remember</strong></td>
+<td>A shared referee turns a small difference into a clear winner. A
+group that excites itself keeps firing after the cue: a memory.
+Inhibition can switch it off.</td>
+<td>The referee · Close race, clear winner · A memory that keeps itself
+going · The on/off switch</td>
+<td>Referee · Underdog · Light switch · Remember the winner</td>
+</tr>
+<tr>
+<td><strong>5 Learn</strong></td>
+<td>A link grows when its sender fires just before the listener and
+shrinks when it fires just after. So a neuron learns which inputs
+predict its firing.</td>
+<td>Fire together, wire together · Before or after? · Finding the
+pattern · Teach a reflex (Pavlov&#39;s bell)</td>
+<td>Pavlov&#39;s bell · Pattern detective</td>
+</tr>
+<tr>
+<td><strong>Your own network</strong></td>
+<td>Design, build, test and explain a circuit of your own.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-challenges-and-your-own-project">6. Challenges and your own
+project</h2>
+<p>A <strong>challenge</strong> gives you a goal and some fixed parts,
+and you build the rest. Some start from an empty bench (&quot;Walker: build
+two neurons that take turns&quot;). The shelf shows only the parts you need;
+other parts are greyed with &quot;Not needed in this lesson&quot;. After you solve
+it, write two sentences in <strong>Explain it</strong>: how does your
+circuit work?</p>
+<p><strong>Your own network</strong> is the last step of the path. Pick
+a job you can say in one sentence (a creature that turns toward light, a
+heartbeat that speeds up when scared, a rock-paper-scissors chooser, or
+your own idea), then:</p>
+<ol type="1">
+<li>write what your circuit does,</li>
+<li>plan it: list your groups and your links before you build,</li>
+<li>build it and run it (it must have at least two linked neurons, and
+something must fire),</li>
+<li>explain how it works using at least three course words,</li>
+<li>test one prediction: &quot;I predict that if I change X, then Y will
+happen, because Z&quot;,</li>
+<li>write what surprised you and what you would add next.</li>
+</ol>
+<p>Go deeper on the project card shows the rubric your teacher may use.
+When you are done, press <strong>Hand in my work</strong> (section
+12).</p>
+<h2 id="7-building-on-your-own">7. Building on your own</h2>
+<p>Open the bench from Home (<strong>Open the bench and build</strong>,
+or <strong>My networks → Empty</strong>).</p>
+<p><strong>The shelf</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neuron</strong></td>
+<td>One model neuron. Give it a <strong>Push</strong> in Details to make
+it fire.</td>
+</tr>
+<tr>
+<td><strong>Tiring neuron</strong></td>
+<td>A neuron that gets a little tired with every spike, so it slows
+down. Use it for rhythms.</td>
+</tr>
+<tr>
+<td><strong>Random spikes</strong></td>
+<td>Spikes at random moments: input from many other neurons.
+<strong>Starts at</strong> and <strong>Stops at</strong> in Details time
+it, like a cue.</td>
+</tr>
+<tr>
+<td><strong>Steady beat</strong></td>
+<td>Spikes like a clock. You meet it in lesson 2.5 as the
+pacemaker.</td>
+</tr>
+<tr>
+<td><strong>One spike</strong></td>
+<td>Exactly one spike at a time you choose (its <strong>When</strong>),
+like pressing a button. You use two of them in lesson 2.4.</td>
+</tr>
+<tr>
+<td><strong>Excite</strong>, <strong>Inhibit</strong>,
+<strong>Learn</strong></td>
+<td>The kind of link you draw next. Inhibit works like a brake. A Learn
+link is drawn dashed; it starts weak and grows when its spikes help the
+next cell fire. While it runs, its wire gets thicker and its label says
+how it changed (&quot;Learn · 0.3 → 2.4 nS&quot;).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>More parts</strong> opens the full library of 68 components
+(some need the full engine). Search the shelf with plain words: &quot;one
+spike&quot;, &quot;brake&quot;, &quot;take turns&quot;, &quot;rhythm&quot;.</p>
+<p><strong>Building</strong>: click or drag a part onto the canvas. Drag
+from one part to another to draw a link of the chosen kind. Select a
+link to switch it between <strong>Excite</strong>,
+<strong>Inhibit</strong> and <strong>Learn</strong> and set its
+<strong>Strength</strong>. New links start with a strength that works
+for their size: one neuron linked to one neuron fires it, one to many
+still works. Select a neuron and set its <strong>Size</strong> in
+Details to make it a group.</p>
+<p><strong>Measuring</strong>: once the network runs, every group shows
+how often its cells fire, in spikes a second (&quot;12 /s&quot;, over the last
+second). If your circuit does not do its job, <strong>Circuit not doing
+its job? A checklist</strong> in the Coach&#39;s place (and on the card of
+every build challenge and the project) opens <strong>When your circuit
+doesn&#39;t work</strong>: nothing fires, everything fires flat out, a link
+does nothing, a Learn link works before training.</p>
+<p>Your networks save themselves into <strong>My networks</strong> a few
+seconds after every change. There is no save dialog.</p>
+<h2 id="8-lab-tools">8. Lab tools</h2>
+<p>The <strong>Lab tools</strong> switch in the bench bar turns on the
+researcher&#39;s tools: protocols (timed changes during a run), parameter
+sweeps, instruments (phase plane, f-I curve and more), the run log,
+export, the engine and random seed, the full menus and the status bar.
+Turn it off again for the simple bench. You don&#39;t need Lab tools for any
+lesson on the path.</p>
+<h2 id="9-the-textbook-track">9. The Textbook track</h2>
+<p>The Textbook track is the full 78-lesson course that follows
+<em>Brain Simulation</em> (A. S. Maida) chapter by chapter, with the
+equations, numerical methods and figure re-creations. It is optional.
+Many path lessons link to it from <strong>Go deeper</strong> (&quot;Textbook
+lesson 2.5&quot;). Most of its lessons from Unit 2 onward need the full
+engine, which the standard installer includes.</p>
+<h2 id="10-words-you-will-meet">10. Words you will meet</h2>
+<p>Under each card, <strong>Key words</strong> shows the new words as
+small chips: hover one to see what it means. Hover a dial&#39;s unit (pA,
+nS, ms) to see what the unit means. The most important ones:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>spike</strong></td>
+<td>A tiny, brief electric pulse. Neurons talk in spikes.</td>
+</tr>
+<tr>
+<td><strong>voltage</strong></td>
+<td>A neuron&#39;s electrical level. It climbs as the neuron fills with
+charge.</td>
+</tr>
+<tr>
+<td><strong>firing line</strong> (threshold)</td>
+<td>The voltage at which a neuron fires a spike.</td>
+</tr>
+<tr>
+<td><strong>push</strong></td>
+<td>A steady current fed into a neuron, counted in pA (picoamperes, a
+tiny unit of current).</td>
+</tr>
+<tr>
+<td><strong>leak</strong></td>
+<td>Charge trickling out of the neuron. It stops a weak push from ever
+firing it.</td>
+</tr>
+<tr>
+<td><strong>synapse</strong></td>
+<td>The tiny gap where a link passes a spike to the next neuron as a
+small bump. A link&#39;s strength is counted in nS.</td>
+</tr>
+<tr>
+<td><strong>mV, ms</strong></td>
+<td>Millivolts (a neuron&#39;s voltage moves by a few tens of mV) and
+milliseconds (a spike lasts about 1 ms).</td>
+</tr>
+<tr>
+<td><strong>excite / inhibit</strong></td>
+<td>A link that pushes the listener&#39;s voltage up, or down like a
+brake.</td>
+</tr>
+<tr>
+<td><strong>volley</strong></td>
+<td>Many neurons of a group firing together.</td>
+</tr>
+<tr>
+<td><strong>tiring neuron</strong></td>
+<td>A neuron that slows down as it keeps firing (adaptation).</td>
+</tr>
+<tr>
+<td><strong>Learn link</strong></td>
+<td>A link that grows when its sender fires just before its listener
+(STDP).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-keyboard-and-mouse">11. Keyboard and mouse</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run / pause</td>
+<td>Space, or Run in the bench bar</td>
+</tr>
+<tr>
+<td>One time step</td>
+<td>Step, or the <code>.</code> key</td>
+</tr>
+<tr>
+<td>Undo / redo</td>
+<td>Ctrl+Z / Ctrl+Y</td>
+</tr>
+<tr>
+<td>Move around the canvas</td>
+<td>Drag the empty background with the right mouse button</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Mouse wheel</td>
+</tr>
+<tr>
+<td>Listen to a neuron</td>
+<td>Click its group</td>
+</tr>
+<tr>
+<td>Fit everything in view</td>
+<td>F</td>
+</tr>
+<tr>
+<td>Delete the selection</td>
+<td>Delete or Backspace</td>
+</tr>
+<tr>
+<td>Close Details or a drawer</td>
+<td>Esc, or click the empty canvas</td>
+</tr>
+<tr>
+<td>Network actions (add, select, probe, connect)</td>
+<td>Ctrl+K</td>
+</tr>
+<tr>
+<td>All keys and mouse gestures</td>
+<td>F1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-your-data-stays-on-this-computer">12. Your data stays on this
+computer</h2>
+<p>BioNet makes no network connections: no account, no cloud, no
+tracking. Your progress lives in your profile on this computer, and your
+networks in <strong>My networks</strong> (your Documents folder,
+<code>BioNet</code>). To hand in a challenge or your project, press
+<strong>Hand in my work</strong> on its end card (or on its card on
+Home) and tell your teacher. The file is saved in
+<code>Documents\BioNet\Hand-ins</code>. To move your progress to another
+computer, use <strong>Export my progress</strong> in your Profile.</p>
+</article>
+<footer>BioNet documentation. This page is a self-contained file: it works offline and needs no extra software.</footer>
+</main>
+</div>
+</body>
+</html>

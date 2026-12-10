@@ -1,0 +1,464 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_vp_0_h_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h_inf",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV h_inf"
+    },
+    "probe_vp_0_m_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m_inf",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV m_inf"
+    },
+    "probe_vp_0_n_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n_inf",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV n_inf"
+    },
+    "probe_vp_0_tau_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_h",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV tau_h"
+    },
+    "probe_vp_0_tau_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_m",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV tau_m"
+    },
+    "probe_vp_0_tau_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_n",
+        "target": "vp_0",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 0 mV tau_n"
+    },
+    "probe_vp_20_h_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h_inf",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV h_inf"
+    },
+    "probe_vp_20_m_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m_inf",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV m_inf"
+    },
+    "probe_vp_20_n_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n_inf",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV n_inf"
+    },
+    "probe_vp_20_tau_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_h",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV tau_h"
+    },
+    "probe_vp_20_tau_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_m",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV tau_m"
+    },
+    "probe_vp_20_tau_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_n",
+        "target": "vp_20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 20 mV tau_n"
+    },
+    "probe_vp_40_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV h"
+    },
+    "probe_vp_40_h_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h_inf",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV h_inf"
+    },
+    "probe_vp_40_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV m"
+    },
+    "probe_vp_40_m_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m_inf",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV m_inf"
+    },
+    "probe_vp_40_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV n"
+    },
+    "probe_vp_40_n_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n_inf",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV n_inf"
+    },
+    "probe_vp_40_tau_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_h",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV tau_h"
+    },
+    "probe_vp_40_tau_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_m",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV tau_m"
+    },
+    "probe_vp_40_tau_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_n",
+        "target": "vp_40",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 40 mV tau_n"
+    },
+    "probe_vp_60_h_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h_inf",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV h_inf"
+    },
+    "probe_vp_60_m_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m_inf",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV m_inf"
+    },
+    "probe_vp_60_n_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n_inf",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV n_inf"
+    },
+    "probe_vp_60_tau_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_h",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV tau_h"
+    },
+    "probe_vp_60_tau_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_m",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV tau_m"
+    },
+    "probe_vp_60_tau_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_n",
+        "target": "vp_60",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = 60 mV tau_n"
+    },
+    "probe_vp_m20_h_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h_inf",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV h_inf"
+    },
+    "probe_vp_m20_m_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m_inf",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV m_inf"
+    },
+    "probe_vp_m20_n_inf": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n_inf",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV n_inf"
+    },
+    "probe_vp_m20_tau_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_h",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV tau_h"
+    },
+    "probe_vp_m20_tau_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_m",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV tau_m"
+    },
+    "probe_vp_m20_tau_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "tau_n",
+        "target": "vp_m20",
+        "type": "state_probe"
+      },
+      "label": "Probe: V' = -20 mV tau_n"
+    }
+  },
+  "meta": {
+    "description": "Holding the voltage at five levels shows how fast and how far the sodium and potassium gates move.",
+    "title": "Voltage clamp: gating curves"
+  },
+  "populations": {
+    "vp_0": {
+      "component": "book.hh_vclamp",
+      "label": "V' = 0 mV",
+      "params": {
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "phi": 1.0,
+        "v_cmd": -65.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "vp_20": {
+      "component": "book.hh_vclamp",
+      "label": "V' = 20 mV",
+      "params": {
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "phi": 1.0,
+        "v_cmd": -45.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "vp_40": {
+      "component": "book.hh_vclamp",
+      "label": "V' = 40 mV",
+      "params": {
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "phi": 1.0,
+        "v_cmd": -25.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "vp_60": {
+      "component": "book.hh_vclamp",
+      "label": "V' = 60 mV",
+      "params": {
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "phi": 1.0,
+        "v_cmd": -5.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    },
+    "vp_m20": {
+      "component": "book.hh_vclamp",
+      "label": "V' = -20 mV",
+      "params": {
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "phi": 1.0,
+        "v_cmd": -85.0,
+        "v_rest": -65.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 50.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.05,
+    "seed": 1
+  }
+}

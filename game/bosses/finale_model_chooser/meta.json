@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.finale_model_chooser",
+  "tier": "R0j",
+  "needs": [],
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "case1_choose": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "case1_run": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "case2_choose": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "case2_run": {
+      "plan": [
+        "S3"
+      ]
+    },
+    "case3_choose": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "case3_run": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "case4_choose": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "case4_run": {
+      "plan": [
+        "S5"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S6"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "case1_run",
+      "condition": "mean_rate of lif in [20, 100)",
+      "value": 475.0,
+      "tol": 0.001
+    },
+    {
+      "step": "case2_run",
+      "condition": "(trace_mean of hh_drug.v",
+      "value": 5.179922,
+      "tol": 0.001
+    },
+    {
+      "step": "case3_run",
+      "condition": "(trace_max of dend[80].v",
+      "value": 0.020668,
+      "tol": 0.0001
+    },
+    {
+      "step": "case3_run",
+      "condition": "(crossing_time of dend[80].v",
+      "value": 13.78152,
+      "tol": 0.001
+    },
+    {
+      "step": "case4_run",
+      "condition": "mean_rate of fhn in [40, 100)",
+      "value": 83.333333,
+      "tol": 0.001
+    }
+  ]
+}

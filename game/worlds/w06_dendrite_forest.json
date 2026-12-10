@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "w6",
+  "unit": 6,
+  "title": "Dendrite Forest",
+  "tagline": "Build a whole neuron from little pieces.",
+  "story": "Every tree here is a neuron. Cut it into small pieces, and you can simulate it all.",
+  "color": "success",
+  "icon": "tree",
+  "pages": [
+    203,
+    251
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t06_01_myelin",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t06_02_compartment_length",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t06_03_compartment_equation",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig6_19",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_03_compartment_equation"
+    },
+    {
+      "id": "mg_slip_p214",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_03_compartment_equation"
+    },
+    {
+      "id": "bionet.tutorial.t06_04_active_compartments",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig6_20",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_04_active_compartments"
+    },
+    {
+      "id": "bionet.tutorial.t06_05_compartment_accuracy",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t06_06_myelinated_axon",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.15_book_ch6_compartments",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t06_06_myelinated_axon"
+    },
+    {
+      "id": "bionet.game.lab_myelin_wrap",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t06_06_myelinated_axon"
+    },
+    {
+      "id": "bionet.tutorial.t06_07_branching",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t06_08_branched_example",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig6_21",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_08_branched_example"
+    },
+    {
+      "id": "bionet.tutorial.t06_09_hines_algorithm",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_hines_back",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_09_hines_algorithm"
+    },
+    {
+      "id": "mg_seq_hines_elim",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_09_hines_algorithm"
+    },
+    {
+      "id": "mg_slip_p234",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_09_hines_algorithm"
+    },
+    {
+      "id": "bionet.tutorial.t06_10_whole_neuron",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_twin_a",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_10_whole_neuron"
+    },
+    {
+      "id": "mg_seq_twin_b",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t06_10_whole_neuron"
+    },
+    {
+      "id": "bionet.game.boss.b6_build_neuron",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_total_runs",
+            "n": 8
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "no_hints",
+          "kind": "no_hints",
+          "medal": "gold",
+          "text": "Beat the boss with no hints"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 6",
+    "entries": [
+      {
+        "author": "Mascagni and Sherman",
+        "year": 1998,
+        "title": "Numerical Methods for Neuronal Modeling"
+      },
+      {
+        "author": "Hines",
+        "year": 1984,
+        "title": "Efficient Computation of Branched Nerve Equations"
+      }
+    ]
+  }
+}

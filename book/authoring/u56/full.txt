@@ -1,0 +1,451 @@
+== tutorial/u01_brain_as_computer/t01_01_computing_element (bionet.tutorial.t01_01_computing_element) engine julia
+  LINT info: mean sentence length 9.30 over 57 sentences
+  step parts [narrative] Ungraded seed None
+  step numbers [narrative] Ungraded seed None
+  step predict_spike_size [prediction] Passed seed None
+    obs  v_max of patch_a in [0, 100) ms -> Some(39.66150665283203)
+    obs  v_max of patch_b in [0, 100) ms -> Some(40.228614807128906)
+    obs  spike_count of patch_a in [0, 100) ms -> Some(6.0)
+    obs  spike_count of patch_b in [0, 100) ms -> Some(7.0)
+  step all_or_none [checkpoint] Passed seed None
+    ok   v_max of patch_a in [0, 10) ms in [39, 40.3] -> Some(39.66150665283203)
+    ok   v_max of patch_b in [0, 10) ms in [39.6, 40.9] -> Some(40.228614807128906)
+    ok   v_max of patch_a in [50, 100) ms in [30, 31.3] -> Some(30.67562484741211)
+    ok   v_max of patch_b in [50, 100) ms in [29.8, 31.1] -> Some(30.424694061279297)
+    ok   spike_count of patch_a in [0, 100) ms = 6 +/- 0 -> Some(6.0)
+    ok   spike_count of patch_b in [0, 100) ms = 7 +/- 0 -> Some(7.0)
+    ok   (trace_max of patch_a.v in [50, 100) ms) - (trace_max of patch_b.v in [50, 100) ms) in [-1, 1] -> Some(0.2509307861328125)
+  step below_threshold [manipulation] Passed seed None
+    ok   control patch_a.i_e in [0, 1000] -> Some(200.0)
+    ok   set patch_a.i_e = 200 +/- 1 -> Some(200.0)
+    ok   spike_count of patch_a in [0, 100) ms <= 0 -> Some(0.0)
+    ok   v_max of patch_a in [0, 100) ms in [-61, -59] -> Some(-60.0424690246582)
+    ok   trace_last of patch_a.v in [90, 100) ms in [-64.1, -62.9] -> Some(-63.482418060302734)
+  step trigger_zone [narrative] Ungraded seed None
+  step why_rate [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_02_synapse_dale (bionet.tutorial.t01_02_synapse_dale) engine any
+  LINT info: mean sentence length 7.41 over 68 sentences
+  step cleft [narrative] Ungraded seed None
+  step predict_sign [prediction] Passed seed None
+    obs  v_max of listener_e in [28.75, 60) ms -> Some(-57.33924102783203)
+    obs  v_max of listener_i in [35, 42) ms -> Some(-68.05874633789063)
+  step epsp_ipsp [checkpoint] Passed seed None
+    ok   v_max of listener_e in [0, 28.75) ms = -65 +/- 0.01 -> Some(-65.0)
+    ok   v_max of listener_e in [28.75, 60) ms = -57.339 +/- 0.05 -> Some(-57.33924102783203)
+    ok   v_max of listener_i in [28.75, 60) ms < -65 -> Some(-65.11969757080078)
+    ok   v_max of listener_i in [35, 42) ms = -68.059 +/- 0.05 -> Some(-68.05874633789063)
+    ok   trace_min of listener_i.v in [28.75, 60) ms = -68.284 +/- 0.05 -> Some(-68.28376007080078)
+  step dale [narrative] Ungraded seed None
+  step predict_learning_sign [prediction] Passed seed None
+    obs  v_max of listener_e in [28.75, 60) ms -> Some(-57.33924102783203)
+  step weaker_not_negative [manipulation] Passed seed None
+    ok   control sender_to_e.weight in [0, 5] -> Some(0.0)
+    ok   set sender_to_e.weight = 0 +/- 0.01 -> Some(0.0)
+    ok   v_max of listener_e in [0, 60) ms = -65 +/- 0.01 -> Some(-65.0)
+  step ltp_ltd_preview [narrative] Ungraded seed None
+  step ann_vs_brain [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_03_speed_limits (bionet.tutorial.t01_03_speed_limits) engine any
+  LINT info: mean sentence length 9.08 over 60 sentences
+  step slow_parts [narrative] Ungraded seed None
+  step predict_ceiling [prediction] Passed seed None
+    obs  mean_rate of cell_a in [200, 1000) ms -> Some(455.0)
+  step ceiling [checkpoint] Passed seed None
+    ok   mean_rate of cell_a in [200, 1000) ms = 455 +/- 3 -> Some(455.0)
+    ok   mean_rate of cell_a in [200, 1000) ms < 500 -> Some(455.0)
+  step move_ceiling [challenge] Passed seed None
+    ok   control cell_a.t_ref in [0.5, 10] -> Some(5.0)
+    ok   mean_rate of cell_a in [200, 1000) ms in [180, 200] -> Some(192.5)
+  step predict_reading_time [prediction] Passed seed None
+    obs  spike_count of single in [0, 20) ms -> Some(1.0)
+    obs  mean_rate of single in [0, 20) ms -> Some(50.0)
+    obs  mean_rate of crowd in [0, 20) ms -> Some(58.0)
+  step crowd_reads_fast [checkpoint] Passed seed None
+    ok   mean_rate of crowd in [0, 20) ms in [36, 64] -> Some(58.0)
+    ok   mean_rate of single in [0, 1000) ms in [35, 65] -> Some(51.0)
+  step threshold_unit [narrative] Ungraded seed None
+  step hundred_steps [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_04_cortex_map (bionet.tutorial.t01_04_cortex_map) engine any
+  LINT info: mean sentence length 8.28 over 57 sentences
+  step sheets [narrative] Ungraded seed None
+  step areas [narrative] Ungraded seed None
+  step layers [narrative] Ungraded seed None
+  step pyramidal [narrative] Ungraded seed None
+  step predict_feedforward [prediction] Passed seed None
+    obs  first_spike_time of v1 in [0, 1000) ms -> Some(11.3)
+    obs  first_spike_time of v2 in [0, 1000) ms -> Some(18.8)
+  step two_areas [checkpoint] Passed seed None
+    ok   mean_rate of v1 in [200, 1000) ms in [48.75, 56.1] -> Some(51.8)
+    ok   first_spike_time of v2 in [0, 1000) ms in [13.8, 23.3] -> Some(18.8)
+    ok   (first_spike_time of v2 in [0, 1000) ms) - (first_spike_time of v1 in [0, 1000) ms) in [4, 8] -> Some(7.5)
+  step networks [narrative] Ungraded seed None
+  step binding [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_05_columns_maps (bionet.tutorial.t01_05_columns_maps) engine any
+  LINT info: mean sentence length 8.28 over 61 sentences
+  step columns [narrative] Ungraded seed None
+  step minicolumns [narrative] Ungraded seed None
+  step predict_no_brakes [prediction] Passed seed None
+    obs  mean_rate of exc in [200, 1000) ms -> Some(143.296875)
+    obs  isi_cv of exc in [200, 1000) ms -> Some(0.055121561650662725)
+  step balanced [checkpoint] Passed seed None
+    ok   setup inh.v_th = -50 -> Some(-50.0)
+    ok   mean_rate of exc in [200, 1000) ms in [6, 14] -> Some(9.73125)
+    ok   mean_rate of inh in [200, 1000) ms in [6, 14] -> Some(10.1125)
+    ok   isi_cv of exc in [200, 1000) ms in [0.45, 0.8] -> Some(0.6178081763434153)
+  step no_brakes [checkpoint] Passed seed None
+    ok   setup inh.v_th = 20 -> Some(20.0)
+    ok   spike_count of inh in [0, 1000) ms <= 0 -> Some(0.0)
+    ok   mean_rate of exc in [200, 1000) ms >= 100 -> Some(143.296875)
+    ok   isi_cv of exc in [200, 1000) ms <= 0.15 -> Some(0.055121561650662725)
+  step maps [narrative] Ungraded seed None
+  step center_surround [narrative] Ungraded seed None
+  step explore_rf [narrative] Ungraded seed None
+  step why_columns [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_06_population_code (bionet.tutorial.t01_06_population_code) engine any
+  LINT info: mean sentence length 8.29 over 52 sentences
+  step slow_but_many [narrative] Ungraded seed None
+  step predict_snapshot [prediction] Passed seed None
+    obs  spike_count of pop in [500, 501) ms -> Some(21.0)
+    obs  mean_rate of pop in [500, 501) ms -> Some(210.0)
+  step snapshot_rate [checkpoint] Passed seed None
+    ok   mean_rate of pop in [500, 501) ms in [120, 300] -> Some(210.0)
+    ok   mean_rate of pop in [0, 1000) ms in [190, 205] -> Some(198.54)
+  step adrian [narrative] Ungraded seed None
+  step predict_curve [prediction] Passed seed None
+    obs  mean_rate of adrian_1000 in [200, 1000) ms -> Some(135.0)
+    obs  mean_rate of adrian_5000 in [200, 1000) ms -> Some(322.5)
+  step adrian_curve [checkpoint] Passed seed None
+    ok   spike_count of adrian_150 in [0, 1000) ms <= 0 -> Some(0.0)
+    ok   mean_rate of adrian_250 in [200, 1000) ms = 28.75 +/- 1.5 -> Some(28.75)
+    ok   mean_rate of adrian_400 in [200, 1000) ms = 57.5 +/- 1.5 -> Some(57.5)
+    ok   mean_rate of adrian_1000 in [200, 1000) ms = 135 +/- 2 -> Some(135.0)
+    ok   mean_rate of adrian_5000 in [200, 1000) ms = 322.5 +/- 3 -> Some(322.5)
+  step codes [narrative] Ungraded seed None
+  step sigmoid [reflection] Ungraded seed None
+== tutorial/u01_brain_as_computer/t01_07_learning_memory (bionet.tutorial.t01_07_learning_memory) engine any
+  LINT info: mean sentence length 8.64 over 61 sentences
+  step hebb [narrative] Ungraded seed None
+  step predict_who_learns [prediction] Passed seed None
+    obs  first_spike_time of student_a in [2500, 2550) ms -> Some(2541.3)
+    obs  first_spike_time of student_b in [2500, 2550) ms -> Some(2545.9)
+  step learned [checkpoint] Passed seed None
+    ok   setup teacher.i_e = 212.5 -> Some(212.5)
+    ok   first_spike_time of teacher in [2500, 2550) ms = 2542.9 +/- 0.05 -> Some(2542.9)
+    ok   first_spike_time of student_a in [2500, 2550) ms = 2541.3 +/- 0.3 -> Some(2541.3)
+    ok   first_spike_time of student_b in [2500, 2550) ms = 2545.9 +/- 0.3 -> Some(2545.9)
+    ok   spike_count of student_a in [2500, 3000) ms >= 15 -> Some(20.0)
+    ok   spike_count of student_b in [2500, 3000) ms = 10 +/- 0 -> Some(10.0)
+  step no_teacher [manipulation] Passed seed None
+    ok   control teacher.i_e in [0, 400] -> Some(0.0)
+    ok   set teacher.i_e = 0 +/- 0.01 -> Some(0.0)
+    ok   spike_count of teacher in [0, 3000) ms <= 0 -> Some(0.0)
+    ok   spike_count of early in [0, 3000) ms = 600 +/- 0 -> Some(600.0)
+    ok   spike_count of student_a in [0, 3000) ms <= 0 -> Some(0.0)
+    ok   spike_count of student_b in [0, 3000) ms <= 0 -> Some(0.0)
+  step ltp_history [narrative] Ungraded seed None
+  step associative_memory [narrative] Ungraded seed None
+  step explore_memory [narrative] Ungraded seed None
+  step model_neuron [narrative] Ungraded seed None
+  step use_vs_cause [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_01_charge_ohm (bionet.tutorial.t02_01_charge_ohm) engine any
+  LINT info: mean sentence length 8.35 over 62 sentences
+  step charge_current [narrative] Ungraded seed None
+  step ohm [narrative] Ungraded seed None
+  step explore_ohm [narrative] Ungraded seed None
+  step predict_ohm [prediction] Passed seed None
+    obs  v_max of cell_a in [200, 300) ms -> Some(-57.000003814697266)
+  step ohm_check [checkpoint] Passed seed None
+    ok   setup cell_a.i_e = 100 -> Some(100.0)
+    ok   v_max of cell_a in [200, 300) ms = -57 +/- 0.05 -> Some(-57.000003814697266)
+  step predict_parallel [prediction] Passed seed None
+    obs  v_max of cell_a in [200, 300) ms -> Some(-57.000003814697266)
+  step double_area [manipulation] Passed seed None
+    ok   control cell_b.c_m in [100, 1000] -> Some(500.0)
+    ok   control cell_b.i_e in [0, 500] -> Some(100.0)
+    ok   set cell_b.c_m = 500 +/- 1 -> Some(500.0)
+    ok   set cell_b.i_e = 100 +/- 0.5 -> Some(100.0)
+    ok   v_max of cell_b in [200, 300) ms = -61 +/- 0.05 -> Some(-61.0)
+  step half_area [challenge] Passed seed None
+    ok   setup cell_b.i_e = 100 -> Some(100.0)
+    ok   control cell_b.c_m in [50, 1000] -> Some(125.0)
+    ok   v_max of cell_b in [200, 300) ms in [-49.1, -48.9] -> Some(-49.000003814697266)
+  step area_conductance [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_02_membrane_capacitor (bionet.tutorial.t02_02_membrane_capacitor) engine any
+  LINT info: mean sentence length 8.49 over 47 sentences
+  step plates [narrative] Ungraded seed None
+  step q_cv [narrative] Ungraded seed None
+  step predict_slope [prediction] Passed seed None
+    obs  v_max of cell_a in [0, 2.05) ms -> Some(-63.00996780395508)
+  step slope_check [checkpoint] Passed seed None
+    ok   v_max of cell_a in [0, 2.05) ms = -63.01 +/- 0.02 -> Some(-63.00996780395508)
+    ok   v_max of cell_a in [0, 10.05) ms = -55.246 +/- 0.02 -> Some(-55.24588394165039)
+  step bigger_c [manipulation] Passed seed None
+    ok   control cell_b.c_m in [100, 1000] -> Some(500.0)
+    ok   set cell_b.c_m = 500 +/- 1 -> Some(500.0)
+    ok   v_max of cell_b in [0, 2.05) ms = -64.005 +/- 0.02 -> Some(-64.0049819946289)
+  step rest [narrative] Ungraded seed None
+  step why_slow [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_03_rc_discharge (bionet.tutorial.t02_03_rc_discharge) engine julia
+  LINT info: mean sentence length 8.65 over 52 sentences
+  step kirchhoff [narrative] Ungraded seed None
+  step predict_one_tau [prediction] Passed seed None
+    obs  trace_at of rc.v at 3.6 ms -> Some(3.6787943840026855)
+  step decay [checkpoint] Passed seed None
+    ok   v_max of rc in [0, 20) ms in [9.9, 10] -> Some(9.972260475158691)
+    ok   trace_at of rc.v at 3.6 ms = 3.679 +/- 0.01 -> Some(3.6787943840026855)
+    ok   trace_at of rc.v at 18 ms = 0.067 +/- 0.005 -> Some(0.06737946718931198)
+  step double_r [manipulation] Passed seed None
+    ok   control rc.R in [0.0003, 0.005] -> Some(0.0024)
+    ok   set rc.R = 0.0024 +/- 0.00005 -> Some(0.0024)
+    ok   trace_at of rc.v at 3.6 ms = 6.065 +/- 0.01 -> Some(6.065306663513184)
+  step match_tau [challenge] Passed seed None
+    ok   setup rc.R = 0.08 -> Some(0.08)
+    ok   control rc.C in [10, 1000] -> Some(250.0)
+    ok   trace_at of rc.v at 20 ms in [3.6, 3.76] -> Some(3.6787943840026855)
+  step negative_start [manipulation] Passed seed None
+    ok   control rc.V0 in [-20, 20] -> Some(-10.0)
+    ok   set rc.V0 = -10 +/- 0.1 -> Some(-10.0)
+    ok   trace_at of rc.v at 3.6 ms = -3.679 +/- 0.01 -> Some(-3.6787943840026855)
+  step erratum [narrative] Ungraded seed None
+  step fraction [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_04_rc_battery (bionet.tutorial.t02_04_rc_battery) engine julia
+  LINT info: mean sentence length 9.45 over 53 sentences
+  step battery [narrative] Ungraded seed None
+  step predict_63 [prediction] Passed seed None
+    obs  v_max of cell_a in [0, 3.65) ms -> Some(-58.678794860839844)
+  step charge_curve [checkpoint] Passed seed None
+    ok   v_max of cell_a in [0, 3.65) ms = -58.679 +/- 0.02 -> Some(-58.678794860839844)
+    ok   v_max of cell_a in [0, 18.05) ms = -55.067 +/- 0.02 -> Some(-55.067378997802734)
+  step same_end_slower [challenge] Passed seed None
+    ok   control cell_b.i_e in [0, 300] -> Some(125.0)
+    ok   v_max of cell_b in [0, 20.05) ms = -58.679 +/- 0.05 -> Some(-58.678794860839844)
+    ok   v_max of cell_b in [0, 3.65) ms < -63 -> Some(-63.35270309448242)
+  step shift_only [narrative] Ungraded seed None
+  step predict_above [prediction] Passed seed None
+    obs  trace_at of rc.v at 3.6 ms -> Some(13.678794860839844)
+  step start_above [checkpoint] Passed seed None
+    ok   v_max of rc in [0, 20) ms in [19.7, 20] -> Some(19.726045608520508)
+    ok   trace_at of rc.v at 3.6 ms = 13.679 +/- 0.01 -> Some(13.678794860839844)
+    ok   trace_at of rc.v at 18 ms = 10.067 +/- 0.005 -> Some(10.067378997802734)
+  step two_roles [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_05_if_neuron (bionet.tutorial.t02_05_if_neuron) engine any
+  LINT info: mean sentence length 8.25 over 51 sentences
+  step if_circuit [narrative] Ungraded seed None
+  step if_equation [narrative] Ungraded seed None
+  step predict_fire_150 [prediction] Passed seed None
+    obs  spike_count of cell_a in [0, 1000) ms -> Some(0.0)
+    obs  v_max of cell_a in [500, 1000) ms -> Some(-53.0)
+  step saturation [checkpoint] Passed seed None
+    ok   setup cell_a.i_e = 150 -> Some(150.0)
+    ok   spike_count of cell_a in [0, 1000) ms <= 0 -> Some(0.0)
+    ok   v_max of cell_a in [500, 1000) ms = -53 +/- 0.05 -> Some(-53.0)
+  step predict_rheobase [prediction] Passed seed None
+    obs  spike_count of cell_a in [0, 1000) ms -> Some(0.0)
+  step around_rheobase [manipulation] Passed seed None
+    ok   control cell_a.i_e in [0, 500] -> Some(175.0)
+    ok   control cell_b.i_e in [0, 500] -> Some(200.0)
+    ok   set cell_a.i_e = 175 +/- 0.5 -> Some(175.0)
+    ok   set cell_b.i_e = 200 +/- 0.5 -> Some(200.0)
+    ok   spike_count of cell_a in [0, 1000) ms <= 0 -> Some(0.0)
+    ok   v_max of cell_a in [500, 1000) ms = -51 +/- 0.05 -> Some(-51.0)
+    ok   first_spike_time of cell_b in [0, 1000) ms = 55.5 +/- 0.3 -> Some(55.5)
+  step sign_convention [narrative] Ungraded seed None
+  step integrator [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_06_reset_refractory (bionet.tutorial.t02_06_reset_refractory) engine any
+  LINT info: mean sentence length 8.80 over 54 sentences
+  step reset [narrative] Ungraded seed None
+  step predict_first [prediction] Passed seed None
+    obs  first_spike_time of cell_a in [0, 1000) ms -> Some(4.2)
+  step clamp [checkpoint] Passed seed None
+    ok   first_spike_time of cell_a in [0, 1000) ms = 4.2 +/- 0.15 -> Some(4.2)
+    ok   v_max of cell_a in [4.25, 6.15) ms = -70 +/- 0.01 -> Some(-70.0)
+  step predict_tref0 [prediction] Passed seed None
+    obs  mean_rate of cell_a in [200, 1000) ms -> Some(135.0)
+  step tref_sweep [manipulation] Passed seed None
+    ok   control cell_a.t_ref in [0, 10] -> Some(5.0)
+    ok   set cell_a.t_ref = 5 +/- 0.01 -> Some(5.0)
+    ok   mean_rate of cell_a in [200, 1000) ms = 96.25 +/- 2 -> Some(96.25)
+  step two_ways [narrative] Ungraded seed None
+  step explore_refractory [narrative] Ungraded seed None
+  step which_method [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_07_isi_fi (bionet.tutorial.t02_07_isi_fi) engine any
+  LINT info: mean sentence length 8.15 over 75 sentences
+  step derive [narrative] Ungraded seed None
+  step predict_tau [prediction] Passed seed None
+    obs  first_spike_time of cell_a in [0, 1000) ms -> Some(20.0)
+  step isi_tau [manipulation] Passed seed None
+    ok   control cell_a.v_th in [-60, -40] -> Some(-52.36)
+    ok   set cell_a.v_th = -52.36 +/- 0.02 -> Some(-52.36)
+    ok   first_spike_time of cell_a in [0, 1000) ms = 20.1 +/- 0.3 -> Some(20.0)
+    ok   mean_rate of cell_a in [200, 1000) ms in [48, 51] -> Some(50.0)
+  step isi_2tau [challenge] Passed seed None
+    ok   control cell_a.v_th in [-60, -40] -> Some(-47.71)
+    ok   mean_rate of cell_a in [200, 1000) ms in [24, 26] -> Some(25.0)
+  step add_tref [manipulation] Passed seed None
+    ok   setup cell_a.v_th = -52.36 -> Some(-52.36)
+    ok   control cell_a.t_ref in [0, 5] -> Some(2.0)
+    ok   set cell_a.t_ref = 2 +/- 0.01 -> Some(2.0)
+    ok   mean_rate of cell_a in [200, 1000) ms in [44, 46.3] -> Some(45.0)
+  step predict_fi_shape [prediction] Passed seed None
+    obs  mean_rate of f5000 in [200, 1000) ms -> Some(908.75)
+    obs  mean_rate of g5000 in [200, 1000) ms -> Some(322.5)
+  step fi_two_curves [checkpoint] Passed seed None
+    ok   mean_rate of f300 in [200, 1000) ms = 42.5 +/- 1.5 -> Some(42.5)
+    ok   mean_rate of f1000 in [200, 1000) ms = 185 +/- 2 -> Some(185.0)
+    ok   mean_rate of f5000 in [200, 1000) ms = 908.75 +/- 5 -> Some(908.75)
+    ok   mean_rate of g300 in [200, 1000) ms = 38.75 +/- 1.5 -> Some(38.75)
+    ok   mean_rate of g1000 in [200, 1000) ms = 135 +/- 2 -> Some(135.0)
+    ok   mean_rate of g5000 in [200, 1000) ms = 322.5 +/- 3 -> Some(322.5)
+  step fi_sweep [checkpoint] Passed seed None
+    ok   sweep: 10 points recorded with the right parameters -> None
+    ok   first x where the curve exceeds 0 = 200 +/- 0 -> Some(200.0)
+    ok   violations of increasing order <= 0 -> Some(0.0)
+    ok   curve at x = 5000 = 322.5 +/- 3 -> Some(322.5)
+    sweep f-I curve, t_ref = 2 ms: [(150.0, Some(0.0)), (175.0, Some(0.0)), (200.0, Some(16.25)), (250.0, Some(28.75)), (300.0, Some(38.75)), (400.0, Some(57.5)), (600.0, Some(87.5)), (1000.0, Some(135.0)), (2000.0, Some(216.25)), (5000.0, Some(322.5))]
+  step fig27_note [narrative] Ungraded seed None
+  step irregular [narrative] Ungraded seed None
+  step invert [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_08_euler_methods (bionet.tutorial.t02_08_euler_methods) engine julia
+  LINT info: mean sentence length 8.64 over 61 sentences
+  step why_numeric [narrative] Ungraded seed None
+  step forward_euler [narrative] Ungraded seed None
+  step explore_euler [narrative] Ungraded seed None
+  step exp_euler [narrative] Ungraded seed None
+  step predict_who_early [prediction] Passed seed None
+    obs  first_spike_time of fe in [0, 5000) ms -> Some(2280.0)
+    obs  first_spike_time of ee in [0, 5000) ms -> Some(2320.0)
+    obs  first_spike_time of exact in [0, 5000) ms -> Some(2320.0)
+  step spike_times [checkpoint] Passed seed None
+    ok   first_spike_time of exact in [0, 5000) ms = 2320 +/- 0.5 -> Some(2320.0)
+    ok   first_spike_time of ee in [0, 5000) ms = 2320 +/- 0.5 -> Some(2320.0)
+    ok   first_spike_time of fe in [0, 5000) ms = 2280 +/- 0.5 -> Some(2280.0)
+    ok   (trace_at of ee.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0 +/- 0.001 -> Some(0.0)
+    ok   (trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 3.66 +/- 0.05 -> Some(3.70977783203125)
+  step predict_smaller [prediction] Passed seed None
+    obs  first_spike_time of fe in [0, 5000) ms -> Some(2302.0)
+  step smaller_step [checkpoint] Passed seed None
+    ok   dt_ms = 2 -> Some(2.0)
+    ok   first_spike_time of exact in [0, 5000) ms = 2304 +/- 0.5 -> Some(2304.0)
+    ok   first_spike_time of fe in [0, 5000) ms = 2302 +/- 0.5 -> Some(2302.0)
+    ok   (trace_at of fe.v at 1000 ms) - (trace_at of exact.v at 1000 ms) = 0.368 +/- 0.01 -> Some(0.36822509765625)
+  step real_units_step [narrative] Ungraded seed None
+  step when_fe [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_09_units_limits (bionet.tutorial.t02_09_units_limits) engine julia
+  LINT info: mean sentence length 7.78 over 63 sentences
+  step units [narrative] Ungraded seed None
+  step predict_tau56 [prediction] Passed seed None
+    obs  v_max of cell in [0, 56.05) ms -> Some(-42.87578201293945)
+  step predict_vinf [prediction] Passed seed None
+    obs  v_max of cell in [300, 400) ms -> Some(-30.0277156829834)
+  step real_units [checkpoint] Passed seed None
+    ok   v_max of cell in [0, 56.05) ms = -42.876 +/- 0.02 -> Some(-42.87578201293945)
+    ok   v_max of cell in [300, 400) ms = -30.03 +/- 0.05 -> Some(-30.0277156829834)
+  step too_simple [narrative] Ungraded seed None
+  step predict_patterns [prediction] Passed seed None
+    obs  spike_count of rs in [0, 300) ms -> Some(8.0)
+    obs  spike_count of ib in [0, 300) ms -> Some(11.0)
+    obs  spike_count of ch in [0, 300) ms -> Some(26.0)
+  step teaser_patterns [checkpoint] Passed seed None
+    ok   spike_count of rs in [0, 300) ms = 8 +/- 0 -> Some(8.0)
+    ok   spike_count of ib in [0, 300) ms = 11 +/- 0 -> Some(11.0)
+    ok   spike_count of ch in [0, 300) ms = 26 +/- 0 -> Some(26.0)
+    ok   (spike_count of ch in [0, 300) ms) - (spike_count of rs in [0, 300) ms) > 0 -> Some(18.0)
+  step cost [narrative] Ungraded seed None
+  step choose_model [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_10_izhikevich_model (bionet.tutorial.t02_10_izhikevich_model) engine julia
+  LINT info: mean sentence length 8.41 over 64 sentences
+  step two_variables [narrative] Ungraded seed None
+  step reset_rule [narrative] Ungraded seed None
+  step predict_rs [prediction] Passed seed None
+    obs  spike_count of rs in [0, 300) ms -> Some(3.0)
+  step rs [checkpoint] Passed seed None
+    ok   spike_count of rs in [0, 300) ms = 3 +/- 0 -> Some(3.0)
+    ok   spike_count of rs in [0, 30) ms <= 0 -> Some(0.0)
+    ok   spike_time of rs in [0, 300) ms = 94.2 +/- 2 -> Some(94.2)
+    ok   spike_time of rs in [0, 300) ms = 194.1 +/- 2 -> Some(194.1)
+    ok   spike_time of rs in [0, 300) ms = 294.7 +/- 2 -> Some(294.7)
+  step predict_ib [prediction] Passed seed None
+    obs  spike_count of ib in [0, 300) ms -> Some(5.0)
+  step ib [checkpoint] Passed seed None
+    ok   spike_count of ib in [0, 300) ms = 5 +/- 1 -> Some(5.0)
+    ok   spike_time of ib in [0, 300) ms = 48.5 +/- 2 -> Some(48.5)
+    ok   spike_time of ib in [0, 300) ms = 62.2 +/- 2 -> Some(62.2)
+    ok   spike_time of ib in [0, 300) ms = 90.3 +/- 2 -> Some(90.3)
+  step ch [checkpoint] Passed seed None
+    ok   spike_count of ch in [0, 300) ms in [26, 30] -> Some(28.0)
+  step make_burster [challenge] Passed seed None
+    ok   control burster.c in [-80, -40] -> Some(-56.0)
+    ok   control burster.d in [0, 300] -> Some(130.0)
+    ok   (spike_time of burster in [0, 300) ms) - (spike_time of burster in [0, 300) ms) < 15 -> Some(13.700000000000003)
+    ok   isi_mean of burster in [100, 300) ms > 25 -> Some(73.39999999999998)
+  step no_refractory [narrative] Ungraded seed None
+  step parameters_meaning [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_11_izh_program_stepsize (bionet.tutorial.t02_11_izh_program_stepsize) engine julia
+  LINT info: mean sentence length 8.56 over 64 sentences
+  step program [narrative] Ungraded seed None
+  step padding [narrative] Ungraded seed None
+  step two_orders [narrative] Ungraded seed None
+  step predict_dt1 [prediction] Passed seed None
+    obs  spike_count of rs70 in [0, 1000) ms -> Some(6.0)
+  step fine_step [checkpoint] Passed seed None
+    ok   dt_ms = 0.01 -> Some(0.01)
+    ok   spike_count of rs70 in [0, 1000) ms = 6 +/- 0 -> Some(6.0)
+    ok   spike_count of rs70_gs in [0, 1000) ms = 6 +/- 0 -> Some(6.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 200.05 +/- 0.02 -> Some(200.05)
+    ok   spike_time of rs70 in [0, 1000) ms = 347.85 +/- 0.02 -> Some(347.85)
+    ok   spike_time of rs70 in [0, 1000) ms = 495.7 +/- 0.02 -> Some(495.7)
+    ok   spike_time of rs70 in [0, 1000) ms = 643.55 +/- 0.02 -> Some(643.5500000000001)
+    ok   spike_time of rs70 in [0, 1000) ms = 791.4 +/- 0.02 -> Some(791.4)
+    ok   spike_time of rs70 in [0, 1000) ms = 939.26 +/- 0.02 -> Some(939.26)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 200.04 +/- 0.02 -> Some(200.04)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 347.8 +/- 0.02 -> Some(347.8)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 495.63 +/- 0.02 -> Some(495.63)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 643.46 +/- 0.02 -> Some(643.46)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 791.28 +/- 0.02 -> Some(791.28)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 939.12 +/- 0.02 -> Some(939.12)
+  step coarse_step [checkpoint] Passed seed None
+    ok   dt_ms = 1 -> Some(1.0)
+    ok   spike_count of rs70 in [0, 1000) ms = 6 +/- 0 -> Some(6.0)
+    ok   spike_count of rs70_gs in [0, 1000) ms = 6 +/- 0 -> Some(6.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 203 +/- 0.5 -> Some(203.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 350 +/- 0.5 -> Some(350.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 499 +/- 0.5 -> Some(499.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 649 +/- 0.5 -> Some(649.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 796 +/- 0.5 -> Some(796.0)
+    ok   spike_time of rs70 in [0, 1000) ms = 943 +/- 0.5 -> Some(943.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 202 +/- 0.5 -> Some(202.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 344 +/- 0.5 -> Some(344.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 490 +/- 0.5 -> Some(490.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 631 +/- 0.5 -> Some(631.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 775 +/- 0.5 -> Some(775.0)
+    ok   spike_time of rs70_gs in [0, 1000) ms = 919 +/- 0.5 -> Some(919.0)
+  step hybrid [narrative] Ungraded seed None
+  step instability [narrative] Ungraded seed None
+  step trust [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_12_poisson_trains (bionet.tutorial.t02_12_poisson_trains) engine any
+  LINT info: mean sentence length 9.20 over 54 sentences
+  step point_process [narrative] Ungraded seed None
+  step algorithm [narrative] Ungraded seed None
+  step explore_coin [narrative] Ungraded seed None
+  step predict_cv [prediction] Passed seed None
+    obs  mean_rate of trials in [0, 10000) ms -> Some(25.185)
+    obs  isi_cv of trials in [0, 10000) ms -> Some(0.9929976202410126)
+  step poisson_stats [checkpoint] Passed seed None
+    ok   mean_rate of trials in [0, 10000) ms in [23.6, 26.2] -> Some(25.185)
+    ok   isi_cv of trials in [0, 10000) ms in [0.94, 1.04] -> Some(0.9929976202410126)
+  step in_vivo [narrative] Ungraded seed None
+  step refractory_poisson [narrative] Ungraded seed None
+  step inhomogeneous [narrative] Ungraded seed None
+  step why_poisson [reflection] Ungraded seed None
+== tutorial/u02_idealized_neurons/t02_13_linear_ode (bionet.tutorial.t02_13_linear_ode) engine any
+  LINT info: mean sentence length 9.38 over 40 sentences
+  step simple_form [narrative] Ungraded seed None
+  step solution [narrative] Ungraded seed None
+  step explore_linear [narrative] Ungraded seed None
+  step predict_ab [prediction] Passed seed None
+    obs  v_max of cell_a in [0, 20) ms -> Some(-52.39447021484375)
+  step formula_check [checkpoint] Passed seed None
+    ok   v_max of cell_a in [0, 10.05) ms = -57.131 +/- 0.02 -> Some(-57.130611419677734)
+    ok   v_max of cell_a in [0, 20.05) ms = -52.358 +/- 0.02 -> Some(-52.35758972167969)
+  step further_reading [narrative] Ungraded seed None
+  step positive_a [reflection] Ungraded seed None
+ALL OK

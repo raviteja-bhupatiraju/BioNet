@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_dlambda",
+ "title": "The d-lambda rule",
+ "caption": "Pick a radius, a frequency and the core resistance. See lambda at that frequency and the longest sensible compartment.",
+ "vars": [
+  {
+   "name": "a_um",
+   "label": "radius a",
+   "unit": "um",
+   "min": 0.25,
+   "max": 10,
+   "step": 0.25,
+   "value": 1
+  },
+  {
+   "name": "f",
+   "label": "frequency f",
+   "unit": "Hz",
+   "min": 10,
+   "max": 1000,
+   "step": 10,
+   "value": 100,
+   "log": true
+  },
+  {
+   "name": "rL",
+   "label": "r_L",
+   "unit": "ohm cm",
+   "min": 30,
+   "max": 400,
+   "step": 1,
+   "value": 100
+  },
+  {
+   "name": "rm",
+   "label": "r_m (for lambda DC)",
+   "unit": "ohm cm2",
+   "min": 1000,
+   "max": 50000,
+   "step": 10,
+   "value": 3340,
+   "log": true
+  }
+ ],
+ "consts": [
+  {
+   "name": "cm",
+   "value": 1e-06,
+   "unit": "F/cm2",
+   "label": "c_m"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "lamf",
+   "label": "lambda_f",
+   "unit": "mm",
+   "expr": "0.5 * sqrt(2 * a_um * 1e-4 / (pi * f * rL * cm)) * 10",
+   "digits": 3
+  },
+  {
+   "name": "Lmax",
+   "label": "longest compartment, 0.1 lambda_f",
+   "unit": "um",
+   "expr": "lamf * 100",
+   "digits": 1
+  },
+  {
+   "name": "lamdc",
+   "label": "lambda DC",
+   "unit": "mm",
+   "expr": "10 * sqrt(a_um * 1e-4 * rm / (2 * rL))",
+   "digits": 3
+  }
+ ],
+ "questions": [
+  {
+   "id": "l100",
+   "prompt": "With the starting values, what is lambda_100?",
+   "answer": {
+    "value": 0.399,
+    "tol": 0.005,
+    "unit": "mm"
+   }
+  }
+ ]
+}

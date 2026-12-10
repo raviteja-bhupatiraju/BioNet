@@ -1,0 +1,34 @@
+== tutorial/u07_dynamical_systems/t07_04_fhn_excitability
+  predict_two_i [prediction] passed
+    ok  spike_count of fhn_rest in [2, 60) ms measured=0.000000
+    ok  spike_count of fhn_fire in [2, 60) ms measured=5.000000
+  rest [checkpoint] passed
+    ok  spike_count of fhn_rest in [2, 60) ms = 0 +/- 0 measured=0.000000
+    ok  trace_at of fhn_rest.x1 at 60 ms = 1.199408 +/- 0.005 measured=1.199408
+    ok  trace_at of fhn_rest.x2 at 60 ms = -0.62426 +/- 0.005 measured=-0.624260
+  fire [checkpoint] passed
+    ok  spike_count of fhn_fire in [0, 60) ms = 5 +/- 0 measured=5.000000
+    ok  crossing_period of fhn_fire.x1 in [15, 60) ms = 11.2279 +/- 0.05 measured=11.227885
+    ok  crossing_period of fhn_b.x1 in [15, 60) ms = 11.2279 +/- 0.05 measured=11.227881
+    ok  (trace_max of fhn_fire.x1 in [15, 60) ms) - (trace_max of fhn_b.x1 in [15, 60) ms) in [-0.01, 0.01] measured=0.000000
+  find_edge [challenge] passed
+    ok  control fhn_edge.I in [-0.36, 0.2] measured=-0.340000
+    ok  spike_count of fhn_edge in [100, 200) ms >= 5 measured=8.000000
+  LESSON PASSED
+== tutorial/u07_dynamical_systems/t07_05_other_systems
+  predict_lag [prediction] passed
+    ok  crossing_time of lv.x1 in [0, 10) ms measured=0.876253
+    ok  crossing_time of lv.x2 in [0, 10) ms measured=2.202000
+  lv_cycle [checkpoint] passed
+    ok  v_max of lv in [0, 40) ms = 3.51286 +/- 0.01 measured=3.512862
+    ok  (trace_max of lv.inv in [0, 40) ms) - (trace_min of lv.inv in [0, 40) ms) <= 0.0001 measured=0.000000
+    ok  (crossing_time of lv.x2 in [0, 10) ms) - (crossing_time of lv.x1 in [0, 10) ms) in [1.3, 1.35] measured=1.325747
+  predict_lorenz [prediction] passed
+    ok  trace_at of lz1.x1 at 40 ms measured=-8.855145
+    ok  trace_at of lz2.x1 at 40 ms measured=-2.671709
+  chaos [checkpoint] passed
+    ok  v_max of lz1 in [0, 40) ms < 30 measured=19.555040
+    ok  trace_min of lz1.x1 in [0, 40) ms > -30 measured=-17.391333
+    ok  (trace_at of lz1.x1 at 10 ms) - (trace_at of lz2.x1 at 10 ms) in [-0.00001, 0.00001] measured=0.000000
+    ok  (trace_at of lz1.x1 at 40 ms) - (trace_at of lz2.x1 at 40 ms) < -1 measured=-6.183436
+  LESSON PASSED

@@ -1,0 +1,19 @@
+[package]
+name = "bionet-analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure analysis library for BioNet: IR expression evaluator, spike/trace metrics, sweeps, 2-D phase-plane tools"
+autotests = false
+
+[dependencies]
+bionet-core = { path = "../bionet-core" }
+serde = { workspace = true }
+
+[dev-dependencies]
+bionet-dsl = { path = "../bionet-dsl" }
+bionet-codegen-julia = { path = "../bionet-codegen-julia" }
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

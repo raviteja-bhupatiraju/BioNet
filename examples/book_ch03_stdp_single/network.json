@@ -1,0 +1,170 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_g": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "post_trace",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell (trace) g_e_obs"
+    },
+    "probe_gd": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "post_direct",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell (direct) g_e_obs"
+    },
+    "raster_post": {
+      "kind": {
+        "target": {
+          "node": "post_trace",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Cell (trace)"
+    },
+    "raster_pre": {
+      "kind": {
+        "target": {
+          "node": "pre",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Presynaptic train"
+    }
+  },
+  "meta": {
+    "description": "One synapse learns from a 29 ms presynaptic train and a teacher: K rises at output spikes and falls at input spikes (Fig. 3.9).",
+    "title": "STDP on one synapse: direct and trace methods"
+  },
+  "populations": {
+    "drive": {
+      "component": "bionet.regular_input",
+      "label": "Teacher train, period 37 ms",
+      "params": {
+        "phase0": 0.649,
+        "rate": 0.0271
+      },
+      "size": 1
+    },
+    "post_direct": {
+      "component": "book.lif_cond",
+      "label": "Cell with the direct method",
+      "params": {},
+      "size": 1
+    },
+    "post_trace": {
+      "component": "book.lif_cond",
+      "label": "Cell with the trace method",
+      "params": {},
+      "size": 1
+    },
+    "pre": {
+      "component": "bionet.regular_input",
+      "label": "Presynaptic train, period 29 ms",
+      "params": {
+        "phase0": 0.66,
+        "rate": 0.0345
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "direct": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "STDP, direct method",
+      "params": {},
+      "post": {
+        "node": "post_direct",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_direct",
+      "weight": 2.0
+    },
+    "drive_direct": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Teacher synapse",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "post_direct",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "drive",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 100.0
+    },
+    "drive_trace": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Teacher synapse",
+      "params": {
+        "tau_syn": 0.5
+      },
+      "post": {
+        "node": "post_trace",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "drive",
+        "port": "spikes"
+      },
+      "synapse": "book.exp_cond_gen",
+      "weight": 100.0
+    },
+    "trace": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "STDP, trace method",
+      "params": {},
+      "post": {
+        "node": "post_trace",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.stdp_mult_alpha",
+      "weight": 2.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 200.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 1.0,
+    "seed": 1
+  }
+}

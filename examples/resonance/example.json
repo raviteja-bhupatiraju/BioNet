@@ -1,0 +1,53 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 1000.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 10,
+        "count_min": 10,
+        "pop": "clock_10hz"
+      },
+      {
+        "count_max": 20,
+        "count_min": 20,
+        "pop": "clock_20hz"
+      },
+      {
+        "count_max": 40,
+        "count_min": 40,
+        "pop": "clock_40hz"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "resonator_10hz"
+      },
+      {
+        "count_max": 10,
+        "count_min": 3,
+        "pop": "resonator_20hz"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "resonator_40hz"
+      }
+    ]
+  },
+  "one_line": "Three neurons that ring at 20 Hz get kicks at 10, 20 and 40 Hz, and only the matching rhythm makes one fire.",
+  "schema": 1,
+  "tags": [
+    "resonance",
+    "oscillation",
+    "timing"
+  ],
+  "title": "Resonance: the right rhythm wins",
+  "try_this": [
+    "Change f0 of the resonator driven at 40 Hz to 40 Hz. Does it start firing?",
+    "Shorten the Ringing fade time of the 20 Hz resonator to 20 ms. Can it still build up?",
+    "Probe y of all three resonators and compare how big their swings get."
+  ],
+  "what_to_watch": "A resonate-and-fire neuron is like a swing: after a kick it swings back and forth 20 times per second and slowly comes to rest. Kicks every 50 ms push it at just the right moment, the swing grows, and it fires every few kicks. Kicks at 40 Hz arrive half a swing late and cancel out. Kicks at 10 Hz are in step but too far apart, so the swing fades in between."
+}

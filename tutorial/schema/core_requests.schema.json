@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bionet-tutorial/core_requests.schema.json",
+  "title": "tutorial/u<UU>_<slug>/core_requests.json: a unit lane's additions to the shared files (owner: the unit lane; merged by L-tutorial-core)",
+  "description": "Merged with `python3 tutorial/schema/tools/merge_core_requests.py` (see docs/plans/l-tutorial-core.md). Every operation is idempotent, so the file can stay in place after a merge; the core lane empties it when the merge has landed in main.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "unit"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "unit": {"$ref": "common.schema.json#/$defs/unit_dir", "description": "Must equal the folder the file is in."},
+    "glossary_add": {"type": "array", "items": {"$ref": "glossary.schema.json#/$defs/term"}, "description": "New terms, or a full replacement of an existing term with the same name (case-insensitive)."},
+    "glossary_link": {
+      "type": "array",
+      "description": "Add lessons/pages to an existing term (union, sorted).",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["term"],
+        "properties": {
+          "term": {"type": "string"},
+          "lessons": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lesson_short_id"}},
+          "pages": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/page"}}
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "description": "Changes to coverage rows: 'add' targets to a row (by section key, figure id, table id or equation range), or 'set' (replace the row's targets).",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["row", "op", "targets"],
+        "properties": {
+          "row": {
+            "type": "object", "additionalProperties": false,
+            "description": "Exactly one key.",
+            "properties": {
+              "section": {"type": "string", "description": "coverage.json sections[].key"},
+              "figure": {"$ref": "common.schema.json#/$defs/figure_id"},
+              "table": {"$ref": "common.schema.json#/$defs/table_id"},
+              "equations": {"type": "string", "description": "first entry of equations[].equations, e.g. '2.28-2.33'"}
+            }
+          },
+          "op": {"enum": ["add", "set"]},
+          "targets": {"type": "array", "items": {"$ref": "coverage.schema.json#/$defs/target"}}
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "description": "Field updates of figures.json entries (only the given fields change; targets changes go through 'coverage').",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["figure"],
+        "properties": {
+          "figure": {"$ref": "common.schema.json#/$defs/figure_id"},
+          "caption_summary": {"type": "string"},
+          "csv": {"type": "array", "items": {"type": "string"}},
+          "csv_planned": {"type": "boolean"},
+          "example": {"type": "string"},
+          "mode_note": {"type": "string"}
+        }
+      }
+    },
+    "manifest": {
+      "type": "array",
+      "description": "Field updates of this unit's manifest lessons (id must exist; adding or removing lessons needs a coordinator decision and is done by the core lane by hand).",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id"],
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/lesson_short_id"},
+          "title": {"type": "string"},
+          "tier": {"$ref": "common.schema.json#/$defs/tier"},
+          "needs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/lane"}},
+          "tier_note": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": "string", "description": "Free text for the core lane (not merged)."}
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t07_01_state_space",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "State, phase space and trajectories",
+  "summary": "See a system as a moving point. Two state variables make a phase plane; the equations draw an arrow at every point, and a trajectory follows the arrows without ever crossing another one.",
+  "misconception": {
+    "statement": "A trajectory in the phase plane can cross itself, like a path drawn over time.",
+    "why_plausible": "On paper, paths often cross, and we draw trajectories as curves that look like routes on a map.",
+    "correct_view": "In an autonomous system each point has one direction, so trajectories never cross. Honest caveat: in a system driven by a time-varying input, or in a projection of a higher-dimensional system onto a plane, the drawn curves can cross.",
+    "how_attacked": "predict_path asks for the direction at one point; no_crossing turns the uniqueness of that direction into the no-crossing rule."
+  },
+  "learning_goals": [
+    "Describe a 2-D system as two coupled rate rules.",
+    "Read a direction field and follow it.",
+    "Explain why trajectories of an autonomous system never cross."
+  ],
+  "components": [
+    "book.linear_osc"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 7, pp. 253-257.",
+    "Strogatz SH (1994) Nonlinear Dynamics and Chaos. Addison-Wesley."
+  ],
+  "network": {
+    "dt_ms": 0.01,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "osc",
+        "size": 1,
+        "component": "book.linear_osc",
+        "params": [
+          [
+            "m11",
+            0.0
+          ],
+          [
+            "m12",
+            1.0
+          ],
+          [
+            "m21",
+            -2.0
+          ],
+          [
+            "m22",
+            0.0
+          ],
+          [
+            "b1",
+            0.0
+          ],
+          [
+            "b2",
+            0.0
+          ],
+          [
+            "x1_0",
+            1.0
+          ],
+          [
+            "x2_0",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 10.0,
+    "probes": [
+      {
+        "pop": "osc",
+        "state": "x1",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "osc",
+        "state": "x2",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "state",
+      "title": "The state of a system",
+      "body": {
+        "type": "narrative",
+        "text": "The state is the list of numbers that tells you everything about a system right now. For a swinging spring: its position and its speed.\n\nFor a neuron reduced to two variables: the voltage and a slow recovery variable. Two numbers, so the state is a point in a plane."
+      }
+    },
+    {
+      "id": "field",
+      "title": "Arrows everywhere",
+      "body": {
+        "type": "narrative",
+        "text": "At every point of the plane, the equations say where the state moves next. Draw a small arrow there and you get a direction field.\n\nA trajectory simply follows the arrows. Here the rules are dx1/dt = x2 and dx2/dt = -2 x1. Read dx1/dt as 'how fast x1 is changing right now'."
+      }
+    },
+    {
+      "id": "predict_path",
+      "title": "Follow the arrows",
+      "body": {
+        "type": "prediction",
+        "prompt": "The state starts at (1, 0). Plug in: dx1/dt = x2 = 0 and dx2/dt = -2 x1 = -2. Which way does it move first?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Up (x2 grows)",
+            "Down (x2 becomes negative)",
+            "Right (x1 grows)"
+          ],
+          "correct": 1
+        },
+        "explanation": "At (1, 0), dx1/dt = 0 and dx2/dt = -2 × 1 = -2. So the state moves straight down at first, then curves round: clockwise."
+      },
+      "extra_observe": [
+        {
+          "metric": "trace_at",
+          "pop": "osc",
+          "state": "x2",
+          "t_ms": 0.1
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "osc",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "osc",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Phase plane",
+          "vector_field": true
+        }
+      ]
+    },
+    {
+      "id": "trajectory",
+      "title": "Run it",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "osc",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 10.0
+              },
+              "state": "x1"
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0001
+            }
+          }
+        ],
+        "on_fail": "The oscillator should start at (1, 0) with m12 = 1 and m21 = -2. Reload the lesson to restore it.",
+        "explanation": "The state goes down, round and back. After 4.443 time units it is back at (1, 0) within a thousandth. The orbit closes. Time is in plain time units; BioNet shows one unit as 1 ms."
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "osc",
+            "state": "x2",
+            "t_ms": 0.1
+          },
+          "test": {
+            "op": "lt",
+            "value": 0.0
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "osc",
+            "state": "x1",
+            "t_ms": 4.443
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 0.001
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "pop": "osc",
+            "state": "x2",
+            "t_ms": 4.443
+          },
+          "test": {
+            "op": "approx",
+            "value": 0.0,
+            "tol": 0.001
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "phase",
+          "x": {
+            "pop": "osc",
+            "state": "x1",
+            "neuron": 0
+          },
+          "y": {
+            "pop": "osc",
+            "state": "x2",
+            "neuron": 0
+          },
+          "title": "Phase plane",
+          "vector_field": true
+        }
+      ]
+    },
+    {
+      "id": "no_crossing",
+      "title": "No crossings",
+      "body": {
+        "type": "narrative",
+        "text": "The rules do not mention time, so the system is called autonomous. Each point of the plane has exactly one arrow.\n\nIf two trajectories crossed, the crossing point would need two directions. That is impossible, so trajectories never cross."
+      }
+    },
+    {
+      "id": "why_2d",
+      "title": "Why reduce to two?",
+      "body": {
+        "type": "reflection",
+        "prompt": "The Hodgkin-Huxley model has four variables. Why do modellers like to reduce it to two?",
+        "model_answer": "A two-variable system can be drawn and understood completely in a plane. The essential spike mechanism, a fast voltage and a slow recovery, survives the reduction."
+      }
+    }
+  ],
+  "recap": [
+    "The state variables tell everything about the system now.",
+    "dx/dt = f(x) draws a direction at every point of the phase plane.",
+    "Trajectories follow the arrows and never cross in an autonomous system."
+  ],
+  "quiz": [
+    {
+      "question": "An nth-order system has ... state variables.",
+      "options": [
+        "1",
+        "n",
+        "2n"
+      ],
+      "correct": 1,
+      "why": "The order is the number of state variables."
+    },
+    {
+      "question": "Autonomous means the rules...",
+      "options": [
+        "Do not depend explicitly on time",
+        "Have no input"
+      ],
+      "correct": 0,
+      "why": "Time does not appear on the right-hand side, so each point has one fixed direction. A system with an input can still be autonomous if the input is constant."
+    }
+  ],
+  "book": {
+    "items": [
+      "7.1"
+    ],
+    "pages": [
+      253,
+      254,
+      255
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_p02": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2
+        ],
+        "state": "v",
+        "target": "count_p02",
+        "type": "state_probe"
+      },
+      "label": "Probe: quanta counters, p = 0.2"
+    },
+    "probe_p05": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2
+        ],
+        "state": "v",
+        "target": "count_p05",
+        "type": "state_probe"
+      },
+      "label": "Probe: quanta counters, p = 0.5"
+    },
+    "probe_psp": {
+      "kind": {
+        "neurons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "state": "v",
+        "target": "psp",
+        "type": "state_probe"
+      },
+      "label": "Probe: four PSP recordings"
+    },
+    "raster_pre": {
+      "kind": {
+        "target": {
+          "node": "pre",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: presynaptic spikes"
+    }
+  },
+  "meta": {
+    "description": "Each spike releases a random number of transmitter packets: 10 sites with release probability 0.5 or 0.2, as in Fig. 3.11.",
+    "title": "Quantal release: how many packets per spike"
+  },
+  "populations": {
+    "count_p02": {
+      "component": "bionet.perfect_if",
+      "label": "Quanta counters, p = 0.2",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -100.0,
+        "v_reset": -100.0,
+        "v_th": 0.0
+      },
+      "size": 100
+    },
+    "count_p05": {
+      "component": "bionet.perfect_if",
+      "label": "Quanta counters, p = 0.5",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 0.0,
+        "v_floor": -100.0,
+        "v_reset": -100.0,
+        "v_th": 0.0
+      },
+      "size": 100
+    },
+    "pre": {
+      "component": "bionet.regular_input",
+      "label": "100 presynaptic neurons, 10 Hz",
+      "params": {
+        "phase0": 0.5,
+        "rate": 0.01,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 100
+    },
+    "psp": {
+      "component": "book.lif_noise",
+      "label": "Four noisy cells (Fig. 3.10)",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "seed": 3.0,
+        "sigma": 0.1,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 4
+    },
+    "psp_pre": {
+      "component": "bionet.regular_input",
+      "label": "One presynaptic neuron, 5 Hz",
+      "params": {
+        "phase0": 0.75,
+        "rate": 0.005,
+        "t_start": 0.0,
+        "t_stop": 10000000.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "rel_p02": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "N = 10 sites, p = 0.2",
+      "params": {
+        "n_sites": 10.0,
+        "p_rel": 0.2,
+        "seed": 2.0,
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "count_p02",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 10.0
+    },
+    "rel_p05": {
+      "conn": {
+        "type": "one_to_one"
+      },
+      "delay_ms": 1.0,
+      "label": "N = 10 sites, p = 0.5",
+      "params": {
+        "n_sites": 10.0,
+        "p_rel": 0.5,
+        "seed": 1.0,
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "count_p05",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 10.0
+    },
+    "rel_psp": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "N = 10, p = 0.5, K = 40 pA",
+      "params": {
+        "n_sites": 10.0,
+        "p_rel": 0.5,
+        "seed": 4.0,
+        "tau_syn": 2.0
+      },
+      "post": {
+        "node": "psp",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "psp_pre",
+        "port": "spikes"
+      },
+      "synapse": "book.quantal_syn",
+      "weight": 40.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 10000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

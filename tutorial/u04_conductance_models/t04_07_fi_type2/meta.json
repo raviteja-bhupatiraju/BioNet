@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t04_07_fi_type2",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t04_04_hh_circuit",
+    "t02_07_isi_fi"
+  ],
+  "requires": [],
+  "labs": [],
+  "steps": {
+    "fi_intro": {
+      "reader_anchor": "rheobase"
+    },
+    "predict_onset": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "onset"
+    },
+    "onset_jump": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "onset",
+      "figures": [
+        "4.10"
+      ]
+    },
+    "triple": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "range"
+    },
+    "predict_lif_slow": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "lif"
+    },
+    "lif_slow": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "lif"
+    },
+    "fi_sweep": {
+      "plan": [
+        "S6"
+      ]
+    },
+    "why_type2": {
+      "plan": [
+        "S7"
+      ],
+      "reader_anchor": "why"
+    }
+  },
+  "pins": [
+    {
+      "step": "predict_onset",
+      "condition": "mean_rate of h630 in [200, 1000) ms",
+      "value": 52.5
+    },
+    {
+      "step": "onset_jump",
+      "condition": "spike_count of h620 in [200, 1000) ms = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "onset_jump",
+      "condition": "spike_count of h620 in [0, 100) ms = 3 +/- 0",
+      "value": 3.0
+    },
+    {
+      "step": "onset_jump",
+      "condition": "mean_rate of h630 in [200, 1000) ms = 52.5 +/- 2.5",
+      "value": 52.5
+    },
+    {
+      "step": "triple",
+      "condition": "mean_rate of h1890 in [200, 1000) ms = 85 +/- 3",
+      "value": 85.0
+    },
+    {
+      "step": "predict_lif_slow",
+      "condition": "mean_rate of lif_190 in [200, 1000) ms",
+      "value": 10.0
+    },
+    {
+      "step": "lif_slow",
+      "condition": "mean_rate of lif_190 in [200, 1000) ms = 10 +/- 0.5",
+      "value": 10.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "curve at x = 600 = 0 +/- 0",
+      "value": 0.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "first x where the curve exceeds 0.5 = 650 +/- 0.1",
+      "value": 650.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "curve at x = 650 >= 45",
+      "value": 55.0
+    },
+    {
+      "step": "fi_sweep",
+      "condition": "slope over x in [700, 2000] > 0",
+      "value": 0.020421
+    }
+  ]
+}

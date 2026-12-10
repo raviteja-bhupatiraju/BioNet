@@ -1,0 +1,154 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.10"
+    ],
+    "items": [
+      "4.12",
+      "4.11"
+    ],
+    "pages": [
+      141
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.02,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "i_2",
+      "window_ms": [
+        0,
+        500
+      ]
+    },
+    {
+      "between": [
+        0,
+        0
+      ],
+      "metric": "spike_count",
+      "pop": "i_6",
+      "window_ms": [
+        200,
+        500
+      ]
+    },
+    {
+      "between": [
+        45.0,
+        56.0
+      ],
+      "metric": "rate_hz",
+      "pop": "i_6_3",
+      "window_ms": [
+        200,
+        500
+      ]
+    },
+    {
+      "between": [
+        62.0,
+        74.0
+      ],
+      "metric": "rate_hz",
+      "pop": "i_10",
+      "window_ms": [
+        200,
+        500
+      ]
+    },
+    {
+      "between": [
+        110.0,
+        125.0
+      ],
+      "metric": "rate_hz",
+      "pop": "i_50",
+      "window_ms": [
+        200,
+        500
+      ]
+    }
+  ],
+  "difficulty": 2,
+  "expected": {
+    "duration_ms": 500.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 36,
+        "count_min": 34,
+        "pop": "i_10"
+      },
+      {
+        "count_max": 41,
+        "count_min": 39,
+        "pop": "i_15"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "i_2"
+      },
+      {
+        "count_max": 45,
+        "count_min": 43,
+        "pop": "i_20"
+      },
+      {
+        "count_max": 51,
+        "count_min": 49,
+        "pop": "i_30"
+      },
+      {
+        "count_max": 2,
+        "count_min": 0,
+        "pop": "i_4"
+      },
+      {
+        "count_max": 60,
+        "count_min": 58,
+        "pop": "i_50"
+      },
+      {
+        "count_max": 3,
+        "count_min": 1,
+        "pop": "i_6"
+      },
+      {
+        "count_max": 28,
+        "count_min": 26,
+        "pop": "i_6_3"
+      },
+      {
+        "count_max": 33,
+        "count_min": 31,
+        "pop": "i_8"
+      }
+    ]
+  },
+  "one_line": "Ten constant currents show that Hodgkin-Huxley neurons start firing at about 52 Hz and cannot fire more slowly.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "f_i_curve",
+    "single_neuron"
+  ],
+  "title": "Type II excitability: the firing-rate curve",
+  "try_this": [
+    "Read the firing rate of each neuron in the last 300 ms and plot rate against current. Where does the curve start?",
+    "Compare with the integrate-and-fire neuron of chapter 2, whose rate starts at zero and rises smoothly with the current.",
+    "Add a neuron with 80 uA/cm2 (8000 pA). It fires only one spike: the voltage stays high and the sodium channels stay inactivated."
+  ],
+  "what_to_watch": "Each neuron gets a different constant current, from 2 to 50 uA/cm2. Below 6.3 uA/cm2 the neuron fires only a few spikes at the start and then falls silent. At 6.3 it jumps straight to about 52 Hz. At 50 it fires near 117 Hz. There is no slow firing in between."
+}

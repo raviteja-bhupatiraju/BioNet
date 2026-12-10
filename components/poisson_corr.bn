@@ -1,0 +1,40 @@
+// Correlated Poisson sources by thinning a shared mother process (input for Song et al. 2000, book p. 107).
+// m = max(c, rate*dt): rule 1 draws the mother event of the step with rand_shared (the same for every
+// neuron, and for every population with the same seed_mother); rule 2 copies it with probability m.
+// Child rate = rate, pairwise count correlation = (m - rate*dt)/(1 - rate*dt), about c. c = 0 gives
+// independent Bernoulli sources. Random numbers: CONTRACT A1 (rand_shared is not keyed by instance).
+component poisson_corr : input {
+  id "book.poisson_corr"; version "0.1.0"; rung 3; differentiable none;
+
+  param rate        : Hz = 10 [0 .. 1000] live "Firing rate of every neuron.";
+  param c           : 1  = 0.2 [0 .. 1]   live "Copy probability, about equal to the correlation between two neurons.";
+  param seed        : 1  = 1  [0 .. 1e9]  live "Random seed of the copy decisions. Give every group its own value.";
+  param seed_mother : 1  = 1  [0 .. 1e9]  live "Random seed of the shared mother process; equal values share one mother.";
+
+  state mother : 1 = 0 "1 if the shared mother process fired in the last step, else 0 (the same for all neurons).";
+
+  port out spikes : Spikes;
+
+  solver exact_linear; max_dt 1 ms;
+
+  on when t >= 0 ms { mother = if rand_shared(seed_mother) < rate*dt/max(c, max(rate*dt, 0.000000000001)) then 1 else 0; }
+  on when mother > 0.5 and rand_uniform(seed) < max(c, max(rate*dt, 0.000000000001)) { emit spikes; }
+
+  doc {
+    one "A group of Poisson sources that fire at the same rate but tend to fire together: c sets how often they share a spike.";
+    paragraph "In Song, Miller and Abbott's STDP simulations some inputs are correlated: they fire at the same rate as the others but often at the same moments. A simple way to make such inputs is to start from one hidden mother spike train that fires at rate/c. Every neuron of the group copies each mother spike with probability c and ignores it otherwise. Each neuron then fires at the requested rate, and any two neurons share a fraction c of their spikes, so their spike counts have a correlation coefficient of about c. With c = 0 the neurons are independent; with c = 1 they fire in perfect synchrony. Two groups with the same seed_mother share the same mother, so a correlated group can be split over several groups; their seeds must differ, or they would make identical copy decisions.";
+    derivation "Per step with m = max(c, rate dt): the mother fires with probability p_m = rate dt/m (one shared draw, rand_shared), each neuron copies with probability m (its own draw, rand_uniform). P(spike) = p_m m = rate dt, so every neuron fires at rate. Two neurons: P(both) = p_m m^2 = rate dt m, covariance rate dt (m - rate dt), variance rate dt (1 - rate dt), correlation (m - rate dt)/(1 - rate dt), which is c when c is much larger than rate dt. The correlation of counts in windows of any length T is the same, because shared spikes are exactly simultaneous: Cov = rate m T, Var = rate T (for small rate dt). If c < rate dt the mother fires every step and the copy probability is rate dt, so the neurons are independent. The tiny floor 1e-12 avoids 0/0 at rate = 0 and c = 0.";
+    grounding "Established: neurons that share inputs show correlated spiking, and correlated inputs drive a neuron more strongly than independent ones of the same rate; in Song et al. (2000) STDP strengthens the correlated group. Abstraction: correlations here are exactly zero-lag and the same for every pair; real correlations have a time width and vary from pair to pair. Engineering: thinning of a shared mother process (Kuhn et al. 2003) with one Bernoulli trial per step and counter-based random numbers; the mother draw is not keyed by neuron index (rand_shared).";
+    ref "Maida AS (2015) Brain Simulation, section 3.4.6, p. 107 (Song et al. correlation-based modification).";
+    ref "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 3:919-926.";
+    ref "Kuhn A, Aertsen A, Rotter S (2003) Higher-order statistics of input ensembles and the response of simple model neurons. Neural Comput 15:67-101.";
+    ref "Brette R (2009) Generation of correlated spike trains. Neural Comput 21:188-215.";
+    elaborates "bionet.poisson";
+    misconception "Correlated inputs fire more. Each neuron fires at the same rate as an independent one; only the timing is shared.";
+    misconception "Two sources with the same seed are independent if they belong to different groups. Equal seeds give equal random numbers, so they make identical decisions.";
+    experiment "Record 20 neurons at 10 Hz with c = 0 and c = 0.3 and compare the rasters: vertical stripes appear for c = 0.3 while the rates stay 10 Hz.";
+    experiment "Drive a leaky integrate-and-fire neuron from 20 such inputs and raise c from 0 to 0.5: the output rate rises although no input fires more.";
+    experiment "Give two groups the same seed_mother and different seeds: their spikes line up across the groups.";
+    status "useful abstraction";
+  }
+}

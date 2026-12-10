@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t04_07_fi_type2",
+  "engine": "julia",
+  "version": "0.1.0",
+  "title": "Rheobase, repetitive firing and type II neurons",
+  "summary": "Measure where the Hodgkin-Huxley patch starts to fire steadily and how fast. It jumps from silence to about 52 Hz, a type II neuron, while a LIF cell can fire as slowly as you like.",
+  "misconception": {
+    "statement": "Every neuron can fire arbitrarily slowly if the input is just above threshold.",
+    "why_plausible": "The integrate-and-fire neuron of Unit 2 does exactly that: its rate falls smoothly to zero at rheobase.",
+    "correct_view": "The Hodgkin-Huxley axon (type II) jumps straight to about 50-60 Hz; only type I cells such as the LIF can start at an arbitrarily low rate. Honest caveat: many cortical neurons are type I, so both behaviours are real.",
+    "how_attacked": "predict_onset and onset_jump show silence at 620 pA and 52 Hz at 630 pA; predict_lif_slow and lif_slow show the LIF firing at 10 Hz just above its rheobase."
+  },
+  "learning_goals": [
+    "Measure the onset of repetitive firing and its rate.",
+    "See the abrupt jump to about 52 Hz and the narrow frequency range.",
+    "Compare with the LIF, whose f-I curve starts at 0 Hz.",
+    "Name type I and type II excitability."
+  ],
+  "components": [
+    "bionet.hh",
+    "bionet.lif"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Chapter 4, pp. 140-141.",
+    "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117:500-544."
+  ],
+  "network": {
+    "dt_ms": 0.025,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "h620",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            620.0
+          ]
+        ]
+      },
+      {
+        "id": "h630",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            630.0
+          ]
+        ]
+      },
+      {
+        "id": "h1890",
+        "size": 1,
+        "component": "bionet.hh",
+        "params": [
+          [
+            "i_e",
+            1890.0
+          ]
+        ]
+      },
+      {
+        "id": "lif_190",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "i_e",
+            190.0
+          ]
+        ]
+      }
+    ],
+    "projs": []
+  },
+  "record": {
+    "duration_ms": 1000.0,
+    "probes": [
+      {
+        "pop": "h620",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "h630",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "h1890",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "lif_190",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "fi_intro",
+      "title": "How does firing start?",
+      "body": {
+        "type": "narrative",
+        "text": "In Unit 2 the LIF (leaky integrate-and-fire) neuron's rate rose smoothly from zero as the current grew. A plot of firing rate against input current is called an f-I curve. Now we push the Hodgkin-Huxley patch with steady currents.\n\nWe ask two questions: how much current does it need, and how fast does it fire when it starts?"
+      }
+    },
+    {
+      "id": "predict_onset",
+      "title": "How slowly can it fire?",
+      "body": {
+        "type": "prediction",
+        "prompt": "We raise the current until the patch fires steadily. At the very first current that works, how fast does it fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 1 Hz",
+            "About 50 Hz",
+            "About 500 Hz"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "h630",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "It starts at about 52 Hz. There is no slow firing in between silence and that rate."
+      }
+    },
+    {
+      "id": "onset_jump",
+      "title": "The jump",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "h620",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "h620",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 100.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 3.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "h630",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 52.5,
+              "tol": 2.5
+            }
+          }
+        ],
+        "on_fail": "The patches need i_e = 620 and 630 pA. Reload the lesson to restore them.",
+        "explanation": "620 pA gives three spikes, then silence. Ten picoamps more give steady firing at about 52 Hz. This is called a type II neuron."
+      }
+    },
+    {
+      "id": "triple",
+      "title": "Three times the current",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "h1890",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 85.0,
+              "tol": 3.0
+            }
+          }
+        ],
+        "on_fail": "Patch h1890 needs i_e = 1890 pA. Reload the lesson to restore it.",
+        "explanation": "Three times the current gains only about 60% more rate: 85 Hz instead of 52. The frequency range is narrow."
+      }
+    },
+    {
+      "id": "predict_lif_slow",
+      "title": "And the LIF?",
+      "body": {
+        "type": "prediction",
+        "prompt": "A LIF cell gets 190 pA, just above its rheobase of 187.5 pA (the smallest current that makes it fire). It fires at...",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 50 Hz",
+            "Very slowly, about 10 Hz"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "lif_190",
+            "window": {
+              "t_start_ms": 200.0,
+              "t_end_ms": 1000.0
+            }
+          }
+        ],
+        "explanation": "It fires about 10 times per second, and closer to rheobase it would fire even slower."
+      }
+    },
+    {
+      "id": "lif_slow",
+      "title": "Type I-like",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "lif_190",
+              "window": {
+                "t_start_ms": 200.0,
+                "t_end_ms": 1000.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 10.0,
+              "tol": 0.5
+            }
+          }
+        ],
+        "on_fail": "Population lif_190 needs i_e = 190 pA. Reload the lesson to restore it.",
+        "explanation": "The interval is 2 + 20 ln(20.2/0.2) ≈ 94.3 ms: a 2-ms refractory pause plus τ = 20 ms times the log. So the rate is 1000/94.3 ≈ 10.6 Hz. In our 0.8-s window that makes 8 spikes, 10 Hz. Move the current closer to 187.5 pA and the rate falls toward zero."
+      }
+    },
+    {
+      "id": "fi_sweep",
+      "title": "The whole curve",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Reload the lesson to restore the patch.",
+        "explanation": "The f-I curve is zero up to about 620 pA, then jumps to about 52 Hz and climbs slowly: a type II curve."
+      },
+      "sweep": {
+        "pop": "h630",
+        "name": "i_e",
+        "range": {
+          "from": 0,
+          "to": 2000,
+          "n": 41
+        },
+        "y": {
+          "metric": "mean_rate",
+          "pop": "h630",
+          "window": {
+            "t_start_ms": 200.0,
+            "t_end_ms": 1000.0
+          }
+        },
+        "label": "f-I curve",
+        "conditions": [
+          {
+            "kind": "y_at",
+            "x": 600,
+            "test": {
+              "op": "approx",
+              "value": 0.0,
+              "tol": 0.0
+            }
+          },
+          {
+            "kind": "first_above",
+            "level": 0.5,
+            "test": {
+              "op": "approx",
+              "value": 650.0,
+              "tol": 0.1
+            }
+          },
+          {
+            "kind": "y_at",
+            "x": 650,
+            "test": {
+              "op": "ge",
+              "value": 45.0
+            }
+          },
+          {
+            "kind": "slope",
+            "x_from": 700,
+            "x_to": 2000,
+            "test": {
+              "op": "gt",
+              "value": 0.0
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "overlays": [
+            {
+              "csv": "book/reference/out/hh_fi_curve.csv",
+              "x_col": "i_uA_cm2",
+              "y_col": "rate_hz",
+              "label": "published curve, scheme (x in µA/cm²)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why_type2",
+      "title": "Why the jump?",
+      "body": {
+        "type": "reflection",
+        "prompt": "Unit 7 explains the jump with a 'Hopf bifurcation'. For now: what would a sudden start at 50 Hz mean for coding weak inputs?",
+        "model_answer": "Inputs below the onset are not coded by rate at all. The neuron stays silent or fires fast, so near threshold it acts more like a switch than a dial."
+      }
+    }
+  ],
+  "recap": [
+    "Rheobase: 230 pA gives a single spike.",
+    "Steady firing starts near 630 pA, abruptly, at about 52 Hz.",
+    "A narrow f-I range with an abrupt start is type II.",
+    "The LIF can fire arbitrarily slowly: type I-like."
+  ],
+  "quiz": [
+    {
+      "question": "The Hodgkin-Huxley patch's lowest steady rate is about...",
+      "options": [
+        "1 Hz",
+        "50 Hz",
+        "500 Hz"
+      ],
+      "correct": 1,
+      "why": "At 630 pA it fires at about 52 Hz; just below, it does not fire steadily at all."
+    },
+    {
+      "question": "Type II neurons start firing...",
+      "options": [
+        "At a low rate",
+        "Abruptly, at a finite rate"
+      ],
+      "correct": 1,
+      "why": "That jump is the signature of type II excitability."
+    }
+  ],
+  "book": {
+    "items": [
+      "4.11",
+      "4.12"
+    ],
+    "figures": [
+      "4.10"
+    ],
+    "pages": [
+      140,
+      141
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "pops": [
+        "h620",
+        "h630",
+        "h1890",
+        "lif_190"
+      ]
+    }
+  ]
+}

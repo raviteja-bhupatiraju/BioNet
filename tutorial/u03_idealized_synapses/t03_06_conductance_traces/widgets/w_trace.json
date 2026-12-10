@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "stepper",
+  "id": "w_trace",
+  "title": "List sum or running total?",
+  "caption": "Step through time. The left column sums all past responses. The right column keeps one number that decays and jumps. They agree.",
+  "algorithm": "trace_vs_list",
+  "data": {
+    "spikes": [
+      3,
+      5,
+      6,
+      12
+    ],
+    "tau": 2.0,
+    "dt": 1.0,
+    "t_end": 20
+  },
+  "predictions": [
+    {
+      "at_step": 7,
+      "prompt": "Spikes arrived at 3, 5 and 6 ms, each adding 1 nS. What is G at 7 ms?",
+      "answer": {
+        "value": 1.11,
+        "tol": 0.01,
+        "unit": "nS"
+      },
+      "explanation": "G = e^(-4/2) + e^(-2/2) + e^(-1/2) = 0.135 + 0.368 + 0.607 = 1.11 nS."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_exc_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "exc",
+        "type": "state_probe"
+      },
+      "label": "Probe: Excitatory v"
+    },
+    "raster_exc": {
+      "kind": {
+        "target": {
+          "node": "exc",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Excitatory"
+    },
+    "raster_external": {
+      "kind": {
+        "target": {
+          "node": "external",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: External input"
+    },
+    "raster_inh": {
+      "kind": {
+        "target": {
+          "node": "inh",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Inhibitory"
+    }
+  },
+  "meta": {
+    "description": "Four hundred excitatory and one hundred inhibitory neurons keep each other in a calm, irregular balance.",
+    "title": "Balanced excitation and inhibition"
+  },
+  "populations": {
+    "exc": {
+      "component": "bionet.lif",
+      "label": "Excitatory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 400
+    },
+    "external": {
+      "component": "bionet.poisson",
+      "label": "External input",
+      "params": {
+        "rate": 0.02
+      },
+      "size": 400
+    },
+    "inh": {
+      "component": "bionet.lif",
+      "label": "Inhibitory",
+      "params": {
+        "c_m": 250.0,
+        "i_e": 0.0,
+        "t_ref": 2.0,
+        "tau_m": 20.0,
+        "v_reset": -70.0,
+        "v_rest": -65.0,
+        "v_th": -50.0
+      },
+      "size": 100
+    }
+  },
+  "projections": {
+    "exc_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.5
+    },
+    "exc_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "E to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "exc",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 0.5
+    },
+    "external_to_exc": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "External to E",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "external",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "external_to_inh": {
+      "conn": {
+        "k": 40,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "External to I",
+      "params": {
+        "e_rev": 0.0,
+        "tau_syn": 5.0
+      },
+      "post": {
+        "node": "inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "external",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 1.0
+    },
+    "inh_to_exc": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to E",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "exc",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    },
+    "inh_to_inh": {
+      "conn": {
+        "k": 10,
+        "type": "fixed_in_degree"
+      },
+      "delay_ms": 1.5,
+      "label": "I to I",
+      "params": {
+        "e_rev": -80.0,
+        "tau_syn": 10.0
+      },
+      "post": {
+        "node": "inh",
+        "port": "i_syn"
+      },
+      "pre": {
+        "node": "inh",
+        "port": "spikes"
+      },
+      "synapse": "bionet.exp_cond",
+      "weight": 4.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 1000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 2000
+  }
+}

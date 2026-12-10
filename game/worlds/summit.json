@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "summit",
+  "title": "The Summit",
+  "tagline": "Pick the simplest model that answers the question.",
+  "story": "From the top you can see every model in the course. Each question needs the right one. Choose well.",
+  "color": "accent",
+  "icon": "crown",
+  "pages": [
+    69,
+    237
+  ],
+  "nodes": [
+    {
+      "id": "bionet.game.boss.finale_model_chooser",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2
+      },
+      "bonus": [
+        {
+          "id": "first_try_all",
+          "kind": "first_try_all",
+          "medal": "gold",
+          "text": "Choose every model right the first time"
+        }
+      ]
+    }
+  ]
+}

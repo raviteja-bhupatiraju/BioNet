@@ -1,0 +1,89 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_sine_r": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "r",
+        "target": "sine",
+        "type": "state_probe"
+      },
+      "label": "Probe: r(t) of the sine group"
+    },
+    "probe_step_r": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "r",
+        "target": "step",
+        "type": "state_probe"
+      },
+      "label": "Probe: r(t) of the step group"
+    },
+    "raster_sine": {
+      "kind": {
+        "target": {
+          "node": "sine",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: sine-modulated rate"
+    },
+    "raster_step": {
+      "kind": {
+        "target": {
+          "node": "step",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: rate step at 1 s"
+    }
+  },
+  "meta": {
+    "description": "1000 neurons whose rate follows a 2 Hz sine and 500 whose rate jumps from 10 to 40 Hz: the population rate traces r(t).",
+    "title": "Poisson spike trains with a changing rate"
+  },
+  "populations": {
+    "sine": {
+      "component": "book.poisson_inhom",
+      "label": "Rate 30 + 20 sin(2 pi 2 Hz t)",
+      "params": {
+        "freq": 0.002,
+        "r0": 0.03,
+        "r1": 0.02,
+        "r_step": 0.0,
+        "seed": 1.0,
+        "t_step": 10000000.0
+      },
+      "size": 1000
+    },
+    "step": {
+      "component": "book.poisson_inhom",
+      "label": "Rate 10 Hz, 40 Hz from 1 s",
+      "params": {
+        "freq": 0.002,
+        "r0": 0.01,
+        "r1": 0.0,
+        "r_step": 0.03,
+        "seed": 2.0,
+        "t_step": 1000.0
+      },
+      "size": 500
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 10000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.1,
+    "seed": 1
+  }
+}

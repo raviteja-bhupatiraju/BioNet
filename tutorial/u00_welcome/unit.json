@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "unit": 0,
+  "title": "Welcome",
+  "chapter_title": "Preface",
+  "pages": [7, 8],
+  "summary": "Meet the course and the lab bench. You will see how each lesson pairs a short reading with a live experiment. Then you press Run for the first time.",
+  "lessons": ["t00_01_welcome"],
+  "recap": [
+    "The course has eight units, taken in order.",
+    "Every lesson goes read, predict, run, check.",
+    "Spikes show up as dots in the raster. Voltage shows up as a line."
+  ],
+  "goals": [
+    "Find your way around the course map, the Reference and Lesson tabs, and the canvas.",
+    "Run the simulation and listen to one neuron.",
+    "Know what the course promises: every key result is re-created and checked live."
+  ]
+}

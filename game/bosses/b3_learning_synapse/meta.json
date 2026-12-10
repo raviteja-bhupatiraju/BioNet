@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "lesson": "bionet.game.boss.b3_learning_synapse",
+  "tier": "R0j",
+  "needs": [],
+  "seed_count": 5,
+  "steps": {
+    "briefing": {
+      "plan": [
+        "S1"
+      ]
+    },
+    "predict_drift": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "predict_gang": {
+      "plan": [
+        "S2"
+      ]
+    },
+    "m1_balance": {
+      "plan": [
+        "M1"
+      ],
+      "note": "deviation: the boss uses Song's network (book.poisson_corr gang of 100 with c 0.1, crowd of 900, 200 inhibitory at 10 Hz; lessons/16 c-column) instead of exc/inh/shunting types; M1 freezes learning (a_plus = a_minus = 0) and tunes the GABA weight. Calibrated on Julia at dt 0.5 ms: 2.2 nS gives 12.7-13.8 Hz over seeds 1-5 (tight bonus band 8.75-16.25 holds), 2.0 nS 21 Hz, 3.0 nS 1-2 Hz"
+    },
+    "m2_correlation": {
+      "plan": [
+        "M2"
+      ],
+      "note": "100 s at dt 0.5 ms (Song: minutes, l-ch3plast lesson 16: 400 s at 0.1 ms). Calibrated over seeds 1-5 (a_minus/a_plus): 1.00 -> 280 Hz, 1.11 -> 21-22 Hz (fails the band), 1.13 -> 17-18 Hz, 1.156 (solution 0.0065 nS) -> 15.8-16.3 Hz with gang/crowd weight ratio 19.7-22.7, 1.20 -> 13.6-14.1 Hz"
+    },
+    "m3_bimodal": {
+      "plan": [
+        "M3"
+      ],
+      "note": "deviation: the knob is the LTD window width (tau_minus) with a_minus = a_plus, so the mission also shows that only the area of each side matters. Calibrated over seeds 1-5: tau_minus 22 -> 22-24 Hz, 23 -> 16 Hz, 24 (solution) -> 12.6-12.8 Hz with 94-95 % of crowd weights near a bound, 26 -> 10 Hz, 28 -> 2-3 Hz (too much LTD)"
+    },
+    "proof": {
+      "plan": [
+        "S4"
+      ]
+    },
+    "debrief": {
+      "plan": [
+        "S5"
+      ]
+    }
+  },
+  "pins": [
+    {
+      "step": "m1_balance",
+      "condition": "mean_rate of cell in [1000, 10000)",
+      "value": 13.333333,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_correlation",
+      "condition": "mean_rate of cell in [80000, 100000)",
+      "value": 16.25,
+      "tol": 0.001
+    },
+    {
+      "step": "m2_correlation",
+      "condition": "(trace_last of syn_corr.w",
+      "value": 19.697154,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_bimodal",
+      "condition": "mean_rate of cell in [80000, 100000)",
+      "value": 12.7,
+      "tol": 0.001
+    },
+    {
+      "step": "m3_bimodal",
+      "condition": "frac_in of syn_indep.w",
+      "value": 0.94,
+      "tol": 0.001
+    },
+    {
+      "step": "proof",
+      "condition": "mean_rate of cell in [0, 10000)",
+      "value": 52.7,
+      "tol": 0.001
+    },
+    {
+      "step": "proof",
+      "condition": "frac_in of syn_indep.w",
+      "value": 0.87,
+      "tol": 0.001
+    }
+  ]
+}

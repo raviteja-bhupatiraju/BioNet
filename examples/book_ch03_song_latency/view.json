@@ -1,0 +1,87 @@
+{
+  "nodes": {
+    "lat0": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        40.0
+      ]
+    },
+    "lat1": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        90.0
+      ]
+    },
+    "lat2": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        140.0
+      ]
+    },
+    "lat3": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        190.0
+      ]
+    },
+    "lat4": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        240.0
+      ]
+    },
+    "lat5": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        290.0
+      ]
+    },
+    "lat6": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        340.0
+      ]
+    },
+    "lat7": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        390.0
+      ]
+    },
+    "lat8": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        440.0
+      ]
+    },
+    "lat9": {
+      "collapsed": false,
+      "pos": [
+        80.0,
+        490.0
+      ]
+    },
+    "post": {
+      "collapsed": false,
+      "pos": [
+        360.0,
+        260.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

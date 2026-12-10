@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "lesson": "bionet.tutorial.t06_05_compartment_accuracy",
+  "tier": "R0j",
+  "needs": [],
+  "prerequisites": [
+    "t06_04_active_compartments"
+  ],
+  "requires": [],
+  "labs": [
+    "15_book_ch6_compartments"
+  ],
+  "steps": {
+    "intro": {
+      "reader_anchor": "odd-piece"
+    },
+    "predict_mirror": {
+      "plan": [
+        "S1"
+      ],
+      "reader_anchor": "odd-piece"
+    },
+    "distorted": {
+      "plan": [
+        "S2"
+      ],
+      "reader_anchor": "odd-piece",
+      "requires": [
+        "instrument:profile"
+      ],
+      "figures": [
+        "6.8"
+      ]
+    },
+    "shrink_it": {
+      "plan": [
+        "S3"
+      ],
+      "reader_anchor": "odd-piece"
+    },
+    "interpolate": {
+      "plan": [
+        "S4"
+      ],
+      "reader_anchor": "interpolate"
+    },
+    "adaptive": {
+      "plan": [
+        "S5"
+      ],
+      "reader_anchor": "interpolate"
+    }
+  },
+  "pins": [
+    {
+      "step": "distorted",
+      "condition": "(crossing_time of one_big[24].v in [0, 8) ms) - (crossing_time of one_big[73].v in [0, 8) ms)",
+      "value": 0.06424269336993094,
+      "tol": 1.2848538673986188e-05
+    },
+    {
+      "step": "distorted",
+      "condition": "(trace_max of one_big[24].v in [0, 8) ms) - (trace_max of one_big[73].v in [0, 8) ms)",
+      "value": 0.8700180053710938,
+      "tol": 0.00017400360107421877
+    },
+    {
+      "step": "shrink_it",
+      "condition": "(trace_max of one_big[24].v in [0, 8) ms) - (trace_max of one_big[75].v in [0, 8) ms)",
+      "value": 0.0,
+      "tol": 1e-06
+    }
+  ]
+}

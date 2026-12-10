@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t01_02_synapse_dale",
+  "title": "Synapses: excite or inhibit, never both",
+  "version": "0.1.0",
+  "summary": "See how a chemical synapse crosses the gap between cells. Fire ten senders onto two listeners and watch one synapse type push the voltage up and the other pull it down. Then meet Dale's law.",
+  "misconception": {
+    "statement": "A learning rule can turn an excitatory synapse into an inhibitory one, like a negative weight in an artificial network.",
+    "why_plausible": "Artificial neural networks routinely let weights change sign, and textbooks draw synapses as plus or minus weights.",
+    "correct_view": "A biological synapse keeps its sign: its reversal potential is set by which channels it opens, and Dale's law makes all outputs of one neuron the same type. Learning changes the strength only. Honest caveat: some neurons co-release more than one transmitter, and a synapse's effect depends on the membrane voltage.",
+    "how_attacked": "In epsp_ipsp the learner measures an upward EPSP and a downward IPSP from the same senders; in predict_learning_sign and weaker_not_negative the strength goes to zero but no further."
+  },
+  "learning_goals": [
+    "Describe chemical transmission across a 20 nm cleft.",
+    "Tell an excitatory from an inhibitory synapse by what it does to the voltage.",
+    "State Dale's law and that synapses never change sign."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2025) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, University of Louisiana at Lafayette, chapter 1 (The Brain as Computer), section 1.1.1, pp. 14-17.",
+    "Abbott LF, Nelson SB (2000) Synaptic plasticity: taming the beast. Nat Neurosci 3:1178-1183.",
+    "Bienenstock EL, Cooper LN, Munro PW (1982) J Neurosci 2:32-48."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "sender",
+        "size": 10,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            250.0
+          ]
+        ]
+      },
+      {
+        "id": "listener_e",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "listener_i",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "sender_to_e",
+        "pre": "sender",
+        "post": "listener_e",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "sender_to_i",
+        "pre": "sender",
+        "post": "listener_i",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 2.0,
+        "delay_ms": 1.0,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 60.0,
+    "probes": [
+      {
+        "pop": "listener_e",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      },
+      {
+        "pop": "listener_i",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "cleft",
+      "title": "A gap, not a wire",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Neurons do not touch. A gap about 20 nanometres wide separates them. This gap is the synaptic cleft. A spike arriving at the end of an axon lets calcium in. Tiny bags of a chemical then empty into the gap. The chemical crosses and opens channels in the next cell."
+      }
+    },
+    {
+      "id": "predict_sign",
+      "title": "Up or down?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Ten sender cells fire at the same moment onto two listeners. One synapse type pulls the voltage toward 0 mV. The other pulls it toward -80 mV. Both listeners rest at -65 mV. What happens to each?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Both go up.",
+            "The 0 mV one goes up, the -80 mV one goes down.",
+            "Both go down."
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "listener_e",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            },
+            "state": "v"
+          },
+          {
+            "metric": "v_max",
+            "pop": "listener_i",
+            "window": {
+              "t_start_ms": 35.0,
+              "t_end_ms": 42.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "A synapse pulls the voltage toward its own target, called its reversal potential. Above rest means excitatory. Below rest means inhibitory.",
+        "option_why": [
+          "Arriving spikes feel like they should always excite. But each synapse pulls toward its own voltage, and one target is below rest.",
+          "",
+          "An input does not always pull down either. A target above rest drags the voltage up."
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "listener_e",
+              "state": "v"
+            },
+            {
+              "pop": "listener_i",
+              "state": "v"
+            }
+          ],
+          "title": "Listener voltages"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "sender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epsp_ipsp",
+      "title": "Measure both",
+      "controls": {},
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener_e",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 28.75
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.01
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener_e",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -57.339,
+              "tol": 0.05
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener_i",
+              "window": {
+                "t_start_ms": 28.75,
+                "t_end_ms": 60.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "lt",
+              "value": -65.0
+            }
+          },
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener_i",
+              "window": {
+                "t_start_ms": 35.0,
+                "t_end_ms": 42.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -68.059,
+              "tol": 0.05
+            }
+          }
+        ],
+        "on_fail": "The excitatory listener should peak near -57.3 mV. The inhibitory one should dip below -65 mV.",
+        "explanation": "The excitatory listener rose by 7.7 mV. This bump is an excitatory postsynaptic potential (EPSP): a small rise in the receiving cell. The inhibitory listener fell by about 3.3 mV, an inhibitory postsynaptic potential (IPSP). Even ten synapses together stay below the -50 mV threshold."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "listener_e",
+              "state": "v"
+            },
+            {
+              "pop": "listener_i",
+              "state": "v"
+            }
+          ],
+          "title": "Listener voltages"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "sender"
+          ]
+        }
+      ],
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_min",
+            "pop": "listener_i",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": -68.284,
+            "tol": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "dale",
+      "title": "Dale's law",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "A neuron releases the same chemical at all its endings. So all its outgoing synapses are excitatory, or all are inhibitory. This rule is called Dale's law. It is why we can speak of excitatory and inhibitory neurons."
+      }
+    },
+    {
+      "id": "predict_learning_sign",
+      "title": "Can learning flip it?",
+      "controls": {},
+      "body": {
+        "type": "prediction",
+        "prompt": "Learning makes synapses stronger or weaker. Can learning turn an excitatory synapse into an inhibitory one?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, the weight can go negative.",
+            "No, the strength can shrink toward zero but keeps its sign."
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "v_max",
+            "pop": "listener_e",
+            "window": {
+              "t_start_ms": 28.75,
+              "t_end_ms": 60.0
+            },
+            "state": "v"
+          }
+        ],
+        "explanation": "No. Learning can shrink a synapse toward zero, but it keeps its sign. Many artificial networks let weights change sign. Real synapses do not. In BioNet a conductance weight can never be negative.",
+        "option_why": [
+          "Many artificial networks allow negative weights, so this seems natural. A real synapse can only weaken toward zero.",
+          ""
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "listener_e",
+              "state": "v"
+            },
+            {
+              "pop": "listener_i",
+              "state": "v"
+            }
+          ],
+          "title": "Listener voltages"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "sender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weaker_not_negative",
+      "title": "Turn it down to zero",
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "sender_to_e",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "sender_to_e",
+            "name": "weight",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "body": {
+        "type": "manipulation",
+        "instruction": "Synapse strength is a conductance, measured in nanosiemens (nS). Lower the strength of each excitatory synapse to 0 nS and run. Can you make it go below zero?",
+        "expect_params": [],
+        "conditions": [
+          {
+            "query": {
+              "metric": "v_max",
+              "pop": "listener_e",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 60.0
+              },
+              "state": "v"
+            },
+            "test": {
+              "op": "approx",
+              "value": -65.0,
+              "tol": 0.01
+            }
+          }
+        ],
+        "explanation": "At 0 nS the listener does not move at all. The control stops at zero. A weaker synapse is still excitatory, just silent."
+      },
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "pop": "listener_e",
+              "state": "v"
+            },
+            {
+              "pop": "listener_i",
+              "state": "v"
+            }
+          ],
+          "title": "Listener voltages"
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "sender"
+          ]
+        }
+      ],
+      "expect_proj": [
+        {
+          "proj": "sender_to_e",
+          "name": "weight",
+          "value": 0.0,
+          "tol": 0.01
+        }
+      ],
+      "proj_solution": [
+        {
+          "proj": "sender_to_e",
+          "name": "weight",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ltp_ltd_preview",
+      "title": "Strength can change",
+      "controls": {},
+      "body": {
+        "type": "narrative",
+        "text": "Some synapses get stronger with use. This is long-term potentiation, LTP. Others get weaker: long-term depression, LTD. A famous model, the BCM rule, uses a sliding threshold to keep this stable. Unit 3 returns to it."
+      }
+    },
+    {
+      "id": "ann_vs_brain",
+      "title": "Compare",
+      "controls": {},
+      "body": {
+        "type": "reflection",
+        "prompt": "Name one way a real synapse differs from a weight in an artificial network.",
+        "model_answer": "It cannot change sign. It works by opening channels that pull the voltage toward a reversal potential. So its effect also depends on the cell's present voltage."
+      }
+    }
+  ],
+  "recap": [
+    "Chemical synapses cross a gap of about 20 nm.",
+    "The reversal potential sets the sign: above rest excites, below rest inhibits.",
+    "Dale's law: one neuron's outgoing synapses are all of one type.",
+    "Learning can change a synapse's strength, never its sign."
+  ],
+  "quiz": [
+    {
+      "question": "A synapse with reversal potential -80 mV on a cell resting at -65 mV is...",
+      "options": [
+        "excitatory",
+        "inhibitory",
+        "neither"
+      ],
+      "correct": 1,
+      "why": "It pulls the voltage down, below rest, so it inhibits.",
+      "option_why": [
+        "Not every synapse excites. -80 mV lies below the -65 mV rest, so this one pulls the voltage down.",
+        "",
+        "A synapse does nothing only if its target equals the resting voltage. Here the target is 15 mV lower."
+      ]
+    },
+    {
+      "question": "Dale's law says that one neuron's outgoing synapses are...",
+      "options": [
+        "all the same type",
+        "random",
+        "half and half"
+      ],
+      "correct": 0,
+      "why": "A neuron releases the same transmitter at all its endings.",
+      "option_why": [
+        "",
+        "The types are not mixed at random. One neuron uses one transmitter at all its endings.",
+        "A neuron cannot split its outputs into exciting and calming ones. It releases one kind of transmitter everywhere."
+      ]
+    }
+  ],
+  "layout": {
+    "sender": [
+      0.0,
+      60.0
+    ],
+    "listener_e": [
+      200.0,
+      0.0
+    ],
+    "listener_i": [
+      200.0,
+      120.0
+    ]
+  },
+  "book": {
+    "figures": [
+      "1.3",
+      "1.16"
+    ],
+    "pages": [
+      14,
+      17
+    ]
+  }
+}

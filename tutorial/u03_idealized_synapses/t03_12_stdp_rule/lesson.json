@@ -1,0 +1,676 @@
+{
+  "schema": 1,
+  "id": "bionet.tutorial.t03_12_stdp_rule",
+  "title": "Spike-timing-dependent plasticity",
+  "version": "0.1.0",
+  "summary": "The order of pre- and postsynaptic spikes decides whether a synapse grows or shrinks. You will read the STDP window, trace it point by point, and keep the weight within bounds.",
+  "misconception": {
+    "statement": "STDP strengthens synapses whose spikes coincide with the output.",
+    "why_plausible": "'Fire together, wire together' suggests that only coincidence matters, not order.",
+    "correct_view": "Order matters: pre-before-post strengthens, post-before-pre weakens, with a longer, shallower LTD tail (Fig. 3.8). Honest caveat: real windows vary between synapses, and multi-spike interactions are not simple sums.",
+    "how_attacked": "predict_window reads one point; window_sweep traces the whole curve; predict_ltd_area compares the two sides."
+  },
+  "learning_goals": [
+    "Read the STDP window and compute dw for a given pair timing (eq. 3.27).",
+    "Explain the multiplicative update dK = dw x K and why dw must stay above -1 (eq. 3.26).",
+    "Compare the areas of the LTP and LTD sides.",
+    "Explain why hard bounds K_min and K_max are needed."
+  ],
+  "components": [
+    "bionet.single_spike",
+    "book.exp_cond_gen",
+    "book.lif_cond",
+    "book.stdp_mult_alpha"
+  ],
+  "references": [
+    "Maida AS (2015) Brain Simulation: Essential Modeling Techniques for Computational Neuroscience. Draft of May 3, 2025, Chapter 3.",
+    "Froemke RC, Dan Y (2002) Spike-timing-dependent synaptic modification induced by natural spike trains. Nature 416:433-438.",
+    "Feldman DE (2012) The spike-timing dependence of plasticity. Neuron 75:556-571."
+  ],
+  "network": {
+    "dt_ms": 0.5,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "pre",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            200.0
+          ]
+        ]
+      },
+      {
+        "id": "teacher",
+        "size": 1,
+        "component": "bionet.single_spike",
+        "params": [
+          [
+            "t_spike",
+            209.0
+          ]
+        ]
+      },
+      {
+        "id": "post",
+        "size": 1,
+        "component": "book.lif_cond",
+        "params": []
+      }
+    ],
+    "projs": [
+      {
+        "id": "drive",
+        "pre": "teacher",
+        "post": "post",
+        "synapse": "book.exp_cond_gen",
+        "conn": "AllToAll",
+        "weight": 100.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_syn",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "plastic",
+        "pre": "pre",
+        "post": "post",
+        "synapse": "book.stdp_mult_alpha",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 0.5,
+        "params": [
+          [
+            "tau_alpha",
+            2.0
+          ],
+          [
+            "a_ltp",
+            103.0
+          ],
+          [
+            "a_ltd",
+            51.0
+          ],
+          [
+            "tau_ltp",
+            14.0
+          ],
+          [
+            "tau_ltd",
+            34.0
+          ],
+          [
+            "k_min",
+            0.0
+          ],
+          [
+            "k_max",
+            1000.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 400.0,
+    "probes": [
+      {
+        "pop": "post",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ],
+    "proj_probes": [
+      {
+        "proj": "plastic",
+        "state": "w",
+        "synapses": [
+          0
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "causality",
+      "title": "Before or after?",
+      "body": {
+        "type": "narrative",
+        "text": "If cell A fires just before cell B, A may have helped cause B's spike. If A fires just after, it could not have. Causes come before effects.\n\nMany synapses use exactly this. Pre before post strengthens the synapse (LTP). Post before pre weakens it (LTD). The rule is called spike-timing-dependent plasticity, STDP. It has been found in more than twenty kinds of synapse."
+      }
+    },
+    {
+      "id": "predict_window",
+      "title": "Guess first: read the window",
+      "body": {
+        "type": "prediction",
+        "prompt": "Pre fires 10 ms before post. The rule (Fig. 3.8) changes the synapse by +103 percent x e^(-10/14). By what percent does it grow? A calculator helps: e^x is exp(x).",
+        "answer": {
+          "kind": "numeric",
+          "value": 50.0,
+          "tol": 3.0,
+          "unit": "%"
+        },
+        "observe": [],
+        "explanation": "103 x e^(-10/14) = 103 x 0.49 = 50 percent."
+      }
+    },
+    {
+      "id": "window_sweep",
+      "title": "Watch: the whole window",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [],
+        "on_fail": "Every point should lie on the two exponentials of Figure 3.8. If not, please report it.",
+        "explanation": "Each run pairs one pre spike (at 200 ms) with one post spike. A teacher input makes the post cell fire at a chosen moment. The cell fires 1 ms after the teacher, so a teacher at 209 ms means post comes 10 ms after pre. To the right, pre before post: growth that fades with tau_ltp = 14 ms. To the left, post before pre: weakening, smaller but wider, with tau_ltd = 34 ms. In the middle, at exactly 0 ms, nothing happens: the rule has no case for a perfect tie."
+      },
+      "sweep": {
+        "pop": "teacher",
+        "name": "t_spike",
+        "values": [
+          99.0,
+          104.0,
+          109.0,
+          114.0,
+          119.0,
+          124.0,
+          129.0,
+          134.0,
+          139.0,
+          144.0,
+          149.0,
+          154.0,
+          159.0,
+          164.0,
+          169.0,
+          174.0,
+          179.0,
+          184.0,
+          189.0,
+          194.0,
+          199.0,
+          204.0,
+          209.0,
+          214.0,
+          219.0,
+          224.0,
+          229.0,
+          234.0,
+          239.0,
+          244.0,
+          249.0,
+          254.0,
+          259.0,
+          264.0,
+          269.0,
+          274.0,
+          279.0,
+          284.0,
+          289.0,
+          294.0,
+          299.0
+        ],
+        "y": {
+          "metric": "trace_last",
+          "proj": "plastic",
+          "window": {
+            "t_start_ms": 300.0,
+            "t_end_ms": 400.0
+          }
+        },
+        "label": "K after one pairing (K starts at 1) against the teacher's spike time",
+        "conditions": [
+          {
+            "kind": "max_dev",
+            "expect": [
+              [
+                99.0,
+                0.97307
+              ],
+              [
+                104.0,
+                0.968804
+              ],
+              [
+                109.0,
+                0.963862
+              ],
+              [
+                114.0,
+                0.958137
+              ],
+              [
+                119.0,
+                0.951505
+              ],
+              [
+                124.0,
+                0.943822
+              ],
+              [
+                129.0,
+                0.934922
+              ],
+              [
+                134.0,
+                0.924612
+              ],
+              [
+                139.0,
+                0.912669
+              ],
+              [
+                144.0,
+                0.898834
+              ],
+              [
+                149.0,
+                0.882807
+              ],
+              [
+                154.0,
+                0.864241
+              ],
+              [
+                159.0,
+                0.842734
+              ],
+              [
+                164.0,
+                0.817819
+              ],
+              [
+                169.0,
+                0.788958
+              ],
+              [
+                174.0,
+                0.755524
+              ],
+              [
+                179.0,
+                0.716794
+              ],
+              [
+                184.0,
+                0.671928
+              ],
+              [
+                189.0,
+                0.619954
+              ],
+              [
+                194.0,
+                0.559746
+              ],
+              [
+                199.0,
+                1.0
+              ],
+              [
+                204.0,
+                1.720663
+              ],
+              [
+                209.0,
+                1.504228
+              ],
+              [
+                214.0,
+                1.352794
+              ],
+              [
+                219.0,
+                1.246841
+              ],
+              [
+                224.0,
+                1.172708
+              ],
+              [
+                229.0,
+                1.120839
+              ],
+              [
+                234.0,
+                1.084548
+              ],
+              [
+                239.0,
+                1.059156
+              ],
+              [
+                244.0,
+                1.04139
+              ],
+              [
+                249.0,
+                1.028959
+              ],
+              [
+                254.0,
+                1.020262
+              ],
+              [
+                259.0,
+                1.014177
+              ],
+              [
+                264.0,
+                1.009919
+              ],
+              [
+                269.0,
+                1.00694
+              ],
+              [
+                274.0,
+                1.004856
+              ],
+              [
+                279.0,
+                1.003397
+              ],
+              [
+                284.0,
+                1.002377
+              ],
+              [
+                289.0,
+                1.001663
+              ],
+              [
+                294.0,
+                1.001164
+              ],
+              [
+                299.0,
+                1.000814
+              ]
+            ],
+            "test": {
+              "op": "le",
+              "value": 0.02
+            }
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "sweep_curve",
+          "overlays": []
+        }
+      ],
+      "book": {
+        "items": [
+          "3.22",
+          "3.23"
+        ],
+        "figures": [
+          "3.8"
+        ],
+        "pages": [
+          100,
+          102
+        ]
+      },
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "plastic",
+            "name": "a_ltp"
+          },
+          {
+            "proj": "plastic",
+            "name": "a_ltd"
+          },
+          {
+            "proj": "plastic",
+            "name": "tau_ltp"
+          },
+          {
+            "proj": "plastic",
+            "name": "tau_ltd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict_ltd_area",
+      "title": "Guess first: which side is bigger?",
+      "body": {
+        "type": "prediction",
+        "prompt": "The LTP side is taller (103 percent) but narrow (14 ms). The LTD side is lower (51 percent) but wide (34 ms). The area of each side is height x width. What is the ratio LTD area / LTP area?",
+        "answer": {
+          "kind": "numeric",
+          "value": 1.2,
+          "tol": 0.1,
+          "unit": "ratio"
+        },
+        "observe": [],
+        "explanation": "51 x 34 = 1734 against 103 x 14 = 1442: a ratio of 1.2. For random timing LTD wins slightly, which matters in lesson 3.14."
+      }
+    },
+    {
+      "id": "multiplicative",
+      "title": "Changing K",
+      "body": {
+        "type": "narrative",
+        "text": "The change applies to the synapse's strength K: K becomes K + dw x K. So the change is a percentage of the current strength. Example: K = 2 nS and dw = 0.5 (that is, +50 percent) give K = 3 nS. The same pairing on a 4 nS synapse adds 2 nS.\n\nIf dw ever went below -1, K would turn negative. A real synapse cannot do that: it cannot change its sign. So the rule adds hard bounds, K_min and K_max."
+      }
+    },
+    {
+      "id": "predict_bounded",
+      "title": "Guess first: a pairing at +5 ms",
+      "body": {
+        "type": "prediction",
+        "prompt": "Pre fires 5 ms before post, once, starting from K = 1. The rule adds 103 x e^(-5/14) = 72 percent. Where does K end up if K_max = 1.5?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "At 1.72",
+            "Exactly at 1.5",
+            "Back at 1"
+          ],
+          "correct": 1
+        },
+        "observe": [],
+        "explanation": "1 + 0.72 = 1.72 would pass the ceiling, so the bound clips K at 1.5."
+      }
+    },
+    {
+      "id": "bounded",
+      "title": "Challenge: set the ceiling",
+      "setup": [
+        {
+          "pop": "teacher",
+          "name": "t_spike",
+          "value": 204.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Pre fires 5 ms before post. Choose K_max (the k_max knob) so that K ends exactly at 1.5 after the pairing.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "spike_count",
+              "pop": "post",
+              "window": {
+                "t_start_ms": 0.0,
+                "t_end_ms": 400.0
+              }
+            },
+            "test": {
+              "op": "approx",
+              "value": 1.0,
+              "tol": 0.0
+            }
+          }
+        ],
+        "hints": [
+          "One pairing at +5 ms would raise K from 1 to 1.72.",
+          "The bound clips K the moment it would pass K_max."
+        ],
+        "explanation": "With K_max = 1.5 the pairing pushes K against its ceiling and it stops there. Any K_max from 1 up to 1.72 is reached exactly; above 1.72 the bound no longer matters."
+      },
+      "proj_solution": [
+        {
+          "proj": "plastic",
+          "name": "k_max",
+          "value": 1.5
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "plastic",
+            "name": "k_max"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "plastic",
+            "name": "k_max",
+            "min": 1.0,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      },
+      "extra_conditions": [
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_last",
+            "proj": "plastic",
+            "window": {
+              "t_start_ms": 300.0,
+              "t_end_ms": 400.0
+            }
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.5,
+            "tol": 0.01
+          }
+        },
+        {
+          "kind": "metric",
+          "query": {
+            "metric": "trace_at",
+            "proj": "plastic",
+            "t_ms": 150.0
+          },
+          "test": {
+            "op": "approx",
+            "value": 1.0,
+            "tol": 1e-06
+          }
+        }
+      ],
+      "instruments": [
+        {
+          "kind": "trace",
+          "traces": [
+            {
+              "proj": "plastic",
+              "state": "w"
+            }
+          ]
+        },
+        {
+          "kind": "raster",
+          "pops": [
+            "pre",
+            "teacher",
+            "post"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anti_hebb_preview",
+      "title": "Think about it: not universal",
+      "body": {
+        "type": "reflection",
+        "prompt": "Some synapses use an inverted window: post before pre strengthens. What would such a synapse learn?",
+        "model_answer": "It would weaken inputs that predict the output and strengthen those that follow it. It stores a 'negative image' of the expected input, so that unexpected input stands out (anti-Hebbian learning)."
+      }
+    }
+  ],
+  "recap": [
+    "With s = t_post - t_pre: dw = +A_ltp e^(-s/tau_ltp) when pre fires first (s > 0), -A_ltd e^(s/tau_ltd) when post fires first (s < 0).",
+    "Values used here: A_ltp 103 %, tau_ltp 14 ms, A_ltd 51 %, tau_ltd 34 ms.",
+    "dK = dw x K (multiplicative); bounds keep K in range.",
+    "The LTD side has about 1.2 times the area of the LTP side."
+  ],
+  "quiz": [
+    {
+      "question": "Pre 14 ms before post gives about...",
+      "options": [
+        "+103 %",
+        "+38 %",
+        "-51 %"
+      ],
+      "correct": 1,
+      "why": "103 x e^(-1) = 38 percent."
+    },
+    {
+      "question": "Why must dw stay above -1 in the multiplicative rule?",
+      "options": [
+        "K would become negative",
+        "to save time"
+      ],
+      "correct": 0,
+      "why": "K + dw K < 0 when dw < -1."
+    },
+    {
+      "question": "Which side of the window is wider?",
+      "options": [
+        "LTP",
+        "LTD"
+      ],
+      "correct": 1,
+      "why": "tau_ltd = 34 ms against tau_ltp = 14 ms."
+    }
+  ],
+  "layout": {
+    "pre": [
+      40,
+      -80
+    ],
+    "teacher": [
+      40,
+      80
+    ],
+    "post": [
+      300,
+      0
+    ]
+  },
+  "engine": "julia",
+  "book": {
+    "items": [
+      "3.22",
+      "3.23"
+    ],
+    "figures": [
+      "3.8"
+    ],
+    "pages": [
+      99,
+      100,
+      101,
+      102
+    ]
+  }
+}

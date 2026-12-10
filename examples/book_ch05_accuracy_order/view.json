@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "be": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "cn": {
+      "collapsed": false,
+      "pos": [
+        400.0,
+        100.0
+      ]
+    },
+    "fe": {
+      "collapsed": false,
+      "pos": [
+        700.0,
+        100.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

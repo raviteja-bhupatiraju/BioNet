@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p57",
+  "kind": "spot_the_slip",
+  "title": "A very long rest",
+  "book": {
+    "pages": [
+      57
+    ]
+  },
+  "lesson": "bionet.tutorial.t02_07_isi_fi",
+  "page": 57,
+  "claim": "A figure caption in the textbook sets the refractory period to 0.2 seconds. Yet the curve climbs to hundreds of spikes per second.",
+  "quote_words": 0,
+  "question": {
+    "kind": "choice",
+    "prompt": "Which refractory period fits rates of hundreds of spikes per second?",
+    "options": [
+      "0.2 s",
+      "0.2 ms",
+      "2 s"
+    ],
+    "correct": 1
+  },
+  "correction": "A cell that rests 0.2 s could fire at most 5 times per second. The plotted rates need about 0.2 ms."
+}

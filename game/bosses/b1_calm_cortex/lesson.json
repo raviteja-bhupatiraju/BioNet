@@ -1,0 +1,731 @@
+{
+  "schema": 1,
+  "id": "bionet.game.boss.b1_calm_cortex",
+  "title": "Calm the Cortex",
+  "version": "0.1.0",
+  "summary": "Boss of Cortex City. A crowd of excitatory cells is about to run wild. Use inhibition to calm it, then keep it calm when the input grows.",
+  "misconception": {
+    "statement": "Inhibition just switches cells off, so more input to a network always means more firing.",
+    "why_plausible": "Inhibitory synapses lower the voltage, so it is natural to picture them as a plain brake that only subtracts. With that picture, extra drive should simply add activity everywhere.",
+    "correct_view": "In cortex, inhibitory cells are driven by the same excitatory activity they control. When the input grows they fire more, and the excitatory cells stay near a moderate rate. This feedback is the inhibition-stabilized regime. Honest caveat: the boss uses one small random network; real cortex has many inhibitory cell types.",
+    "how_attacked": "predict_runaway shows the crowd without brakes. In m1_tame the learner sets the inhibitory weight so the rate lands in a narrow band, and m2_boost raises the drive by 25 percent while the excitatory rate must stay low."
+  },
+  "learning_goals": [
+    "Explain why every cortical neuron either excites or inhibits, never both.",
+    "Use inhibition to hold an excitatory crowd at a moderate rate.",
+    "Show that a balanced network fires irregularly."
+  ],
+  "components": [
+    "bionet.lif",
+    "bionet.poisson",
+    "bionet.exp_cond"
+  ],
+  "references": [
+    "Maida AS (2025 draft) Brain Simulation, Chapter 1, pp. 14-18 and 31-33; Chapter 3, p. 76."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "drive",
+        "size": 200,
+        "component": "bionet.poisson",
+        "params": [
+          [
+            "rate",
+            0.02
+          ]
+        ]
+      },
+      {
+        "id": "exc",
+        "size": 200,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inh",
+        "size": 50,
+        "component": "bionet.lif",
+        "params": [
+          [
+            "tau_m",
+            20.0
+          ],
+          [
+            "c_m",
+            250.0
+          ],
+          [
+            "v_rest",
+            -65.0
+          ],
+          [
+            "v_reset",
+            -70.0
+          ],
+          [
+            "v_th",
+            -50.0
+          ],
+          [
+            "t_ref",
+            2.0
+          ],
+          [
+            "i_e",
+            0.0
+          ]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "drive_to_exc",
+        "pre": "drive",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "drive_to_inh",
+        "pre": "drive",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "exc_to_exc",
+        "pre": "exc",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "exc_to_inh",
+        "pre": "exc",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 40
+        },
+        "weight": 1.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            5.0
+          ],
+          [
+            "e_rev",
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "inh_to_exc",
+        "pre": "inh",
+        "post": "exc",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      },
+      {
+        "id": "inh_to_inh",
+        "pre": "inh",
+        "post": "inh",
+        "synapse": "bionet.exp_cond",
+        "conn": {
+          "FixedInDegree": 10
+        },
+        "weight": 4.0,
+        "delay_ms": 1.5,
+        "params": [
+          [
+            "tau_syn",
+            10.0
+          ],
+          [
+            "e_rev",
+            -80.0
+          ]
+        ]
+      }
+    ]
+  },
+  "record": {
+    "duration_ms": 2000.0,
+    "probes": [
+      {
+        "pop": "exc",
+        "state": "v",
+        "neurons": [
+          0
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "drive": [
+      40.0,
+      0.0
+    ],
+    "exc": [
+      280.0,
+      -80.0
+    ],
+    "inh": [
+      280.0,
+      80.0
+    ]
+  },
+  "book": {
+    "items": [
+      "1.3",
+      "1.6",
+      "3.2"
+    ],
+    "pages": [
+      14,
+      17,
+      18,
+      31,
+      32,
+      33,
+      76
+    ]
+  },
+  "instruments": [
+    {
+      "kind": "raster",
+      "title": "Spikes",
+      "pops": [
+        "exc",
+        "inh"
+      ]
+    },
+    {
+      "kind": "rate",
+      "title": "Population rate",
+      "pops": [
+        "exc",
+        "inh"
+      ],
+      "bin_ms": 10.0
+    }
+  ],
+  "steps": [
+    {
+      "id": "briefing",
+      "title": "Mission briefing",
+      "body": {
+        "type": "narrative",
+        "text": "Welcome to the boss of Cortex City!\n\nTwo hundred excitatory cells excite each other. Fifty inhibitory cells can calm them down. A random input drives everyone.\n\nYour mission: keep the excitatory cells calm, between 5 and 15 spikes per second. Then keep them calm when the input grows."
+      }
+    },
+    {
+      "id": "predict_dale",
+      "title": "Predict: one cell, two jobs?",
+      "body": {
+        "type": "prediction",
+        "prompt": "Can one cortical neuron excite some cells and inhibit others with its synapses?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, it can do both",
+            "No, a neuron is either excitatory or inhibitory"
+          ],
+          "correct": 1
+        },
+        "explanation": "No. This is Dale's law: a neuron releases the same transmitter at all its synapses. So we draw two separate groups, one red and one blue."
+      }
+    },
+    {
+      "id": "predict_share",
+      "title": "Predict: how many brakes?",
+      "body": {
+        "type": "prediction",
+        "prompt": "In this network, 50 of the 250 cells are inhibitory. Real cortex has a similar mix. About what share of cortex cells are inhibitory?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 2 percent",
+            "About 15 to 20 percent",
+            "About half"
+          ],
+          "correct": 1
+        },
+        "explanation": "About 15 to 20 percent. Our network has 50 inhibitory cells out of 250, which is 20 percent."
+      }
+    },
+    {
+      "id": "watch_crowd",
+      "title": "Guess first: the crowd as built",
+      "body": {
+        "type": "prediction",
+        "prompt": "The network is built with its brakes on: the inhibitory synapses have a weight of 4 nS. Your target is 5 to 15 spikes per second, and Mission 1 will ask you to tune the brakes. Before you run, guess: how fast will the excitatory cells fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 5 spikes per second",
+            "About 25 spikes per second",
+            "More than 100 spikes per second"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "exc",
+            "window": {
+              "t_start_ms": 500.0,
+              "t_end_ms": 2000.0
+            }
+          }
+        ],
+        "explanation": "About 25 spikes per second. The brakes hold the crowd, but it still fires faster than your target of 5 to 15. Next, see what happens with no brakes at all."
+      }
+    },
+    {
+      "id": "predict_runaway",
+      "title": "Predict: no brakes",
+      "proj_setup": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight"
+          }
+        ]
+      },
+      "body": {
+        "type": "prediction",
+        "prompt": "The inhibitory synapses onto the excitatory cells are now switched off. How fast will the excitatory cells fire?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "About 10 spikes per second",
+            "About 25 spikes per second",
+            "More than 100 spikes per second"
+          ],
+          "correct": 2
+        },
+        "observe": [
+          {
+            "metric": "mean_rate",
+            "pop": "exc",
+            "window": {
+              "t_start_ms": 500.0,
+              "t_end_ms": 2000.0
+            }
+          }
+        ],
+        "explanation": "Without brakes, each spike makes more spikes. The crowd runs away and fires as fast as it can."
+      }
+    },
+    {
+      "id": "m1_tame",
+      "title": "Mission 1: tame the crowd",
+      "proj_setup": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 0.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight",
+            "min": 0.0,
+            "max": 12.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "proj_solution": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 5.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "Set the weight of the inhibitory synapses so that the excitatory cells fire between 5 and 15 spikes per second.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 15.0
+            }
+          }
+        ],
+        "hints": [
+          "The example network uses a weight of 4. Is that enough?",
+          "Each step of 0.5 changes the rate a lot near the band. Try values between 4.5 and 6."
+        ],
+        "explanation": "Calm! The inhibitory cells fire more when the excitatory cells fire more. So they hold the crowd near a gentle rate."
+      }
+    },
+    {
+      "id": "m2_boost",
+      "title": "Mission 2: more input",
+      "setup": [
+        {
+          "pop": "drive",
+          "name": "rate",
+          "value": 0.025
+        }
+      ],
+      "proj_setup": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 4.0
+        }
+      ],
+      "controls": {
+        "visible": [
+          {
+            "pop": "drive",
+            "name": "rate"
+          }
+        ],
+        "proj_visible": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight"
+          }
+        ],
+        "proj_changeable": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight",
+            "min": 0.0,
+            "max": 12.0,
+            "step": 0.5
+          }
+        ]
+      },
+      "proj_solution": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 5.0
+        }
+      ],
+      "body": {
+        "type": "challenge",
+        "goal": "The input now fires 25 percent faster. Keep the excitatory cells at or below 20 spikes per second.",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "le",
+              "value": 20.0
+            }
+          },
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 2.0
+            }
+          }
+        ],
+        "hints": [
+          "Use the weight that solved Mission 1.",
+          "The inhibitory cells get more input too. Let them do the work."
+        ],
+        "explanation": "The extra input mostly makes the inhibitory cells busier. The excitatory cells stay calm. A network held steady by its own inhibition like this is called inhibition-stabilized."
+      }
+    },
+    {
+      "id": "m3_snapshot",
+      "title": "Mission 3: one cell or many?",
+      "proj_setup": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 5.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "kind": "rate",
+          "title": "Population rate in 10 ms bins",
+          "pops": [
+            "exc"
+          ],
+          "bin_ms": 10.0
+        }
+      ],
+      "body": {
+        "type": "prediction",
+        "prompt": "Look at one cell for only 50 ms. Can its spike count tell you how strong the input is?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Yes, one cell is enough",
+            "No, but the whole group in 50 ms can"
+          ],
+          "correct": 1
+        },
+        "observe": [
+          {
+            "metric": "spike_count",
+            "pop": "exc",
+            "neurons": [
+              0
+            ],
+            "window": {
+              "t_start_ms": 1000.0,
+              "t_end_ms": 1050.0
+            }
+          },
+          {
+            "metric": "spike_count",
+            "pop": "exc",
+            "window": {
+              "t_start_ms": 1000.0,
+              "t_end_ms": 1050.0
+            }
+          }
+        ],
+        "explanation": "One cell fires about once every 100 ms, so in 50 ms you see 0 or 1 spike. The group of 200 gives about 90. This is population coding."
+      }
+    },
+    {
+      "id": "proof",
+      "title": "Proof: calm and irregular",
+      "proj_setup": [
+        {
+          "proj": "inh_to_exc",
+          "name": "weight",
+          "value": 5.0
+        }
+      ],
+      "controls": {
+        "proj_visible": [
+          {
+            "proj": "inh_to_exc",
+            "name": "weight"
+          }
+        ]
+      },
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {
+              "metric": "mean_rate",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "between",
+              "lo": 5.0,
+              "hi": 15.0
+            }
+          },
+          {
+            "query": {
+              "metric": "isi_cv",
+              "pop": "exc",
+              "window": {
+                "t_start_ms": 500.0,
+                "t_end_ms": 2000.0
+              }
+            },
+            "test": {
+              "op": "ge",
+              "value": 0.5
+            }
+          }
+        ],
+        "on_fail": "With the weight from Mission 1 the crowd should fire gently and irregularly. Reload the boss and try again.",
+        "explanation": "The intervals between spikes vary a lot. A balanced crowd does not tick like a clock. Its cells fire at random moments."
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "Debrief (optional)",
+      "body": {
+        "type": "reflection",
+        "prompt": "If you like, write one sentence: how did the inhibitory cells keep the crowd calm when the input grew? You can also skip this step.",
+        "model_answer": "They are driven by the excitatory cells, so they fire more when the crowd fires more. Their extra inhibition cancels most of the extra input."
+      }
+    }
+  ],
+  "recap": [
+    "A neuron either excites or inhibits, never both (Dale's law).",
+    "About one cell in five in cortex is inhibitory.",
+    "Inhibition that follows excitation keeps a network calm, even when the input grows.",
+    "A balanced network fires irregularly, and a group reads a rate much faster than one cell."
+  ],
+  "quiz": [
+    {
+      "question": "Without inhibition, what does a crowd of connected excitatory cells do?",
+      "options": [
+        "It stays quiet",
+        "It runs away and fires very fast",
+        "It fires once and stops"
+      ],
+      "correct": 1,
+      "why": "Each spike excites more cells, so activity grows until the cells fire as fast as they can."
+    },
+    {
+      "question": "Why did the excitatory rate stay low when the input grew?",
+      "options": [
+        "The input was blocked",
+        "The inhibitory cells fired more and cancelled it",
+        "The cells got tired"
+      ],
+      "correct": 1,
+      "why": "The inhibitory cells receive the same input and the excitatory spikes, so their inhibition grows too."
+    },
+    {
+      "question": "Why read a rate from a group instead of one cell?",
+      "options": [
+        "A group gives a usable count in a short window",
+        "One cell fires faster",
+        "Groups never fire at random"
+      ],
+      "correct": 0,
+      "why": "One slow cell needs a long window. Many cells together give a count in a few tens of milliseconds."
+    }
+  ]
+}

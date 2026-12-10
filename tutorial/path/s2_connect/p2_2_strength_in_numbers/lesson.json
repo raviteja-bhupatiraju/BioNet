@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "id": "bionet.path.p2_2_strength_in_numbers",
+  "title": "Strength in numbers",
+  "version": "0.1.0",
+  "summary": "Fifteen neurons firing together are not enough to fire a listener. Thirty are.",
+  "misconception": {
+    "statement": "If one input can't fire a neuron, a few more won't either: either it fires or it doesn't.",
+    "why_plausible": "Spikes are all or none, so it seems inputs must be too.",
+    "correct_view": "Synaptic bumps are graded and add up. A neuron fires when enough inputs arrive close together in time.",
+    "how_attacked": "predict_crowd asks whether 15 bumps suffice; one_crowd shows 11 mV; link_b adds 15 more and the listener fires; stronger_links trades number for strength."
+  },
+  "learning_goals": [
+    "Show that bumps from many inputs add up.",
+    "Explain that a neuron fires when enough inputs arrive together.",
+    "Trade the number of links for their strength."
+  ],
+  "components": ["bionet.lif", "bionet.exp_cond"],
+  "references": [
+    "Kandel ER, Koester JD, Mack SH, Siegelbaum SA (2021) Principles of Neural Science, 6th ed., ch. 11-13. McGraw Hill."
+  ],
+  "network": {
+    "dt_ms": 0.1,
+    "seed": 1,
+    "pops": [
+      {
+        "id": "crowd_a",
+        "size": 15,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "crowd_b",
+        "size": 15,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      },
+      {
+        "id": "listener",
+        "size": 1,
+        "component": "bionet.lif",
+        "params": [
+          ["tau_m", 20.0],
+          ["c_m", 250.0],
+          ["v_rest", -65.0],
+          ["v_reset", -70.0],
+          ["v_th", -50.0],
+          ["t_ref", 2.0],
+          ["i_e", 0.0]
+        ]
+      }
+    ],
+    "projs": [
+      {
+        "id": "a_to_listener",
+        "pre": "crowd_a",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      },
+      {
+        "id": "b_to_listener",
+        "pre": "crowd_b",
+        "post": "listener",
+        "synapse": "bionet.exp_cond",
+        "conn": "AllToAll",
+        "weight": 1.0,
+        "delay_ms": 1.0,
+        "params": [["tau_syn", 5.0], ["e_rev", 0.0]]
+      }
+    ]
+  },
+  "record": {"duration_ms": 60.0, "probes": [{"pop": "listener", "state": "v", "neurons": [0]}]},
+  "layout": {"crowd_a": [0.0, -140.0], "crowd_b": [0.0, 140.0], "listener": [364.0, 0.0]},
+  "instruments": [
+    {
+      "kind": "trace",
+      "title": "Listener's voltage",
+      "traces": [{"pop": "listener", "state": "v", "neurons": [0]}]
+    },
+    {"kind": "raster", "title": "Spikes", "pops": ["crowd_a", "crowd_b", "listener"]}
+  ],
+  "steps": [
+    {
+      "id": "predict_crowd",
+      "title": "Fifteen friends",
+      "body": {
+        "type": "prediction",
+        "prompt": "Crowd A has fifteen neurons, each linked to the listener like before. They all fire at the same moment. What will the listener do?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "Fire: fifteen bumps are plenty",
+            "Rise a lot, but stay below the firing line",
+            "Barely move: the bumps cancel out"
+          ],
+          "correct": 1
+        },
+        "observe": [{"metric": "v_max", "pop": "listener", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}}],
+        "explanation": "The bumps add up to about 11 mV, short of the 15 it needs.",
+        "option_why": [
+          "Each bump is under 1 mV. Add up fifteen and compare with the 15 mV climb.",
+          "",
+          "All the bumps push the same way, so they add up."
+        ]
+      },
+      "setup": [{"pop": "crowd_a", "name": "i_e", "value": 250.0}, {"pop": "crowd_b", "name": "i_e", "value": 250.0}],
+      "proj_setup": [{"proj": "b_to_listener", "name": "weight", "value": 0.0}]
+    },
+    {
+      "id": "one_crowd",
+      "title": "One crowd",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "crowd_a", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 15.0, "tol": 0.0},
+            "say": "All fifteen neurons of crowd A fire once"
+          },
+          {
+            "query": {"metric": "spike_count", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "le", "value": 0.0},
+            "say": "The listener does not fire"
+          },
+          {
+            "query": {"metric": "v_max", "pop": "listener", "window": {"t_start_ms": 28.75, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": -53.93, "tol": 0.05},
+            "say": "Its line jumps by about 11 mV"
+          }
+        ],
+        "on_fail": "Press Run again. If it still fails, press Start over.",
+        "explanation": "Fifteen bumps arrive together and add up: the listener's line jumps by about 11 mV. Close, but it stays below the firing line.",
+        "watch": "Run it and watch how far the listener's line jumps."
+      },
+      "setup": [{"pop": "crowd_a", "name": "i_e", "value": 250.0}, {"pop": "crowd_b", "name": "i_e", "value": 250.0}],
+      "proj_setup": [{"proj": "b_to_listener", "name": "weight", "value": 0.0}]
+    },
+    {
+      "id": "link_b",
+      "title": "Link the second crowd",
+      "body": {
+        "type": "checkpoint",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 1.0, "tol": 0.0},
+            "say": "The listener fires once"
+          },
+          {
+            "query": {"metric": "first_spike_time", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "approx", "value": 32.0, "tol": 0.3},
+            "say": "It fires a few milliseconds after the crowds"
+          }
+        ],
+        "on_fail": "Check that crowd B is linked to the listener, then press Run again.",
+        "explanation": "Crowd B fires at the same moment as crowd A. Drag from crowd B to the listener to link it, then press Run. Thirty bumps together lift the listener over the firing line."
+      },
+      "setup": [{"pop": "crowd_a", "name": "i_e", "value": 250.0}, {"pop": "crowd_b", "name": "i_e", "value": 250.0}],
+      "build": [{"proj": "b_to_listener"}]
+    },
+    {
+      "id": "explain",
+      "title": "Many voices",
+      "body": {
+        "type": "narrative",
+        "text": "One bump is a whisper. Many bumps arriving together add up to a shout.\n\nA real neuron listens to thousands of others. It fires when enough of them speak at once. That is how a neuron decides."
+      },
+      "under_the_hood": "The bumps add because each one lifts the voltage a little, and they all arrive within a few milliseconds. Bumps that arrive far apart fade before the next one comes.\n\n**Go deeper:** Textbook lessons 3.1 and 3.5."
+    },
+    {
+      "id": "stronger_links",
+      "title": "Make it yours",
+      "body": {
+        "type": "challenge",
+        "goal": "Crowd B is quiet now. With only crowd A, make the listener fire by making each of its links stronger.",
+        "conditions": [
+          {
+            "query": {"metric": "spike_count", "pop": "listener", "window": {"t_start_ms": 0.0, "t_end_ms": 60.0}},
+            "test": {"op": "ge", "value": 1.0},
+            "say": "Crowd A alone fires the listener"
+          }
+        ],
+        "hints": [
+          "Fifteen links at strength 1 gave about 11 mV. You need about 15.",
+          "Try between 1.4 and 1.8.",
+          "Try 1.6."
+        ],
+        "explanation": "Fifteen stronger links do the job of thirty weak ones. A neuron can fire from few strong inputs or many weak ones."
+      },
+      "setup": [{"pop": "crowd_a", "name": "i_e", "value": 250.0}, {"pop": "crowd_b", "name": "i_e", "value": 0.0}],
+      "controls": {
+        "proj_visible": [{"proj": "a_to_listener", "name": "weight"}],
+        "proj_changeable": [{"proj": "a_to_listener", "name": "weight", "min": 1.0, "max": 2.0, "step": 0.1}]
+      },
+      "proj_solution": [{"proj": "a_to_listener", "name": "weight", "value": 1.6}]
+    },
+    {
+      "id": "in_your_words",
+      "title": "In your own words",
+      "body": {
+        "type": "reflection",
+        "prompt": "Why did two crowds fire the listener when one crowd didn't?",
+        "model_answer": "Thirty bumps arriving together add up to more than the climb to the firing line; fifteen don't."
+      }
+    }
+  ],
+  "remember": "Bumps add up. A neuron fires when enough of them arrive together.",
+  "recap": [
+    "Bumps from many inputs add up.",
+    "A neuron fires when enough inputs arrive together.",
+    "Fewer, stronger links can do the job of many weak ones."
+  ],
+  "labels": {
+    "crowd_a": {"text": "Crowd A"},
+    "crowd_b": {"text": "Crowd B"},
+    "listener": {"text": "Listener"},
+    "crowd_a.i_e": {"text": "Push", "unit": "pA"},
+    "crowd_b.i_e": {"text": "Push", "unit": "pA"},
+    "a_to_listener.weight": {"text": "Strength", "unit": "nS"},
+    "b_to_listener.weight": {"text": "Strength", "unit": "nS"}
+  }
+}

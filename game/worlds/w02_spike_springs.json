@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "id": "w2",
+  "unit": 2,
+  "title": "Spike Springs",
+  "tagline": "Charge a membrane until it fires.",
+  "story": "The springs are full of charge. Learn to hold it, let it go, and make it spike.",
+  "color": "info",
+  "icon": "bolt",
+  "pages": [
+    41,
+    74
+  ],
+  "nodes": [
+    {
+      "id": "bionet.tutorial.t02_01_charge_ohm",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t02_02_membrane_capacitor",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t02_03_rc_discharge",
+      "kind": "level"
+    },
+    {
+      "id": "mg_est_tau_motoneuron",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_03_rc_discharge"
+    },
+    {
+      "id": "mg_slip_p51",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_03_rc_discharge"
+    },
+    {
+      "id": "bionet.tutorial.t02_04_rc_battery",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t02_05_if_neuron",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.01_lif",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t02_05_if_neuron"
+    },
+    {
+      "id": "bionet.tutorial.t02_06_reset_refractory",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t02_07_isi_fi",
+      "kind": "level"
+    },
+    {
+      "id": "mg_slip_p57",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_07_isi_fi"
+    },
+    {
+      "id": "bionet.tutorial.t02_08_euler_methods",
+      "kind": "level"
+    },
+    {
+      "id": "mg_seq_fig2_10",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_08_euler_methods"
+    },
+    {
+      "id": "bionet.tutorial.t02_09_units_limits",
+      "kind": "level"
+    },
+    {
+      "id": "mg_slip_p64",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_09_units_limits"
+    },
+    {
+      "id": "bionet.tutorial.t02_10_izhikevich_model",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.tutorial.t02_11_izh_program_stepsize",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.10_book_ch2",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t02_11_izh_program_stepsize"
+    },
+    {
+      "id": "mg_seq_fig2_13",
+      "kind": "minigame",
+      "attach_to": "bionet.tutorial.t02_11_izh_program_stepsize"
+    },
+    {
+      "id": "bionet.tutorial.t02_12_poisson_trains",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.lesson.03_noise",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t02_12_poisson_trains"
+    },
+    {
+      "id": "bionet.lesson.17_book_noise",
+      "kind": "lab",
+      "attach_to": "bionet.tutorial.t02_12_poisson_trains"
+    },
+    {
+      "id": "bionet.tutorial.t02_13_linear_ode",
+      "kind": "level"
+    },
+    {
+      "id": "bionet.game.boss.b2_spike_sculptor",
+      "kind": "boss",
+      "stars": {
+        "hint_allowance": 2,
+        "master_extra": [
+          {
+            "kind": "max_runs",
+            "step": "m1_forty_hz",
+            "n": 2
+          }
+        ]
+      },
+      "bonus": [
+        {
+          "id": "no_hints",
+          "kind": "no_hints",
+          "medal": "silver",
+          "text": "Beat the boss with no hints"
+        }
+      ]
+    }
+  ],
+  "reading_card": {
+    "title": "Further reading for Unit 2",
+    "entries": [
+      {
+        "author": "Koch",
+        "year": 1999,
+        "title": "Biophysics of Computation"
+      },
+      {
+        "author": "Dayan and Abbott",
+        "year": 2001,
+        "title": "Theoretical Neuroscience"
+      },
+      {
+        "author": "Protopapas, Vanier and Bower",
+        "year": 1998,
+        "title": "Simulating Large Networks of Neurons"
+      },
+      {
+        "author": "Gabbiani and Cox",
+        "year": 2010,
+        "title": "Mathematics for Neuroscientists"
+      }
+    ]
+  }
+}

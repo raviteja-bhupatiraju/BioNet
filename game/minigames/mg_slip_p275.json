@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "mg_slip_p275",
+  "kind": "spot_the_slip",
+  "title": "A stable spiral, twice",
+  "book": {
+    "pages": [
+      275,
+      276
+    ]
+  },
+  "lesson": "bionet.tutorial.t07_08_fhn_hopf",
+  "page": 275,
+  "claim": "The textbook uses 0.08/3 for the lower-right entry of the FitzHugh-Nagumo Jacobian. It then reports trace -1.34 at I = 0.",
+  "quote_words": 0,
+  "question": {
+    "kind": "numeric",
+    "prompt": "With the right entry -0.8/3, what is the trace at I = 0?",
+    "answer": -1.58,
+    "tol": 0.03,
+    "unit": ""
+  },
+  "correction": "The trace is about -1.58 and the determinant about 1.35. It is still a stable spiral."
+}

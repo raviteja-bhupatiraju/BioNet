@@ -1,0 +1,123 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_if_2tau_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "if_2tau",
+        "type": "state_probe"
+      },
+      "label": "Probe: Threshold 0.864 (1 - 1/e^2) v"
+    },
+    "probe_if_silent_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "if_silent",
+        "type": "state_probe"
+      },
+      "label": "Probe: Threshold 1.1, above the steady state v"
+    },
+    "probe_if_tau_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "if_tau",
+        "type": "state_probe"
+      },
+      "label": "Probe: Threshold 0.632 (1 - 1/e) v"
+    },
+    "raster_if_2tau": {
+      "kind": {
+        "target": {
+          "node": "if_2tau",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Threshold 0.864 (1 - 1/e^2)"
+    },
+    "raster_if_silent": {
+      "kind": {
+        "target": {
+          "node": "if_silent",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Threshold 1.1, above the steady state"
+    },
+    "raster_if_tau": {
+      "kind": {
+        "target": {
+          "node": "if_tau",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Threshold 0.632 (1 - 1/e)"
+    }
+  },
+  "meta": {
+    "description": "A normalized integrate-and-fire neuron fires once per time constant when its threshold is 1 - 1/e and once per two when it is 1 - 1/e^2.",
+    "title": "Integrate-and-fire: the interval is tau at threshold 0.632"
+  },
+  "populations": {
+    "if_2tau": {
+      "component": "book.lif_norm_exact",
+      "label": "Threshold 0.864 (1 - 1/e^2)",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 864.0
+      },
+      "size": 1
+    },
+    "if_silent": {
+      "component": "book.lif_norm_exact",
+      "label": "Threshold 1.1, above the steady state",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 1100.0
+      },
+      "size": 1
+    },
+    "if_tau": {
+      "component": "book.lif_norm_exact",
+      "label": "Threshold 0.632 (1 - 1/e)",
+      "params": {
+        "c_m": 1000.0,
+        "e_r": 0.0,
+        "i_e": 1000.0,
+        "t_ref": 0.0,
+        "tau_m": 1000.0,
+        "v_th": 632.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 5000.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 20.0,
+    "seed": 1
+  }
+}

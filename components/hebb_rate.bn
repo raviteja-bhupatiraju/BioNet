@@ -1,0 +1,55 @@
+// Rate-based Hebbian rule of the book (eq. 3.25): dw/dt = eta r_pre (r_post - theta), with r_pre and r_post
+// estimated by decaying spike-count traces over a few hundred ms (p. 98). theta = 0 is eq. 3.25 itself (only
+// strengthening, which runs away); theta > 0 adds the LTD rule "along similar lines": a postsynaptic rate below
+// theta weakens the synapse (low-frequency LTD, p. 98). Exponential conductance output (eq. 3.38). Kind plasticity.
+component hebb_rate : plasticity {
+  id "book.hebb_rate"; version "0.1.0"; rung 3; differentiable none;
+
+  param w0      : nS    = 1    [0 .. 1000]  live "Initial weight: conductance jump per presynaptic spike (set by the link's weight).";
+  param eta     : nS*ms = 0.05 [0 .. 100]   live "Learning rate: weight change per ms when both rates are 1 per ms.";
+  param theta   : Hz    = 0    [0 .. 1000]  live "Postsynaptic rate below which the synapse weakens (0 = pure Hebbian growth that never weakens).";
+  param tau_r   : ms    = 200  [1 .. 10000] live "Averaging time of the two rate estimates.";
+  param tau_syn : ms    = 5    [0.1 .. 100] live "Decay time constant of the synaptic conductance.";
+  param w_min   : nS    = 0    [0 .. 1000]  live "Lower weight bound.";
+  param w_max   : nS    = 10   [0 .. 1000]  live "Upper weight bound.";
+
+  state w      : nS = w0   "Synaptic weight.";
+  state r_pre  : Hz = 0 Hz "Presynaptic rate estimate: jumps by 1/tau_r at each presynaptic spike and decays with tau_r.";
+  state r_post : Hz = 0 Hz "Postsynaptic rate estimate: jumps by 1/tau_r at each postsynaptic spike and decays with tau_r.";
+  state g_e    : nS = 0 nS "Conductance of this synapse: jumps by w at each presynaptic spike and decays with tau_syn.";
+
+  port out g_e : Conductance;
+
+  solver exact_linear; max_dt 1 ms;
+
+  dynamics {
+    d(r_pre)/dt = -r_pre/tau_r;
+    d(r_post)/dt = -r_post/tau_r;
+    d(g_e)/dt = -g_e/tau_syn;
+  }
+
+  on when t >= 0 ms { w = clamp(w + dt*eta*r_pre*(r_post - theta), w_min, w_max); }
+
+  on pre { r_pre += 1/tau_r; g_e += w; }
+
+  on post { r_post += 1/tau_r; }
+
+  doc {
+    one "The simplest Hebbian rule: the synapse grows in proportion to how fast the input fires times how fast the cell fires, optionally shrinking when the cell fires slowly.";
+    paragraph "Bliss and Lomo's long-term potentiation and the later long-term depression protocols last seconds to minutes, so the rule is first written in terms of firing rates rather than single spikes: the change of the weight is proportional to the presynaptic rate times the postsynaptic rate. Both rates are measured here by decaying spike counters with an averaging time of 200 ms. With theta = 0 this is the plain rate-product rule. It only ever strengthens, and since a stronger synapse makes the cell fire more, which makes the synapse stronger, the weight runs away to its upper bound. With theta above zero the rule also depresses: while the cell fires slower than theta, active inputs weaken. A 100 Hz tetanus that drives the cell hard then potentiates, and a 1 Hz train for minutes depresses, as in the experiments.";
+    derivation "Rule: dw/dt = eta r_pre (r_post - theta), w clipped to [w_min, w_max], applied once per step as w <- w + dt eta r_pre (r_post - theta) with the rates of the end of the step. Rate estimates: dr/dt = -r/tau_r with r -> r + 1/tau_r at each spike, so for a regular or Poisson train of rate f the mean of r is f (the area of each jump-and-decay is 1). Units: rates in 1/ms internally (10 Hz = 0.01 per ms), eta in nS ms, so eta r_pre r_post is in nS/ms. Example: 10 inputs at 100 Hz for 1 s driving the cell at about 100 Hz with theta = 20 Hz give an integral of r_pre (r_post - theta) of about 0.1 x 0.08 per ms^2 x 1000 ms = 8 per ms, so eta = 0.05 nS ms raises w by about 0.4 nS; 1 Hz with the cell at 1 Hz for 300 s gives 0.001 x (-0.019) x 300000 = -5.7 per ms, a fall of about 0.3 nS. Synaptic output as in the exponential synapse written out in equations: g jumps by w at a presynaptic spike and decays with tau_syn.";
+    grounding "Established: high-frequency tetanic stimulation that makes the postsynaptic cells fire strongly potentiates synapses for hours (Bliss and Lomo 1973), and long low-frequency stimulation (about 1 Hz for minutes) depresses them (Dudek and Bear 1992). Abstraction: rates averaged over 200 ms, a fixed threshold theta and an instantaneous weight change; real induction depends on calcium, NMDA receptors and spike timing. Engineering: rate traces stand in for an unspecified rate measure; the bounds w_min and w_max are the simplest brake against runaway growth.";
+    ref "Maida AS (2015) Brain Simulation, Chapter 3, sections 3.4.1-3.4.2, pp. 96-98 (eq. 3.25).";
+    ref "Hebb DO (1949) The Organization of Behavior. Wiley, p. 62.";
+    ref "Bliss TVP, Lomo T (1973) Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path. J Physiol 232:331-356.";
+    ref "Dudek SM, Bear MF (1992) Homosynaptic long-term depression in area CA1 of hippocampus and effects of N-methyl-D-aspartate receptor blockade. Proc Natl Acad Sci USA 89:4363-4367.";
+    ref "Dayan P, Abbott LF (2001) Theoretical Neuroscience. MIT Press, chapter 8.";
+    elaborates "book.exp_cond_gen";
+    simplifies "book.bcm";
+    misconception "Any activity strengthens a synapse. With a threshold, input activity paired with slow postsynaptic firing weakens the synapse (low-frequency LTD).";
+    misconception "The pure product rule is a complete learning rule. Without a threshold or a bound it only grows, and the growth feeds itself until the weight saturates.";
+    experiment "Drive one cell with 20 Poisson inputs at 10 Hz with theta = 0 and watch w climb to w_max (see the example LTP by tetanus, LTD by slow stimulation, column run).";
+    experiment "With theta = 20 Hz compare a 1 s tetanus at 100 Hz with 1 Hz for 300 s: the first potentiates, the second depresses.";
+    status "useful abstraction";
+  }
+}

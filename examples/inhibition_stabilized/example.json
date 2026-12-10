@@ -1,0 +1,71 @@
+{
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 2000.0,
+    "engines": "ref_and_julia",
+    "pops": [
+      {
+        "count_max": 8350,
+        "count_min": 7700,
+        "exact": 8027,
+        "pop": "base_drive"
+      },
+      {
+        "count_max": 11500,
+        "count_min": 7000,
+        "exact": 9125,
+        "pop": "base_exc"
+      },
+      {
+        "count_max": 2900,
+        "count_min": 1800,
+        "exact": 2314,
+        "pop": "base_inh"
+      },
+      {
+        "count_max": 8350,
+        "count_min": 7700,
+        "exact": 8001,
+        "pop": "boost_drive"
+      },
+      {
+        "count_max": 3600,
+        "count_min": 1200,
+        "exact": 2310,
+        "pop": "boost_exc"
+      },
+      {
+        "count_max": 1900,
+        "count_min": 1000,
+        "exact": 1421,
+        "pop": "boost_inh"
+      }
+    ],
+    "relations": [
+      {
+        "factor": 1.3,
+        "less": "boost_inh",
+        "more": "base_inh"
+      },
+      {
+        "factor": 2.0,
+        "less": "boost_exc",
+        "more": "base_exc"
+      }
+    ]
+  },
+  "one_line": "Giving the inhibitory cells extra input makes them fire less, a surprise that reveals how the network is wired.",
+  "schema": 1,
+  "tags": [
+    "network",
+    "inhibition",
+    "balance"
+  ],
+  "title": "Push the brakes, the brakes let go",
+  "try_this": [
+    "Make the boost bigger, 100 pA. Do the boosted inhibitory cells get even quieter?",
+    "Weaken the E to E weight to 0.3 nS in both copies and repeat. Is the effect still a surprise?",
+    "Give the extra 50 pA to the excitatory cells instead. What happens to both populations?"
+  ],
+  "what_to_watch": "The two copies of the network are identical, except that the inhibitory cells of the boost copy get an extra 50 pA. You would expect them to fire more. Instead they fire less, about 14 instead of 23 spikes per second. The extra inhibition calms the excitatory cells from about 23 to about 6 spikes per second. With less excitation coming in, the inhibitory cells end up quieter too."
+}

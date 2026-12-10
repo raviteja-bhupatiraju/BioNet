@@ -1,0 +1,132 @@
+{
+  "book": {
+    "engine": "julia",
+    "figures": [
+      "4.6"
+    ],
+    "items": [
+      "4.7"
+    ],
+    "pages": [
+      134,
+      135,
+      136
+    ],
+    "runs": [
+      {
+        "dt_ms": 0.05,
+        "label": "book step"
+      }
+    ]
+  },
+  "book_checks": [
+    {
+      "approx": 0.0529,
+      "metric": "probe_at",
+      "probe": "vp_0.m_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.5961,
+      "metric": "probe_at",
+      "probe": "vp_0.h_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.3177,
+      "metric": "probe_at",
+      "probe": "vp_0.n_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.8167,
+      "metric": "probe_at",
+      "probe": "vp_40.m_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.0128,
+      "metric": "probe_at",
+      "probe": "vp_40.h_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.8064,
+      "metric": "probe_at",
+      "probe": "vp_40.n_inf",
+      "t_ms": 50.0,
+      "tol": 0.001
+    },
+    {
+      "approx": 0.423,
+      "metric": "probe_at",
+      "probe": "vp_40.tau_m",
+      "t_ms": 50.0,
+      "tol": 0.01
+    },
+    {
+      "approx": 1.35,
+      "metric": "probe_at",
+      "probe": "vp_40.tau_h",
+      "t_ms": 50.0,
+      "tol": 0.01
+    },
+    {
+      "approx": 2.554,
+      "metric": "probe_at",
+      "probe": "vp_40.tau_n",
+      "t_ms": 50.0,
+      "tol": 0.01
+    }
+  ],
+  "difficulty": 3,
+  "expected": {
+    "duration_ms": 50.0,
+    "engines": "julia",
+    "pops": [
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "vp_0"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "vp_20"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "vp_40"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "vp_60"
+      },
+      {
+        "count_max": 0,
+        "count_min": 0,
+        "pop": "vp_m20"
+      }
+    ]
+  },
+  "one_line": "Holding the voltage at five levels shows how fast and how far the sodium and potassium gates move.",
+  "schema": 1,
+  "tags": [
+    "biophysics",
+    "single_neuron"
+  ],
+  "title": "Voltage clamp: gating curves",
+  "try_this": [
+    "Compare the values at V' = 40 mV with Fig 4.6: m is near 0.8, h near 0.01 and n near 0.8.",
+    "Change v_cmd of one population to -65 mV (V' = 0). The gates should not move at all. Why?",
+    "Find the voltage at which the time constant of the n gates is largest, and compare with Fig 4.6(b)."
+  ],
+  "what_to_watch": "A voltage clamp holds the membrane at a fixed voltage, so the gates move alone. Five populations are clamped at V' = -20, 0, 20, 40 and 60 mV above rest. Read the steady states and time constants: the m gates are fast, the h and n gates are slower. At 40 mV the gates m, h, n are also shown moving."
+}

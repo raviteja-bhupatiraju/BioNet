@@ -1,0 +1,41 @@
+// Book chapter 7, eq. 7.15 (p. 263): the Lorenz system, x1' = sigma (x2 - x1), x2' = r x1 - x2 - x1 x3,
+// x3' = x1 x2 - b x3, with the classic values sigma = 10, r = 28, b = 8/3 (chaotic). Book time units are ms.
+component lorenz : neuron {
+  id "book.lorenz"; version "0.1.0"; rung 1; differentiable none;
+
+  param sigma : 1 = 10                 [0.1 .. 30]  live "Prandtl number sigma: how fast x1 follows x2.";
+  param r     : 1 = 28                 [0 .. 100]   live "Rayleigh number r: the heating strength; r = 28 gives chaos.";
+  param b     : 1 = 2.6666666666666665 [0.1 .. 10]  live "Geometry factor b (8/3 in the classic setting).";
+  param x1_0  : 1 = 1                  [-50 .. 50]  live "Start value of x1 (used when the simulation starts or restarts).";
+  param x2_0  : 1 = 1                  [-50 .. 50]  live "Start value of x2 (used when the simulation starts or restarts).";
+  param x3_0  : 1 = 1                  [-50 .. 50]  live "Start value of x3 (used when the simulation starts or restarts).";
+
+  state x1 : 1 = x1_0 "Convection intensity (rate of rotation of the fluid).";
+  state x2 : 1 = x2_0 "Temperature difference between the rising and the falling fluid.";
+  state x3 : 1 = x3_0 "Distortion of the vertical temperature profile.";
+
+  solver rk4; max_dt 0.02 ms;
+
+  dynamics {
+    d(x1)/dt = sigma*(x2 - x1)/(1 ms);
+    d(x2)/dt = (r*x1 - x2 - x1*x3)/(1 ms);
+    d(x3)/dt = (x1*x2 - b*x3)/(1 ms);
+  }
+
+  doc {
+    one "The standard example of chaos: three simple equations whose solution never repeats and whose far future cannot be predicted from a slightly inexact start.";
+    paragraph "Edward Lorenz derived these three equations in 1963 as a drastically simplified model of air rising and falling in a layer heated from below. For the classic settings (sigma 10, r 28, b 8/3) the state wanders on a butterfly-shaped set of loops, switching unpredictably between the left wing and the right wing. Two starts that differ by one part in a hundred million separate until they are as far apart as two random points of the butterfly after about 30 time units: this sensitivity to the start is what chaos means, and it is why long-term weather forecasts fail even for a perfect model. It makes one point: chaos needs at least three variables, so it cannot occur in the two-variable neuron models. Here one time unit is one millisecond.";
+    derivation "Equations: dx1/dt = sigma (x2 - x1), dx2/dt = r x1 - x2 - x1 x3, dx3/dt = -b x3 + x1 x2. The origin is an equilibrium; for r > 1 there are two more, at x1 = x2 = +-sqrt(b (r - 1)) = +-8.485 and x3 = r - 1 = 27. For r = 28 all three are unstable (the pair becomes unstable at r = sigma (sigma + b + 3)/(sigma - b - 1) = 24.74), yet trajectories stay bounded: the state ends inside an ellipsoid and the volume of nearby starts shrinks at the rate sigma + 1 + b = 13.67 per time unit, so the long-term set has zero volume (a strange attractor, fractal dimension about 2.06). Nearby orbits separate like exp(lambda t) with the largest Lyapunov exponent lambda = 0.906 per time unit, so 1e-8 grows to order 1 in about 20 time units. Numerics: fourth-order Runge-Kutta at dt = 0.01 ms; in a chaotic system the exact path after 30 time units depends on dt, only the statistics are reliable.";
+    grounding "Established as a model in meteorology and nonlinear science, but a very rough one of the atmosphere (a truncation to three modes). Chaotic processes may occur in the brain, but this is a hypothesis, and neural activity is also strongly driven by noise, which is hard to tell apart from low-dimensional chaos in recordings.";
+    ref "Maida AS, Brain Simulation: Essential Modeling Techniques for Computational Neuroscience (draft of 3 May 2025), chapter 7, eq. 7.15, p. 263.";
+    ref "Lorenz EN (1963) Deterministic nonperiodic flow. J Atmos Sci 20:130-141.";
+    ref "Strogatz SH (2015) Nonlinear Dynamics and Chaos, 2nd edition. Westview Press, chapter 9.";
+    simplifies "book.lotka_volterra";
+    misconception "Chaos means randomness. The Lorenz equations contain no random term; given exactly the same start the path is exactly the same every time.";
+    misconception "Chaotic trajectories fly off to infinity. They stay inside a bounded region, never repeat and never settle.";
+    experiment "Run two groups whose x1 starts differ by 1e-8 and compare the traces: identical at first, completely different after about 25 ms.";
+    experiment "Lower r from 28 to 20 and then to 10 and compare the long-term behaviour: a stable spiral, then a fixed point.";
+    experiment "Record x1 for 100 ms and check that its values always lie between about -20 and 20.";
+    status "useful abstraction";
+  }
+}

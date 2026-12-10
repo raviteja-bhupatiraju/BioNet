@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "explorer",
+  "id": "w_limit",
+  "title": "α_m near V' = 25 mV",
+  "caption": "The formula reads 0/0 at 25 mV, yet the curve passes smoothly through 1.",
+  "vars": [
+    {
+      "name": "vp",
+      "label": "V'",
+      "unit": "mV",
+      "min": 20,
+      "max": 30,
+      "step": 0.01,
+      "value": 24
+    }
+  ],
+  "outputs": [
+    {
+      "name": "am",
+      "label": "α_m by the formula",
+      "unit": "1/ms",
+      "expr": "(25-vp)/(10*(exp((25-vp)/10)-1))",
+      "digits": 4
+    }
+  ],
+  "plot": {
+    "type": "line",
+    "x": {
+      "var": "vp",
+      "from": 20,
+      "to": 30,
+      "n": 200
+    },
+    "series": [
+      {
+        "label": "α_m",
+        "expr": "(25-vp)/(10*(exp((25-vp)/10)-1))"
+      }
+    ]
+  }
+}

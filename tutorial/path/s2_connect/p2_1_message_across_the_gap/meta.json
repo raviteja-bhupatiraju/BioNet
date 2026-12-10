@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "lesson": "bionet.path.p2_1_message_across_the_gap",
+  "tier": "R0",
+  "pins": [{"step": "predict_connect", "condition": "v_max of listener in [28.75, 60)", "value": -64.18, "tol": 0.02}]
+}

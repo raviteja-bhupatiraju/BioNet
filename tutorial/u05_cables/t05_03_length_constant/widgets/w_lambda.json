@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "kind": "explorer",
+ "id": "w_lambda",
+ "title": "Lambda and tau",
+ "caption": "Change the radius, the membrane and the core. Watch the steady profile stretch and shrink.",
+ "vars": [
+  {
+   "name": "a_um",
+   "label": "radius a",
+   "unit": "um",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.5,
+   "value": 2,
+   "bind": {
+    "pop": "dend",
+    "name": "seg1_radius_um"
+   }
+  },
+  {
+   "name": "rm",
+   "label": "r_m",
+   "unit": "ohm cm2",
+   "min": 1000,
+   "max": 50000,
+   "step": 100,
+   "value": 20000,
+   "log": true
+  },
+  {
+   "name": "rL",
+   "label": "r_L",
+   "unit": "ohm cm",
+   "min": 30,
+   "max": 400,
+   "step": 1,
+   "value": 200
+  }
+ ],
+ "consts": [
+  {
+   "name": "cm",
+   "value": 1.0,
+   "unit": "uF/cm2",
+   "label": "c_m"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "lam",
+   "label": "lambda",
+   "unit": "mm",
+   "expr": "10 * sqrt(a_um * 1e-4 * rm / (2 * rL))",
+   "digits": 3
+  },
+  {
+   "name": "tau",
+   "label": "tau = r_m c_m",
+   "unit": "ms",
+   "expr": "rm * cm * 1e-3",
+   "digits": 2
+  },
+  {
+   "name": "Rlam",
+   "label": "R_lambda",
+   "unit": "Mohm",
+   "expr": "rm / (2 * pi * a_um * 1e-4 * lam * 0.1) * 1e-6",
+   "digits": 1
+  }
+ ],
+ "plot": {
+  "type": "line",
+  "x": {
+   "var": "x",
+   "from": -5,
+   "to": 5,
+   "n": 201
+  },
+  "series": [
+   {
+    "label": "V / V_peak",
+    "expr": "exp(-abs(x) / lam)"
+   }
+  ],
+  "x_label": "x (mm)",
+  "y_label": "V / V_peak",
+  "y_range": [
+   0,
+   1
+  ]
+ },
+ "questions": [
+  {
+   "id": "lam1",
+   "prompt": "With the starting values, what is lambda?",
+   "answer": {
+    "value": 1.0,
+    "tol": 0.01,
+    "unit": "mm"
+   }
+  }
+ ]
+}

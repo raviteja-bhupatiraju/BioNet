@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "mg_seq_eq3_23",
+  "kind": "sequence",
+  "title": "A step that stays stable",
+  "book": {
+    "pages": [
+      94,
+      95
+    ],
+    "equations": [
+      "3.18",
+      "3.23"
+    ]
+  },
+  "lesson": "bionet.tutorial.t03_09_stable_integration",
+  "prompt": "These steps build the semi-implicit voltage update. Put them in order.",
+  "cards": [
+    "Write the voltage update with its synaptic term.",
+    "Put the new voltage, not the old one, in the synaptic driving force.",
+    "Move every term with the new voltage to one side.",
+    "Divide by the factor in front of the new voltage.",
+    "Use that formula every step."
+  ],
+  "explain": "Using the new voltage keeps the update calm, even when a synapse is very strong."
+}

@@ -1,0 +1,52 @@
+{
+  "nodes": {
+    "clock_10hz": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        100.0
+      ]
+    },
+    "clock_20hz": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        240.0
+      ]
+    },
+    "clock_40hz": {
+      "collapsed": false,
+      "pos": [
+        100.0,
+        380.0
+      ]
+    },
+    "resonator_10hz": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        100.0
+      ]
+    },
+    "resonator_20hz": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        240.0
+      ]
+    },
+    "resonator_40hz": {
+      "collapsed": false,
+      "pos": [
+        300.0,
+        380.0
+      ]
+    }
+  },
+  "pan": [
+    0.0,
+    0.0
+  ],
+  "schema_version": 1,
+  "zoom": 1.0
+}

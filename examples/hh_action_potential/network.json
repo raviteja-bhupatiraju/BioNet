@@ -1,0 +1,168 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_hh_rest_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "hh_rest",
+        "type": "state_probe"
+      },
+      "label": "Probe: No input v"
+    },
+    "probe_hh_strong_h": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "h",
+        "target": "hh_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Strong input h"
+    },
+    "probe_hh_strong_m": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "m",
+        "target": "hh_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Strong input m"
+    },
+    "probe_hh_strong_n": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "n",
+        "target": "hh_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Strong input n"
+    },
+    "probe_hh_strong_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "hh_strong",
+        "type": "state_probe"
+      },
+      "label": "Probe: Strong input v"
+    },
+    "probe_hh_weak_v": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "v",
+        "target": "hh_weak",
+        "type": "state_probe"
+      },
+      "label": "Probe: Weak input v"
+    },
+    "raster_hh_rest": {
+      "kind": {
+        "target": {
+          "node": "hh_rest",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: No input"
+    },
+    "raster_hh_strong": {
+      "kind": {
+        "target": {
+          "node": "hh_strong",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Strong input"
+    },
+    "raster_hh_weak": {
+      "kind": {
+        "target": {
+          "node": "hh_weak",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Weak input"
+    }
+  },
+  "meta": {
+    "description": "Three Hodgkin-Huxley neurons show where spikes come from: sodium rushes in, then potassium flows out.",
+    "title": "The real shape of a spike: Hodgkin-Huxley"
+  },
+  "populations": {
+    "hh_rest": {
+      "component": "bionet.hh",
+      "label": "No input",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 0.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0
+      },
+      "size": 1
+    },
+    "hh_strong": {
+      "component": "bionet.hh",
+      "label": "Strong input",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 1000.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0
+      },
+      "size": 1
+    },
+    "hh_weak": {
+      "component": "bionet.hh",
+      "label": "Weak input",
+      "params": {
+        "c_m": 100.0,
+        "e_k": -77.0,
+        "e_l": -54.387,
+        "e_na": 50.0,
+        "g_k": 3600.0,
+        "g_l": 30.0,
+        "g_na": 12000.0,
+        "i_e": 300.0,
+        "v_detect": 0.0,
+        "v_rearm": -30.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {},
+  "protocol": {
+    "duration_ms": 200.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.025,
+    "seed": 1
+  }
+}

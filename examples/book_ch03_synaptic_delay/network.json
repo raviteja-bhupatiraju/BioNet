@@ -1,0 +1,151 @@
+{
+  "groups": {},
+  "instruments": {
+    "probe_d0_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "d0",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell, delay 0.01 ms g_e_obs"
+    },
+    "probe_d1_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "d1",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell, delay 1 ms g_e_obs"
+    },
+    "probe_d2_g_e_obs": {
+      "kind": {
+        "neurons": [
+          0
+        ],
+        "state": "g_e_obs",
+        "target": "d2",
+        "type": "state_probe"
+      },
+      "label": "Probe: Cell, delay 2 ms g_e_obs"
+    },
+    "raster_spk": {
+      "kind": {
+        "target": {
+          "node": "spk",
+          "port": "spikes"
+        },
+        "type": "spike_raster"
+      },
+      "label": "Raster: Spike at 1 ms"
+    }
+  },
+  "meta": {
+    "description": "The same alpha synapse with delays of 0.01, 1 and 2 ms: the conductance pulse keeps its shape and moves later by the delay.",
+    "title": "Synaptic delay shifts the conductance"
+  },
+  "populations": {
+    "d0": {
+      "component": "book.lif_cond",
+      "label": "Cell, delay 0.01 ms",
+      "params": {},
+      "size": 1
+    },
+    "d1": {
+      "component": "book.lif_cond",
+      "label": "Cell, delay 1 ms",
+      "params": {},
+      "size": 1
+    },
+    "d2": {
+      "component": "book.lif_cond",
+      "label": "Cell, delay 2 ms",
+      "params": {},
+      "size": 1
+    },
+    "spk": {
+      "component": "bionet.single_spike",
+      "label": "Spike at 1 ms",
+      "params": {
+        "t_spike": 1.0
+      },
+      "size": 1
+    }
+  },
+  "projections": {
+    "spk_d0": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 0.01,
+      "label": "Alpha synapse, delay 0.01 ms",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "d0",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 1.0
+    },
+    "spk_d1": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 1.0,
+      "label": "Alpha synapse, delay 1 ms",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "d1",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 1.0
+    },
+    "spk_d2": {
+      "conn": {
+        "type": "all_to_all"
+      },
+      "delay_ms": 2.0,
+      "label": "Alpha synapse, delay 2 ms",
+      "params": {
+        "tau_alpha": 0.5
+      },
+      "post": {
+        "node": "d2",
+        "port": "g_e"
+      },
+      "pre": {
+        "node": "spk",
+        "port": "spikes"
+      },
+      "synapse": "book.alpha_cond",
+      "weight": 1.0
+    }
+  },
+  "protocol": {
+    "duration_ms": 8.0,
+    "steps": []
+  },
+  "schema_version": 1,
+  "sim": {
+    "dt_ms": 0.01,
+    "seed": 1
+  }
+}
